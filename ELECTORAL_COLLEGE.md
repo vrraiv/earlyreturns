@@ -4978,3 +4978,36 @@ nothing is tested or fitted, no score is computed, and nothing in the model chan
   table section 16 scored.
 - **To EC-9:** once 2024 has its recorded score, run `draws 2024 7` (the refusal then has to be lifted there, on
   purpose) and point the page at it. **To SI-7:** the 2028 file, in this format, when there is a forecast.
+
+## 19. Fixes from the review of November 2026
+
+An outside audit of this track was reviewed on 2026-11-28. Its findings were sorted into three groups: a bug (the
+code does not do what this note says), a defect in a definition this note declares, and a design choice. This
+section records each fix as it lands. Corrections to declared definitions, and the reruns they need, are written
+down in their own entry before they are run.
+
+### The shared random stream (fixed 2026-11-28; no test, no score)
+
+- **The fault.** `draws()` in `src/model/pres_sim.py` kept the random generator inside the set of draws, and each
+  simulation advanced it when turning normal deviates into Student-t ones. A set of draws used a second time, or by
+  a second model, therefore got different chi-square draws, though the draws are described as shared by every
+  variant.
+- **Where it bit.** Nowhere in a committed result. The as-of assembly, the round of section 15, the Monte Carlo
+  error and the per-draw file each build fresh draws for every model. The existing checks that reuse one set of
+  draws do so with Gaussian errors, which take no chi-square.
+- **The fix.** The set of draws now holds the generator's state at the point where the normals end. Each simulation
+  starts a generator from that state and takes its chi-squares in the same order as before (the national draw, the
+  states, the districts in turn). The first use of a set of draws is unchanged, and every later use equals it.
+- **A new check** uses one set of draws twice at 4 degrees of freedom and compares both with fresh draws of the
+  same seed. It fails on the old code and passes on the new. `pres_sim.py checks` passes (30), and
+  `pres_backtest.py checks` passes (19).
+- **Outputs.** `pres_sim.py asof` was run before and after the fix, and no committed file is changed.
+  - Every simulated figure and every win probability is identical before and after, and identical to the
+    committed file.
+  - The unchanged code does not reproduce `pres_sim_asof.json` byte for byte. Of its 15,568 values, 42 differ from
+    the committed file, all in the exact count's distribution and its mean, by at most 8.5e-16 and 2.8e-13.
+    Between the run before the fix and the run after it, 10 values differ by at most 3.9e-18. This is rounding in
+    the arithmetic, which varies from run to run. Files of this kind are compared by value, not byte for byte.
+  - `pres_sim.py draws 2020 7` passes its gate on all five comparisons and writes a per-draw file identical to the
+    committed one, byte for byte.
+- **Not rerun:** the backtest's scores (`run`, `rungs`, `plain7`). Nothing they read has changed.
