@@ -313,7 +313,7 @@ def checks():
           f"{'PASS' if bad == 0 else f'FAIL in {bad}'}")
     import pollavg as PA
     PA.PE_EST = None
-    worst = 0.0
+    worst, compared = 0.0, 0
     for _ in range(25):
         r = q.sample(1, random_state=int(rng.integers(1e9))).iloc[0]
         t = r.end + pd.Timedelta(days=1)
@@ -325,8 +325,9 @@ def checks():
         PA.ASOF = t
         ref = PA.weighted_avg(rows, BASE["half_life"], shift=BASE["sponsor_shift"])["avg"]
         worst = max(worst, abs(ref - average(d, t, dict(BASE, pop_lean=SENATE_LEAN))))      # with the Senate's lean passed in
+        compared += 1
     print(f"parity with pollavg.weighted_avg (25 random places and dates): largest gap {worst:.2e} "
-          f"{'PASS' if worst < 1e-9 else 'FAIL'}")
+          f"{'PASS' if worst < 1e-9 and compared >= 20 else 'FAIL'} ({compared} compared)")
 
 
 # ---------------- candidates ----------------

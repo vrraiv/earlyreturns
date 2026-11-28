@@ -711,6 +711,25 @@ def checks():
         not o5["rungs"]["F"]["passes"] and not o5["rungs"]["V"]["passes"] and o5["standing"]["for_M"] is None
         and not o5["rungs"]["M"]["tested"])
     json.dumps(o1, default=float)                                    # the output serialises
+    # section 19's corrections: the lookup file, the thinning, the count, and 2000's unlabelled polls
+    import primary_avg as PV
+    ok["every pollster name in the poll table is in the lookup file"] = not P.NOT_IN_FILE
+    same_thin = same_n = True
+    for y, d in ((2012, 30), (2016, 7), (2020, 100), (2020, 7)):
+        t = q[q.cycle == y].election.iloc[0] - pd.Timedelta(days=d)
+        x = q[(q.cycle == y) & (q.geo != "US") & (q.end < t)]
+        xt = P.thin(x)
+        other = PV.thin(x.drop(columns="pollster").rename(columns={"pkey": "pollster", "poll_id": "poll"}))
+        same_thin &= set(xt.poll_id) == set(other.poll) and len(xt) < len(x)
+        cnt = lambda z: z.assign(_w=0.5 ** ((t - z.end).dt.days / HL)).groupby(["geo", "pkey"])._w.max().groupby("geo").sum()  # noqa: E731
+        same_n &= bool(np.allclose(cnt(x).values, cnt(xt).reindex(cnt(x).index).values))
+    ok["thinning keeps the polls primary_avg.thin keeps, and removes some"] = bool(same_thin)
+    ok["the count is the same with or without thinning"] = bool(same_n)
+    x00 = q[(q.cycle == 2000) & (q.geo != "US")]
+    t00 = x00.election.iloc[0] - pd.Timedelta(days=7)
+    ok["2000 has no population label, and reading it as likely voters gives the same averages"] = bool(
+        (x00["pop"] == "u").all() and all(abs(P.average(g, t00, P.BASE) - P.average(g.assign(pop="lv"), t00, P.BASE)) < 1e-9
+                                         for _, g in x00.groupby("geo")))
     for k, v in ok.items():
         print(f"{k}: {'PASS' if v else 'FAIL'}")
     if not all(ok.values()):
