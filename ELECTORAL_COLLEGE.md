@@ -5011,3 +5011,133 @@ down in their own entry before they are run.
   - `pres_sim.py draws 2020 7` passes its gate on all five comparisons and writes a per-draw file identical to the
     committed one, byte for byte.
 - **Not rerun:** the backtest's scores (`run`, `rungs`, `plain7`). Nothing they read has changed.
+
+### Corrections to declared definitions, and their reruns: pre-registration (written 2026-11-28, before any corrected run; awaiting the user's confirmation)
+
+**Status.** A plan and a set of definitions. Nothing below has been run on corrected inputs. Two things had been
+run before this was written, and are disclosed:
+
+- **A replay.** The chain from stage 4 to EC-7 was rerun on the untouched code, to see that the committed outputs
+  reproduce and to time each step. Its result is recorded at the end of this entry.
+- **Scratch runs during the review.** The reviewers had already scored EC-4's V under several definitions of the
+  poll count, and stage 5 on top of it, on `main`'s uncorrected firm names. So the likely outcomes below are known,
+  and the count's definition is **suggested by results**. The reruns are still the record.
+
+**What the project owner decided (2026-11-28).** Seven changes, in this order.
+
+| # | Change | Kind |
+|---|---|---|
+| 1 | The point margin of a contest is the model's centre | a declared definition (section 16), changed |
+| 2 | Firms come from a hand-checked lookup file | a bug: the note says "keyed by fielding firm" and the rule does not do it |
+| 3 | Overlapping releases of one firm are thinned | hygiene: a tracker's windows share respondents |
+| 4 | A state's poll count is one count per firm | hygiene; suggested by results |
+| 5 | A polled district's poll is shifted with its state | hygiene: the prior and the poll were on different scales |
+| 6 | The registered-voter lean is zero | the owner's design decision, over a registered "nothing passed" |
+| 7 | A missing population is unknown | hygiene |
+
+Not changed: the national daily series (section 7), the district spread σ_D (A5), the sponsor shift of 4.3, the
+population weights, the 60-day memory, and the mid-date rule for national readings (to EC-12).
+
+#### The definitions, fixed now
+
+1. **Point margin.** A state's point margin is its centre μ after the even shift, and a district's is its centre
+   (A5). Section 16 used the midpoint of the 25th and 75th simulated percentiles. The check against `C` in
+   `pres_addup_rerun_frame.csv` returns to 0.15 points, the tolerance first written; what is left of the
+   difference is T1's shares (0.03 to 0.06 points).
+2. **Firms.** `data/supplement/pres_pollster_names.csv` gives, for every pollster name in the presidential poll
+   table of 2000 to 2020, the firm that fielded the poll and how that was decided: by the old rule (the last part
+   of a sponsor/firm name) or by hand, with the reason. It is built from the names and the years they appear in;
+   no poll's margin or result was looked at.
+   - Two firms that field together are one firm of their own (the NBC/Wall Street Journal team, the Battleground
+     poll's team, the Fox News poll's team), not either partner.
+   - A name not in the file gets the old rule, and the run prints every such name. 2024's and 2028's names are
+     added to the file when those polls are first loaded.
+   - A poll with no pollster name keeps a key of its own.
+3. **Thinning.** Within a firm and a place, among polls that ended before the date: keep the latest release, then
+   the latest that ended before that one started, and so on (`PRIMARIES.md`, rule 6, strictly: ended before, not
+   on, the day the kept one started). Ties on end date: the later start, then the lower poll number. The loader
+   now carries each poll's start date.
+   - It applies to every state and district average read from stage 4 on, and to the firm rule inside it: a firm's
+     weight is divided by the square root of its polls left after thinning.
+   - It does not apply to the national daily series, to stage 1's harness, or to the three benchmarks (B2's
+     ladder, the plain 7-day average, B3). Those keep their registered definitions; only the firm names under
+     them are corrected.
+4. **The poll count.** n_s = the sum over firms of the largest 0.5^(age / 60) among the firm's polls in the state,
+   age in days at the date. It is the same with or without thinning. It feeds V, the range R0 and EC-4's report by
+   poll count.
+   - **The 30-day count** (stage 4's "polls in the previous 30 days", stage 5's A) becomes the number of firms with
+     a poll that ended in the previous 30 days. Whether a state has none is unchanged, so stage 4's scored states
+     are the same.
+5. **Districts.** Where a district has polls, its poll average is moved by its state's even shift before it is
+   blended with the district's prior (A5), which already sits after the shift. The weight stays "F's weight at that
+   date, fitted on states", as A5 says, whichever rung EC-4 adopts. No test is possible: two polled districts in
+   two elections.
+6. **The registered-voter lean.** Registered-voter and adult polls are no longer moved 0.45 points toward the
+   Democrat. Stage 1's own candidate, no correction, was neither better nor worse to within noise; 2020's paired
+   questions put the gap the other way; and the 0.45 rests mostly on 29 pairs from 2026. The setting is changed in
+   `pres_nowcast.py`. `poll_settings.json`, which the 2026 forecast reads, is not edited.
+7. **A missing population** is no longer read as likely voters. Such a poll gets the registered-voter weight
+   (0.69), and ranks last when one poll reports several populations.
+   - 328 polls in 2004, 58 in 2008 and 43 in 2012. In 2000 every poll is unlabelled (section 13), so every weight
+     in 2000 changes by the same factor and its averages do not move; this is checked.
+
+#### Checks amended, written now
+
+- `pres_nowcast.py`'s parity check against the Senate average (`pollavg.weighted_avg`) is made with the Senate's
+  lean passed in and on labelled polls, since the presidential baseline now differs from the Senate's on purpose
+  in those two things.
+- The backtest's point-margin check uses 0.15 points again (definition 1).
+- New checks: the thinning keeps the same polls as `primary_avg.thin` on a common table; the count is unchanged by
+  thinning; every name in the poll table is in the lookup file; 2000's averages are unchanged by definition 7.
+- The leak, deletion and planted-input checks of every stage are run as they stand and must pass.
+
+#### The record, one change at a time
+
+After each of the seven changes, in the order above, two sets of headline figures are written to a table in the
+results entry: EC-4's (F's and V's gains, elections better, share of shuffles beaten) and EC-7's at 7 days (state
+error, wrong calls, coverage of the 80% range, the count's error, and which flags fire).
+
+- **A record, not a test.** No verdict is read from it and nothing is adopted on it.
+- For the record the adopted design is held as it is now (F, the even shift, candidate 3's structure, R0, T1), so
+  each row shows one change's effect on the same model.
+- The record's runs write to a scratch folder. Only the final state writes the committed outputs.
+
+#### The reruns, once, on the final state
+
+Exactly as each was registered, in this order. Each command's own checks are run first and must pass.
+
+| Step | Command | Registered in | Now adopted |
+|---|---|---|---|
+| Stage 4 | `pres_thin_states.py run` | section 11, stage 4 | none of the three methods |
+| EC-4 | `pres_prior.py run` | section 13 | F, provisionally, with two flags |
+| Stage 5 | `pres_addup.py run`, then `rerun` | section 11, stage 5; section 13 | the even shift C |
+| EC-5 | `pres_errors.py run`, `spread`, `calibrate2`, `run2` | section 14 | candidate 3 |
+| EC-6 | `pres_sim.py run` | section 15 | R0; T1 |
+| EC-7 | `pres_backtest.py run`, `rungs`, `plain7` | section 16 | no flag fires |
+| SI-5 | `pres_sim.py draws 2020 7` | section 18 | the per-draw file on the model page |
+
+- **Each rule is the one registered.** No clause, score or threshold is changed. The adoption rule agreed for
+  future candidates is not used here.
+- **Results stand whichever way they come out,** and the earlier results stay in this note, each with a line
+  pointing here.
+- **A pause after EC-4 and stage 5.** Everything after them depends on which state blend stands. Under section
+  13's rule a flagged pass goes to the user and is not adopted by the rule. V is expected to carry flag 3 (worse at
+  150, 100 and 60 days). So EC-4's and stage 5's results go to the user before EC-5 is run.
+- **If a rerun fails,** it is not rescued here. A candidate that fails may come back later as a new candidate,
+  declared, under the rule then in force.
+- **EC-7 is rerun.** It was run once; this is the second run, on changed inputs, for the reasons above. Its flags
+  are read as registered.
+
+#### Not rerun, and stale
+
+- **Stage 1** (the nowcast's three rounds) is closed and is not rerun. Its inputs change (firm names, the lean,
+  the population label), so its stored files describe the old inputs. Nothing was adopted from it.
+- **Stages 2 and 3 and EC-3** read the national daily series and are untouched.
+- **`pres_quality.py`** (stage 1's pollster-quality test) reads the firm key and is not run. Its outputs are stale.
+
+#### Expected, from the scratch runs (not results)
+
+- V with one count per firm passes EC-4's clauses against F: 19.10 against 20.22, better in 4 of 5 elections, all
+  of the gain in 2020, on `main`'s uncorrected firm names. It is still worse than F at 150, 100 and 60 days and no
+  better in close states.
+- The even shift passes stage 5's clause on top of V (the second reviewer's figure, not reproduced here).
