@@ -44,7 +44,8 @@ OUT = ROOT / "data" / "processed"
 CYCLES = (2004, 2008, 2012, 2016, 2020)
 _PS = json.loads((OUT / "poll_settings.json").read_text())["chosen"]
 BASE = {"half_life": float(_PS["half_life_races"]),                        # 60 days
-        "pop_w": {"lv": 1.0, "v": 1.0, "rv": _PS["pop_weight"]["rv"], "a": _PS["pop_weight"]["a"]},
+        "pop_w": {"lv": 1.0, "v": 1.0, "rv": _PS["pop_weight"]["rv"], "a": _PS["pop_weight"]["a"],
+                  "u": _PS["pop_weight"]["rv"]},                         # u: no population given; the registered-voter weight (section 19)
         "pop_lean": {"lv": 0.0, "v": 0.0, "rv": 0.0, "a": 0.0},        # no lean (section 19); the Senate's is SENATE_LEAN
         "sponsor_shift": float(_PS["partisan_shift_statewide"]), "house": None}
 SENATE_LEAN = {"lv": 0.0, "v": 0.0, "rv": _PS["pop_dem_lean"]["rv"], "a": _PS["pop_dem_lean"]["a"]}   # the borrowed 0.45, for the parity check
@@ -97,7 +98,7 @@ def load(cycles=CYCLES):
     assert 2024 not in cycles, "2024 is held out"
     p = p[p.cycle.isin(cycles) & ~p.presumptive & ~p.state_subsample.fillna(False).astype(bool)].copy()
     assert 2024 not in set(p.cycle)
-    p["pop"] = p.population.fillna("lv").str.lower()
+    p["pop"] = p.population.fillna("u").str.lower()                # a missing population is unknown, not likely voters (section 19)
     p["h2h"] = p.head_to_head.fillna(False).astype(bool)
     p["rank"] = p["pop"].map(POP_RANK).fillna(4)
     p = p[p.h2h == p.groupby("poll_id").h2h.transform("max")]
@@ -172,7 +173,7 @@ def weights(pool, t, s):
         w = w * np.sqrt(np.minimum(pool.n.values, 3000) / 600)
     if s.get("method_w") is not None:                   # round 2, candidate 8
         w = w * pool.method.map(s["method_w"]).fillna(1.0).values
-    w = w * pool["pop"].map(s["pop_w"]).fillna(0.7).values
+    w = w * pool["pop"].map(s["pop_w"]).values
     k = pool.groupby("pkey").pkey.transform("size").values
     return w / np.sqrt(k)
 
@@ -206,7 +207,7 @@ def targets(q):
 def firm_readings(e, s):
     """Round 3, candidate 10: each firm's latest reading (its polls on its latest end date, weighted mean of the
     adjusted margins) with its weight (mean sample-size x population weight) and date, newest first."""
-    w0 = np.sqrt(np.minimum(e.n.values, 3000) / 600) * e["pop"].map(s["pop_w"]).fillna(0.7).values
+    w0 = np.sqrt(np.minimum(e.n.values, 3000) / 600) * e["pop"].map(s["pop_w"]).values
     a = adjusted(e, s)
     x = pd.DataFrame({"pkey": e.pkey.values, "end": e.end.values, "aw": a * w0, "w": w0})
     x = x[x.end.values == x.groupby("pkey").end.transform("max").values]
@@ -316,7 +317,9 @@ def checks():
     for _ in range(25):
         r = q.sample(1, random_state=int(rng.integers(1e9))).iloc[0]
         t = r.end + pd.Timedelta(days=1)
-        d = q[(q.cycle == r.cycle) & (q.geo == r.geo) & (q.end < t)]
+        d = q[(q.cycle == r.cycle) & (q.geo == r.geo) & (q.end < t) & (q["pop"] != "u")]      # labelled polls only
+        if not len(d):
+            continue
         rows = [({"pollster": x.pkey, "end": x.end, "sample_size": x.n, "population": x["pop"],
                   "partisan": {1: "DEM", -1: "REP"}.get(x.sg, "")}, x.m) for _, x in d.iterrows()]
         PA.ASOF = t
@@ -474,7 +477,7 @@ def house_week_fn(q, corrected=False):
         if len(d) < 2:
             continue
         a = adjusted(d, s0)
-        w0 = np.sqrt(np.minimum(d.n.values, 3000) / 600) * d["pop"].map(s0["pop_w"]).fillna(0.7).values
+        w0 = np.sqrt(np.minimum(d.n.values, 3000) / 600) * d["pop"].map(s0["pop_w"]).values
         e = d.end.values.astype("datetime64[D]").astype(int)
         f = d.pkey.to_numpy(dtype=object)
         I, J = np.where((np.abs(e[:, None] - e[None, :]) <= WEEK_DAYS) & (f[:, None] != f[None, :]))
