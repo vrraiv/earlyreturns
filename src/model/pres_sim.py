@@ -622,7 +622,7 @@ def draws(n_states, r, nsim, seed, n_dist=len(DISTRICTS)):
 def chi_rng(dr):
     """A generator placed where the normals of `dr` ended. Each simulation takes one and draws its chi-squares from it
     in a fixed order (the national draw, the states, then the districts in turn); `dr` itself is never advanced."""
-    bg = np.random.PCG64()
+    bg = getattr(np.random, dr["chi_state"]["bit_generator"])()      # the kind of generator that made the draws
     bg.state = dr["chi_state"]
     return np.random.Generator(bg)
 
@@ -744,6 +744,7 @@ class Model:
         gap = tp_margin - pv
         tp_counts = pd.Series([contests[i] for i in tp_idx[has_tp]]).value_counts(normalize=True)
         q = np.percentile(allm, [10, 25, 75, 90], axis=0)
+        centre = list(self.mu) + [self.districts[c]["est"] for c in self.districts]     # each contest's centre (section 19)
         out = {
             "p_dem_270_exact": float(p_dem.mean()), "p_rep_270_exact": float(1 - p_dem.mean() - p_tie.mean()), "p_tie_exact": float(p_tie.mean()),
             "count_pmf": [float(x) for x in pmf], "count_mean_exact": float(np.sum(np.arange(539) * pmf)),
@@ -755,7 +756,7 @@ class Model:
             "tipping_point": {"mode": tp_counts.index[0] if len(tp_counts) else None, "shares": {k: float(v) for k, v in tp_counts.head(12).items()}},
             "gap": ({"median": float(np.nanmedian(gap)), "p10": float(np.nanpercentile(gap, 10)), "p90": float(np.nanpercentile(gap, 90))}
                     if has_tp.any() else {"median": None, "p10": None, "p90": None}),
-            "contests": {c: {"p_dem": float(dwin[:, i].mean()), "q10": float(q[0, i]), "q25": float(q[1, i]), "q75": float(q[2, i]), "q90": float(q[3, i])}
+            "contests": {c: {"p_dem": float(dwin[:, i].mean()), "centre": float(centre[i]), "q10": float(q[0, i]), "q25": float(q[1, i]), "q75": float(q[2, i]), "q90": float(q[3, i])}
                          for i, c in enumerate(contests)},
             "identities": {"pv_sd": float(pv.std()), "sigma_eta": self.sigma_eta, "eta_flag": bool(self.eta_flag),
                            "pv_sd_from_shared": float(np.sqrt(self.pv_var_shared)), "pv_sd_from_own": float(np.sqrt(self.pv_var_from_states - self.pv_var_shared)),

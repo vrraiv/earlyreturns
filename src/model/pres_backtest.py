@@ -38,7 +38,7 @@ WINDOW = 30                                         # B2, rung 1: days before th
 NEED = 3                                            # B2: firms (rung 1) or polls (rung 2)
 BANDS = ((0.0, 0.05), (0.05, 0.25), (0.25, 0.75), (0.75, 0.95), (0.95, 1.0000001))
 PLEDGED = {2008: 365, 2012: 332, 2016: 232, 2020: 306}
-MID_TOL = 0.25                                      # amended from 0.15 before any score was read (section 16)
+MID_TOL = 0.15                                      # section 16's first figure, restored with the point margin (section 19)
 
 
 # ------------------------------------------------------------------------------------------------ the results
@@ -137,7 +137,7 @@ def contest_rows(cell, truth, states, y, d):
         won = r > 0
         pc = min(max(p, CLIP), 1 - CLIP)
         rows.append({"year": y, "d": d, "contest": c, "district": c in DISTRICTS, "p": p, "won": bool(won), "result": r,
-                     "point": 0.5 * (o["q25"] + o["q75"]), "in50": o["q25"] <= r <= o["q75"], "in80": o["q10"] <= r <= o["q90"],
+                     "point": float(o["centre"]), "in50": o["q25"] <= r <= o["q75"], "in80": o["q10"] <= r <= o["q90"],
                      "brier": (p - won) ** 2, "logloss": -math.log(pc if won else 1 - pc),
                      "clipped": p != pc, "wrong": (p >= 0.5) != won,
                      "competitive": COMPETITIVE[0] <= p <= COMPETITIVE[1]})
@@ -304,20 +304,20 @@ def _planted_cell(truth, states, kind):
     pmf = np.zeros(539)
     if kind == "perfect":
         pmf[dem] = 1.0
-        con = {c: {"p_dem": float(m[c] > 0), "q10": m[c], "q25": m[c], "q75": m[c], "q90": m[c]} for c in m}
+        con = {c: {"p_dem": float(m[c] > 0), "centre": m[c], "q10": m[c], "q25": m[c], "q75": m[c], "q90": m[c]} for c in m}
         pd_, pv = float(dem >= 270), {"median": nat, "p10": nat, "p90": nat, "sd": 0.0}
         g = {"median": gap, "p10": gap, "p90": gap}
         sh = {tp: 1.0}
     elif kind == "coin":
         pmf[:] = 1 / 539
-        con = {c: {"p_dem": 0.5, "q10": m[c] - 12, "q25": m[c] - 5, "q75": m[c] + 5, "q90": m[c] + 12} for c in m}
+        con = {c: {"p_dem": 0.5, "centre": m[c], "q10": m[c] - 12, "q25": m[c] - 5, "q75": m[c] + 5, "q90": m[c] + 12} for c in m}
         pd_, pv = 0.5, {"median": nat, "p10": nat - 5, "p90": nat + 5, "sd": 4.0}
         g = {"median": gap, "p10": gap - 2, "p90": gap + 2}
         sh = {tp: 0.5, "ZZ": 0.5}
     else:
         wrong = 538 - dem
         pmf[wrong] = 1.0
-        con = {c: {"p_dem": float(m[c] < 0), "q10": -m[c] + 30, "q25": -m[c] + 30, "q75": -m[c] + 30, "q90": -m[c] + 30} for c in m}
+        con = {c: {"p_dem": float(m[c] < 0), "centre": -m[c] + 30, "q10": -m[c] + 30, "q25": -m[c] + 30, "q75": -m[c] + 30, "q90": -m[c] + 30} for c in m}
         pd_, pv = float(wrong >= 270), {"median": nat + 20, "p10": nat + 19, "p90": nat + 21, "sd": 1.0}
         g = {"median": -gap - 5 if gap > 0 else -gap + 5, "p10": -gap - 6 if gap > 0 else -gap + 4, "p90": -gap - 4 if gap > 0 else -gap + 6}
         sh = {f"X{i}": (0.89 if i == 0 else 0.01) for i in range(12)}
@@ -358,7 +358,7 @@ def checks():
         for d in DAYS:
             g = fa[(fa.cycle == y) & (fa.d == d)].set_index("state").C
             c = raw[f"{y}/{d}"]["contests"]
-            worst = max(worst, max(abs(0.5 * (c[s]["q25"] + c[s]["q75"]) - g[s]) for s in states))
+            worst = max(worst, max(abs(c[s]["centre"] - g[s]) for s in states))
     ok[f"point margins equal the stored centre within {MID_TOL} points for the 51 states"] = worst <= MID_TOL
     if worst > MID_TOL:
         print(f"   (largest difference: {worst:.2f} points)")
@@ -461,7 +461,7 @@ def rungs():
                     firms = sorted(set(pool[pool.end.values >= ends[NEED - 1]].pkey))
                 o = outputs[f"{y}/{d}"]["contests"][c]
                 rows.append({"contest": c, "rung": r, "firms": firms, "result": T[y]["margin"][c], "B1": B["B1"][c], "B2": B["B2"][c],
-                             "model": 0.5 * (o["q25"] + o["q75"])})
+                             "model": float(o["centre"])})
             df = pd.DataFrame(rows)
             cell = {}
             for r, g in df.groupby("rung"):
