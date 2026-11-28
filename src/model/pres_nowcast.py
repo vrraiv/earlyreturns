@@ -57,16 +57,38 @@ BANDS = [(1, 30), (31, 90), (91, 161)]
 STOP = {"the", "inc", "llc", "corporation", "corp", "co", "and", "of"}
 
 
-def firm_key(name, poll_id):
-    """The firm that fielded the poll: the last part of a sponsor/firm name ("KATU-TV Portland/SurveyUSA",
-    "Fox News/Rasmussen Reports/Pulse Opinion Research"), lower case, without notes in brackets, punctuation or
-    filler words, its words sorted ("Mason-Dixon Polling & Research" = "Mason-Dixon Research & Polling"). A poll with
-    no pollster name gets a key of its own."""
-    if not isinstance(name, str) or not name.strip():
-        return f"unknown-{poll_id}"
+def rule_key(name):
+    """The old rule, kept as the fallback: the last part of a sponsor/firm name ("KATU-TV Portland/SurveyUSA"), lower
+    case, without notes in brackets, punctuation or filler words, its words sorted."""
     s = re.sub(r"\(.*?\)", " ", name.split("/")[-1].lower())
     words = sorted(set(re.sub(r"[^a-z0-9 ]", " ", s.replace("&", " ")).split()) - STOP)
     return " ".join(words) or name.lower()
+
+
+_FIRMS = None
+NOT_IN_FILE = set()                     # names the lookup file does not hold; they get the old rule and are printed
+
+
+def firm_names():
+    """data/supplement/pres_pollster_names.csv: pollster name -> the firm that fielded the poll (section 19)."""
+    global _FIRMS
+    if _FIRMS is None:
+        m = pd.read_csv(ROOT / "data" / "supplement" / "pres_pollster_names.csv", keep_default_na=False)
+        assert m.raw_name.is_unique
+        _FIRMS = dict(zip(m.raw_name, m.firm))
+    return _FIRMS
+
+
+def firm_key(name, poll_id):
+    """The firm that fielded the poll, from the hand-checked lookup file. A name the file does not hold gets the old
+    rule and is recorded in NOT_IN_FILE. A poll with no pollster name gets a key of its own."""
+    if not isinstance(name, str) or not name.strip():
+        return f"unknown-{poll_id}"
+    firm = firm_names().get(name)
+    if firm is None:
+        NOT_IN_FILE.add(name)
+        return rule_key(name)
+    return firm
 
 
 def load(cycles=CYCLES):
@@ -88,6 +110,8 @@ def load(cycles=CYCLES):
     q["election"] = pd.to_datetime(q.election)
     q["dte"] = (q.election - q.end).dt.days
     q["pkey"] = [firm_key(n, i) for n, i in zip(q.pollster, q.poll_id)]
+    if NOT_IN_FILE:
+        print(f"pollster names not in pres_pollster_names.csv (old rule used): {sorted(NOT_IN_FILE)}")
     q["n"] = q.n.fillna(600)
     q["sg"] = np.where(q.partisan == "DEM", 1, np.where(q.partisan == "REP", -1, 0))
     return q.dropna(subset=["m"]).sort_values(["cycle", "geo", "end"]).reset_index(drop=True)
