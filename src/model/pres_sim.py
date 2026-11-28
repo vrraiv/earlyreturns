@@ -608,11 +608,23 @@ def shared_root(C_sh):
 
 
 def draws(n_states, r, nsim, seed, n_dist=len(DISTRICTS)):
-    """The random numbers of one run, shared by every variant: standard normals for the shared part, standard t
-    deviates (unit-variance scaled later) for the national draw, the states' own errors and the districts'."""
+    """The random numbers of one run, shared by every variant: standard normals for the shared part, the national
+    draw, the states' own errors and the districts', and the generator's state after them. The chi-square draws that
+    turn a normal into a Student-t deviate start from that state on every use (chi_rng), so one set of draws gives
+    the same deviates however often, and by however many models, it is used."""
     rng = np.random.default_rng(seed)
-    return {"g": rng.standard_normal((nsim, r)), "eta": rng.standard_normal(nsim), "e": rng.standard_normal((nsim, n_states)),
-            "ed": rng.standard_normal((nsim, n_dist)), "chi_eta": rng.chisquare, "rng": rng}
+    out = {"g": rng.standard_normal((nsim, r)), "eta": rng.standard_normal(nsim), "e": rng.standard_normal((nsim, n_states)),
+           "ed": rng.standard_normal((nsim, n_dist))}
+    out["chi_state"] = rng.bit_generator.state
+    return out
+
+
+def chi_rng(dr):
+    """A generator placed where the normals of `dr` ended. Each simulation takes one and draws its chi-squares from it
+    in a fixed order (the national draw, the states, then the districts in turn); `dr` itself is never advanced."""
+    bg = np.random.PCG64()
+    bg.state = dr["chi_state"]
+    return np.random.Generator(bg)
 
 
 def t_from_normal(z, nu, rng, size):
@@ -642,17 +654,19 @@ class Model:
         self.districts = districts                                       # contest -> {state, est, sigma}
         self.total_sd = np.sqrt(self.sigma_eta ** 2 + self.s ** 2)
 
-    def shared(self, dr):
-        """Per draw: the shared part of eps (n), eta, and the Student-t own deviates."""
-        nu, rng = self.nu, dr["rng"]
+    def shared(self, dr, rng=None):
+        """Per draw: the shared part of eps (n) and eta. `rng` is the simulation's chi-square generator; alone, the
+        national draw is the first to use one, so a fresh one gives the same eta as simulate."""
+        nu = self.nu
+        rng = chi_rng(dr) if rng is None else rng
         h = dr["g"] @ self.L.T                                            # N x n, Cov P_v C_sh P_v' (no level)
         sh = h * self.D[None, :]                                          # D h_c
         eta = t_from_normal(dr["eta"], nu, rng, len(dr["eta"])) * self.sigma_eta
         return sh, eta
 
     def simulate(self, dr):
-        nu, rng = self.nu, dr["rng"]
-        sh, eta = self.shared(dr)
+        nu, rng = self.nu, chi_rng(dr)
+        sh, eta = self.shared(dr, rng)
         e = t_from_normal(dr["e"], nu, rng, dr["e"].shape) * self.own_sd[None, :]
         margins = self.mu[None, :] + eta[:, None] + sh + e
         pv = self.natF + eta + ((sh + e) @ self.v)
@@ -892,7 +906,7 @@ def checks():
     mg1, _, _, _, _ = one.simulate(draws(n, one.L.shape[1], NSIM, 13))          # a shared root with no columns
     report("one contest at nu 4: the exact probability is the t at margin / (own spread x sqrt(1/2)) and matches simulation",
            abs(one.p_state_exact[states[0]] - expect) < 1e-9 and abs(float((mg1[:, 0] > 0).mean()) - expect) < 0.006 and 0.85 < expect < 0.9)
-    report("a nu of 1e9 reproduces Gaussian draws", np.allclose(t_from_normal(dr["e"][:5], 1e9, dr["rng"], (5, n)), dr["e"][:5]))
+    report("a nu of 1e9 reproduces Gaussian draws", np.allclose(t_from_normal(dr["e"][:5], 1e9, chi_rng(dr), (5, n)), dr["e"][:5]))
     # 7. districts
     me = dm["ME-1"] - margins[:, states.index("ME")]
     report("a district's margin less its state's has the district's lean and spread sigma_D over draws",
@@ -926,6 +940,13 @@ def checks():
     # 9. the same seed reproduces the same outputs
     oa, _, _ = m.outputs(draws(n, m.L.shape[1], 5000, 7)); ob, _, _ = m.outputs(draws(n, m.L.shape[1], 5000, 7))
     report("the same seed reproduces the same outputs", oa["p_dem_270_exact"] == ob["p_dem_270_exact"] and oa["gap"]["median"] == ob["gap"]["median"])
+    # one set of draws used more than once at a finite nu: the chi-square draws must be the same on every use
+    drr = draws(n, mt.L.shape[1], 5000, 7)
+    r1, _, _ = mt.outputs(drr); r2, _, _ = mt.outputs(drr)
+    rf, _, _ = mt.outputs(draws(n, mt.L.shape[1], 5000, 7))
+    same = lambda a, b: all(a[k] == b[k] for k in ("p_dem_270_exact", "p_dem_270_sim", "count_median_sim")) and a["gap"] == b["gap"] and a["popular_vote"] == b["popular_vote"]  # noqa: E731
+    report("one set of draws gives the same outputs on every use (nu 4): used twice, and against fresh draws of the same seed",
+           same(r1, r2) and same(r1, rf))
     # 10. the range: planted sizes recovered, the decision path on planted misses
     u = {y: unusual(ecells[y]) for y in ELECTIONS}
     prng = np.random.default_rng(21)
