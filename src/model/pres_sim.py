@@ -446,10 +446,14 @@ def district_centres(cells, q, D, y, d, states, beta_x=None):
     out = {}
     for contest in DISTRICTS:
         st = contest[:2]
-        prior = float(c["mu"][states.index(st)]) + district_lean(D, y, contest) + (0.0 if beta_x is None else beta_x.get(contest, 0.0))
-        p = district_poll(q, y, d, contest)
+        si = states.index(st)
+        prior = float(c["mu"][si]) + district_lean(D, y, contest) + (0.0 if beta_x is None else beta_x.get(contest, 0.0))
+        p_raw = district_poll(q, y, d, contest)
+        # the prior sits after the state's even shift, so the district's poll is moved by the same shift (section 19)
+        p = p_raw + float(c["mu"][si] - c["mu0"][si])
         est = prior if np.isnan(p) else prior + c["w"] * (p - prior)
-        out[contest] = {"state": st, "prior": prior, "poll": None if np.isnan(p) else p, "est": est}
+        out[contest] = {"state": st, "prior": prior, "poll": None if np.isnan(p) else p,
+                        "poll_before_shift": None if np.isnan(p_raw) else p_raw, "est": est}
     return out
 
 
