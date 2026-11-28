@@ -5012,7 +5012,7 @@ down in their own entry before they are run.
     committed one, byte for byte.
 - **Not rerun:** the backtest's scores (`run`, `rungs`, `plain7`). Nothing they read has changed.
 
-### Corrections to declared definitions, and their reruns: pre-registration (written 2026-11-28, before any corrected run; awaiting the user's confirmation)
+### Corrections to declared definitions, and their reruns: pre-registration (written 2026-11-28, before any corrected run; confirmed by the user the same day)
 
 **Status.** A plan and a set of definitions. Nothing below has been run on corrected inputs. Two things had been
 run before this was written, and are disclosed:
@@ -5022,6 +5022,18 @@ run before this was written, and are disclosed:
 - **Scratch runs during the review.** The reviewers had already scored EC-4's V under several definitions of the
   poll count, and stage 5 on top of it, on `main`'s uncorrected firm names. So the likely outcomes below are known,
   and the count's definition is **suggested by results**. The reruns are still the record.
+
+**Confirmed by the user on 2026-11-28, with one change to the lookup file** (Zogby is one firm under all its
+names; its team with EMI Research Solutions stays a firm of its own). Six points in this entry go beyond what was
+decided before it was written, and were confirmed with it:
+
+1. The 30-day poll count is the number of firms with a poll in the previous 30 days (definition 4).
+2. A polled district keeps F's weight, whichever blend EC-4 adopts (definition 5).
+3. Thinning applies to state and district averages from stage 4 on, and not to stage 1's harness or the three
+   benchmarks (definition 3).
+4. The point-margin check returns to 0.15 points (definition 1).
+5. The reruns pause after EC-4 and stage 5 for the user's decision on the state blend.
+6. Stage 1's stored files and the pollster-quality test's outputs are left stale, and that test is not run.
 
 **What the project owner decided (2026-11-28).** Seven changes, in this order.
 
