@@ -104,8 +104,9 @@ def all_cells():
 
 
 def poll_cell(q, y, d):
-    """For one election and date, by state: has a poll, the nowcast p, the effective count n, polls in the last 30
-    days. Reads polls that ended before the date and nothing else."""
+    """For one election and date, by state: has a poll, the nowcast p, the effective count n, firms with a poll in
+    the last 30 days. Reads polls that ended before the date and nothing else. The count is one per firm (section
+    19): the sum over firms of the largest 0.5^(age / 60) among the firm's polls, the same with or without thinning."""
     qy = q[(q.cycle == y) & (q.geo != "US")]
     el = q[q.cycle == y].election.iloc[0]
     t = el - pd.Timedelta(days=d)
@@ -116,8 +117,8 @@ def poll_cell(q, y, d):
     thinned = {s: g for s, g in P.thin(x).groupby("geo")}          # the average is taken on the thinned pool (section 19)
     has = np.array([s in grp for s in STATES])
     p = np.array([P.average(thinned[s], t, P.BASE) if s in grp else np.nan for s in STATES])
-    n = np.array([float(grp[s]._w.sum()) if s in grp else 0.0 for s in STATES])
-    rec = np.array([int(grp[s]._rec.sum()) if s in grp else 0 for s in STATES])
+    n = np.array([float(grp[s].groupby("pkey")._w.max().sum()) if s in grp else 0.0 for s in STATES])
+    rec = np.array([int(grp[s][grp[s]._rec].pkey.nunique()) if s in grp else 0 for s in STATES])
     assert not np.isnan(p[has]).any()
     return {"has": has, "p": p, "n": n, "recent": rec}
 
