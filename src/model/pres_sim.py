@@ -433,7 +433,7 @@ def district_poll(q, y, d, contest):
     """The district's nowcast at the date, from its own polls (none before 2016), or nan."""
     el = q[q.cycle == y].election.iloc[0]
     tdate = el - pd.Timedelta(days=d)
-    pool = q[(q.cycle == y) & (q.geo == contest) & (q.end < tdate)]
+    pool = P.thin(q[(q.cycle == y) & (q.geo == contest) & (q.end < tdate)])      # thinned (section 19)
     if not len(pool):
         return np.nan
     return float(P.average(pool, tdate, P.BASE))

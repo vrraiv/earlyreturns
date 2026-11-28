@@ -113,8 +113,9 @@ def poll_cell(q, y, d):
     age = (t - x.end).dt.days.values
     x = x.assign(_w=0.5 ** (age / HL), _rec=(age <= 30))
     grp = {s: g for s, g in x.groupby("geo")}
+    thinned = {s: g for s, g in P.thin(x).groupby("geo")}          # the average is taken on the thinned pool (section 19)
     has = np.array([s in grp for s in STATES])
-    p = np.array([P.average(grp[s], t, P.BASE) if s in grp else np.nan for s in STATES])
+    p = np.array([P.average(thinned[s], t, P.BASE) if s in grp else np.nan for s in STATES])
     n = np.array([float(grp[s]._w.sum()) if s in grp else 0.0 for s in STATES])
     rec = np.array([int(grp[s]._rec.sum()) if s in grp else 0 for s in STATES])
     assert not np.isnan(p[has]).any()

@@ -104,9 +104,10 @@ def load(cycles=CYCLES):
     p["m"] = 100 * (p.d_pct - p.r_pct) / (p.d_pct + p.r_pct)
     q = p.groupby("poll_id").agg(cycle=("cycle", "first"), geo=("geo", "first"), pollster=("pollster", "first"),
                                  pop=("pop", "first"), n=("sample_size", "first"), partisan=("partisan", "first"),
-                                 end=("end_date", "first"), mid=("mid_date", "first"),
+                                 start=("start_date", "first"), end=("end_date", "first"), mid=("mid_date", "first"),
                                  election=("election_date", "first"), m=("m", "mean")).reset_index()
     q["end"] = pd.to_datetime(q.end.fillna(q.mid))
+    q["start"] = pd.to_datetime(q.start.fillna(q.mid))             # a poll with only a middle date starts and ends on it
     q["election"] = pd.to_datetime(q.election)
     q["dte"] = (q.election - q.end).dt.days
     q["pkey"] = [firm_key(n, i) for n, i in zip(q.pollster, q.poll_id)]
@@ -115,6 +116,22 @@ def load(cycles=CYCLES):
     q["n"] = q.n.fillna(600)
     q["sg"] = np.where(q.partisan == "DEM", 1, np.where(q.partisan == "REP", -1, 0))
     return q.dropna(subset=["m"]).sort_values(["cycle", "geo", "end"]).reset_index(drop=True)
+
+
+def thin(pool):
+    """Overlapping releases of one firm (section 19; PRIMARIES.md, rule 6, as primary_avg.thin): within a firm and a
+    place keep the latest release, then the latest that ended before it started, and so on. `pool` holds only polls
+    that ended before the date. Ties on end date: the later start, then the lower poll number."""
+    if not len(pool):
+        return pool
+    keep = []
+    for _, g in pool.sort_values(["end", "start", "poll_id"], ascending=[False, False, True]).groupby(["cycle", "geo", "pkey"], sort=False):
+        bound = None
+        for pid, start, end in zip(g.poll_id, g.start, g.end):
+            if bound is None or end < bound:
+                keep.append(pid)
+                bound = start
+    return pool[pool.poll_id.isin(keep)]
 
 
 def adjusted(pool, s):
