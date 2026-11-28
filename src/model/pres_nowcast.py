@@ -45,8 +45,9 @@ CYCLES = (2004, 2008, 2012, 2016, 2020)
 _PS = json.loads((OUT / "poll_settings.json").read_text())["chosen"]
 BASE = {"half_life": float(_PS["half_life_races"]),                        # 60 days
         "pop_w": {"lv": 1.0, "v": 1.0, "rv": _PS["pop_weight"]["rv"], "a": _PS["pop_weight"]["a"]},
-        "pop_lean": {"lv": 0.0, "v": 0.0, "rv": _PS["pop_dem_lean"]["rv"], "a": _PS["pop_dem_lean"]["a"]},
+        "pop_lean": {"lv": 0.0, "v": 0.0, "rv": 0.0, "a": 0.0},        # no lean (section 19); the Senate's is SENATE_LEAN
         "sponsor_shift": float(_PS["partisan_shift_statewide"]), "house": None}
+SENATE_LEAN = {"lv": 0.0, "v": 0.0, "rv": _PS["pop_dem_lean"]["rv"], "a": _PS["pop_dem_lean"]["a"]}   # the borrowed 0.45, for the parity check
 POP_RANK = {"lv": 0, "v": 1, "rv": 2, "a": 3}
 WEEKS = 23                       # target weeks: polls ending 1 to 161 days before the election
 ELIG_DAYS = 60
@@ -320,7 +321,7 @@ def checks():
                   "partisan": {1: "DEM", -1: "REP"}.get(x.sg, "")}, x.m) for _, x in d.iterrows()]
         PA.ASOF = t
         ref = PA.weighted_avg(rows, BASE["half_life"], shift=BASE["sponsor_shift"])["avg"]
-        worst = max(worst, abs(ref - average(d, t, BASE)))
+        worst = max(worst, abs(ref - average(d, t, dict(BASE, pop_lean=SENATE_LEAN))))      # with the Senate's lean passed in
     print(f"parity with pollavg.weighted_avg (25 random places and dates): largest gap {worst:.2e} "
           f"{'PASS' if worst < 1e-9 else 'FAIL'}")
 
