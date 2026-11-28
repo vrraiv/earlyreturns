@@ -561,8 +561,8 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|NE|H|3,Independent,I,Mark Cohen,,,
 2026|NV|H|1,Democratic,D,Dina Titus,59.31,142035.0,142035.0
 2026|NV|H|1,Republican,R,Carrie Ann Buck,37.59,90024.0,90024.0
-2026|NV|H|1,Independent (politician),I,"Steven ""Chap"" St John",1.73,4146.0,4146.0
-2026|NV|H|1,Independent (politician),I,"Afzal ""Bobby"" Khan",1.37,3283.0,3283.0
+2026|NV|H|1,Independent,I,"Steven ""Chap"" St John",1.73,4146.0,4146.0
+2026|NV|H|1,Independent,I,"Afzal ""Bobby"" Khan",1.37,3283.0,3283.0
 2026|NV|H|2,Democratic,D,Teresa F. Benitez-Thompson,50.41,163773.0,163773.0
 2026|NV|H|2,Republican,R,David Flippo,44.12,143336.0,143336.0
 2026|NV|H|2,Independent American,I,Lynn Chapman,5.47,17757.0,17757.0
@@ -572,7 +572,7 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|NV|H|4,Democratic,D,Steven Horsford,60.47,153396.0,153396.0
 2026|NV|H|4,Republican,R,Cody K. Whipple,37.61,95401.0,95401.0
 2026|NV|H|4,Independent American,I,Russell Best,1.01,2570.0,2570.0
-2026|NV|H|4,Independent (politician),I,William Johnson,0.91,2308.0,2308.0
+2026|NV|H|4,Independent,I,William Johnson,0.91,2308.0,2308.0
 2026|NJ|H|1,Democratic,D,Donald Norcross,,,
 2026|NJ|H|1,Republican,R,Damon Galdo,,,
 2026|NJ|H|2,Republican,R,Jeff Van Drew,48.1,130631.0,130631.0
@@ -1056,10 +1056,9 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|WA|H|1,Republican,R,Mary Silva,,,
 2026|WA|H|2,Democratic,D,Rick Larsen,,,
 2026|WA|H|2,Republican,R,Edwin H. Feller,,,
-2026|WA|H|3,Democratic,D,Marie Gluesenkamp Perez,,,
-2026|WA|H|3,Republican,R,John Braun,,,
-2026|WA|H|4,Republican,R,Amanda McKinney,,,
-2026|WA|H|4,Democratic,D,John Duresky,,,
+2026|WA|H|3,Democratic,D,Marie Gluesenkamp Perez,53.68,190680.0,190680.0
+2026|WA|H|3,Republican,R,John Braun,45.39,161207.0,161207.0
+2026|WA|H|3,Write-in,O,Write-in,0.93,3311.0,3311.0
 2026|WA|H|5,Republican,R,Michael Baumgartner,,,
 2026|WA|H|5,Democratic,D,Carmela Conroy,,,
 2026|WA|H|6,Democratic,D,Emily Randall,,,
@@ -1085,7 +1084,7 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|CA|H|3,Rep,R,Robb Tucker,41.2,127308.0,127308.0
 2026|CA|H|4,Dem,D,Eric Jones,52.5,136385.0,136385.0
 2026|CA|H|4,Dem,D,Mike Thompson,47.5,123334.0,123334.0
-2026|CA|H|5,Dem,D,Michael Masuda,44.4,131716.0,131716.0
+2026|CA|H|5,Dem,D,Michael Masuda,44.4,131717.0,131717.0
 2026|CA|H|5,Rep,R,Tom McClintock,55.6,164788.0,164788.0
 2026|CA|H|6,Dem,D,Richard Pan,58.9,164074.0,164074.0
 2026|CA|H|6,NPP,I,Kevin Kiley,41.1,114569.0,114569.0
