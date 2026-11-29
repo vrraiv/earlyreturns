@@ -431,6 +431,8 @@ def level_split(S, z_a, z_s, f, A, B, W, Vf, jnp):
     P = 1.0 / A + 1.0 / (B + W) + 1.0 / Vf
     alpha = (S / (B + W) + f / Vf) / P + z_a / jnp.sqrt(P)
     R = S - alpha
+    if z_s is None:                     # d = 0: no walk to the date, so beta = R (and no sqrt(0), whose gradient is NaN)
+        return alpha, R, 0.0 * R
     beta = R * B / (B + W) + z_s * jnp.sqrt(B * W / (B + W))
     return alpha, beta, R - beta
 
@@ -473,7 +475,7 @@ def make_model(I, cfg=None):
             numpyro.sample("F", dist.Normal(c_ + A_ / (A_ + B_ + W_) * S_, jnp.sqrt(A_ + st["Vf"] - A_ ** 2 / (A_ + B_ + W_))),
                            obs=data["F"])
             z_a = numpyro.sample("z_alpha_f", dist.Normal(0.0, 1.0))
-            z_s = numpyro.sample("z_split_f", dist.Normal(0.0, 1.0))
+            z_s = numpyro.sample("z_split_f", dist.Normal(0.0, 1.0)) if st["d"] > 0 else None
             a_f, b_f, w_f = level_split(S_, z_a, z_s, data["F"] - c_, A_, B_, W_, st["Vf"], jnp)
             p["alpha"] = numpyro.deterministic("alpha", jnp.concatenate([alpha_e, a_f[None]]))
             p["z_beta"] = numpyro.deterministic("z_beta", jnp.concatenate([zb_e, (b_f / p["sigma_beta"])[None]]))
@@ -904,11 +906,11 @@ def centring_check(I, obs, cmin=5):
 def level_density_check(I, obs):
     """PARAM["level"] = "sum" leaves the posterior unchanged: at one point (d > 0), the log density of the sum form
     equals the split form's plus log(sigma_a sigma_b) - log(sigma_beta sigma_W sqrt(d)), the two forms' Jacobians
-    to (alpha, beta, w0)."""
+    to (alpha, beta, w0). At d = 0 there is no walk to the date: the split form's unused zW0 carries its own N(0, 1)
+    and the sum form has no z_s, so the expected gap is log(sigma_a) - log(sigma_beta) - log N(zW0)."""
     jax, jnp, *_ = _jax()
     from numpyro.infer.util import initialize_model, log_density
     from numpyro.handlers import seed as seed_h, trace, substitute
-    assert I["d"] > 0
     data = {k: jnp.asarray(v) for k, v in data_arrays(I, obs).items()}
     mA, sA = make_model(I, {"level": "split"})
     mB, _ = make_model(I, {"level": "sum"})
@@ -924,15 +926,18 @@ def level_density_check(I, obs):
     P = 1 / A + 1 / (B + W) + 1 / Vf
     S = a_f + b_f + w_f
     R = b_f + w_f
-    sa, sbb = 1 / np.sqrt(P), np.sqrt(B * W / (B + W))
+    sa, sbb = 1 / np.sqrt(P), np.sqrt(B * W / (B + W)) if d > 0 else 0.0
     pB = {k: v for k, v in c.items() if k not in ("alpha", "z_beta", "zW0")}
     pB.update(alpha_early=c["alpha"][:-1], z_beta_early=c["z_beta"][:-1], S_level=np.array(S),
-              z_alpha_f=np.array((a_f - (S / (B + W) + f / Vf) / P) / sa), z_split_f=np.array((b_f - R * B / (B + W)) / sbb))
+              z_alpha_f=np.array((a_f - (S / (B + W) + f / Vf) / P) / sa))
+    if d > 0:
+        pB["z_split_f"] = np.array((b_f - R * B / (B + W)) / sbb)
     lA, _ = log_density(mA, (data,), {}, c)
     lB, trB = log_density(mB, (data,), {}, pB)
-    expect = np.log(sa * sbb) - np.log(sb * sW * np.sqrt(d))
+    expect = (np.log(sa * sbb) - np.log(sb * sW * np.sqrt(d)) if d > 0
+              else np.log(sa) - np.log(sb) - float(norm.logpdf(c["zW0"])))
     gap = abs(float(lB) - float(lA) - expect) / max(1.0, abs(float(lA)))
-    back = max(abs(float(trB["alpha"]["value"][-1]) - a_f), abs(float(trB["zW0"]["value"]) - float(c["zW0"])),
+    back = max(abs(float(trB["alpha"]["value"][-1]) - a_f), abs(float(trB["zW0"]["value"]) - (float(c["zW0"]) if d > 0 else 0.0)),
                abs(float(trB["z_beta"]["value"][-1]) - float(c["z_beta"][-1])))
     return gap < 1e-12 and back < 1e-9, gap, back
 
@@ -1081,6 +1086,12 @@ def checks():
            f"{gap:.1e}; alpha, beta and the walk to the date recovered to {back:.1e})", passed)
     passed, worst = gradient_check(Ir, obs, cfg={"level": "sum"})
     report(f"the same gradient check with the level drawn as a sum (largest relative gap {worst:.1e})", passed)
+    I0d = inputs(RECOVERY_DESIGN[0], 0, first=YEARS[-RECOVERY_ELECTIONS], frac=RECOVERY_FRAC, frac_seed=2028)
+    obs0, _ = simulate(I0d, np.random.default_rng(11))
+    p1, gap, back = level_density_check(I0d, obs0)
+    p2, worst = gradient_check(I0d, obs0, cfg={"level": "sum"})
+    report(f"the same two checks at day 0, where there is no walk to the date (density gap {gap:.1e}, recovered to "
+           f"{back:.1e}; gradient gap {worst:.1e})", p1 and p2)
     f = CI / "level_compare.json"
     if f.exists():
         lc = json.loads(f.read_text())
