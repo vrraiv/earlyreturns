@@ -5688,3 +5688,100 @@ Pass rates on simulated numbers with no real effect (no project data):
   and of the early fundamentals in its worktrees before this rule existed.
 - **Day 0.** The default dates for a state point candidate stay 30 and 7 days. Whether day 0 joins them is the
   user's decision, now that EC-12 has run (section 20).
+
+## 22. Candidates under section 21
+
+### The national range, the estimator rung: pre-registration (written 2026-11-28, before any run; four questions await the user)
+
+The first candidate judged under section 21. Its home is EC-6. Nothing has been fitted or scored for it.
+
+**What is tested.** The same range model, fitted a different way. The data, the days, the centre, the start year
+and the floor all stay.
+
+- **The baseline (section 15):**
+  $$\sigma_N^2(d) = \max(a_N + b_N d,\ 1), \qquad (a_N, b_N) = \arg\min \sum_{e, d} \left( x_{e,d}^2 - a - b d \right)^2$$
+  with $x_{e,d}$ the national forecast less the result in election $e$ at $d$ days, over every day from 7 to 150
+  and every election before the scored one, from 1952. It is a straight line through the squared misses.
+- **The candidate, L:** the same line, fitted by Gaussian likelihood on the same rows:
+  $$(a_N, b_N) = \arg\max \sum_{e, d} -\tfrac{1}{2} \left[ \log\!\left(2 \pi (a + b d)\right) + \frac{x_{e,d}^2}{a + b d} \right]$$
+  The floor of 1 is applied afterwards, as now.
+- **Why the two can differ.** Least squares on squared misses gives a row the weight of its squared miss, so a few
+  large early misses set the line. The likelihood divides each squared miss by the variance it is fitted with, so
+  a large miss counts for less where the range is already wide.
+- **How it is fitted.** The line is written by its two ends, $v_7 > 0$ and $v_{150} > 0$, with
+  $a + b d$ linear between them. That keeps the variance positive on the fitted days and puts no sign on the
+  slope or the intercept. Three starts: the baseline's line (ends raised to 0.01 if not positive), half of it and
+  twice it. The best likelihood is kept.
+- **The 1980 start is not in this rung.** It is the second rung, registered after this one's result, against L if
+  L passed and against the baseline if it did not (section 21.5).
+
+**What has been seen.** Every choice here is made knowing these.
+
+- The baseline's fitted numbers (section 15): $(a_N, b_N)$ is (12.7, 1.18) as of 2008 and (11.4, 0.98) as of 2020.
+  That is 4.3 to 4.6 points at 7 days, 10.5 to 11.4 at 100 and 12.6 to 13.8 at 150.
+- Its over-coverage (section 15): as of each election from 1980 to 2020, the 50% range holds 77% of national
+  misses and the 80% range holds all of them. Section 16 lists the early ranges as too wide.
+- EC-12: at day 0 the national range is 3.4 to 3.6 points against misses of 1.7 to 3.3.
+- The reviewing agent's override (worktree `ec-overrides`, commit `4531143`) scored a different thing: a rolling
+  window of six elections from 1980 on a blended national centre, in a bundle with other changes. Its committed
+  figures: state coverage at 100 days 94.6% against 98.8%, and at 7 days 75.9% against 83.0%. It matches neither
+  rung, and its 7-day drop is the bundle's.
+- Nobody has fitted L.
+
+**The score (section 21.2, national range).** For each election from 1960 to 2020, with the range fitted on the
+elections before it:
+$$S_e = \frac{1}{5} \sum_{d \in \{150, 100, 60, 30, 7\}} \log \phi\!\left(x_{e,d};\ 0,\ \sigma_N^2(d)\right), \qquad \text{gain} = \frac{1}{16} \sum_e \left(S_e^{L} - S_e^{\text{base}}\right)$$
+All 18 elections have a national forecast at the five dates (counted). 1952 and 1956 are fitted on only.
+
+**The gates (section 21.1).**
+
+- **Positive gain.**
+- **No shuffle:** no feature enters. **No simulation noise:** the score has no simulation.
+- **Election-level sign-flip, no shuffle,** exact over the $2^{16}$ patterns: pass at $p \le 0.05$.
+- **Flag, one election carries the gain:** the pooled gain with the best election left out is not positive.
+- **Flag, early dates.** The early dates are inside this score, so the flag is read on them alone: the gain over
+  150, 100 and 60 days only, by the same average, is negative.
+
+**The guards (section 21.3).** Computed only if every gate passes; otherwise reported as not run.
+
+- **7-day guard.** The national log density at 7 days, by election, 1960 to 2020. Any fall in the mean is flagged
+  to the user. A fall of more than 0.20 per election, or a fall in 15 or more of the 16, fails.
+- **State-odds guard.** The state win log loss weighted by $EV_s / 538$, over the 56 contests at 7 days, 2008 to
+  2020, with the candidate's range in place of the baseline's in the as-of assembly and nothing else changed.
+  - Probabilities come from the model, clipped at $10^{-6}$: the stored `p_state_exact` for the 51 states, and the
+    same conditional probability added for the five districts.
+  - It is built as EC-12 was: a module of its own, which must first give back the stored 7-day forecasts by value
+    with the baseline's range.
+  - Both sides use the same 40,000 draws. A worsening is one larger than the largest difference across the
+    baseline's five seeds. Any such worsening in the four-election mean is flagged; worse in 3 of the 4 fails.
+
+**Reported, deciding nothing.** By election and by date: both ranges and both scores. The fitted $(a_N, b_N)$ as
+of each election. Coverage of the 50% and 80% national ranges under both, 1980 to 2020 and 1960 to 2020. The
+score at day 0 (EC-12's date). The state calls, raw and weighted by electoral votes, if the state-odds guard runs.
+
+**If it passes and the user adopts it.** `national_range` in `pres_sim.py` changes, provisionally until 2024. The
+as-of file, EC-7 and EC-12 are then rerun once and reported beside their current figures. No earlier verdict is
+judged again. If it fails, nothing changes and the result is recorded.
+
+**Checks, before any result is read.**
+
+- Planted misses drawn from a known line: L recovers it, and so does the baseline.
+- The baseline's line as of each scored election equals the one stored in `pres_sim.json`.
+- Changing an election's own result changes no range fitted before it.
+- 2024 absent from every input and output.
+
+**Four questions for the user.**
+
+1. **The first fits.** Scoring from 1960 means 1960's range rests on two elections and 1964's on three. A
+   likelihood fit on so few can come out very narrow or very wide, and one early election could then carry the
+   pooled result either way.
+   - Proposed: keep the 16 elections the rule names, with a minimum of two fitting elections. The flag for one
+     election carrying the gain is the protection.
+   - The alternative is a higher minimum (four would score from 1968, 14 elections), which changes the count the
+     rule agreed.
+2. **Positivity.** Fitting by the two ends keeps the variance positive from 7 to 150 days and nothing more. The
+   baseline has no such limit and relies on the floor. Proposed: as written above.
+3. **The guards run only on a pass.** Proposed, so that a failed candidate's effect on the states' odds is never
+   looked at. The alternative reports the guards whatever the gates say.
+4. **The reruns on adoption.** Proposed: the as-of file, EC-7 and EC-12 are rerun once if L is adopted, as
+   written above.
