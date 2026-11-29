@@ -7471,3 +7471,6 @@ nothing in 23.1 changes.
 
 **Next:** 2004 at 30 and 7 days, read for diagnostics and timings only (23.7); the outputs and the scoring module
 on planted files; then the stop before the 18 fits.
+
+**The early-calls thresholds, confirmed by the user (2026-11-29, before any fit of a scored election).** The 1 point
+for "closer" and the 5 points for "close" stand as written in the confirmation entry.
