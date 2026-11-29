@@ -832,7 +832,8 @@ def print_diag(dg, label, show_nu=True):
           f"ESS per minute {dg['ess_per_min']:.1f}; {nu}diagnostics {'pass' if dg['passes'] else 'FAIL'}", flush=True)
 
 
-PIT_LO, PIT_HI = 0.70, 0.90             # 23.7: polls inside their 80% predictive range, in each fitted election
+PIT_LO, PIT_HI = 0.70, 0.95             # 23.7: polls inside their 80% predictive range, in each fitted election; the
+                                        # ceiling was 0.90 before the user amended it on 2026-11-29 (section 23)
 FITS = CI / "fits"
 
 
@@ -862,7 +863,10 @@ def fit_cell():
     for i, e in enumerate(I["years"]):
         share = float(inside[P.e.values == i].mean())
         checks_.append((e, share, PIT_LO <= share <= PIT_HI))
-    dg["poll_check"] = {str(e): {"passes": bool(p)} for e, s, p in checks_}
+    # on a failure only the side of the band is recorded and printed, never the share (23.7, as amended)
+    side = lambda s: None if PIT_LO <= s <= PIT_HI else ("above" if s > PIT_HI else "below")
+    dg["poll_check"] = {str(e): {"passes": bool(p), "side": side(s)} for e, s, p in checks_}
+    dg["poll_check_band"] = [PIT_LO, PIT_HI]
     if build:
         dg.pop("nu_near_floor", None)
     else:
@@ -877,8 +881,9 @@ def fit_cell():
     print(f"per chain: step size {np.round(dg['chains']['step_size'], 4).tolist()}; median leapfrog "
           f"{dg['chains']['median_leapfrog']}; at the depth limit {np.round(dg['chains']['depth_limit_share'], 3).tolist()}")
     for e, s, p in checks_:
+        where = "" if p else f" ({side(s)} {100 * (PIT_HI if s > PIT_HI else PIT_LO):.0f}%)"
         print(f"  {'pass' if p else 'FAIL'}  poll predictive check, {e}: the share of polls inside their 80% range is "
-              f"between {100 * PIT_LO:.0f}% and {100 * PIT_HI:.0f}%")
+              f"between {100 * PIT_LO:.0f}% and {100 * PIT_HI:.0f}%{where}")
     print(f"written: ci_out/ec10/fits/{tag}_diag.json" + ("" if build else f", {tag}_draws.npz"))
 
 
