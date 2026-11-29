@@ -176,6 +176,8 @@ should be weighed against it. It is a plain average, not EC-2's, it says nothing
 
 ## 8. Adoption rule
 
+*Amended 2026-11-28 for candidates registered from that date: see section 21. The text below is kept and still governs everything run under it.*
+
 *Decided 2026-11-20, before any candidate was run.* The governors' rule compares a gain with its spread over
 redrawn cycles. With four elections that spread means nothing, so the threshold here is computed from what a
 meaningless change scores on the same elections.
@@ -2816,6 +2818,8 @@ cycle takes the prior on every rung.
   - 150, 100 and 60 days for 2008 to 2020.
 
 **The rule** (section 8 on the state test bed, as stages 4 and 5 applied it).
+
+*Amended 2026-11-28 for candidates registered from that date: see section 21. The text below is kept and still governs everything run under it.*
 
 - **Every rung:** a positive gain against the rung below it that stands, and better in at least 4 of the 5
   elections.
@@ -5565,3 +5569,122 @@ but not put to the user. It removes eight polls in 2012 and none elsewhere.
 - **Where the result is published:** in EC-12's card and on the model page.
 - **Later, after the 2024 holdout:** the backtest and model pages get a short discussion of how the model did at
   each distance from election day (100, 60, 30, 7 and 0 days). Everything it needs is already in this note.
+
+## 21. The adoption rule for candidates registered from 2026-11-28
+
+*Agreed by the user and the reviewing agent on 2026-11-28, in the review of November 2026 (section 19), and written
+here before any candidate is registered under it.*
+
+**Scope.**
+
+- It applies only to candidates whose pre-registration is written after this section. Everything already run,
+  section 19's reruns among them, was judged under the rules as registered, and those verdicts stand.
+- It amends two texts, which are kept as they are: section 8 (beats 95% of 200 shuffles, clears simulation noise,
+  better in at least 3 of 4 elections, at 7 days) and EC-4's clauses in section 13 (at least 4 of 5 elections, and
+  a sign-flip test over 10 election-date units).
+
+### 21.1 The gates
+
+A candidate is written down before its run and is adopted only if it passes every gate that applies.
+
+| Gate | Rule |
+|---|---|
+| Positive gain | The pooled gain on the primary score (21.2) is above zero. |
+| Shuffle, when a feature enters | The gain is above the 95th percentile of 200 shuffles. A state feature is shuffled across states. A national feature is shuffled across elections before the as-of loop, all of an election's covariates together. |
+| Simulation noise | The gain is above the largest difference across 5 seeds of the baseline. Zero for a stage with no simulation. |
+| Election-level sign-flip, with a shuffle | The exact test below over the $N$ elections. Pass at $p \le 2/16$ ($N = 4$), $p \le 3/32$ ($N = 5$), $p \le 0.10$ ($N \ge 6$). |
+| Election-level sign-flip, no shuffle | Pass at $p \le 2/32$ ($N = 5$), $p \le 0.05$ ($N \ge 6$). At $N = 4$, $p \le 2/16$ passes only as flagged to the user. |
+| Flag: one election carries the gain | If the pooled gain is not positive with the best election left out, the result goes to the user. |
+| Flag: early dates | A candidate that passes but is worse at 150, 100 and 60 days goes to the user (EC-4's flag 3). |
+| Calls | Raw and electoral-vote-weighted state calls are reported on every run and are never a gate. The electoral college winner's score is reported only. |
+
+**The sign-flip test.** With $g_e$ the candidate's gain in election $e$ and $\bar g$ their mean,
+
+$$p = \frac{\#\{\, s \in \{-1, +1\}^N : \tfrac{1}{N} \sum_e s_e g_e \ge \bar g \,\}}{2^N}.$$
+
+It asks how many of the $2^N$ ways of flipping the elections' signs give a mean gain at least as large as the one
+seen. All gains positive gives $p = 1/2^N$. One loss, and it the smallest move, gives $2/2^N$.
+
+- $N = 4$: $1/16 = 0.062$ is 4 of 4; $2/16 = 0.125$ adds 3 of 4 with the loss the smallest move.
+- $N = 5$: $2/32 = 0.062$ is 5 of 5, or 4 of 5 with the loss the smallest move; $3/32 = 0.094$ adds 4 of 5 with the
+  loss the second smallest. A 3-of-5 result never passes at $3/32$.
+
+No joint error rate is claimed for the gates together. The bound that can be stated is the shuffle's own 5%.
+
+### 21.2 Scores, elections and dates, by kind of candidate
+
+| Kind | Primary score | Elections | Dates pooled | Guardrail (21.3) |
+|---|---|---|---|---|
+| State point (EC-11, later ones) | Squared error weighted by $w_s$ below | 5 | 30 and 7 days, equally. Day 0 only if the candidate targets it. | Point |
+| State probability or full model (EC-10) | State win log loss weighted by $EV_s / 538$ | 4 | 7 days; 100, 60 and 30 reported | Probability |
+| Correlation or tails | Section 7's joint log density | 4 | 7 days; 100, 60 and 30 reported | none beyond the gates |
+| National point (early fundamentals) | National squared error | 11 (1980 to 2020) | 150, 100 and 60 days | Early-date |
+| National range | National Gaussian log density, averaged over the dates within an election, then over elections | 16 (1960 to 2020) for the estimator rung; 9 (1988 to 2020) for the 1980 rung | 150, 100, 60, 30 and 7 days | 7-day, and state-odds |
+
+**The state point weight.**
+
+$$w_s = EV_s \cdot \left[\, 0.80 \cdot \exp\!\left(-\,\mathrm{prior0}_s^2 / 200\right) + 0.20 \,\right]$$
+
+$EV_s$ is the contest's electoral votes and $\mathrm{prior0}_s$ the baseline's prior margin as of the date. The
+bracket weights a state by how close it is expected to be, and never below a fifth of its electoral votes.
+
+- A toss-up ($\mathrm{prior0} = 0$): the bracket is 1.00.
+- A 10-point state: $0.80 \cdot e^{-0.5} + 0.20 = 0.69$.
+- A 20-point state: $0.80 \cdot e^{-2} + 0.20 = 0.31$. A 30-point state: 0.21.
+
+**Details.**
+
+- **Electoral votes.** With all 56 contests, Maine and Nebraska carry their 2 statewide votes and each district 1.
+  With 51 states, Maine carries 4 and Nebraska 5. Either way the weights sum to 538.
+- **Win probabilities** come from the model (the conditional probability averaged over the shared draws), not from
+  a share of draws, and are clipped to $10^{-6}$ and $1 - 10^{-6}$. A model with no such form uses
+  $(k + 0.5) / (M + 1)$ on $M$ draws, declared in its pre-registration. The model-based probability exists today
+  for the 51 states and has to be added for the five districts. EC-7's existing scores are not changed.
+- **The Gaussian log density** is a score for a mean and a spread. It does not assume the popular vote is
+  Gaussian.
+
+### 21.3 Guardrails and tolerances
+
+Each guardrail has the same shape: any worsening is flagged to the user; a worsening beyond the tolerance, or in
+$N - 1$ or more elections, fails.
+
+| Guardrail | Measure | Tolerance |
+|---|---|---|
+| Point | Vote-weighted state error (root mean square) | 0.15 points |
+| Probability | Section 7's joint log density at 7 days | 0.50 per election |
+| Early-date (a prior that has faded: weight at 7 days at most 0.02) | National error at 30 days and at 7 days, each | 0.20 points |
+| 7-day (national range) | National log density at 7 days | 0.20 per election |
+| State-odds (national range) | State win log loss weighted by $EV_s / 538$, at 7 days, 2008 to 2020 | None: any worsening is flagged; worse in 3 of the 4 elections fails |
+
+- **The four tolerances are the user's exchange rates,** chosen by hand. They say how much on one measure may be
+  given up for a gain on another. They are not derived.
+- **Why the national range has a state-odds guard.** Section 7's joint log density is taken on the states' errors
+  with the national level removed, so the national range cannot move it. The range does feed every state's odds.
+
+### 21.4 What the election-level test does
+
+Pass rates on simulated numbers with no real effect (no project data):
+
+| Elections | Threshold | Passes | What passes |
+|---|---|---|---|
+| 5 | 2/32 | 6.2% | 5 of 5, or 4 of 5 with the loss the smallest move |
+| 5 | 3/32 | 9.4% | 5 of 5, or 4 of 5 with the loss among the two smallest moves |
+| 4 | 1/16 | 6.2% | 4 of 4 only |
+| 4 | 2/16 | 12.5% | 4 of 4, or 3 of 4 with the loss the smallest move |
+
+- For comparison, EC-4's clause without its shuffle (4 of 5 and the 10-unit test) passes 8.9%.
+- **Its weakness.** The test sees the order of the moves, not their size. When one election carries the gain, the
+  verdict turns on the order of small moves. The flag in 21.1 is aimed at this.
+
+### 21.5 Carried into the candidates' own pre-registrations
+
+- **National range, the order of the rungs.** The estimator rung is judged against the baseline. The 1980 rung is
+  judged against the estimator rung if that passed, and against the baseline if it did not.
+- **National range, first fits.** Scoring from 1960 means the first fit rests on two elections, and likewise from
+  1988 for the 1980 rung. A minimum number of fitting elections is set in the pre-registration, before any run.
+- **The floored point score** (the state point weight of 21.2) judges nothing among the candidates now planned,
+  which are national. Nobody computes EC-4's blends under it before a state point candidate is registered.
+- **Each pre-registration says what was seen first.** The reviewing agent scored a version of the national range
+  and of the early fundamentals in its worktrees before this rule existed.
+- **Day 0.** The default dates for a state point candidate stay 30 and 7 days. Whether day 0 joins them is the
+  user's decision, now that EC-12 has run (section 20).
