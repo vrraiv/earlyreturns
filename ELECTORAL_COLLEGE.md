@@ -6403,3 +6403,42 @@ $$w'(d) = 1 - \big(1 - w(d)\big)\,\frac{\min(d,\ 150)}{150}$$
 **3. The shuffle.** "The weight fixed" means the rule is fixed ($\gamma = 1$), not the weights:
 `blend_backtest(shuffled_inputs(...), gamma=1.0)`. The fundamentals' fit, penalty and $V_F$ are redone inside
 every shuffle, as in EC-3's round 1.
+
+### Early fundamentals: results (run once, 2026-11-29). It passes every gate and the guard; no flag fires. Adoption is the user's decision.
+
+`src/model/pres_early_fundamentals.py run` (9 of 9 checks first), `data/processed/pres_early_fundamentals.json`.
+
+| Gate or guard | Result | |
+|---|---|---|
+| Pooled gain (squared error, 150, 100 and 60 days) | +23.34 (52.10 to 28.77) | passes |
+| Shuffle: 95th percentile of 200 | 8.46; the largest shuffle is 19.07 | passes |
+| Sign-flip, $p \le 0.10$ | $p = 0.046$; better in 8 of 11 | passes |
+| One election carries the gain | +12.67 without 1980 | does not fire |
+| Early-date guard, 30 days | 4.02 to 3.73 points; worse in 3 of 11 | passes, no flag |
+| Early-date guard, 7 days | 3.62 to 3.57 points; worse in 3 of 11 | passes, no flag |
+
+The fundamentals' weight at 7 days is at most 0.016, so the guard applies.
+
+**Squared error by days out** (polls, blend): 150: 82.7, 45.7. 100: 47.6, 21.3. 60: 26.1, 19.3. 30: 16.1, 13.9.
+7: 13.1, 12.8.
+
+**Gain by election:**
+
+| 1980 | 1984 | 1988 | 1992 | 1996 | 2000 | 2004 | 2008 | 2012 | 2016 | 2020 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| +130.0 | −34.7 | +25.6 | +74.1 | +23.1 | +19.8 | +5.4 | +12.2 | −0.3 | +2.3 | −0.7 |
+
+- **As expected, and no new evidence.** These are the figures EC-3's second round reported; the pre-registration
+  said a pass would show only that the candidate clears the rule now in force.
+- **The gain is old.** The gain is the fall in squared error, so it is large where the polls' early miss was
+  large: $20.1^2 - 9.0^2 = 324$ at 150 days in 1980 alone. Without 1980 and 1992 it is +5.84. Over 2008 to 2020 it
+  averages +3.4, with 2012 and 2020 slightly worse.
+- **Recent polls leave little to gain.** The polls' miss at 150 days was 0.6 to 4.9 points in 2008 to 2020, against
+  10.8 to 20.1 in 1980, 1988 and 1992.
+- **The 1984 loss** (−34.7) is the fundamentals overshooting a landslide: the miss at 150 days goes from 5.8 to
+  10.0.
+- **2020 at 150 days** moves from +1.1 to −3.6: the sign of the miss flips, as it does in 2000 and 2008.
+- **The weight on the fundamentals** in the 2020 fit: 0.74 at 150 days, 0.50 at 100, 0.24 at 60, 0.08 at 30, 0.011
+  at 7.
+- Nothing is adopted or rerun here. No 2024 presidential poll or result was loaded; `data/final/`,
+  `poll_settings.json` and `planning/plan.js` are unchanged.
