@@ -412,6 +412,41 @@ def core_tail(p, H, path0, st, jnp):
     return dict(H, path=path, npath=npath, k=k, mu=level[-1] + k * q, psi2=lam[-1] * k * (tau2 - tT2))
 
 
+def poll_moments(p, C, st, data, jnp):
+    """Each poll's mean and standard deviation given one draw: state and district polls read the state's path
+    (plus the district's offset: the earlier elections' known r_j - r_s(j), the forecast's lean_j + sigma_D eps_j),
+    national polls the turnout-weighted path plus omega_e; both add the house effect, the population effect and the
+    sponsor's lean. Used by the model and by the poll predictive check alike."""
+    doff = jnp.concatenate([(data["rD"] - data["r"][:, st["Dstate"]]).ravel(),
+                            st["leanD"][-1] + p["sigma_D"] * p["eps_D"], jnp.zeros(1)])
+    pi0 = jnp.concatenate([jnp.zeros(1), p["pi"]])
+    h = p["h"] if "h" in p else p["sigma_h"] * p["z_h"]
+    path, npath = C["path"], C["npath"]
+    mu_s = ((1.0 - st["s_f"]) * path[st["s_i0"]] + st["s_f"] * path[st["s_i0"] + 1] + h[st["s_firm"]]
+            + pi0[st["s_pop"]] + p["gamma"] * st["s_sg"] + doff[st["s_dk"]])
+    omega = p["sigma_omega"] * p["z_omega"]
+    mu_n = ((1.0 - st["n_f"]) * npath[st["n_i0"]] + st["n_f"] * npath[st["n_i0"] + 1] + omega[st["n_e"]]
+            + h[st["n_firm"]] + pi0[st["n_pop"]] + p["gamma"] * st["n_sg"])
+    return (mu_s, jnp.sqrt(data["ses"] ** 2 + p["sigma_x"] ** 2), mu_n, jnp.sqrt(data["sen"] ** 2 + p["sigma_xN"] ** 2))
+
+
+def poll_pit(samples, st, data):
+    """The poll predictive check's ingredient (23.7): for each poll, its predictive distribution function at the
+    observed margin, the mean over draws of Phi((y_i - mean_i) / sd_i). A poll is inside its 80% predictive range when
+    this lies in [0.1, 0.9]. Returns the per-poll sum over the draws given (state polls, national polls)."""
+    jax, jnp, *_ = _jax()
+
+    def one(p):
+        C = core(p, st, data, jnp)
+        mu_s, sd_s, mu_n, sd_n = poll_moments(p, C, st, data, jnp)
+        return (jax.scipy.stats.norm.cdf((data["ys"] - mu_s) / sd_s), jax.scipy.stats.norm.cdf((data["yn"] - mu_n) / sd_n))
+
+    keys = [k for k in samples if k not in ("zeta_lt", "S_level", "z_alpha_f", "z_split_f", "alpha_early", "z_beta_early",
+                                            "eps_B_n", "eps_q_n", "zw_n", "X_c", "eps_B_c", "eps_q_c", "nu_prior")]
+    a, b = jax.jit(jax.vmap(one))({k: samples[k] for k in keys})
+    return np.asarray(a).sum(0), np.asarray(b).sum(0)
+
+
 def level_split(S, z_a, z_s, f, A, B, W, Vf, jnp):
     """The forecast's national level drawn as one sum and split exactly (23.3, item 3; PARAM["level"] = "sum").
 
@@ -551,18 +586,9 @@ def make_model(I, cfg=None):
                        obs=data["r"])
         numpyro.sample("rD", dist.Normal(data["r"][:, st["Dstate"]] + st["leanD"][:-1], p["sigma_D"]).to_event(2),
                        obs=data["rD"])
-        # district offsets: the earlier elections' known r_j - r_s(j); the forecast's lean_j + sigma_D eps_j
-        doff = jnp.concatenate([(data["rD"] - data["r"][:, st["Dstate"]]).ravel(), st["leanD"][-1] + p["sigma_D"] * eps_D,
-                                jnp.zeros(1)])
-        pi0 = jnp.concatenate([jnp.zeros(1), p["pi"]])
-        path, npath = C["path"], C["npath"]
-        mu_s = ((1.0 - st["s_f"]) * path[st["s_i0"]] + st["s_f"] * path[st["s_i0"] + 1] + h[st["s_firm"]]
-                + pi0[st["s_pop"]] + p["gamma"] * st["s_sg"] + doff[st["s_dk"]])
-        numpyro.sample("ys", dist.Normal(mu_s, jnp.sqrt(data["ses"] ** 2 + p["sigma_x"] ** 2)).to_event(1), obs=data["ys"])
-        omega = p["sigma_omega"] * z_omega
-        mu_n = ((1.0 - st["n_f"]) * npath[st["n_i0"]] + st["n_f"] * npath[st["n_i0"] + 1] + omega[st["n_e"]]
-                + h[st["n_firm"]] + pi0[st["n_pop"]] + p["gamma"] * st["n_sg"])
-        numpyro.sample("yn", dist.Normal(mu_n, jnp.sqrt(data["sen"] ** 2 + p["sigma_xN"] ** 2)).to_event(1), obs=data["yn"])
+        mu_s, sd_s, mu_n, sd_n = poll_moments(dict(p, eps_D=eps_D, z_omega=z_omega, h=h), C, st, data, jnp)
+        numpyro.sample("ys", dist.Normal(mu_s, sd_s).to_event(1), obs=data["ys"])
+        numpyro.sample("yn", dist.Normal(mu_n, sd_n).to_event(1), obs=data["yn"])
         # fundamentals: a reading of the forecast's shared level
         if cfg["level"] == "split":     # (with level=sum the reading entered above, through S)
             numpyro.sample("F", dist.Normal(jnp.sum(st["v"][-1] * C["level"][-1]), np.sqrt(st["Vf"])), obs=data["F"])
@@ -672,7 +698,7 @@ def _ess_rhat(x):
 
 
 def fit(I, obs=None, seed=0, warmup=WARMUP, samples=SAMPLES, chains=CHAINS, chunk=250, log=None, cfg=None,
-        target_accept=TARGET_ACCEPT, keep_full=False):
+        target_accept=TARGET_ACCEPT, keep_full=False, pit=False):
     """One fit. Returns the monitored draws (scales, slopes, rho, nu, pi, gamma), the forecast's mu, psi^2 and
     districts' mu, and the diagnostics. Prints timings and diagnostics only."""
     jax, jnp, numpyro, dist, constraints = _jax()
@@ -708,6 +734,7 @@ def fit(I, obs=None, seed=0, warmup=WARMUP, samples=SAMPLES, chains=CHAINS, chun
         f"{np.round(np.asarray(ws.adapt_state.step_size), 4).tolist()}")
     mon = {k: [] for k in MONITOR_SCALARS + list(MONITOR_VECTORS)}
     mu_l, psi_l, muD_l, ex = [], [], [], {f: [] for f in fields}
+    pit_sum = [0.0, 0.0]
     full = []
     done = 0
     while done < samples:
@@ -716,6 +743,9 @@ def fit(I, obs=None, seed=0, warmup=WARMUP, samples=SAMPLES, chains=CHAINS, chun
         sm = mcmc.get_samples(group_by_chain=True)
         flat = {k: np.asarray(v).reshape((-1,) + v.shape[2:]) for k, v in sm.items()}
         mu, psi2, muD = forecast_draws(flat, st, data)
+        if pit:
+            a_, b_ = poll_pit(flat, st, data)
+            pit_sum[0] += a_; pit_sum[1] += b_
         nch = chains
         mu_l.append(mu.reshape(nch, -1, 51)); psi_l.append(psi2.reshape(nch, -1, 51)); muD_l.append(muD.reshape(nch, -1, 5))
         for k in MONITOR_SCALARS:
@@ -742,6 +772,9 @@ def fit(I, obs=None, seed=0, warmup=WARMUP, samples=SAMPLES, chains=CHAINS, chun
            "draws": draws, "extra": {f_: np.concatenate(v, axis=1) for f_, v in ex.items()},
            "wall_min": wall / 60, "warmup_min": t_warm / 60, "full": full,
            "step_size": np.asarray(ws.adapt_state.step_size).tolist()}
+    if pit:
+        nd = out["mu"].shape[0] * out["mu"].shape[1]
+        out["pit"] = (np.asarray(pit_sum[0]) / nd, np.asarray(pit_sum[1]) / nd)
     out["diag"] = diagnostics(out, I)
     return out
 
@@ -789,13 +822,64 @@ def diagnostics(out, I):
     return d
 
 
-def print_diag(dg, label):
+def print_diag(dg, label, show_nu=True):
+    """show_nu=False for 2004: the share of nu near its floor is a posterior summary, which 23.7 forbids there."""
+    nu = f"nu within 1 of the floor {dg['nu_near_floor']:.3f}; " if show_nu else ""
     print(f"{label}: wall {dg['wall_min']:.1f} min (warm-up {dg['warmup_min']:.1f}); draws {dg['draws']}; "
           f"divergences {dg['divergences']}; E-BFMI min {min(dg['bfmi']):.2f}; at the depth limit "
           f"{dg['tree_depth_limit_share']:.3f}; median leapfrog {dg['median_leapfrog']:.0f}; largest R-hat "
           f"{dg['max_rhat']:.3f} ({dg['max_rhat_at']}); smallest ESS {dg['min_ess']:.0f} ({dg['min_ess_at']}); "
-          f"ESS per minute {dg['ess_per_min']:.1f}; nu within 1 of the floor {dg['nu_near_floor']:.3f}; "
-          f"diagnostics {'pass' if dg['passes'] else 'FAIL'}", flush=True)
+          f"ESS per minute {dg['ess_per_min']:.1f}; {nu}diagnostics {'pass' if dg['passes'] else 'FAIL'}", flush=True)
+
+
+PIT_LO, PIT_HI = 0.70, 0.90             # 23.7: polls inside their 80% predictive range, in each fitted election
+FITS = CI / "fits"
+
+
+def fit_cell():
+    """`fit_cell <y> <d>`: one fit on the project's data. Only 2004's two cells are open before S3; a scored cell
+    also needs EC10_RUN=1, set when the user opens the run. Prints diagnostics, timings and pass or fail lines only;
+    for 2004 nothing about the posterior is printed or stored, only diagnostics. Resumable: a finished cell is
+    skipped."""
+    y, d = int(sys.argv[2]), int(sys.argv[3])
+    build = (y, d) in BUILD_CELLS
+    assert build or ((y, d) in CELLS and os.environ.get("EC10_RUN") == "1"), \
+        f"{y}/{d}: not open (2004 at 30 and 7 days only, before the run)"
+    FITS.mkdir(parents=True, exist_ok=True)
+    tag = f"{y}_{d}"
+    if (FITS / f"{tag}_diag.json").exists():
+        print(f"{tag}: already fitted"); return
+    I = inputs(y, d)
+    t0 = time.time()
+    out = fit(I, seed=y * 1000 + d, log=FITS / f"{tag}.log", pit=True)
+    dg = dict(out["diag"])
+    P = I["polls"]
+    sm = I["S_mask"]
+    pit = np.empty(len(P))
+    pit[sm], pit[~sm] = out["pit"]
+    inside = (pit >= 0.1) & (pit <= 0.9)
+    checks_ = []
+    for i, e in enumerate(I["years"]):
+        share = float(inside[P.e.values == i].mean())
+        checks_.append((e, share, PIT_LO <= share <= PIT_HI))
+    dg["poll_check"] = {str(e): {"passes": bool(p)} for e, s, p in checks_}
+    if build:
+        dg.pop("nu_near_floor", None)
+    else:
+        for e, s, p in checks_:
+            dg["poll_check"][str(e)]["share"] = s
+        np.savez_compressed(FITS / f"{tag}_draws.npz", mu=out["mu"], psi2=out["psi2"], muD=out["muD"],
+                            **{f"draw_{k}": v for k, v in out["draws"].items()})
+    dg["seconds_total"] = time.time() - t0
+    dg["parameterization"] = dict(PARAM)
+    (FITS / f"{tag}_diag.json").write_text(json.dumps(dg, indent=1, default=float))
+    print_diag(dg | {"nu_near_floor": out["diag"]["nu_near_floor"]}, tag, show_nu=not build)
+    print(f"per chain: step size {np.round(dg['chains']['step_size'], 4).tolist()}; median leapfrog "
+          f"{dg['chains']['median_leapfrog']}; at the depth limit {np.round(dg['chains']['depth_limit_share'], 3).tolist()}")
+    for e, s, p in checks_:
+        print(f"  {'pass' if p else 'FAIL'}  poll predictive check, {e}: the share of polls inside their 80% range is "
+              f"between {100 * PIT_LO:.0f}% and {100 * PIT_HI:.0f}%")
+    print(f"written: ci_out/ec10/fits/{tag}_diag.json" + ("" if build else f", {tag}_draws.npz"))
 
 
 
@@ -1323,5 +1407,5 @@ def timing():
 
 
 if __name__ == "__main__":
-    {"checks": checks, "recovery": recovery, "timing": timing, "level_compare": level_compare}[
+    {"checks": checks, "recovery": recovery, "timing": timing, "level_compare": level_compare, "fit_cell": fit_cell}[
         sys.argv[1] if len(sys.argv) > 1 else "checks"]()
