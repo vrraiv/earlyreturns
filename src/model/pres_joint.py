@@ -775,6 +775,8 @@ def fit(I, obs=None, seed=0, warmup=WARMUP, samples=SAMPLES, chains=CHAINS, chun
     if pit:
         nd = out["mu"].shape[0] * out["mu"].shape[1]
         out["pit"] = (np.asarray(pit_sum[0]) / nd, np.asarray(pit_sum[1]) / nd)
+    out["sampler"] = {"chains": chains, "warmup": warmup, "samples": samples, "target_accept": target_accept,
+                      "max_tree_depth": MAX_TREE_DEPTH, "dense_mass": False}
     out["diag"] = diagnostics(out, I)
     return out
 
@@ -838,11 +840,15 @@ FITS = CI / "fits"
 
 
 def fit_cell():
-    """`fit_cell <y> <d>`: one fit on the project's data. Only 2004's two cells are open before S3; a scored cell
+    """`fit_cell <y> <d> [target=0.95] [warmup=2000] [samples=N]`: one fit on the project's data, with 23.3's items 1
+    and 2 as options (recorded in the diagnostics file). Only 2004's two cells are open before S3; a scored cell
     also needs EC10_RUN=1, set when the user opens the run. Prints diagnostics, timings and pass or fail lines only;
     for 2004 nothing about the posterior is printed or stored, only diagnostics. Resumable: a finished cell is
     skipped."""
     y, d = int(sys.argv[2]), int(sys.argv[3])
+    opts = dict(a.split("=", 1) for a in sys.argv[4:])          # 23.3's items 1 and 2: target=0.95, warmup=2000, samples=N
+    kw = {"warmup": int(opts.get("warmup", WARMUP)), "samples": int(opts.get("samples", SAMPLES)),
+          "target_accept": float(opts.get("target", TARGET_ACCEPT))}
     build = (y, d) in BUILD_CELLS
     assert build or ((y, d) in CELLS and os.environ.get("EC10_RUN") == "1"), \
         f"{y}/{d}: not open (2004 at 30 and 7 days only, before the run)"
@@ -852,8 +858,9 @@ def fit_cell():
         print(f"{tag}: already fitted"); return
     I = inputs(y, d)
     t0 = time.time()
-    out = fit(I, seed=y * 1000 + d, log=FITS / f"{tag}.log", pit=True)
+    out = fit(I, seed=y * 1000 + d, log=FITS / f"{tag}.log", pit=True, **kw)
     dg = dict(out["diag"])
+    dg["sampler"] = out["sampler"]                              # the fit's actual settings, for the outputs' meta
     P = I["polls"]
     sm = I["S_mask"]
     pit = np.empty(len(P))
@@ -1579,8 +1586,8 @@ def write_outputs():
         mu, psi2, muD = (z[k].reshape(-1, z[k].shape[-1]) for k in ("mu", "psi2", "muD"))
         draws = {k[5:]: z[k] for k in z.files if k.startswith("draw_")}
         dg = {k: v for k, v in diags[(y, d)].items() if k != "rows"}
-        meta = {"sampler": {"chains": CHAINS, "warmup": WARMUP, "samples": SAMPLES, "target_accept": TARGET_ACCEPT,
-                            "max_tree_depth": MAX_TREE_DEPTH, "dense_mass": False},
+        assert "sampler" in dg, f"{y}/{d}: the fit did not record its sampler settings"
+        meta = {"sampler": dg["sampler"],                       # each cell's own settings (23.3, items 1 and 2)
                 "parameterization": dg.get("parameterization"), "ladder": "L0", "diagnostics": dg,
                 "scales": scale_summary(draws), "commit": _commit()}
         cell = cell_outputs(mu, psi2, muD, I, seed=y * 1000 + d, meta=meta)

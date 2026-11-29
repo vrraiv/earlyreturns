@@ -24,6 +24,8 @@ Run once, after all 18 fits exist and pass their diagnostics (23.3) and the user
 Run:  python src/model/pres_joint_score.py checks   (planted files; the baseline against its stored forecasts; the
                                                      guardrail's planted density and its bias; pass or fail lines)
       python src/model/pres_joint_score.py run      (refuses until all 18 fits pass and both outputs files exist)
+      python src/model/pres_joint_score.py dry_run  (the whole scoring path on a planted world of made-up draws;
+                                                     writes only under ci_out/ec10/dryrun)
 """
 import json
 import math
@@ -193,10 +195,14 @@ def bias_measure(Csh, own, n, nu=BIAS_NU, reps=BIAS_REPS, seed=0):
     return float(np.mean(out)), float(np.std(out) / np.sqrt(reps))
 
 
+BIAS_SOURCE = J.CI / "madeup" / "reduced_fit.npz"     # written by pres_joint.py outputs_test (git-ignored)
+BIAS_RECORD = J.CI / "score_checks.json"              # the measured bias, which the run requires
+
+
 def bias_structure():
     """J's structure for the bias measurement: the covariance of mu and the mean psi^2 of a made-up 7-day fit
     (ci_out/ec10/madeup, written by pres_joint.py outputs_test). Made-up data only."""
-    z = np.load(J.CI / "madeup" / "reduced_fit.npz")
+    z = np.load(BIAS_SOURCE)
     mu = z["mu"].reshape(-1, 51); psi2 = z["psi2"].reshape(-1, 51)
     return np.cov(mu, rowvar=False), psi2.mean(0)
 
@@ -295,7 +301,7 @@ def call_groups(T, states, q):
 
 
 # ------------------------------------------------------------------------------------------------ the decision table (question 1)
-def decision_table(primary_by_date, winner_ll, rmse, flags_by_date, b3, verdict, runnable):
+def decision_table(primary_by_date, winner_ll, rmse, flags, b3, verdict, runnable):
     """The table laid beside the user's decision, J beside the assembled model. Inputs are already computed scores."""
     rows = {}
     for d in EARLY_DAYS:
@@ -305,8 +311,8 @@ def decision_table(primary_by_date, winner_ll, rmse, flags_by_date, b3, verdict,
             "primary_by_election": {int(y): {"J": pj[y], "A": pa[y]} for y in EARLY_YEARS},
             "elections_J_better_of_three": int(sum(pj[y] < pa[y] for y in EARLY_YEARS)),
             "winner_logloss": winner_ll[d], "state_rmse": rmse[d]}
-    rows["section 16 flags"] = {"at 7 days": flags_by_date[7],
-                                "elsewhere (counted apart)": {d: flags_by_date[d] for d in flags_by_date if d != 7}}
+    rows["section 16 flags"] = {"at 7 days": flags[7],
+                                "elsewhere (counted apart)": {d: flags[d] for d in flags if d != 7}}
     rows["election day against B3"] = b3
     rows["registered verdict"] = verdict
     rows["whether J can be run"] = runnable
@@ -316,6 +322,58 @@ def decision_table(primary_by_date, winner_ll, rmse, flags_by_date, b3, verdict,
 def flag_count(flags):
     fired = [k for k, v in flags.items() if v["fires"]]
     return {"fired": len(fired), "which": fired}
+
+
+FLAG_NEED = 3                           # section 16: a count flag fires in 3 elections (at 100 and 60 days, of 3: all)
+
+
+def flags_over(cells):
+    """Section 16's six flags over whatever elections a date has (pres_backtest.flags' rules, which index all four
+    elections at 7 days and so cannot be called at 100 or 60 days, where 2008 has no cell). A count flag fires in
+    FLAG_NEED elections, which at 100 and 60 days (2012 to 2020) means all three; the winner's flag is the mean log
+    loss over the elections present against log 2. Reported and counted apart from the 7-day flags; they decide
+    nothing (the entry "the user's first answers")."""
+    cs = list(cells)
+    out = {}
+    n = sum(not c["count"]["in80"] for c in cs)
+    out["1_count"] = {"fires": n >= FLAG_NEED, "outside80": int(n)}
+    ll = float(np.mean([c["winner"]["logloss"] for c in cs]))
+    out["2_winner"] = {"fires": ll > math.log(2), "mean_logloss": ll}
+    n = sum(not c["popular_vote"]["in80"] for c in cs)
+    out["3_popular_vote"] = {"fires": n >= FLAG_NEED, "outside80": int(n)}
+    n1 = sum(not c["gap"]["in80"] for c in cs); n2 = sum(not c["gap"]["sign_right"] for c in cs)
+    out["4_gap"] = {"fires": n1 >= FLAG_NEED or n2 >= FLAG_NEED, "outside80": int(n1), "wrong_sign": int(n2)}
+    under, undet = 0, 0
+    for c in cs:
+        t = c["tipping_point"]
+        if t["listed"]:
+            under += t["share"] < 1 / 56
+        elif t["share_bound_if_not_listed"] < 1 / 56:
+            under += 1
+        else:
+            undet += 1
+    out["5_tipping_point"] = {"fires": under >= FLAG_NEED, "under_1_in_56": int(under), "undetermined": int(undet)}
+    det = {}
+    for b in ("B1", "B2"):
+        r = sum(c["benchmarks"][b]["all56"]["rmse"] < c["states"]["all56"]["rmse"] for c in cs)
+        k = sum(abs(c["benchmarks"][b]["count_error"]) < abs(c["count"]["error"]) for c in cs)
+        det[b] = {"smaller_state_rmse": int(r), "smaller_count_error": int(k)}
+    out["6_benchmarks"] = {"fires": any(v["smaller_state_rmse"] >= FLAG_NEED or v["smaller_count_error"] >= FLAG_NEED
+                                        for v in det.values()), **det}
+    out["elections"] = len(cs)
+    return out
+
+
+def flags_by_date(bt_cells, day0_cells):
+    """The six flags at 7 days and, counted apart, at 100, 60, 30 and 0 days. bt_cells: pres_backtest's cells keyed
+    'y/d'; day0_cells: pres_election_day.score's cells keyed by election."""
+    out = {}
+    for d in (7, 100, 60, 30):
+        f = flags_over([v for k, v in sorted(bt_cells.items()) if k.endswith(f"/{d}")])
+        out[d] = dict(flag_count({k: v for k, v in f.items() if k != "elections"}), elections=f["elections"], detail=f)
+    f = flags_over([day0_cells[y] for y in sorted(day0_cells)])
+    out[0] = dict(flag_count({k: v for k, v in f.items() if k != "elections"}), elections=f["elections"], detail=f)
+    return out
 
 
 # ------------------------------------------------------------------------------------------------ checks (planted)
@@ -331,9 +389,16 @@ def planted_j_cell(truth, states, kind):
 def checks():
     ok = []
 
+    skipped = []
+
     def report(name, passed):
         ok.append(bool(passed))
         print(f"  {'pass' if passed else 'FAIL'}  {name}", flush=True)
+
+    def skip(name, missing, how):
+        """A check that cannot run here: printed as skipped, never counted as a pass."""
+        skipped.append(name)
+        print(f"  skip  {name}: {missing} is missing (git-ignored); produce it with: {how}", flush=True)
 
     T, states = BT.load_truth()
     report("no row after 2020 in the results the scorer reads", max(T) <= 2020)
@@ -387,16 +452,25 @@ def checks():
            g_["fails"] and g_["flag"] and g_["elections_worse"] == 3)
     # 5. the bias of an estimated covariance, at J's effective sample sizes, tails at the floor
     base = Baseline()
-    Csh, own = bias_structure()
-    bias, worst = {}, {}
-    for n in BIAS_N:
-        bias[n] = bias_measure(Csh, own, n)
-        worst[n] = bias_measure(Csh + np.diag(own), np.full(51, 1e-9), n)
-    report(f"the guardrail's bias from J's estimated covariance, planted draws with tails at nu = {BIAS_NU:.0f} and J's "
-           f"structure from a made-up 7-day fit: {bias[BIAS_N[0]][0]:+.3f} at {BIAS_N[0]:,} effective draws, "
-           f"{bias[BIAS_N[1]][0]:+.3f} at {BIAS_N[1]:,} (at most {BIAS_LIMIT} in size at {BIAS_N[0]:,}); reported: with "
-           f"every state's variance in an unstructured mean, {worst[BIAS_N[0]][0]:+.3f} and {worst[BIAS_N[1]][0]:+.3f}",
-           abs(bias[BIAS_N[0]][0]) <= BIAS_LIMIT)
+    if BIAS_SOURCE.exists():
+        Csh, own = bias_structure()
+        bias, worst = {}, {}
+        for n in BIAS_N:
+            bias[n] = bias_measure(Csh, own, n)
+            worst[n] = bias_measure(Csh + np.diag(own), np.full(51, 1e-9), n)
+        b_ok = abs(bias[BIAS_N[0]][0]) <= BIAS_LIMIT
+        report(f"the guardrail's bias from J's estimated covariance, planted draws with tails at nu = {BIAS_NU:.0f} and "
+               f"J's structure from a made-up 7-day fit: {bias[BIAS_N[0]][0]:+.3f} at {BIAS_N[0]:,} effective draws, "
+               f"{bias[BIAS_N[1]][0]:+.3f} at {BIAS_N[1]:,} (at most {BIAS_LIMIT} in size at {BIAS_N[0]:,}); reported: "
+               f"with every state's variance in an unstructured mean, {worst[BIAS_N[0]][0]:+.3f} and "
+               f"{worst[BIAS_N[1]][0]:+.3f}", b_ok)
+        BIAS_RECORD.write_text(json.dumps(
+            {"passes": bool(b_ok), "limit": BIAS_LIMIT, "n": BIAS_N[0],
+             "bias_J_structure": {str(n): {"bias": b, "se": se} for n, (b, se) in bias.items()},
+             "bias_unstructured": {str(n): {"bias": b, "se": se} for n, (b, se) in worst.items()}}, indent=1))
+    else:
+        skip("the guardrail's bias from J's estimated covariance (the run refuses until it is measured)",
+             "ci_out/ec10/madeup/reduced_fit.npz", "python src/model/pres_joint.py outputs_test")
     # 6. the baseline gives back its stored forecasts by value
     par = {(y, d): base.parity(y, d) for y in SCORED for d in ASOF_DAYS if not (y == 2008 and d in (100, 60))}
     report(f"the baseline gives back its stored forecasts by value in all {len(par)} cells (pres_sim_asof.json; "
@@ -416,12 +490,39 @@ def checks():
     ab = ED.against_b3(c0)
     report("day 0: pres_election_day.score and against_b3 read a planted day-0 file of J's shape; a perfect file wins "
            "all four elections against B3", all(v["model_wins"] for v in ab.values()) and len(ab) == 4)
+    # 7b. section 16's six flags at every date (2008 has no cell at 100 or 60 days)
+    same7 = True
+    for kind in ("perfect", "coin", "wrong"):
+        pk = {f"{y}/{d}": planted_j_cell(T[y], states, kind) for y in SCORED for d in ASOF_DAYS
+              if not (y == 2008 and d in (100, 60))}
+        ck, _ = BT.score_file(pk, T, states, q)
+        mine = flags_over([v for k, v in sorted(ck.items()) if k.endswith("/7")])
+        theirs = BT.flags(ck)
+        same7 &= all(mine[k] == theirs[k] for k in theirs)
+    report("the six flags computed over a date's cells equal pres_backtest.flags at 7 days on planted perfect, coin and "
+           "wrong files", same7)
+    mixed = {k: (planted_j_cell(T[int(k[:4])], states, "wrong") if k.endswith("/100") else v) for k, v in planted.items()}
+    cm, _ = BT.score_file(mixed, T, states, q)
+    fb = flags_by_date(cm, c0)
+    report("the flags are computed at 7, 100, 60, 30 and 0 days, over 4, 3, 3, 4 and 4 elections; a planted failure at "
+           f"100 days fires all six there (fired: {fb[100]['fired']}) and leaves the other dates silent",
+           [fb[d]["elections"] for d in (7, 100, 60, 30, 0)] == [4, 3, 3, 4, 4] and fb[100]["fired"] == 6
+           and all(fb[d]["fired"] == 0 for d in (7, 60, 30, 0)))
+    coin100 = {k: (planted_j_cell(T[int(k[:4])], states, "coin") if k.endswith("/100") else v) for k, v in planted.items()}
+    cc, _ = BT.score_file(coin100, T, states, q)
+    fc = flags_by_date(cc, c0)
+    report("a planted forecast that is calibrated (perfect at every date, and a coin at 100 days with ranges that hold "
+           "the results) leaves every date's flags silent",
+           all(flags_by_date(cells, c0)[d]["fired"] == 0 for d in (7, 100, 60, 30, 0)) and fc[100]["fired"] == 0)
     # 8. the outputs file's own checks, on a made-up cell
     f = J.CI / "madeup" / "reduced_cell.json"
     if f.exists():
         cell = json.loads(f.read_text())
         oc = J.outputs_checks(cell)
         report(f"23.8's outputs checks on a made-up cell of J's ({', '.join(k for k in oc)})", all(oc.values()))
+    else:
+        skip("23.8's outputs checks on a made-up cell of J's", "ci_out/ec10/madeup/reduced_cell.json",
+             "python src/model/pres_joint.py outputs_test")
     # 9. the early-calls diagnostic on planted centres with known lock-in dates
     dates = CALL_DATES[2012]
     cA = {100: -0.8, 60: -0.5, 30: -0.8, 7: 0.5, 0: 1.5}      # right from 7
@@ -452,35 +553,38 @@ def checks():
     except AssertionError:
         refused = True
     report("the scoring run refuses to start while any of the 18 fits is missing or failing", refused or _fits_ready())
-    out = {"bias_J_structure": {str(n): {"bias": b, "se": se} for n, (b, se) in bias.items()},
-           "bias_unstructured": {str(n): {"bias": b, "se": se} for n, (b, se) in worst.items()}}
-    (J.CI / "score_checks.json").write_text(json.dumps(out, indent=1))
-    print(f"{sum(ok)} of {len(ok)} checks pass")
+    print(f"{sum(ok)} of {len(ok)} checks pass" + (f"; {len(skipped)} skipped (not passed)" if skipped else ""))
     if not all(ok):
         sys.exit(1)
 
 
 # ------------------------------------------------------------------------------------------------ the run (after S3)
-def _fits_ready():
+REAL = {"fits": J.FITS, "asof": J.OUT_ASOF, "day0": J.OUT_DAY0, "out": OUT, "dry": False}
+
+
+def _fits_ready(w=REAL):
     for (y, d) in J.CELLS:
-        f = J.FITS / f"{y}_{d}_diag.json"
+        f = w["fits"] / f"{y}_{d}_diag.json"
         if not f.exists() or not json.loads(f.read_text()).get("passes"):
             return False
-    return J.OUT_ASOF.exists() and J.OUT_DAY0.exists()
+    return w["asof"].exists() and w["day0"].exists()
 
 
-def _require_run():
-    assert _fits_ready(), "the scoring run waits for all 18 fits to pass and both outputs files to exist (23.3)"
+def _require_run(w=REAL):
+    assert _fits_ready(w), "the scoring run waits for all 18 fits to pass and both outputs files to exist (23.3)"
+    assert BIAS_RECORD.exists() and json.loads(BIAS_RECORD.read_text())["passes"], \
+        "the scoring run waits for the guardrail's bias to be measured and within its limit (23.6): run checks"
 
 
-def run():
+def run(w=REAL):
     """The one scoring run (23.9). Refuses until all 18 fits exist and pass. Writes pres_joint_score.json and section
-    16's files through the unchanged scorer."""
-    _require_run()
+    16's files through the unchanged scorer. `w` names the files read and written: the real ones, or a planted world
+    for the dry run (dry_run), which scores section 16 in-process and writes nothing under data/processed."""
+    _require_run(w)
     T, states = BT.load_truth()
     q = PN.load(cycles=SCORED)
-    asof = json.loads(J.OUT_ASOF.read_text())
-    day0 = json.loads(J.OUT_DAY0.read_text())
+    asof = json.loads(w["asof"].read_text())
+    day0 = json.loads(w["day0"].read_text())
     assert not any(k.startswith("2024") for k in list(asof) + list(day0)), "2024 is held out"
     base = Baseline()
     for y in SCORED:
@@ -494,7 +598,7 @@ def run():
     seed_pooled = [float(np.mean([G.loss(base.probabilities(y, DAY, s), T[y])[0] for y in SCORED])) for s in S.MC_SEEDS]
     chain_probs = {}
     for y in SCORED:
-        z = np.load(J.FITS / f"{y}_{DAY}_draws.npz")
+        z = np.load(w["fits"] / f"{y}_{DAY}_draws.npz")
         I = J.inputs(y, DAY)
         chain_probs[y] = [j_probabilities_from_draws(z["mu"][k], z["psi2"][k], z["muD"][k], I["Dstate"], states)
                           for k in range(z["mu"].shape[0])]
@@ -509,13 +613,18 @@ def run():
         r = np.array([T[y]["margin"][s] for s in states])
         mA, cA = base.guard_inputs(y)
         ldA[y] = ld(r, mA, cA, Q)
-        z = np.load(J.FITS / f"{y}_{DAY}_draws.npz")
+        z = np.load(w["fits"] / f"{y}_{DAY}_draws.npz")
         mu = z["mu"].reshape(-1, 51); psi2 = z["psi2"].reshape(-1, 51)
         ldJ[y] = ld(r, mu.mean(0), j_cov(mu, psi2), Q)
     gr = guardrail(ldA, ldJ)
     # section 16 through the unchanged scorer; day 0 against B3
-    subprocess.run([sys.executable, str(HERE / "pres_backtest.py"), "run", str(J.OUT_ASOF)], check=True)
-    bt = json.loads((OUT / f"pres_backtest_{J.OUT_ASOF.stem}.json").read_text())
+    if not w["dry"]:
+        subprocess.run([sys.executable, str(HERE / "pres_backtest.py"), "run", str(w["asof"])], check=True)
+        bt = json.loads((OUT / f"pres_backtest_{w['asof'].stem}.json").read_text())
+    else:                                # the same scorer's functions, in-process, nothing written to data/processed
+        cells_bt, df_bt = BT.score_file(asof, T, states, q)
+        bt = json.loads(json.dumps({"cells": cells_bt, "pooled": BT.pooled(cells_bt, df_bt),
+                                    "flags_7d": BT.flags(cells_bt)}, default=float))
     assert ED.DAY == 0                   # pres_election_day scores day 0
     cJ0, _ = ED.score(day0, T, states, q)
     cA0, _ = ED.score(json.loads((OUT / "pres_day0.json").read_text()), T, states, q)
@@ -531,17 +640,12 @@ def run():
     rmse = {d: {m_: float(np.sqrt(np.mean([src["cells"][f"{y}/{d}"]["states"]["all56"]["rmse"] ** 2 for y in EARLY_YEARS])))
                 for m_, src in (("J", bt), ("A", abt))} for d in EARLY_DAYS}
     primary = {d: {"J": losses(pJ[d], T), "A": losses(pA[d], T)} for d in EARLY_DAYS}
-    flags = {7: flag_count(bt["flags_7d"])}
-    for d in (100, 60, 30):
-        cells_d = {k: v for k, v in bt["cells"].items() if k.endswith(f"/{d}")}
-        flags[d] = flag_count(BT.flags({k.replace(f"/{d}", "/7"): v for k, v in cells_d.items()}))
-    cells0 = {f"{y}/7": v for y, v in cJ0.items()}
-    flags[0] = flag_count(BT.flags(cells0))
+    flags = flags_by_date(bt["cells"], cJ0)
     verdict = {"gates": gt, "guardrail": gr,
                "reading": ("pass, flagged" if gt["passes_all"] and not gr["fails"] else
                            "not shown to be better on the registered score")}
     runnable = {"ladder": "L0", "parameterization": dict(J.PARAM),
-                "minutes_per_fit": {f"{y}/{d}": json.loads((J.FITS / f"{y}_{d}_diag.json").read_text())["wall_min"] for (y, d) in J.CELLS}}
+                "minutes_per_fit": {f"{y}/{d}": json.loads((w["fits"] / f"{y}_{d}_diag.json").read_text())["wall_min"] for (y, d) in J.CELLS}}
     table = decision_table(primary, winner, rmse, flags, b3_row, verdict, runnable)
     # early calls, from the stored centres of both models
     stored0 = json.loads((OUT / "pres_day0.json").read_text())
@@ -556,10 +660,61 @@ def run():
            "gates": gt, "guardrail": {"ld_A": ldA, "ld_J": ldJ, **gr}, "day0_against_B3": b3, "early_calls": calls,
            "calls_7d": {y: {"J": G.loss(pJ[DAY][y], T[y])[1:], "A": G.loss(pA[DAY][y], T[y])[1:]} for y in SCORED},
            "early_thresholds": {"level": EARLY_LEVEL, "close": EARLY_CLOSE}}
-    (OUT / "pres_joint_score.json").write_text(json.dumps(res, indent=1, default=float))
+    (w["out"] / "pres_joint_score.json").write_text(json.dumps(res, indent=1, default=float))
+    if w["dry"]:
+        return res
     print(json.dumps({"decision_table": table}, indent=1, default=float))
     print("written: pres_joint_score.json")
 
 
+DRY = J.CI / "dryrun"
+
+
+def dry_run():
+    """The whole scoring path on a planted world: all 18 cells' draws are the made-up fit of pres_joint.py
+    outputs_test (relabelled to each cell; nothing from a real fit), their diagnostics files planted as passing, and
+    the two outputs files built from those draws by pres_joint.cell_outputs. Writes only under ci_out/ec10/dryrun and
+    prints pass or fail lines: it checks that run() completes and that its pieces have the expected shape."""
+    src = J.CI / "madeup" / "reduced_fit.npz"
+    assert src.exists(), "needs ci_out/ec10/madeup/reduced_fit.npz: python src/model/pres_joint.py outputs_test"
+    assert BIAS_RECORD.exists(), "needs the bias measurement: python src/model/pres_joint_score.py checks"
+    fits = DRY / "fits"
+    fits.mkdir(parents=True, exist_ok=True)
+    z = np.load(src)
+    asof, day0 = {}, {}
+    for (y, d) in J.CELLS:
+        np.savez_compressed(fits / f"{y}_{d}_draws.npz", mu=z["mu"], psi2=z["psi2"], muD=z["muD"])
+        (fits / f"{y}_{d}_diag.json").write_text(json.dumps({"passes": True, "wall_min": 1.0, "planted": True}))
+        I = J.inputs(y, d)
+        cell = J.cell_outputs(z["mu"].reshape(-1, 51), z["psi2"].reshape(-1, 51), z["muD"].reshape(-1, 5), I,
+                              seed=y * 1000 + d, meta={"planted": True})
+        (day0 if d == 0 else asof)[f"{y}/{d}"] = cell
+    (DRY / "asof.json").write_text(json.dumps(asof, indent=0, default=float))
+    (DRY / "day0.json").write_text(json.dumps(day0, indent=0, default=float))
+    w = {"fits": fits, "asof": DRY / "asof.json", "day0": DRY / "day0.json", "out": DRY, "dry": True}
+    res = run(w)
+    t = res["decision_table"]
+    fl = t["section 16 flags"]
+    lines = [
+        ("the scoring run completes on a planted world of 18 cells (made-up draws), writing only under ci_out", True),
+        ("the decision table holds the 100- and 60-day rows over 2012 to 2020, the flags at 7 days and, apart, at 100, "
+         "60, 30 and 0 days over 3, 3, 4 and 4 elections, day 0 against B3, the verdict and whether J can be run",
+         set(t) == {"100 days", "60 days", "section 16 flags", "election day against B3", "registered verdict",
+                    "whether J can be run"}
+         and all(len(t[f"{d} days"]["primary_by_election"]) == 3 for d in EARLY_DAYS)
+         and fl["at 7 days"]["elections"] == 4
+         and [fl["elsewhere (counted apart)"][d]["elections"] for d in (100, 60, 30, 0)] == [3, 3, 4, 4]),
+        ("the gates, the guardrail and the early calls are computed over the four elections (2008 at 30, 7 and 0 days "
+         "only in the early calls)",
+         len(res["gates"]["by_election"]) == 4 and len(res["guardrail"]["worsening_by_election"]) == 4
+         and set(res["early_calls"]["all"]["by_election"]) == set(SCORED)),
+    ]
+    for line, ok_ in lines:
+        print(f"  {'pass' if ok_ else 'FAIL'}  {line}")
+    print("written: ci_out/ec10/dryrun/ (planted; no figure read)")
+    if not all(ok_ for _, ok_ in lines):
+        sys.exit(1)
+
+
 if __name__ == "__main__":
-    {"checks": checks, "run": run}[sys.argv[1] if len(sys.argv) > 1 else "checks"]()
+    {"checks": checks, "run": run, "dry_run": dry_run}[sys.argv[1] if len(sys.argv) > 1 else "checks"]()
