@@ -5303,3 +5303,91 @@ page's explorer now replays the corrected 2020 run.
 The results of stage 4, EC-4, stage 5's rerun, EC-5, EC-6, EC-7 and section 18's replay above were computed on the
 old inputs. Each keeps its text, with a line pointing here. Stage 1's stored files and `pres_quality.py`'s outputs
 describe the old inputs and were not rerun.
+
+## 20. A forecast on election day (EC-12)
+
+### EC-12: pre-registration (written 2026-11-28, before anything is computed at day 0; three questions await the user)
+
+**What this is.** The assembled design at one more date: election day, for 2008 to 2020, each election with only
+what was known then. No candidate is tested, nothing is adopted and nothing in the model at its existing dates
+changes. It is then scored by section 16's recipe beside the third benchmark, B3 (section 16, the user's decision
+of 2026-11-27). 2024 is not run here; it is run once at the design freeze (EC-9).
+
+**What has been seen already.** The nearest comparison that exists is B3's window against the model's 7-day
+forecast. On the corrected inputs of section 19 it reads, over the 189 contests with a poll in the window: state
+error 5.24 for the model against 6.05 for the plain average; wrong calls 12 against 10. Section 16 has it by
+election on the old inputs. So every choice below is made with a likely outcome in view, and each is marked as
+**the same recipe** as the other dates or as **a departure** from it.
+
+#### The one constraint: the existing dates do not move
+
+Some fits are made date by date. Others pool the dates. Adding day-0 rows to a pooled fit would change the 100, 60,
+30 and 7-day forecasts that section 19 has just scored. So:
+
+| Part | How it is fitted now | At day 0 |
+|---|---|---|
+| National average and undecided share (stage 3) | computed for every day | computed at day 0 by the same formula. **Same recipe,** but for the lag (question 1). |
+| National forecast, N × (1 − u / 100) | per date | the same. **Same recipe.** |
+| V's two numbers, and F's weight for polled districts (EC-4) | per date, on earlier elections at that date | fitted at day 0 on earlier elections at day 0. **Same recipe** (question 2 on 2000). |
+| The even shift (stage 5) | per date | the same. **Same recipe.** |
+| The states' range R0 (EC-6) | one fit pooling 150 to 7 days, with a term in days | evaluated at 0 days, not refitted. **An extrapolation** 7 days past its fitted span. |
+| The national range (EC-6) | one fit pooling 150 to 7 days | evaluated at 0 days, not refitted. **An extrapolation.** Its floor applies as it stands. |
+| The tails ν (EC-6) | one fit pooling the dates | as fitted. **Same.** |
+| The structure of state errors (EC-5) | fitted at 7 days, used at every date | as fitted. **Same.** |
+| Turnout shares T1, district leans and σ_D | no date in them | as they are. **Same.** |
+
+- **A check, registered now:** after the build, every committed output at the existing dates is unchanged by value.
+- **Day 0's outputs go to files of their own,** so the stored as-of file, its hash in the backtest file, and the
+  shuffles of EC-4's run are untouched.
+
+#### Which polls count
+
+- **State and district polls:** those that ended before election day, the rule at every date. **Same recipe.** No
+  state poll in the table ends on or after election day in 2000 to 2020 (counted, no margin read).
+- This is the set B3's window is drawn from: B3 takes the polls that ended in the 7 days before election day.
+- Thinning, the firm rule and the count per firm apply as section 19 defines them.
+
+#### Three questions for the user
+
+1. **The national lag at day 0.** At every date the national average reads only readings dated at least 3 days
+   before it, because a reading is dated by the middle of its polls' field periods and later ones may be unfinished.
+   On election day every poll has finished.
+   - Proposed, **a departure:** at day 0 the lag is zero. Readings dated before election day are read.
+   - It is small either way. The series has 2, 2, 2, 2, 0 and 1 readings dated in the last two days in 2000 to 2020
+     (counted; no value read).
+   - The alternative is the 3-day lag as everywhere else, which keeps one rule and leaves the model without the
+     last readings that B3's side has.
+2. **2000 in the day-0 fits.** 2000's polls cover its last 60 days and it is in EC-4's fits at 30 and 7 days, never
+   scored. At day 0 it has all 51 contests polled and a finite national forecast (checked).
+   - Proposed, **the same recipe:** 2000 is in the day-0 fits, as at 30 and 7 days.
+3. **How four elections are reported.** B3's criterion is the one registered: the model beats B3 in an election only
+   if it has both the smaller state error (root mean square over the 56 contests) and the smaller error in the
+   electoral count, a tie counting for the model.
+   - Proposed: the verdict is given election by election, with the number of elections won out of four. There is no
+     pooled verdict. Wrong calls for both sides are reported beside it and are not part of the criterion.
+   - Section 16's six flags are computed at day 0 and reported. They decide nothing here: they were registered at
+     7 days.
+
+#### What is built, and the checks
+
+- Day 0 is added to the dates of EC-4's table, stage 5's frame and the as-of assembly, behind the constraint above.
+- The scoring reuses section 16's functions. B3 is the plain-average diagnostic's window B, filled for all 56
+  contests as section 16 defines it.
+- **Checks, before any result is read:**
+  - the leak and deletion tests at day 0: a poll ending on or after election day, and a national reading dated on
+    or after it, change nothing;
+  - the existing dates unchanged by value;
+  - the day-0 national figure equals the formula applied by hand to the series for one election;
+  - 2024 absent from every input and output.
+
+#### What is reported
+
+By election and for both sides: state error, wrong calls, the count and its error, and who wins under the
+criterion. Then the six flags at day 0, the 80% coverage, and the model's day-0 figures beside its 7-day ones. The
+result is reported whichever way it goes.
+
+#### Not here
+
+- 2024, which is run once at the design freeze.
+- The adoption rule agreed for future candidates: nothing is a candidate here.
+- The 2028 season's election-day forecast, which uses the same build.
