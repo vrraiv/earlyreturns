@@ -6221,3 +6221,224 @@ Each command's checks were run first and pass (EC-7 19 of 19, EC-12 11 of 11).
   YL with itself. It was not rerun; its stored output is the record.
 - No 2024 presidential poll or result was loaded. `data/final/`, `poll_settings.json` and `planning/plan.js` are
   unchanged.
+
+### The approval series after Gallup: Reuters/Ipsos chosen (run once, 2026-11-29)
+
+Gallup stopped publishing presidential approval in February 2026 (confirmed by the user). Section 12 requires the
+source for 2024 and for 2028 to be written down before 2024 is scored. This is a choice of source, not a candidate
+under section 21. `src/model/pres_approval_source.py`, `data/processed/pres_approval_source.json`.
+
+- **2021 to January 2025 (agreed by the user):** the Gallup readings in the 538 archive, as the midterm model reads
+  them. They are about monthly, so the "else the latest reading" rule does more work than before 2021.
+- **From 2025:** a replacement, calibrated against Gallup. The averages (NYT, RCP, Silver Bulletin) offer no past
+  series to compare, so the two pollsters closest to Gallup's method were tested.
+
+**The standard, put to the user before any value was read.** The limits were proposed here and stood unchanged;
+the user answered the one open question (the 2025 readings may be read) and the run went ahead.
+
+$$\mathrm{gap}_P(m) = G(m) - P(m), \qquad o_T = \overline{\mathrm{gap}_P}\ \text{(Trump's months)}, \qquad o_B = \overline{\mathrm{gap}_P}\ \text{(Biden's months)}$$
+
+$$\text{carry-over} = |o_B - o_T| \le 1.5, \qquad \text{month error} = \sqrt{\operatorname{mean}_{m \in \text{Biden}} \big(\mathrm{gap}_P(m) - o_T\big)^2} \le 3.0$$
+
+$G(m)$ and $P(m)$ are Gallup's and the pollster's mean approval over polls ending in calendar month $m$. $o_T$ is
+the house effect fitted on Trump's first term; the two limits ask whether it holds under another president, on
+average and month by month.
+
+- **Data:** the 538 archive, polls ending before 8 June 2024 (150 days before election day, the user's cutoff),
+  months January 2017 to May 2024: 49 under Trump, 39 under Biden.
+- **Populations follow the future feed** (Wikipedia's poll tables): Gallup adults, Reuters/Ipsos adults,
+  Economist/YouGov registered voters.
+- **In margin points:** approval alone moves the incumbent party's margin by about 0.7 per approval point, so the
+  limits are about 1.0 and 2.1. Two polls of 1,000 and 1,500 differ by about 2.0 from sampling alone.
+- **Outcomes fixed beforehand:** both pass, the mean of the two adjusted series; one passes, that one; neither,
+  Wikipedia's aggregator mean plus the 2026 forecast's Gallup house effect, marked uncalibrated.
+
+**Result.**
+
+| | Reuters/Ipsos | Economist/YouGov |
+|---|---|---|
+| $o_T$, $o_B$ | +0.69, −0.36 | −2.41, −1.88 |
+| Carry-over (limit 1.5) | 1.05, passes | 0.53, passes |
+| Month error (limit 3.0) | 2.51, passes | 3.38, **fails** |
+| Spread of the gap: Trump's, Biden's months | 2.87, 2.31 | 2.66, 3.39 |
+| Correlation of monthly changes (decides nothing) | 0.37 | 0.11 |
+| 2025, outside the fit: mean error with the pooled offset | −1.15 | −1.70 |
+
+- **Reuters/Ipsos alone is the replacement,** with the pooled offset: Gallup-scale approval = Reuters/Ipsos
+  (adults) + 0.22. The offset is fixed and is not refitted on 2025.
+- **Why YouGov fails:** month error² = carry-over² + spread². Its offset is the steadier across presidents
+  ($0.53^2 + 3.39^2 \to 3.38$); it fails on month-to-month scatter under Biden. Ipsos: $1.05^2 + 2.31^2 \to 2.51$.
+- **Weaknesses, stated:**
+  - one source, with nothing behind it but the uncalibrated fallback;
+  - fitted on Biden's months and tested on Trump's, Ipsos's month error is 3.03 (not the criterion);
+  - in 2025, the case 2028 is, the adjusted series read 1.15 above Gallup (about 0.8 points of margin).
+- **Open, not blocking:** the saved Wikipedia page gave 19 Reuters/Ipsos rows (17 adults) against 44
+  Reuters-sponsored polls in VoteHub over the same months. The row rule (adults only; what a window with only a
+  registered-voter row does) is written when the approval feed for 2028 is built.
+
+### Early fundamentals: pre-registration (written 2026-11-29, before any run under section 21; four questions await the user)
+
+The third candidate of the review's PR 3, a national point candidate under section 21. Home: EC-3 (section 12).
+
+**The candidate.** One, stated exactly: EC-3's blend with the fundamentals' weight falling in proportion to days.
+
+$$\hat N(d) = w'(d)\, P(d) + \big(1 - w'(d)\big)\, F(d), \qquad w'(d) = 1 - \big(1 - w(d)\big)\,\frac{d}{150}, \qquad w(d) = \frac{1/V_P(d)}{1/V_P(d) + 1/V_F(d)}$$
+
+$P$ is the polls' national forecast (the live model's centre), $F$ the fundamentals' prediction, $V_P$ the polls'
+range line and $V_F$ the fundamentals' nested leave-one-out squared error, all fitted on earlier elections only.
+$d/150$ fades the fundamentals out as the election nears.
+
+- At 150 days with $w = 0.25$: the fundamentals carry 0.75. At 100 days: $0.75 \times 100/150 = 0.50$.
+- At 30 days with $w = 0.5$: $0.5 \times 0.2 = 0.10$. At 7 days with $w = 0.7$: $0.3 \times 7/150 = 0.014$. At day 0: none.
+- Everything else is EC-3's round 1: the primary model (approval, the economic index, term-limited; ridge toward
+  approval alone, penalty chosen inside each fit), the nested variance, Gallup's 30-day window.
+
+**What has been seen: nearly everything.** This is the strong form of "suggested by results".
+
+- **It is EC-3 round 2's reported row** (fixed $\gamma = 1$), run on these eleven elections on 2026-11-21: gain
+  23.34, better in 8 of 11, squared error 13.91 against 16.14 at 30 days and 12.76 against 13.11 at 7.
+- **It reproduces today** (`blend_backtest(gamma=1.0)`, pooled figures only): the same 23.34 and 8 of 11. The
+  poll forecast it blends is the live centre's formula, and its range line equals `national_range_ls` exactly.
+- **Its gains by election are in stored output** (`pres_fundamentals_round2.json`), so the sign-flip $p$ can be
+  computed from a file. It has not been computed.
+- **Round 1's shuffle** (the fitted weight, not this one) put the 95th percentile at 7.3 against a gain of 23.5.
+- **The reviewing agent scored a version** in its worktree (a linear fade, with the poll variance from 1980): the
+  early error halved against its own polls, 9 of 11. It is the reason for the flag and is not support.
+- **So a pass here is not new evidence that the fundamentals help.** It says the candidate clears the rule now in
+  force, where EC-3's fitted weight failed a zero-tolerance clause. The untouched test is 2024, at EC-9.
+
+**The score (section 21.2).** National squared error, averaged over 150, 100 and 60 days, elections equal, 1980 to
+2020; the gain is the polls' score less the candidate's.
+
+**The gates (section 21.1).**
+
+- Positive gain.
+- Shuffle: above the 95th percentile of 200 shuffles (seed 0), each handing an election's approval, index and
+  term-limited flag together to another election of 1952 to 2020 before the as-of loop, the weight fixed.
+- Election-level sign-flip at $p \le 0.10$ ($N = 11$, with a shuffle). Simulation noise is zero.
+- Flag: one election carries the gain. The early-dates flag does not apply (the early dates are the score).
+
+**The early-date guard (section 21.3), and its reading (question 2).**
+
+- It applies only to a prior that has faded: the fundamentals' weight at 7 days at most 0.02. Checked before
+  writing this, on weights alone: 0.011 to 0.016 in the eleven as-of fits.
+- Proposed reading: at 30 days and at 7 days separately, the national error is the root mean square over the
+  eleven elections, in points. Any rise is flagged; a rise above 0.20, or a larger absolute error in 10 of the 11
+  elections at that date, fails.
+- On the figures already seen it falls at both dates: $\sqrt{16.14} = 4.02$ to $\sqrt{13.91} = 3.73$, and 3.62 to 3.57.
+
+**The blend's poll variance (question 1).** The adopted range (from 1980 by likelihood) has no line before 1996,
+so a blend weighted by it cannot be scored on section 21.2's eleven elections.
+
+- **Proposed:** $V_P$ stays the least-squares line from 1952 (`national_range_ls`), in the test and in the
+  forecast. It then sets the blend's weight and nothing else; the forecast's range stays the adopted one.
+- **The alternative,** the adopted range where it exists, was never scored and is not run to look.
+
+**Inputs for 2024 and 2028, fixed in words. No 2024 value is read.**
+
+| | 2024 | 2028 |
+|---|---|---|
+| Approval | Gallup, from the 538 archive | Reuters/Ipsos (adults) + 0.22 |
+| Term-limited flag | 0 (a first-term president) | 1 |
+| Economic index | as section 12, with its publication lags | the same |
+
+**If it passes, registered now.**
+
+- The national centre changes at every date but day 0, where the weight is zero. The reruns are the adoption's
+  three, once each: `pres_sim.py asof`, EC-7, EC-12.
+- **Question 3:** the national range is fitted on the centre's misses. The blended centre's early misses are far
+  smaller (45.7 against 82.7 at 150 days), so the range would be refitted on them, by the adopted fit.
+
+**Checks before any result is read.** 2024 is refused; the stored round 1 and fixed-$\gamma$ rows reproduce; the
+as-of test (a scored election's result and later ones change nothing in its fit); the weight at 7 days is at
+most 0.02 in every fit; $d/150 = 0$ gives the polls and a huge $V_P$ gives the fundamentals at 150 days.
+
+**Questions for the user.**
+
+1. The blend's poll variance: the least-squares line from 1952 in both the test and the forecast?
+2. The early-date guard's reading as proposed (root mean square over the eleven elections, at 30 and at 7 days
+   separately; 0.20 on each; 10 of 11 fails)?
+3. On a pass, is the national range refitted on the blended centre's misses as part of the reruns?
+4. One round, as before?
+
+### Early fundamentals: the pre-registration confirmed, with the user's amendments (2026-11-29, before any run)
+
+The user agreed to all four questions: the blend's poll variance is the least-squares line from 1952 in the test
+and in the forecast; the early-date guard reads as proposed; on a pass the national range is refitted on the
+blended centre's misses; one round. The user then raised three points, sharpened with the reviewing agent. None
+changes the test, which reads the five dates only. They fix what an adoption would build.
+
+**1. Days other than the five.**
+
+$$w'(d) = 1 - \big(1 - w(d)\big)\,\frac{\min(d,\ 150)}{150}$$
+
+- **The clamp** is the user's. Without it, past 150 days the fundamentals' weight $(1 - w)\,d/150$ exceeds $1 - w$
+  and can pass 1: at $w = 0.25$ and 260 days it is $0.75 \times 1.73 = 1.30$. With it, $w'(d) = w(d)$ from 150
+  days out. At the five dates it changes nothing.
+- **$F(d)$ and $V_F(d)$ at any day:** the exact as-of inputs at election day less $d$ (approval's 30-day window,
+  the economic measures by their publication lags), with the model fitted on the earlier elections' inputs at
+  that same $d$, the penalty and the nested variance chosen inside that fit. No interpolation between the five
+  dates. At the five dates this is the tested blend by value, which is checked.
+- **$V_P(d)$** is the least-squares line at $d$, extended along the line past 150 days.
+- **Not scored:** nothing past 150 days, and no day between the five. Reported if it is built: the largest
+  day-to-day move in $F(d)$ within an election, since the penalty is chosen afresh each day.
+
+**2. What an adoption touches.**
+
+- **The centre enters the states as one shift,** $C = \mu + (\hat N - v \cdot \mu)$, the same for every state
+  (`pres_sim.py`, checked by reading). The prior and the states' errors with the national level removed do not
+  move, so EC-4's and EC-5's fits and the state range are not refitted.
+- **The refitted range moves at every date, day 0 included.** The blend's misses fall most at 150 days and barely
+  at 7, so the fitted line's two ends both change. Day 0's centres stay; its ranges and odds do not. (The
+  pre-registration said only that day 0's centres cannot move.)
+- **The polls-only national misses stay as they are** (`national_errors`), so section 22's range modules still
+  reproduce. The blended misses are a function of their own.
+- **Reported in the rerun note, for the refitted range against the adopted one:** state win log loss and the
+  states inside the 80% range, at 7 days and day 0; how often the range sits on the floor; the 7-day guard's and
+  the state-odds guard's measures. A crossing of either guard's line goes to the user. The refit is a consequence
+  of the adoption, already agreed, and is not a second candidate.
+- **Expected to change with the centre:** the parity check against `pres_addup_rerun_frame.csv`, which must then
+  read the polls-only centre, and the per-draw file.
+
+**3. The shuffle.** "The weight fixed" means the rule is fixed ($\gamma = 1$), not the weights:
+`blend_backtest(shuffled_inputs(...), gamma=1.0)`. The fundamentals' fit, penalty and $V_F$ are redone inside
+every shuffle, as in EC-3's round 1.
+
+### Early fundamentals: results (run once, 2026-11-29). It passes every gate and the guard; no flag fires. Adoption is the user's decision.
+
+`src/model/pres_early_fundamentals.py run` (9 of 9 checks first), `data/processed/pres_early_fundamentals.json`.
+
+| Gate or guard | Result | |
+|---|---|---|
+| Pooled gain (squared error, 150, 100 and 60 days) | +23.34 (52.10 to 28.77) | passes |
+| Shuffle: 95th percentile of 200 | 8.46; the largest shuffle is 19.07 | passes |
+| Sign-flip, $p \le 0.10$ | $p = 0.046$; better in 8 of 11 | passes |
+| One election carries the gain | +12.67 without 1980 | does not fire |
+| Early-date guard, 30 days | 4.02 to 3.73 points; worse in 3 of 11 | passes, no flag |
+| Early-date guard, 7 days | 3.62 to 3.57 points; worse in 3 of 11 | passes, no flag |
+
+The fundamentals' weight at 7 days is at most 0.016, so the guard applies.
+
+**Squared error by days out** (polls, blend): 150: 82.7, 45.7. 100: 47.6, 21.3. 60: 26.1, 19.3. 30: 16.1, 13.9.
+7: 13.1, 12.8.
+
+**Gain by election:**
+
+| 1980 | 1984 | 1988 | 1992 | 1996 | 2000 | 2004 | 2008 | 2012 | 2016 | 2020 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| +130.0 | −34.7 | +25.6 | +74.1 | +23.1 | +19.8 | +5.4 | +12.2 | −0.3 | +2.3 | −0.7 |
+
+- **As expected, and no new evidence.** These are the figures EC-3's second round reported; the pre-registration
+  said a pass would show only that the candidate clears the rule now in force.
+- **The gain is old.** The gain is the fall in squared error, so it is large where the polls' early miss was
+  large: $20.1^2 - 9.0^2 = 324$ at 150 days in 1980 alone. Without 1980 and 1992 it is +5.84. Over 2008 to 2020 it
+  averages +3.4, with 2012 and 2020 slightly worse.
+- **Recent polls leave little to gain.** The polls' miss at 150 days was 0.6 to 4.9 points in 2008 to 2020, against
+  10.8 to 20.1 in 1980, 1988 and 1992.
+- **The 1984 loss** (−34.7) is the fundamentals overshooting a landslide: the miss at 150 days goes from 5.8 to
+  10.0.
+- **2020 at 150 days** moves from +1.1 to −3.6: the sign of the miss flips, as it does in 2000 and 2008.
+- **The weight on the fundamentals** in the 2020 fit: 0.74 at 150 days, 0.50 at 100, 0.24 at 60, 0.08 at 30, 0.011
+  at 7.
+- Nothing is adopted or rerun here. No 2024 presidential poll or result was loaded; `data/final/`,
+  `poll_settings.json` and `planning/plan.js` are unchanged.
