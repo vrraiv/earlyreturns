@@ -7428,3 +7428,46 @@ $$P(\text{one scale passes}) = P\big(\mathrm{Binomial}(20,\ 0.9) \ge 17\big) = 0
 
 **A correction of fact in 23.2.** It says 2000 and 2004 have no T1 fit. A T1 fit exists in the code for 2004.
 The input stands as registered: the previous election's shares for 2000 and 2004.
+
+### EC-10: the made-up-data checks pass, and the national level is drawn as one sum (2026-11-29, before any fit on the project's data)
+
+Everything here is from made-up data. No election has been fitted. The figures are the build's own report
+(`pres_joint.py`, commit `c7c4b49`).
+
+**The checks.** `pres_joint.py checks` gives 25 of 25, under the rule as amended in the entry above.
+
+- **The two shared misses asked about.** They are the polls' shared miss itself, not the national walk.
+
+$$\beta = \sigma_\beta\, z, \qquad \sigma_\beta \sim \text{half-normal}(4), \qquad z \sim N(0, 1), \qquad P\big(|\beta| > 24\big) = 0.077\%$$
+
+  - History 13 drew $\sigma_\beta = 9.26$ and $z = +2.85$: $\beta = +26.42$, with $\sigma_T = 0.96$. History 18 drew
+    10.24 and $-2.38$: $\beta = -24.32$, with $\sigma_T = 0.46$. In the other 18 the largest is $+6.19$.
+  - Two such draws among 20 has a chance of about 1 in 9,000. So the generator was checked: over 400,000 other
+    seeds the share beyond 24 points is 0.076%, the mean of $\sigma_\beta$ is 3.191 against 3.192 in theory, and
+    $\sigma_\beta$ and $\sigma_T$ are uncorrelated. It is bad luck in two fixed seeds, found by the reviewing
+    agent and replayed independently.
+  - Those two histories covered 0% and 7.1% of their 80% ranges, which is what a large shared miss beside a tiny
+    state spread does. They account for the 74.5%.
+  - **The seeds stay.** Changing them after the result would be choosing the result.
+
+**The tree-depth diagnostic, in 23.3's order,** on the full-size made-up fit:
+
+| | Time | At the depth limit | Step size | Smallest state effective sample |
+|---|---|---|---|---|
+| As first written, 1,000 warm-up | 33.9 min | 25% of draws (one chain) | 0.0047 to 0.0079 | 4,115 |
+| Item 2: 2,000 warm-up | 35.6 min | none, but every chain one doubling below | | 3,305, short of the 4,000 that 7-day fits need |
+| Item 3: the national level as one sum, 1,000 warm-up | 13.8 min | none; every chain two doublings below | 0.017 to 0.020 | 4,916 |
+
+- **What item 3 is.** For the forecast's election the sampler draws the sum the polls can see,
+  $\alpha_e + \beta_e + \sigma_W\sqrt{d}\,z$, and splits it exactly afterwards, with $\alpha_e$ drawn given both
+  the sum and the fundamentals' reading. The model is the same; only the way its draws are made differs.
+- **Shown to leave the posterior unchanged:** the log density equals the original's up to the exact Jacobian, at
+  7 days and on election day; and one reduced history fitted both ways agrees on 135 posterior means within 2.2
+  Monte Carlo standard errors.
+- With item 3 every diagnostic of 23.3 passes: no divergent transition, largest R-hat 1.002.
+
+**The user's decision (2026-11-29): the sum form is used for the run.** It is a change under 23.3's item 3, so
+nothing in 23.1 changes.
+
+**Next:** 2004 at 30 and 7 days, read for diagnostics and timings only (23.7); the outputs and the scoring module
+on planted files; then the stop before the 18 fits.
