@@ -6442,3 +6442,69 @@ The fundamentals' weight at 7 days is at most 0.016, so the guard applies.
   at 7.
 - Nothing is adopted or rerun here. No 2024 presidential poll or result was loaded; `data/final/`,
   `poll_settings.json` and `planning/plan.js` are unchanged.
+
+### Early fundamentals: adopted by the user (2026-11-29). The change and what is compared, written before any rerun
+
+- **The user's decision (2026-11-29):** adopt, and proceed. Read here as the national range's terms: through the
+  2024 holdout, reassessed there. The user's word was "adopt"; the reading is the implementer's and the reviewing
+  agent's recommendation, and is the user's to correct.
+- **The reviewing agent's review of the candidate's PR came back clean** and recommends adoption through EC-9. Its
+  notes, kept in view below:
+  - in points of margin the gain is not only 1980 and 1992: over 2008 to 2020 the error falls from 2.50 to 1.14 at
+    100 days and from 2.67 to 1.34 at 60, and is flat at 150 (2.93 to 2.97);
+  - the fundamentals carry about 0.74 of the centre at 150 days, because the blend's poll variance is fitted from
+    1952;
+  - `gap_sd` in the approval-source output is a sample standard deviation and the month error a root mean square,
+    so the note's identity holds with the factor $38/39$ (it does: $0.53^2 + 3.39^2 \cdot 38/39 \to 3.38$).
+
+**The change.**
+
+$$\hat N(d) = w'(d)\,P(d) + \big(1 - w'(d)\big)\,F(d), \qquad w'(d) = 1 - \big(1 - w(d)\big)\,\frac{\min(d,\ 150)}{150}, \qquad C_s = \mu_s + \big(\hat N - v \cdot \mu\big)$$
+
+$\hat N$ replaces the polls' forecast $P$ as the national centre; every state's centre moves by the same shift
+$\hat N - P$.
+
+- **`pres_fund_blend.py`** builds $\hat N$ for 1980 to 2020 at every day from 7 to 150, each day with its own as-of
+  inputs and its own fit, and stores it (`pres_fund_blend.json`). `pres_sim.load` and `pres_election_day.build`
+  read the centre through one function, which returns the polls' forecast at day 0 and refuses a stale file.
+- **Two series of national misses.** `national_errors` stays the polls' own (EC-6's reports, section 22's range
+  modules, the blend's weight). `range_errors` is the blended centre's, from 1980, and every forecast assembly
+  fits the national range on it by the adopted fit.
+- **Not built here: the 2024 and 2028 inputs** (Gallup from the archive, Reuters/Ipsos + 0.22, the term-limited
+  flags). They are fixed in words above. Wiring them is a prerequisite of EC-9, beside placing the range's
+  reassessment, and the archive route can be tested against the Gallup sheet on 2017 to 2020 dates without opening
+  2024.
+
+**Three states, so the two changes can be told apart.**
+
+| | Centre | National range fitted on |
+|---|---|---|
+| A (stored before the adoption) | polls | the polls' misses |
+| B (built for the comparison only, written to no forecast output) | blend | the polls' misses |
+| C (the forecast after the adoption) | blend | the blend's misses |
+
+- **A against C** is the before and after of the stored outputs: the three registered reruns, once each
+  (`pres_sim.py asof`; EC-7 `run`, `rungs`, `plain7`; EC-12 `run`).
+- **B against C** is the range refit alone, the reports the user listed: `pres_fund_adopt_report.py`, at 7 days
+  and day 0 for 2008 to 2020. State win log loss (plain and weighted by electoral votes), the states inside the
+  80% range, where each line sits on the floor, the 7-day guard's measure (1996 to 2020, on the blended centre's
+  miss) and the state-odds guard's (2008 to 2020). A crossing of either guard's line goes to the user.
+- `pres_state_odds_guard.py` reads its baseline from the assembly and is not rerun; its stored output is the
+  record of the range's own test.
+
+**Checked before any rerun.**
+
+- The daily inputs equal `pres_fundamentals.load` at the five dates on every used column; the stored centre is the
+  tested blend's by value at the five dates and gives back the run's stored errors; no missing value on days 7 to
+  150; the as-of test at an untested day; a stale file is refused.
+- In `pres_sim.py`: each cell's centre is the polls' centre moved by one shift; the parity against
+  `pres_addup_rerun_frame.csv` now reads the polls' own centre; the assembly's range is the adopted fit on the
+  blended misses and reads none from the scored election on.
+- **The invariance, by value** (blend on against blend off, and against the stored outputs):
+  - the states' misses with the national level removed are the same to 0^{-14}$ in every cell;
+  - every state's and district's centre moves by exactly the shift;
+  - the district spread is identical; the correlation fit agrees to 0^{-5}$ and the state range's fit to
+     	imes 10^{-4}$, the size by which a refit with the blend off also differs from the stored values (the
+    optimizer's tolerance on inputs that differ in the fifteenth digit).
+- 's checks all pass and EC-7's 19 of 19. EC-12's two checks against the stored 7-day forecast fail
+  until the as-of file is rerun, as they must; they are run again after it.

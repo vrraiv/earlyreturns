@@ -34,6 +34,7 @@ import pres_prior as PP  # noqa: E402
 import pres_reversion as RV  # noqa: E402
 import pres_errors as PE  # noqa: E402
 import pres_sim as S  # noqa: E402
+import pres_fund_blend as FB  # noqa: E402
 import pres_backtest as BT  # noqa: E402
 
 INTERIM = ROOT / "data" / "interim"
@@ -118,7 +119,8 @@ def build(q, R, L, votes, NI, d, lag, years=SCORED):
         th = PP.fit_V(A, tc, "prior0")
         w = PP.fit_F(A, tc, "prior0")
         mu = PP.estimate(a, "prior0", PP.w_V(th, a["n"]))
-        N, u, natF = national(NI, y, d, lag)
+        N, u, natP = national(NI, y, d, lag)
+        natF = FB.centre(y, d, natP)                    # the adopted national centre; at day 0 it is the polls'
         C = mu + (natF - float(a["v"] @ mu))
         cells[(y, d)] = {"states": list(PP.STATES), "mu": C, "mu0": np.asarray(mu, float).copy(), "result": a["result"].copy(),
                          "miss": a["result"] - C, "lean": a["lean1"].copy(), "prior0": a["prior0"].copy(), "n": a["n"].copy(),
@@ -137,7 +139,8 @@ class Sim:
         self.cells, self.E, self.q = S.load()
         self.ecells, self.Q, self.states = S.structure_cells(self.cells, PE.Demo())
         self.D = S.district_table()
-        self.nat_err = S.national_errors(self.E)
+        self.nat_err = S.range_errors(self.E)           # the blended centre's misses: what the national range is fitted on
+        self.nat_err_polls = S.national_errors(self.E)
         self.sh, _, _ = S.shares()
         self.pop, self.vint = S.populations()
         self.turnout = json.loads((OUT / "pres_sim.json").read_text())["turnout"]["adopted"]

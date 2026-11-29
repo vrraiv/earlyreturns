@@ -40,6 +40,7 @@ import pres_prior as PP  # noqa: E402
 import pres_reversion as RV  # noqa: E402
 import pres_errors as PE  # noqa: E402
 import pres_nowcast as P  # noqa: E402
+import pres_fund_blend as FB  # noqa: E402
 
 INTERIM = ROOT / "data" / "interim"
 OUT = ROOT / "data" / "processed"
@@ -87,16 +88,24 @@ def load():
                 mu, w = EA[(y, d)], float(wF[(y, d)][0])
             else:
                 mu, w = PP.estimate(a, "prior0", 1.0), 1.0
-            natF = float(E[y]["N"][d]) * (1 - float(E[y]["u"][d]) / 100)
+            natP = float(E[y]["N"][d]) * (1 - float(E[y]["u"][d]) / 100)
+            natF = FB.centre(y, d, natP)                # the polls' forecast blended with the fundamentals (section 22)
             C = mu + (natF - float(a["v"] @ mu))
             cells[(y, d)] = {"states": list(PP.STATES), "mu": C, "mu0": np.asarray(mu, float).copy(), "result": a["result"].copy(), "miss": a["result"] - C,
                              "lean": a["lean1"].copy(), "prior0": a["prior0"].copy(), "n": a["n"].copy(),
-                             "has": a["has"].copy(), "v": a["v"].copy(), "w": w, "natF": natF}
+                             "has": a["has"].copy(), "v": a["v"].copy(), "w": w, "natF": natF, "natF_polls": natP}
     return cells, E, q
 
 
+def range_errors(E):
+    """(election, day) -> the adopted national centre less the result, 1980 to 2020, days 7 to 150: the blended
+    centre's misses, on which the forecast's national range is fitted since 2026-11-29 (section 22)."""
+    return FB.errors({y: float(e["result"]) for y, e in E.items()})
+
+
 def national_errors(E):
-    """(election, day) -> natF - result for every election the national series has, days 7 to 150."""
+    """(election, day) -> the polls' own forecast less the result for every election the national series has, days 7
+    to 150. EC-6's one-round reports, section 22's range modules and the blend's own weight read these."""
     out = {}
     for y, e in E.items():
         for d in RV.RANGE_DAYS:
@@ -890,8 +899,9 @@ def checks():
     for (y, d), g in F.groupby(["cycle", "d"]):
         if (y, d) in cells:
             g = g.set_index("state").loc[states]
-            diffs.append(np.abs(g.C.values - cells[(y, d)]["mu"]).max())
-    report("the rebuilt centre equals pres_addup_rerun_frame.csv's C column (2004 to 2020, 22 cells)", len(diffs) == 22 and max(diffs) < 1e-9)
+            diffs.append(np.abs(g.C.values - (cells[(y, d)]["mu"] - (cells[(y, d)]["natF"] - cells[(y, d)]["natF_polls"]))).max())
+    report("the rebuilt centre, with the polls' own national forecast, equals pres_addup_rerun_frame.csv's C column (2004 to 2020, 22 cells)",
+           len(diffs) == 22 and max(diffs) < 1e-9)
     # 3. electoral votes
     ev = {y: electoral_votes(y) for y in SCORED}
     report("electoral votes: 56 contests summing to 538 in every scored election", all(sum(v.values()) == 538 and len(v) == 56 for v in ev.values()))
@@ -1055,6 +1065,21 @@ def checks():
     except AssertionError:
         few = True
     report("it refuses a fit on fewer than four elections from 1980", few)
+    # the blended centre (section 22): the shift, and the range the forecast is assembled with
+    report("every cell's centre is the polls' centre moved by one shift, the blend less the polls' forecast; under 0.02 of the gap at 7 days",
+           all(abs(c["natF"] - FB.centre(y, d, c["natF_polls"])) < 1e-12 and abs(float(c["v"] @ c["mu"]) - c["natF"]) < 1e-9 for (y, d), c in cells.items())
+           and all(abs(c["natF"] - c["natF_polls"]) <= 0.02 * abs(FB.table()[str(y)]["7"]["fund"] - c["natF_polls"]) + 1e-12
+                   for (y, d), c in cells.items() if d == 7))
+    rerr = range_errors(E)
+    later = dict(rerr)
+    for k in later:
+        if k[0] >= 2016:
+            later[k] = later[k] + 50.0
+    m16, meta16 = assemble(cells, q, D, ecells, Q, states, rerr, 2016, 7)
+    report("the assembly's national range is the adopted fit on the blended centre's misses, and reads none from the scored election on",
+           np.allclose(meta16["national_range"], national_range(rerr, 2016), atol=1e-12)
+           and national_range(later, 2016) == national_range(rerr, 2016) and national_range(later, 2020) != national_range(rerr, 2020)
+           and min(y for y, _ in rerr) == 1980 and max(y for y, _ in rerr) == 2020)
     print("all checks pass" if ok else "SOME CHECKS FAIL")
     return ok
 
@@ -1115,7 +1140,7 @@ def asof():
     demo = PE.Demo()
     ecells, Q, states = structure_cells(cells, demo)
     D = district_table()
-    nat_err = national_errors(E)
+    nat_err = range_errors(E)
     sh, _, _ = shares(); pop, vint = populations()
     asof_, ident, mce = asof_assembly(cells, q, D, ecells, Q, states, nat_err, adopted, sh, pop, vint)
     out["identities"] = ident
@@ -1297,7 +1322,7 @@ def run():
     adopted_turnout = "T1" if tt["T1"]["passes"] and not tt["T2"]["passes"] else ("T2" if tt["T2"]["passes"] and not tt["T1"]["passes"]
                       else ("T1" if tt["T1"]["passes"] and tt["T1"]["gain_sq_points"] >= tt["T2"]["gain_sq_points"] else ("T2" if tt["T2"]["passes"] else None)))
     out["turnout"]["adopted"] = adopted_turnout
-    asof, ident, mce = asof_assembly(cells, q, D, ecells, Q, states, nat_err, adopted_turnout, sh, pop, vint)
+    asof, ident, mce = asof_assembly(cells, q, D, ecells, Q, states, range_errors(E), adopted_turnout, sh, pop, vint)
     out["identities"] = ident
     out["monte_carlo_error_7d"] = mce
     (OUT / "pres_sim_asof.json").write_text(json.dumps(asof, indent=0, default=float))
@@ -1330,7 +1355,7 @@ def draws_file():
     cells, E, q = load()
     ecells, Q, states = structure_cells(cells, PE.Demo())
     D = district_table()
-    nat_err = national_errors(E)
+    nat_err = range_errors(E)
     sh, _, _ = shares(); pop, vint = populations()
     v_over, lam = asof_weights(adopted, y, sh, pop, vint) if adopted else (None, None)
     m, _ = assemble(cells, q, D, ecells, Q, states, nat_err, y, d, "R0", v_override=v_over)
