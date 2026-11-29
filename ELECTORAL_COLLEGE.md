@@ -6055,11 +6055,20 @@ YL passed its gates, `pres_state_odds_guard.py checks` (seven of seven) and `run
 
 - Gain by election, 1996 to 2020: +0.04, +0.19, +0.26, +0.22, +0.30, +0.31, +0.27.
 - Gain by date: +0.29 at 150 days, +0.27 at 100, +0.25 at 60, +0.22 at 30, +0.10 at 7.
-- **Why it differs from both failures.** The first rung showed the likelihood counts a day by $1 / v_d^2$ and so
-  fits the late days' mean squared miss. From 1952 that mean was set by a few very large late misses, which made
-  the late range too wide. From 1980 those elections are gone, and the same weighting gives a late range near the
-  size of the late misses: 3.1 to 4.0 points, where least squares from 1980 extrapolates its early-day slope below
-  zero.
+- **Why it differs from both failures (a look after the result).** The squared misses by days out, on the rows of
+  the 2020 fit from 1980 (1980 to 2016):
+
+  | Days out | Mean squared miss | Median | Y's line | YL's line |
+  |---|---|---|---|---|
+  | 7 to 30 | 15.2 | 5.1 | 9.3 | 14.7 |
+  | 31 to 90 | 29.7 | 14.2 | 32.9 | 33.6 |
+  | 91 to 150 | 67.5 | 30.7 | 66.6 | 60.6 |
+
+  - The likelihood counts a day by $1 / v_d^2$ and fits the late days' mean (14.7 against 15.2). Least squares fits
+    the early days and runs its slope below zero at 7 days.
+  - From 1952 that late mean was 40.0, set by a few very large misses, and the first rung's late range was too
+    wide. From 1980 it is 15.2.
+  - The mean is still three times the median, so the late range is still wider than a typical election needs.
 - **It is still wide.** Over 1996 to 2020 at the five dates (35 cells) YL's 50% range holds 83% and its 80% range
   97%. The baseline's hold 91% and 100%; Y's 71% and 86%.
 - At day 0 (reported): YL's range is 2.5 to 2.7 points against the baseline's 3.4 to 3.6; its score is higher in
@@ -6093,9 +6102,17 @@ YL passed its gates, `pres_state_odds_guard.py checks` (seven of seven) and `run
   2. **one of two tried** in this rung, and the third fit of the national range tried in all;
   3. **the state-odds guard's flag:** the states' odds are slightly worse on average, all of it 2016.
 - **Not yet known, and to be reported by the reruns if it is adopted:** what a national range a quarter narrower
-  does to the electoral college figures. It will make the winner's chance more confident. In 2016 that means a
-  smaller chance for the actual winner than the 26% the model gave at 7 days, and EC-7's flag on the winner's log
-  loss (0.503 against a line of 0.693) moves toward its line.
+  does to the electoral college figures. It makes the winner's chance more confident in each election. In 2016
+  that means a smaller chance for the actual winner than the 26% the model gave at 7 days. The net effect on
+  EC-7's figures is not computed.
+- **The 7-day guard has two readings, and the user rules on which.** The module, committed before the run, applies
+  the 0.20 tolerance to the mean change over the scored elections, which is how the pre-registration words it.
+  The mean rose by 0.105. One election, 1996, fell by 0.31 (a miss of 6.0 points at 7 days against a range of 3.6
+  in place of 4.8). If "0.20 per election" is read as a limit on any single election, YL fails the guard.
+- **A check added after the run.** The pre-run check that each YL fit beats Y's line is empty where Y's line is
+  negative (1996 and every later fit at 7 days). Each of the seven fits and the fit through 2020 was then tested
+  directly: the likelihood's two score equations are zero at the fitted line, and small moves of the line lower
+  the likelihood. All eight pass. The check is now in the module.
 - Adoption is the user's decision. If adopted, `national_range` changes provisionally until 2024, and the as-of
   file, EC-7 and EC-12 are rerun once and reported beside their current figures.
 - Files: `pres_national_range_1980.json`, `pres_state_odds_guard_YL.json`. No existing file changed.

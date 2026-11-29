@@ -131,6 +131,17 @@ def checks():
         good &= NR.nll(F[y]["YL"], D, X) <= NR.nll(F[y]["Y"], D, X) + 1e-6
         good &= F[y]["YL"][0] + F[y]["YL"][1] * NR.D_LO > 0 and F[y]["YL"][0] + F[y]["YL"][1] * NR.D_HI > 0
     ok["each YL fit is at least as likely as Y's line on its rows, and positive at both ends"] = bool(good)
+    # added after the run (section 22): the check above is empty where Y's line is negative, so each fit is tested as a maximum
+    top = True
+    for y in SCORED + (2024,):
+        a, b = fit(nat_err, "YL", y)
+        D, X = NR.rows(sub, y)
+        v = a + b * D
+        g = np.array([np.sum((X ** 2 - v) / v ** 2), np.sum((X ** 2 - v) * D / v ** 2)])
+        f0 = NR.nll((a, b), D, X)
+        top &= bool(np.all(np.abs(g) / np.array([np.sum(1 / v), np.sum(D / v)]) < 1e-4))
+        top &= all(NR.nll((a + da, b + db), D, X) >= f0 - 1e-9 for da in (-0.05, 0.05) for db in (-0.002, 0.002))
+    ok["each YL fit, and the fit through 2020, is a maximum of the likelihood (score equations zero; small moves lower it)"] = bool(top)
     for k, v in ok.items():
         print(("pass  " if v else "FAIL  ") + k)
     print(f"{sum(ok.values())} of {len(ok)} checks pass")
