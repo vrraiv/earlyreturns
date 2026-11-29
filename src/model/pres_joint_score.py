@@ -61,7 +61,7 @@ BIAS_LIMIT = 0.10                       # 23.6: the guardrail's bias from an est
 BIAS_NU = 5.0                           # tails at the floor, the worst case (the confirmation entry, question 5)
 BIAS_N = (4000, 8000)                   # J's effective sample sizes: the minimum at 7 days, and all draws
 BIAS_REPS = 40
-# the early-calls diagnostic: proposed, declared, not yet confirmed by the user (the confirmation entry)
+# the early-calls diagnostic's thresholds, confirmed by the user on 2026-11-29
 EARLY_LEVEL = 1.0                       # points: |Delta| at most this is "level"
 EARLY_CLOSE = 5.0                       # points: a result within this is "close"
 CLASSES = ("J earlier", "same date, J closer", "level", "same date, A closer", "A earlier")
@@ -443,7 +443,7 @@ def checks():
     t_ok &= (pa["counts"]["J earlier"] == 2 and pa["counts"]["same date, J closer"] == 1 and pa["electoral_votes"]["J earlier"] == 15
              and pa["reversals_more_than_once"] == {"J": 0, "A": 1} and abs(pa["mean_lead_days"] - (93 + 7 + 0) / 3) < 1e-12)
     report(f"the early-calls diagnostic on planted centres: lock-in dates, a call that flips four times, the five "
-           f"classes ({EARLY_LEVEL:g} point level, {EARLY_CLOSE:g} points close; proposed, not yet confirmed), counts, "
+           f"classes ({EARLY_LEVEL:g} point level, {EARLY_CLOSE:g} points close; confirmed by the user), counts, "
            f"votes, the mean lead and the reversals", t_ok)
     # 10. the run is refused before S3
     try:
