@@ -6360,3 +6360,46 @@ most 0.02 in every fit; $d/150 = 0$ gives the polls and a huge $V_P$ gives the f
    separately; 0.20 on each; 10 of 11 fails)?
 3. On a pass, is the national range refitted on the blended centre's misses as part of the reruns?
 4. One round, as before?
+
+### Early fundamentals: the pre-registration confirmed, with the user's amendments (2026-11-29, before any run)
+
+The user agreed to all four questions: the blend's poll variance is the least-squares line from 1952 in the test
+and in the forecast; the early-date guard reads as proposed; on a pass the national range is refitted on the
+blended centre's misses; one round. The user then raised three points, sharpened with the reviewing agent. None
+changes the test, which reads the five dates only. They fix what an adoption would build.
+
+**1. Days other than the five.**
+
+$$w'(d) = 1 - \big(1 - w(d)\big)\,\frac{\min(d,\ 150)}{150}$$
+
+- **The clamp** is the user's. Without it, past 150 days the fundamentals' weight $(1 - w)\,d/150$ exceeds $1 - w$
+  and can pass 1: at $w = 0.25$ and 260 days it is $0.75 \times 1.73 = 1.30$. With it, $w'(d) = w(d)$ from 150
+  days out. At the five dates it changes nothing.
+- **$F(d)$ and $V_F(d)$ at any day:** the exact as-of inputs at election day less $d$ (approval's 30-day window,
+  the economic measures by their publication lags), with the model fitted on the earlier elections' inputs at
+  that same $d$, the penalty and the nested variance chosen inside that fit. No interpolation between the five
+  dates. At the five dates this is the tested blend by value, which is checked.
+- **$V_P(d)$** is the least-squares line at $d$, extended along the line past 150 days.
+- **Not scored:** nothing past 150 days, and no day between the five. Reported if it is built: the largest
+  day-to-day move in $F(d)$ within an election, since the penalty is chosen afresh each day.
+
+**2. What an adoption touches.**
+
+- **The centre enters the states as one shift,** $C = \mu + (\hat N - v \cdot \mu)$, the same for every state
+  (`pres_sim.py`, checked by reading). The prior and the states' errors with the national level removed do not
+  move, so EC-4's and EC-5's fits and the state range are not refitted.
+- **The refitted range moves at every date, day 0 included.** The blend's misses fall most at 150 days and barely
+  at 7, so the fitted line's two ends both change. Day 0's centres stay; its ranges and odds do not. (The
+  pre-registration said only that day 0's centres cannot move.)
+- **The polls-only national misses stay as they are** (`national_errors`), so section 22's range modules still
+  reproduce. The blended misses are a function of their own.
+- **Reported in the rerun note, for the refitted range against the adopted one:** state win log loss and the
+  states inside the 80% range, at 7 days and day 0; how often the range sits on the floor; the 7-day guard's and
+  the state-odds guard's measures. A crossing of either guard's line goes to the user. The refit is a consequence
+  of the adoption, already agreed, and is not a second candidate.
+- **Expected to change with the centre:** the parity check against `pres_addup_rerun_frame.csv`, which must then
+  read the polls-only centre, and the per-draw file.
+
+**3. The shuffle.** "The weight fixed" means the rule is fixed ($\gamma = 1$), not the weights:
+`blend_backtest(shuffled_inputs(...), gamma=1.0)`. The fundamentals' fit, penalty and $V_F$ are redone inside
+every shuffle, as in EC-3's round 1.
