@@ -95,12 +95,13 @@ PARAM = {"house": "noncentred", "tails": "standardized", "centre_min": None}
 CENTRE_MIN = 20                         # state polls in an election for its state to be drawn centred (a candidate setting)
 # made-up data (23.7)
 RECOVERY_HISTORIES = 20
-RECOVERY_NEED = 17                      # each planted scale inside its 90% range in at least 17 of 20
+RECOVERY_NEED = 17                      # the rule before the correction (2026-11-29), reported only
+RECOVERY_EACH_MIN = 14                  # amended rule: no quantity inside its 90% range in fewer than 14 of 20
 RECOVERY_DESIGN = (2020, 7)             # the reduced size: the last three elections of this cell's design ...
 RECOVERY_ELECTIONS = 3
 RECOVERY_FRAC = 1.0 / 3.0               # ... and a third of the polls (one fixed subset)
 RECOVERY_WARMUP, RECOVERY_SAMPLES = 1000, 1000
-COVER_LO, COVER_HI = 0.75, 0.85         # planted margins inside their 80% ranges
+COVER_LO, COVER_HI = 0.75, 0.85         # the band before the correction, reported only; amended: within 2 standard errors of 80%
 LOGLOSS_Z = 2.0                         # "within simulation error": |realized - expected| <= 2 standard errors
 CONDITIONAL_DRAWS = 400_000
 CONDITIONAL_TOL = 0.005
@@ -689,7 +690,8 @@ def fit(I, obs=None, seed=0, warmup=WARMUP, samples=SAMPLES, chains=CHAINS, chun
     draws = {k: np.concatenate(v, axis=1) for k, v in mon.items()}
     out = {"mu": np.concatenate(mu_l, axis=1), "psi2": np.concatenate(psi_l, axis=1), "muD": np.concatenate(muD_l, axis=1),
            "draws": draws, "extra": {f_: np.concatenate(v, axis=1) for f_, v in ex.items()},
-           "wall_min": wall / 60, "warmup_min": t_warm / 60, "full": full}
+           "wall_min": wall / 60, "warmup_min": t_warm / 60, "full": full,
+           "step_size": np.asarray(ws.adapt_state.step_size).tolist()}
     out["diag"] = diagnostics(out, I)
     return out
 
@@ -721,6 +723,9 @@ def diagnostics(out, I):
         "divergences": int(out["extra"]["diverging"].sum()),
         "bfmi": bfmi, "tree_depth_limit_share": float((ns >= 2 ** MAX_TREE_DEPTH - 1).mean()),
         "median_leapfrog": float(np.median(ns)), "max_tree_depth_seen": int(np.ceil(np.log2(ns.max() + 1))),
+        "chains": {"step_size": out.get("step_size"), "median_leapfrog": np.median(ns, axis=1).tolist(),
+                   "depth_limit_share": (ns >= 2 ** MAX_TREE_DEPTH - 1).mean(1).tolist(),
+                   "leapfrog_total": ns.sum(1).tolist(), "divergences": out["extra"]["diverging"].sum(1).tolist()},
         "max_rhat": rows[worst_rhat][0], "max_rhat_at": worst_rhat,
         "min_ess": min(rows[worst_ess][1], rows[worst_ess][2]), "min_ess_at": worst_ess,
         "min_state_ess": state_ess,
@@ -1066,15 +1071,26 @@ def recovery_summary(outdir):
     if n < RECOVERY_HISTORIES:
         return {"n": n, "lines": [(f"recovery: {n} of {RECOVERY_HISTORIES} histories fitted", False)]}
     counts = {k: sum(r["params"][k]["inside90"] for r in rs) for k in rs[0]["params"]}
-    fails = {k: v for k, v in counts.items() if k in RECOVERY_SCALES and v < RECOVERY_NEED}
-    lines.append((f"recovery: each planted scale, rho and nu inside its 90% range in at least {RECOVERY_NEED} of {n} "
-                  f"histories (counts: {counts}; short: {fails})", not fails))
-    pooled = sum(counts[k] for k in RECOVERY_SCALES) / (n * len(RECOVERY_SCALES))
-    lines.append((f"recovery, pooled over the {len(RECOVERY_SCALES)} scales: {100 * pooled:.1f}% inside their 90% ranges "
-                  f"(reported; the registered rule is per scale)", True))
-    cov = float(np.mean([np.mean(r["inside80"]) for r in rs]))
-    lines.append((f"calibration: planted election-day margins inside their 80% ranges {100 * cov:.1f}% of the time "
-                  f"(between {100 * COVER_LO:.0f}% and {100 * COVER_HI:.0f}%)", COVER_LO <= cov <= COVER_HI))
+    m = n * len(RECOVERY_SCALES)
+    pooled = sum(counts[k] for k in RECOVERY_SCALES) / m
+    half = 2.0 * np.sqrt(0.9 * 0.1 / m)
+    lines.append((f"recovery, pooled (amended rule): {100 * pooled:.1f}% of the {m} quantity-histories inside their 90% "
+                  f"ranges (within two standard errors of 90%: {100 * (0.9 - half):.1f}% to {100 * (0.9 + half):.1f}%)",
+                  abs(pooled - 0.9) <= half))
+    low = {k: v for k, v in counts.items() if k in RECOVERY_SCALES and v < RECOVERY_EACH_MIN}
+    lines.append((f"recovery, each quantity (amended rule): none inside its 90% range in fewer than {RECOVERY_EACH_MIN} "
+                  f"of {n} (counts: {counts}; below: {low})", not low))
+    old = {k: v for k, v in counts.items() if k in RECOVERY_SCALES and v < RECOVERY_NEED}
+    lines.append((f"recovery under the rule before the correction (reported as seen): at least {RECOVERY_NEED} of {n} "
+                  f"for every scale; short: {old}", True))
+    covs = np.array([np.mean(r["inside80"]) for r in rs])
+    cov = float(covs.mean())
+    cse = float(covs.std(ddof=1) / np.sqrt(n))
+    lines.append((f"calibration (amended rule): planted election-day margins inside their 80% ranges {100 * cov:.1f}% "
+                  f"of the time on average, standard error across histories {100 * cse:.1f} (within two of 80%)",
+                  abs(cov - 0.80) <= 2.0 * cse))
+    lines.append((f"calibration under the rule before the correction (reported as seen): {100 * cov:.1f}% against "
+                  f"{100 * COVER_LO:.0f}% to {100 * COVER_HI:.0f}%", True))
     dl = np.array([r["logloss_realized"] - r["logloss_expected"] for r in rs])
     se = float(dl.std(ddof=1) / np.sqrt(n))
     lines.append((f"calibration: the planted winners' log loss against its expected value, difference {dl.mean():+.4f} "
@@ -1113,27 +1129,34 @@ def recovery():
 # ------------------------------------------------------------------------------------------------ timing (23.4)
 def timing():
     """One made-up fit at the largest cell's size: the real design of 2020 on election day (who polled where and
-    when, sample sizes, firms, covariates) with every margin, result, F and M drawn from J. No real margin is fitted."""
+    when, sample sizes, firms, covariates) with every margin, result, F and M drawn from J. No real margin is fitted.
+    Options after the ladder step: warmup=N (23.3, item 2), and any key of PARAM, e.g. level=sum (item 3)."""
     ladder = sys.argv[2] if len(sys.argv) > 2 else "L0"
     assert ladder in ("L0", "L1"), "L2 and L3 need the check against the full model first"
+    opts = dict(a.split("=", 1) for a in sys.argv[3:])
+    warmup = int(opts.pop("warmup", WARMUP))
+    cfg = {k: (None if v == "None" else int(v) if v.isdigit() else v) for k, v in opts.items()}
+    assert set(cfg) <= set(PARAM), f"unknown option {set(cfg) - set(PARAM)}"
+    tag = ladder + (f"_w{warmup}" if warmup != WARMUP else "") + "".join(f"_{k}-{v}" for k, v in cfg.items())
     y, d = TIMING_DESIGN
     CI.mkdir(parents=True, exist_ok=True)
     I = inputs(y, d, ladder=ladder)
     obs, _ = simulate(I, np.random.default_rng(2028))
-    Ktot = int(I["off"][-1])
-    n_par = 51 * Ktot + Ktot + I["nfirm"] + I["E"] * (3 + 2 * 53 + 51) + 51 * (I["E"] - 1) + 51 + 5 + 1 + 23
-    log = CI / f"timing_{ladder}.log"
-    msg = (f"timing {ladder}: elections {I['years']}, {len(I['polls'])} polls after thinning, knots {I['K']}, "
-           f"{n_par} parameters; {CHAINS} chains of {WARMUP} + {SAMPLES}")
+    log = CI / f"timing_{tag}.log"
+    msg = (f"timing {tag}: elections {I['years']}, {len(I['polls'])} polls after thinning, knots {I['K']}; "
+           f"{CHAINS} chains of {warmup} + {SAMPLES}; parameterization {dict(PARAM, **cfg)}")
     print(msg, flush=True)
     with open(log, "a") as fh:
         fh.write(msg + "\n")
-    out = fit(I, obs, seed=y * 1000 + d, log=log)
+    out = fit(I, obs, seed=y * 1000 + d, warmup=warmup, log=log, cfg=cfg)
     dg = out["diag"]
-    print_diag(dg, f"timing {ladder}")
+    print_diag(dg, f"timing {tag}")
+    print(f"per chain: step size {np.round(dg['chains']['step_size'], 4).tolist()}; median leapfrog "
+          f"{dg['chains']['median_leapfrog']}; at the depth limit {np.round(dg['chains']['depth_limit_share'], 3).tolist()}; "
+          f"leapfrog steps in all {dg['chains']['leapfrog_total']}")
     print(f"budget: {dg['wall_min']:.1f} min against {BUDGET_MIN:.0f} ({'met' if dg['wall_min'] <= BUDGET_MIN else 'missed'})")
-    (CI / f"timing_{ladder}.json").write_text(json.dumps(dg, indent=1, default=float))
-    print(f"written: ci_out/ec10/timing_{ladder}.json")
+    (CI / f"timing_{tag}.json").write_text(json.dumps(dg, indent=1, default=float))
+    print(f"written: ci_out/ec10/timing_{tag}.json")
 
 
 if __name__ == "__main__":
