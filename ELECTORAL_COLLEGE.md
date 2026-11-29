@@ -7474,3 +7474,22 @@ on planted files; then the stop before the 18 fits.
 
 **The early-calls thresholds, confirmed by the user (2026-11-29, before any fit of a scored election).** The 1 point
 for "closer" and the 5 points for "close" stand as written in the confirmation entry.
+
+### EC-10: the poll predictive check's ceiling amended to 95% (2026-11-29, before any fit of a scored election)
+
+**What happened.** 2004 was fitted at 30 and 7 days for diagnostics and timings only (23.7): about 2 minutes a fit,
+no divergent transition, largest R-hat 1.003, every diagnostic of 23.3 passing. The poll predictive check (the
+share of an election's polls inside their own 80% predictive range, between 70% and 90%) failed for 2004's polls
+in the 30-day fit. It passed for 2004 at 7 days and for 2000 in both fits. Only pass or fail was read: nobody
+knows the share or which side of the band it fell on.
+
+**Why the ceiling was wrong.** Each poll helps fit the model it is then judged against, so a correct model covers
+more than 80% of them. On made-up data with J exactly right, 2004's share at 30 days was 87% to 90%, one history
+sitting on the ceiling. A cycle with few polls can reach 90% with nothing wrong.
+
+**The user's amendment, made without seeing the share:** the band is 70% to 95%.
+
+- **Above 95%** is a clear sign the ranges are too wide for the polls. **Below 70%** means J misfits the polls.
+  Either way the run does not start: it is another stop, to investigate and return to the user.
+- On a failure the build reports which side it fell on. On a pass it reports pass and nothing more.
+- The check still reads polls against the model and never a result.
