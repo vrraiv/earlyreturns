@@ -4,7 +4,7 @@
    Public file: findings quoted here come from PLAN.md, src/postmortem/README.md and the public scorecard page.
    No provisional numbers and nothing private; those belong in notes on the hosted page. */
 window.PLAN = {
-  version: "2026-11-29a",
+  version: "2026-11-29b",
 
   deadlines: [
     { id: "primaries", label: "Primaries model, first version", date: "2027-05-31", display: "May 2027", note: "Decided 2026-11-20 (PP-1): the track goes ahead, both parties." },
@@ -637,7 +637,21 @@ window.PLAN = {
             "From SI-5 (2026-11-27): the per-draw file's format and writer exist (`pres_sim.py draws`; `ELECTORAL_COLLEGE.md`, section 18), and the model page already runs an explorer on a past election. The 2028 file is written here, in that format, once there is a forecast; the model page's explorer then moves to 2028 or links here.",
             "Under `/2028/` (SI-1).",
             "From EC-8 (2026-11-24): until both nominees are presumptive, `/2028/` shows the board before the nominees (section 17 of `ELECTORAL_COLLEGE.md`). The forecast replaces it then; the board's code is `board` and `board_data` in `src/site/landing.py`."
-          ] }
+          ] },
+        { id: "SI-10", title: "Model pages after the freeze", kind: "story", phase: "p5", needs: ["EC-9", "SI-5"],
+          why: "Once the designs are frozen, the model page can say what was settled and why, at more length than a section allows.",
+          details: [
+            "Asked for by the project owner on 2026-11-29: a dedicated discussion, about two paragraphs, of what the end of Gallup's presidential approval series means for the models, with an anchor link to it from the appropriate page.",
+            "What it covers: Gallup stopped publishing presidential approval in February 2026. The electoral college model's fundamentals read approval: Gallup to January 2025, then Reuters/Ipsos among adults plus 0.22 points, chosen over Economist/YouGov on a comparison with Gallup from 2017 to mid-2024 (`ELECTORAL_COLLEGE.md`, section 22). It is one source, and in 2025 it read about 1.2 points above Gallup. The other models that read approval (the House and Senate environment, governors, special elections) say what they use in its place.",
+            "This may mean separate model pages in place of the one page's sections (SI-1 decided one page at `/model/`), organized with anchor links. Decided here, when the content is written.",
+            "Not before the design freeze: the electoral college design can still change at EC-9, and the page carries nothing from an unfrozen model that it would have to take back.",
+            "The same pages take the discussion the owner asked for on EC-9's card: how the model did at each distance from election day."
+          ],
+          checklist: [
+            { id: "a", text: "One page or separate pages decided" },
+            { id: "b", text: "The Gallup discussion written, with its anchor link" }
+          ],
+          refs: ["src/site/model.py", "src/site/model.json", "ELECTORAL_COLLEGE.md"] }
       ]
     },
 

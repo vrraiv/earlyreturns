@@ -64,14 +64,15 @@ def run():
             m, meta, _ = sim.assemble(cell, y, d)
             ab_b, ab_c = lines(sim, y)
             assert abs(meta["sigma_N"] - S.sigma_nat(ab_c, d)) < 1e-12, "the assembly's range is not the refitted one"
-            models = {"B": G.with_range(m, S.sigma_nat(ab_b, d)), "C": G.with_range(m, S.sigma_nat(ab_c, d))}
+            sig = {"B": S.sigma_nat(ab_b, d), "C": S.sigma_nat(ab_c, d)}
+            models = {k: G.with_range(m, v) for k, v in sig.items()}
             r = {}
             for k, mk in models.items():
                 dr = S.draws(len(sim.states), mk.L.shape[1], S.NSIM, S.SEED)
                 o, _, _ = mk.outputs(dr)
                 sc = BT.state_scores(pd.DataFrame(BT.contest_rows(o, T[y], states, y, d)))
                 loss, wrong, wrong_ev = G.loss(G.probabilities(mk, dr), T[y])
-                r[k] = {"sigma_N": mk.sigma_N if hasattr(mk, "sigma_N") else None, "ev_weighted_log_loss": loss, "wrong": wrong,
+                r[k] = {"sigma_N": sig[k], "ev_weighted_log_loss": loss, "wrong": wrong,
                         "state_log_loss": sc["logloss"], "cover80": sc["cover80"], "cover50": sc["cover50"],
                         "p_dem_270": float(o["p_dem_270_exact"]), "count_p10": o["count_p10_exact"], "count_p90": o["count_p90_exact"]}
             if d == 7:

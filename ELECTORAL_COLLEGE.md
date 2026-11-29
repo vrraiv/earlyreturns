@@ -6600,3 +6600,31 @@ popular vote is back inside its 80% range.
 - **Not yet done:** the model page's figures and files, held for the user's decision on the range.
 - No 2024 presidential poll or result was loaded. `data/final/`, `poll_settings.json` and `planning/plan.js` are
   unchanged.
+
+### The refitted national range: kept by the user (2026-11-29), and the model page
+
+- **The user's decision (2026-11-29):** the national range refitted on the blended centre's misses is adopted,
+  with the early fundamentals, through the 2024 holdout. The reviewing agent's review of the adoption came back
+  ready to merge and recommends the same.
+- **What travels with it:**
+  - the state-odds guard's measure is worse in 3 of the 4 elections (its failing line), with the mean better by
+    0.0007;
+  - the 7-day guard's measure is flagged (a fall of 0.033 in the mean, in 5 of 7 elections);
+  - the winner's odds are worse at 100 and 60 days (winner log loss 0.675 to 0.780 and 0.717 to 0.790, three
+    elections);
+  - the fundamentals' prediction steps by up to 4.7 points from one day to the next. This does not touch scoring
+    at fixed dates; it matters for a live page.
+- **To be placed in EC-9 before it runs,** beside the range's reassessment: the reassessment of the early
+  fundamentals, and the wiring of the 2024 inputs.
+
+**The model page** (`src/site/model.json`, rebuilt):
+
+- the national step now says the polls are blended with the fundamentals, with their weight by distance (about
+  three quarters at five months, half at 100 days, a tenth at a month, almost none in the final week);
+- a state's starting point is described as the national poll average plus its lean, which is what it is;
+- states inside the 80% range a week out: 81% to 84%. The other three figures stand (state error 5.3; the count
+  inside its range in 3 of 4; the 2016 winner at about 1 in 5);
+- the explorer's file is the regenerated one (2020, Biden reaches 270: 93% to 91%).
+
+**The range report's one empty field** (the reviewer's note): `sigma_N` under each election was written as null.
+It is now filled, and the report regenerated; nothing else in it changes.
