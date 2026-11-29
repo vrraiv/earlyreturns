@@ -473,7 +473,8 @@
         "notes": [
           "Four elections cannot show the model is right, only that it is not plainly wrong.",
           "2024 is held out. It is scored once, at the design freeze, and that score is published as the only out-of-sample number.",
-          "The gap between the deciding state and the popular vote was forecast too close to zero: outside its 80% range in one election of four."
+          "The gap between the deciding state and the popular vote was forecast too close to zero: outside its 80% range in one election of four.",
+          "On election day itself the model was set against a plain average of the last week's polls. It did at least as well on both the state margins and the electoral vote count in 2016 and 2020, and not in 2008 and 2012. Each called 12 of the 224 contests wrong."
         ]
       },
       "stands": "In design, with the freeze due by May 2028. A second model of a different kind is to be built before then, and both meet 2024 at the same time. There is no 2028 forecast until both parties have a presumptive nominee.",

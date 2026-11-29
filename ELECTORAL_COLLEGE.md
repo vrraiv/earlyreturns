@@ -5303,3 +5303,265 @@ page's explorer now replays the corrected 2020 run.
 The results of stage 4, EC-4, stage 5's rerun, EC-5, EC-6, EC-7 and section 18's replay above were computed on the
 old inputs. Each keeps its text, with a line pointing here. Stage 1's stored files and `pres_quality.py`'s outputs
 describe the old inputs and were not rerun.
+
+## 20. A forecast on election day (EC-12)
+
+### EC-12: pre-registration (written 2026-11-28, before anything is computed at day 0; three questions await the user)
+
+**What this is.** The assembled design at one more date: election day, for 2008 to 2020, each election with only
+what was known then. No candidate is tested, nothing is adopted and nothing in the model at its existing dates
+changes. It is then scored by section 16's recipe beside the third benchmark, B3 (section 16, the user's decision
+of 2026-11-27). 2024 is not run here; it is run once at the design freeze (EC-9).
+
+**What has been seen already.** The nearest comparison that exists is B3's window against the model's 7-day
+forecast. On the corrected inputs of section 19 it reads, over the 189 contests with a poll in the window: state
+error 5.24 for the model against 6.05 for the plain average; wrong calls 12 against 10. Section 16 has it by
+election on the old inputs. So every choice below is made with a likely outcome in view, and each is marked as
+**the same recipe** as the other dates or as **a departure** from it.
+
+#### The one constraint: the existing dates do not move
+
+Some fits are made date by date. Others pool the dates. Adding day-0 rows to a pooled fit would change the 100, 60,
+30 and 7-day forecasts that section 19 has just scored. So:
+
+| Part | How it is fitted now | At day 0 |
+|---|---|---|
+| National average and undecided share (stage 3) | computed for every day | computed at day 0 by the same formula. **Same recipe,** but for the lag (question 1). |
+| National forecast, N × (1 − u / 100) | per date | the same. **Same recipe.** |
+| V's two numbers, and F's weight for polled districts (EC-4) | per date, on earlier elections at that date | fitted at day 0 on earlier elections at day 0. **Same recipe** (question 2 on 2000). |
+| The even shift (stage 5) | per date | the same. **Same recipe.** |
+| The states' range R0 (EC-6) | one fit pooling 150 to 7 days, with a term in days | evaluated at 0 days, not refitted. **An extrapolation** 7 days past its fitted span. |
+| The national range (EC-6) | one fit pooling 150 to 7 days | evaluated at 0 days, not refitted. **An extrapolation.** Its floor applies as it stands. |
+| The tails ν (EC-6) | one fit pooling the dates | as fitted. **Same.** |
+| The structure of state errors (EC-5) | fitted at 7 days, used at every date | as fitted. **Same.** |
+| Turnout shares T1, district leans and σ_D | no date in them | as they are. **Same.** |
+
+- **A check, registered now:** after the build, every committed output at the existing dates is unchanged by value.
+- **Day 0's outputs go to files of their own,** so the stored as-of file, its hash in the backtest file, and the
+  shuffles of EC-4's run are untouched.
+
+#### Which polls count
+
+- **State and district polls:** those that ended before election day, the rule at every date. **Same recipe.** No
+  state poll in the table ends on or after election day in 2000 to 2020 (counted, no margin read).
+- This is the set B3's window is drawn from: B3 takes the polls that ended in the 7 days before election day.
+- Thinning, the firm rule and the count per firm apply as section 19 defines them.
+
+#### Three questions for the user
+
+1. **The national lag at day 0.** At every date the national average reads only readings dated at least 3 days
+   before it, because a reading is dated by the middle of its polls' field periods and later ones may be unfinished.
+   On election day every poll has finished.
+   - Proposed, **a departure:** at day 0 the lag is zero. Readings dated before election day are read.
+   - It is small either way. The series has 2, 2, 2, 2, 0 and 1 readings dated in the last two days in 2000 to 2020
+     (counted; no value read).
+   - The alternative is the 3-day lag as everywhere else, which keeps one rule and leaves the model without the
+     last readings that B3's side has.
+2. **2000 in the day-0 fits.** 2000's polls cover its last 60 days and it is in EC-4's fits at 30 and 7 days, never
+   scored. At day 0 it has all 51 contests polled and a finite national forecast (checked).
+   - Proposed, **the same recipe:** 2000 is in the day-0 fits, as at 30 and 7 days.
+3. **How four elections are reported.** B3's criterion is the one registered: the model beats B3 in an election only
+   if it has both the smaller state error (root mean square over the 56 contests) and the smaller error in the
+   electoral count, a tie counting for the model.
+   - Proposed: the verdict is given election by election, with the number of elections won out of four. There is no
+     pooled verdict. Wrong calls for both sides are reported beside it and are not part of the criterion.
+   - Section 16's six flags are computed at day 0 and reported. They decide nothing here: they were registered at
+     7 days.
+
+#### What is built, and the checks
+
+- Day 0 is added to the dates of EC-4's table, stage 5's frame and the as-of assembly, behind the constraint above.
+- The scoring reuses section 16's functions. B3 is the plain-average diagnostic's window B, filled for all 56
+  contests as section 16 defines it.
+- **Checks, before any result is read:**
+  - the leak and deletion tests at day 0: a poll ending on or after election day, and a national reading dated on
+    or after it, change nothing;
+  - the existing dates unchanged by value;
+  - the day-0 national figure equals the formula applied by hand to the series for one election;
+  - 2024 absent from every input and output.
+
+#### What is reported
+
+By election and for both sides: state error, wrong calls, the count and its error, and who wins under the
+criterion. Then the six flags at day 0, the 80% coverage, and the model's day-0 figures beside its 7-day ones. The
+result is reported whichever way it goes.
+
+#### Not here
+
+- 2024, which is run once at the design freeze.
+- The adoption rule agreed for future candidates: nothing is a candidate here.
+- The 2028 season's election-day forecast, which uses the same build.
+
+### EC-12: the pre-registration confirmed (2026-11-28, before anything is computed at day 0)
+
+**The user's answers.**
+
+1. **The lag at day 0 is zero.** The user adds that this may not hold in 2028: many state polls in the 2026
+   midterms were released a day after they closed, and polls that fresh could matter to the national average too.
+   That is for the joint model's candidate (EC-10), not for this card.
+2. **2000 is in the day-0 fits,** as at 30 and 7 days.
+3. **Reported election by election,** the number won out of four, no pooled verdict; wrong calls beside it; the six
+   flags reported and deciding nothing.
+
+**Definitions the build forces, written down now.** None was computed from a margin or a forecast; the counts
+behind them read dates only.
+
+- **Which national figures take the zero lag: all three.** The national average inside each state's prior (EC-4),
+  the national average of the national forecast, and the undecided share (stage 3).
+- **The boundary is "dated before election day".** A reading dated on election day or later is not read. The
+  series has none in 2000 to 2020.
+- **The undecided share, 2008 to 2016, also needs the poll to have ended before election day.** It is built from
+  the national polls in the poll table, dated by the middle of the field period. Eight of them, all in 2012, are
+  dated 2 or 3 days before the election and ended on election day. They are not read, which is the rule state
+  polls follow at every date.
+- **A limit that stays.** The national margin series is daily readings, not polls, so the same eight polls cannot
+  be taken out of it. Its readings dated before election day are read as they are.
+- **Where it is built: a module of its own** (`pres_election_day.py`), not day 0 added to the existing lists of
+  dates as "What is built" above says. The existing stages' code and files are not edited, so the existing dates
+  cannot move. The module calls their functions.
+- **The same recipe is proved, not assumed.** The module's path takes a date and a lag. Run at 7 days with the
+  3-day lag it must give back the stored 7-day forecast of each of the four elections, by value. This replaces
+  "every committed output unchanged" as the check that carries weight.
+- **The pooled fits are read, not refitted.** At day 0 each election's range numbers, tails, error structure,
+  national range, district spread and turnout weight must equal the ones stored with its 7-day forecast.
+- **The remainder of the national range can come out negative at day 0.** The national range at 0 days is its
+  intercept or its floor, while the states keep their own range. If the states' errors alone already exceed the
+  national range, the national remainder is set to zero, as the simulation does at every date. It is reported and
+  changes nothing.
+- **The criterion's two numbers, as flag 6 of section 16 defines them.** State error: root mean square, over the
+  56 contests, of the result less the point margin (the model's centre; B3's plain average, filled). Count error:
+  the absolute difference of the actual count from the model's exact median count, or from the count B3's 56
+  margins give. The model wins an election if it is less than or equal to B3 on both.
+- **B1 and B2 at day 0** are computed by section 16's functions and reported. They decide nothing here.
+- **B3 is checked against the committed file** before any result is read: it must equal window B's filled figures
+  in `pres_backtest_plain7.json`.
+- **The leak tests use planted rows,** since no real state poll ends on or after election day: a planted state
+  poll ending on election day, a planted national reading dated on it, and a planted national poll ending on it
+  must each change nothing.
+
+### EC-12: results (run once, 2026-11-28). The model beats B3 in 2 of 4 elections: 2016 and 2020.
+
+Run after the confirmation above (`pres_election_day.py checks`, then `run`). All eleven checks passed before any
+day-0 figure was read. Among them: the module's path at 7 days with the 3-day lag gives back the stored 7-day
+forecast of each election by value, and the pooled fits at day 0 are the 7-day forecast's.
+
+#### What day 0 is, in formulas
+
+- The national forecast: $F = N \cdot (1 - u/100)$, with $N$ the national average and $u$ the undecided share,
+  both now reading every reading dated before election day.
+- A state's centre: $\mu_s = \text{prior}_s + w(n_s)\,(p_s - \text{prior}_s) + D$, with
+  $w(n) = 1 / (1 + \alpha + \beta / (1 + n))$ fitted on earlier elections at day 0, and the even shift
+  $D = F - \sum_s v_s \cdot (\text{state estimate})_s$.
+- A state's range: $s_s^2 = a + b / (1 + n_s) + c \cdot 0$. The term in days is gone, so the ranges are the
+  narrowest the model gives.
+- The national range: $\sigma_N^2 = \max(a_N + b_N \cdot 0,\ 1)$, about 3.4 to 3.6 points in the four elections.
+  The national remainder is never negative.
+
+| | 2008 | 2012 | 2016 | 2020 |
+|---|---|---|---|---|
+| National average $N$ | 5.48 | 1.89 | 4.61 | 8.37 |
+| Undecided share $u$ | 8.3 | 6.7 | 15.3 | 6.5 |
+| National forecast $F$ | 5.02 | 1.76 | 3.91 | 7.82 |
+| V's $\alpha$, $\beta$ | 0.04, 0.46 | 0, 0.56 | 0, 1.03 | 0, 1.35 |
+| Weight on a state's polls at 1, 5 and 10 firms' worth | 0.79, 0.90, 0.93 | 0.78, 0.92, 0.95 | 0.66, 0.85, 0.91 | 0.60, 0.82, 0.89 |
+| The even shift $D$ | 0.06 | −0.88 | −1.20 | −0.68 |
+
+#### The criterion, election by election
+
+The model wins an election only if it is no worse than B3 on both numbers.
+
+| | State error, model | B3 | Count error, model | B3 | Wrong calls, model | B3 | Verdict |
+|---|---|---|---|---|---|---|---|
+| 2008 | 5.02 | 5.79 | 16 | 12 | 2 | 2 | **B3 wins** (on the count) |
+| 2012 | 4.62 | 4.57 | 35 | 29 | 2 | 1 | **B3 wins** (on both) |
+| 2016 | 6.46 | 7.60 | 75 | 91 | 4 | 6 | **the model wins** |
+| 2020 | 4.67 | 6.12 | 29 | 45 | 4 | 3 | **the model wins** |
+
+- **Two of four.** This is the pattern the nearest comparison already showed (section 16): the model wins where
+  the polls overstated the Democrat, and loses where they understated him.
+- **Wrong calls, all four elections:** the model 12, B3 12.
+  - The model: Indiana and NE-2 in 2008; Florida and NE-2 in 2012; Florida, Michigan, Pennsylvania and Wisconsin
+    in 2016; Florida, Georgia, North Carolina and ME-2 in 2020.
+  - B3: the same two in 2008; Florida in 2012; the model's four plus North Carolina and ME-2 in 2016; Florida,
+    North Carolina and ME-2 in 2020.
+  - Georgia in 2020 is the model's narrowest miss: a centre of −0.1 against a result of +0.2, at a 49% chance.
+
+#### Where the two losses come from (looks after the result; they change no verdict)
+
+- **The count is read two ways, and the registered one is the median.** Flag 6 reads the median of the model's
+  simulated count. The 56 centres also give a count, as B3's 56 margins do.
+
+  | | 2008 | 2012 | 2016 | 2020 |
+  |---|---|---|---|---|
+  | Actual | 365 | 332 | 232 | 306 |
+  | The model's median count (registered) | 349 | 297 | 307 | 335 |
+  | The count its 56 centres give | 353 | 304 | 307 | 335 |
+  | B3's count | 353 | 303 | 323 | 351 |
+
+  - In 2008 the centres' count equals B3's (both off by 12); the median is off by 16, and that is the loss.
+  - In 2012 the centres' count is off by 28 against B3's 29; the median is off by 35.
+  - Reading the count from the centres would be a change to the criterion suggested by these results. It is not
+    made. The verdicts stand as registered.
+- **2012's state error is lost on the five districts.** Over the 51 states the model has the smaller error (4.57
+  against B3's 4.70). Over the five districts its error is 5.18, and it puts NE-2 at +0.5 against a result of
+  −7.3. Over the 56 that makes 4.62 against 4.57.
+- **The even shift cost the model in 2012 and helped it in 2016 and 2020.** Over the 51 states, before and after
+  the shift: 4.28 to 4.57 in 2012 ($D$ = −0.88, toward the Republican in a year the polls understated the
+  Democrat); 7.28 to 6.51 in 2016; 5.03 to 4.47 in 2020; no change in 2008 ($D$ = 0.06).
+  - The algebra: a common shift $D$ changes the mean squared error by $D^2 - 2 D \bar e$, where $\bar e$ is the
+    mean miss before the shift. It helps only when $D$ has the sign of $\bar e$ and is less than twice its size.
+  - The even shift passed its test in stage 5 on five elections and is not reopened by one election here.
+
+#### One definition made without the user's word, and its size
+
+The rule that the undecided share's polls must have ended before election day was written down before the run
+but not put to the user. It removes eight polls in 2012 and none elsewhere.
+
+- Its effect is bounded from dates and stored numbers alone. The eight carry 8.3% of the weight in 2012's
+  undecided share. If their undecided share differs from the others' by $\Delta$ points, the national forecast
+  moves by $N \cdot 0.083 \Delta / 100 = 0.0016 \Delta$ points ($N$ = 1.89), and every state with it.
+- At $\Delta$ = 10 points that is 0.016 points on every centre. No 2012 centre is that close to zero (the nearest
+  are NE-2 at +0.5 and Florida at −1.1), and the state error would move by less than 0.01 against a margin of
+  0.05. No verdict can depend on it.
+- It was not rerun without the rule. The user accepts or rejects the rule; rejecting it means one declared rerun.
+
+#### Day 0 beside 7 days (all 56 contests)
+
+| | State error, day 0 | 7 days | Wrong calls | 7 days | Count error | 7 days | 80% coverage | 7 days | Winner's chance | 7 days |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2008 | 5.02 | 5.17 | 2 | 3 | +16 | +21 | 80.4% | 83.9% | 94% | 87% |
+| 2012 | 4.62 | 4.46 | 2 | 2 | +35 | +36 | 96.4% | 96.4% | 72% | 68% |
+| 2016 | 6.46 | 6.65 | 4 | 4 | −75 | −76 | 71.4% | 75.0% | 22% | 26% |
+| 2020 | 4.67 | 4.76 | 4 | 4 | −29 | −30 | 83.9% | 94.6% | 91% | 87% |
+| Pooled | 5.25 | 5.33 | 12 | 13 | | | 83.0% | 87.5% | | |
+
+- **The last week adds little.** The state error falls by 0.08 points, and one call improves.
+- **The ranges at day 0 hold at 80%** (83.0% of 224 contests inside). The 50% ranges hold 46.4% (53.6% at 7 days).
+  The range is an extrapolation here, as declared.
+- The popular vote is inside its 80% range in all four. Its misses are +2.37, +2.18, −1.68 and −3.29.
+
+#### The six flags at day 0, and the other two benchmarks (reported; they decide nothing)
+
+- **No flag fires.** The count is outside its 80% range in 1 election (2016); the winner's mean log loss is 0.501
+  (0.503 at 7 days); the gap is outside in 1; the tipping point is listed in all four.
+- **B2, the recent-polls ladder, has the smaller state error in 2 elections** at day 0 (2008: 4.74 against 5.02;
+  2012: 4.42 against 4.62). At 7 days it had it in none. The flag needs 3. B2 has the smaller count error in 1.
+- B1 (the previous result) has the smaller state error in none and the smaller count error in 1.
+
+#### What stands
+
+- Nothing is adopted and nothing changes: no candidate was tested.
+- The result is reported here whichever way it went: on election day the model was no worse than the last
+  week's polls on both numbers in 2016 and 2020, and not in 2008 and 2012. The user asked on 2026-11-27 that it
+  be published; where it is published is open.
+- 2024 is not run. The same module runs it once at the design freeze (EC-9), where a loss to B3 opens a round.
+- Files: `pres_day0.json` (the outputs, in the as-of file's shape), `pres_day0_frame.csv`,
+  `pres_day0_backtest.json`, `pres_day0_contests.csv`. No existing file changed.
+
+#### The user's word on the result (2026-11-28)
+
+- **The undecided-share rule is accepted for this run.** The user would not have chosen it, and sees no need to
+  rerun: it will not matter for a live forecast.
+- **Where the result is published:** in EC-12's card and on the model page.
+- **Later, after the 2024 holdout:** the backtest and model pages get a short discussion of how the model did at
+  each distance from election day (100, 60, 30, 7 and 0 days). Everything it needs is already in this note.

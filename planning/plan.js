@@ -4,7 +4,7 @@
    Public file: findings quoted here come from PLAN.md, src/postmortem/README.md and the public scorecard page.
    No provisional numbers and nothing private; those belong in notes on the hosted page. */
 window.PLAN = {
-  version: "2026-11-27i",
+  version: "2026-11-28a",
 
   deadlines: [
     { id: "primaries", label: "Primaries model, first version", date: "2027-05-31", display: "May 2027", note: "Decided 2026-11-20 (PP-1): the track goes ahead, both parties." },
@@ -777,7 +777,8 @@ window.PLAN = {
             "From EC-7's diagnostic (2026-11-24): in the last weeks of 2020, one firm's repeated releases were the only recent polls in many thinly polled states, and both the recent-polls benchmark and the model got worse there. How the average treats one firm polling alone and often is a question for the freeze.",
             "From EC-8 (2026-11-24): the 2028 page's board shows the five Maine and Nebraska districts' 2024 winners from a display-only table in `src/site/landing.py` (`DISTRICTS_2024`), because the collector never opens 2024. When this card collects the 2024 district results, the board's build stops on purpose; delete the table then.",
             "From SI-5 (2026-11-27): the model page's what-if explorer shows 2020 a week out. Once 2024 has its recorded score here, and not before, write its draws (`pres_sim.py draws 2024 7`, which refuses 2024 until that refusal is lifted on purpose) and point the page at them (`explorer` in `src/site/model.json`).",
-            "Decided 2026-11-27 (section 16 of the note), amending the line above that fixes two benchmarks: 2024 is also scored against a third, a plain average of every poll that ended in the final 7 days before the election, over all 56 contests, set against the model's forecast on election day (EC-12). The model beats it only if it wins on both state error and the electoral count; a tie counts for the model. A loss opens a round of changes, as a fired sign does, within the same budget. The reason: on election day, when interest in the forecast is greatest, it should tell you more than the polls alone, and if it does not, that is said plainly. The benchmark was chosen after seeing 2008 to 2020 under it, so it is blind on 2024 only."
+            "Decided 2026-11-27 (section 16 of the note), amending the line above that fixes two benchmarks: 2024 is also scored against a third, a plain average of every poll that ended in the final 7 days before the election, over all 56 contests, set against the model's forecast on election day (EC-12). The model beats it only if it wins on both state error and the electoral count; a tie counts for the model. A loss opens a round of changes, as a fired sign does, within the same budget. The reason: on election day, when interest in the forecast is greatest, it should tell you more than the polls alone, and if it does not, that is said plainly. The benchmark was chosen after seeing 2008 to 2020 under it, so it is blind on 2024 only.",
+            "Asked for by the project owner on 2026-11-28: once 2024 has been scored here, the backtest and model pages get a short discussion of how the model did at each distance from election day (100, 60, 30, 7 and 0 days). The figures are already in the note (sections 16, 19 and 20)."
           ],
           checklist: [
             { id: "a", text: "Design checked against the lessons list" }
@@ -814,7 +815,9 @@ window.PLAN = {
             "The model forecasts at 100, 60, 30 and 7 days, and each stage is fitted at those dates: the weight on a state's polls, the add-up to the national figure, the range. This card runs every stage at day 0 as well, for 2008 to 2020, each election with only what was known then.",
             "Written into the note and agreed before it runs: what day 0 means for each stage (which polls count, the national series' three-day lag, the range at zero days) and the checks. No candidate is tested and nothing in the model changes: it is the assembled design at one more date. The effort is not yet scoped.",
             "Then scored by EC-7's recipe at day 0, beside the third benchmark: the model wins only on both state error and the electoral count, a tie counting for the model. The result is reported whichever way it goes. 2024 is not run here: it is run once at the design freeze (EC-9).",
-            "The 2028 season needs the same thing, a final forecast on election day."
+            "The 2028 season needs the same thing, a final forecast on election day.",
+            "Run once on 2026-11-28 (`ELECTORAL_COLLEGE.md`, section 20; `src/model/pres_election_day.py`). The model beats the third benchmark in 2 of 4 elections: 2016 and 2020. In 2008 it has the smaller state error (5.02 against 5.79) and loses on the electoral count (off by 16 against 12). In 2012 it loses on both (4.62 against 4.57; 35 against 29). Each side calls 12 of the 224 contests wrong. No warning sign of EC-7 fires at day 0. The last week adds little to the model: its state error is 5.25 on election day against 5.33 a week out.",
+            "How it was built: a module of its own, so no forecast at the other dates moved. At day 0 the national average reads every reading dated before election day (no three-day lag); 2000 is in the fits; the ranges are evaluated at zero days, not refitted. The result is also on the model page."
           ],
           checklist: [
             { id: "a", text: "What day 0 means for each stage written into the note and agreed" },
