@@ -2,7 +2,7 @@
 
 The range model is section 15's, unchanged: sigma_N^2(d) = max(a + b * d, 1), fitted on the squared misses of the
 national forecast (nowcast x (1 - u / 100)) at every day from 7 to 150, on the elections before the scored one, from 1952.
-  baseline   (a, b) by least squares on the squared misses (pres_sim.national_range)
+  baseline   (a, b) by least squares on the squared misses (pres_sim.national_range_ls)
   L          (a, b) by Gaussian likelihood on the same rows. The line is written by its two ends, v7 > 0 and v150 > 0,
              so the variance is positive on the fitted days and nothing else is constrained. The floor is applied after.
 Score: for each election 1960 to 2020, the Gaussian log density of the result at 150, 100, 60, 30 and 7 days, averaged
@@ -59,7 +59,7 @@ def fit_L(nat_err, before):
     """(a, b) by Gaussian likelihood, the line written by its two ends (both positive). Three starts: the baseline's
     line (ends raised to MIN_END if not positive), half of it and twice it; the best likelihood is kept."""
     D, X = rows(nat_err, before)
-    a0, b0 = S.national_range(nat_err, before)
+    a0, b0 = S.national_range_ls(nat_err, before)
     e0 = np.maximum(np.array([a0 + b0 * D_LO, a0 + b0 * D_HI]), MIN_END)
     best = None
     for k in (1.0, 0.5, 2.0):
@@ -72,7 +72,7 @@ def fit_L(nat_err, before):
 
 
 def fits(nat_err, years=SCORED):
-    return {y: {"base": S.national_range(nat_err, y), "L": fit_L(nat_err, y)} for y in years}
+    return {y: {"base": S.national_range_ls(nat_err, y), "L": fit_L(nat_err, y)} for y in years}
 
 
 # ------------------------------------------------------------------------------------------------ the score
@@ -129,13 +129,13 @@ def checks():
         and all((y, d) in nat_err for y in range(1952, 2021, 4) for d in RV.RANGE_DAYS))
     stored = json.loads((OUT / "pres_sim.json").read_text())["national_range"]
     ok["the baseline's line as of 2008 to 2020 equals the one stored in pres_sim.json"] = all(
-        np.allclose(S.national_range(nat_err, y), (stored[str(y)]["a"], stored[str(y)]["b"]), atol=1e-9) for y in (2008, 2012, 2016, 2020))
+        np.allclose(S.national_range_ls(nat_err, y), (stored[str(y)]["a"], stored[str(y)]["b"]), atol=1e-9) for y in (2008, 2012, 2016, 2020))
     # planted misses from a known line: both fits recover it
     rng = np.random.default_rng(22)
     a_t, b_t = 4.0, 0.10
     planted = {(y, d): float(rng.normal(0, np.sqrt(a_t + b_t * d))) for y in range(0, 4000, 4) for d in RV.RANGE_DAYS}
     aL, bL = fit_L(planted, 10 ** 6)
-    aB, bB = S.national_range(planted, 10 ** 6)
+    aB, bB = S.national_range_ls(planted, 10 ** 6)
     ok["planted misses from a known line: the likelihood fit recovers it"] = abs(aL - a_t) < 0.15 and abs(bL - b_t) < 0.004
     ok["planted misses from a known line: the baseline recovers it"] = abs(aB - a_t) < 0.3 and abs(bB - b_t) < 0.006
     # the likelihood fit is at least as likely as the baseline's line wherever that line is positive, and positive at both ends
@@ -150,7 +150,7 @@ def checks():
     y0 = 1988
     ne2 = {k: (v + 30.0 if k[0] >= y0 else v) for k, v in nat_err.items()}
     ok["changing an election's own miss, and later ones, changes no range fitted before it"] = (
-        np.allclose(fit_L(ne2, y0), F[y0]["L"], atol=1e-9) and np.allclose(S.national_range(ne2, y0), F[y0]["base"], atol=1e-12))
+        np.allclose(fit_L(ne2, y0), F[y0]["L"], atol=1e-9) and np.allclose(S.national_range_ls(ne2, y0), F[y0]["base"], atol=1e-12))
     g = np.array([3.0, 1.0, 2.0, -0.5])
     ok["the sign-flip test on made-up gains: all positive 1/16; one loss, the smallest move, 2/16"] = (
         abs(signflip(np.abs(g)) - 1 / 16) < 1e-12 and abs(signflip(g) - 2 / 16) < 1e-12)

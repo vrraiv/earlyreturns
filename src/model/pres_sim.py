@@ -62,6 +62,8 @@ NODES = 64                             # equal-probability nodes of the Student-
 LAMBDAS = np.round(np.arange(0, 2.0001, 0.05), 2)
 DISTRICTS = ["ME-1", "ME-2", "NE-1", "NE-2", "NE-3"]
 NAT_FLOOR = 1.0                        # stage 3's floor on the national variance
+RANGE_START = 1980                     # section 22: the national range is fitted on elections from 1980 (adopted 2026-11-29,
+RANGE_MIN_FIT = 4                      # provisionally until 2024), and on no fewer than four of them
 NU_MIN = 2.5                           # a fitted nu below this is set to it: the variance must exist (nu > 2)
 
 
@@ -104,10 +106,43 @@ def national_errors(E):
     return out
 
 
-def national_range(nat_err, before):
+def national_range_ls(nat_err, before):
+    """Section 15's fit, by least squares on the squared misses, on every election before `before` that nat_err holds.
+    The forecast used it until 2026-11-29. EC-6's one-round reports and section 22's baselines still do."""
     rows = [(d, err ** 2) for (y, d), err in nat_err.items() if y < before]
     a, b = RV.range_fit(rows)
     return a, b
+
+
+def _range_nll(ab, D, X):
+    v = ab[0] + ab[1] * D
+    if (v <= 0).any():
+        return np.inf
+    return 0.5 * float(np.sum(np.log(2 * np.pi * v) + X ** 2 / v))
+
+
+def national_range(nat_err, before):
+    """The adopted fit (section 22, candidate YL): (a, b) by Gaussian likelihood on the misses of the elections from
+    RANGE_START before `before`. The line is written by its two ends (the variance at 7 and at 150 days, both positive);
+    three starts (the least-squares line on the same rows, half of it, twice it), the best likelihood kept."""
+    sub = {k: v for k, v in nat_err.items() if RANGE_START <= k[0] < before}
+    assert len({k[0] for k in sub}) >= RANGE_MIN_FIT, "the national range needs four fitting elections from 1980"
+    D = np.array([k[1] for k in sub], float); X = np.array(list(sub.values()), float)
+    lo, hi = float(min(RV.RANGE_DAYS)), float(max(RV.RANGE_DAYS))
+
+    def line(ends):
+        b = (ends[1] - ends[0]) / (hi - lo)
+        return ends[0] - b * lo, b
+    a0, b0 = national_range_ls(sub, before)
+    e0 = np.maximum(np.array([a0 + b0 * lo, a0 + b0 * hi]), 0.01)
+    best = None
+    for k in (1.0, 0.5, 2.0):
+        o = minimize(lambda z: _range_nll(line(np.exp(z)), D, X), np.log(e0 * k), method="Nelder-Mead",
+                     options={"xatol": 1e-10, "fatol": 1e-12, "maxiter": 20000, "maxfev": 20000})
+        if best is None or o.fun < best.fun - 1e-12:
+            best = o
+    a, b = line(np.exp(best.x))
+    return float(a), float(b)
 
 
 def sigma_nat(ab, d):
@@ -1007,6 +1042,19 @@ def checks():
     # 13. district data and Jacobson's file against the pages
     sigD, nch, byd = district_sigma(D, 2024)
     report("sigma_D is computed from 25 lean changes, 2004 to 2020", nch == 25 and sigD > 0)
+    # the adopted national range (section 22): the stored fits of candidate YL, by value
+    yl = json.loads((OUT / "pres_national_range_1980.json").read_text())
+    got = all(np.allclose(national_range(nat_err, y), yl["fits"][str(y)]["YL"], atol=1e-9) for y in SCORED)
+    got &= bool(np.allclose(national_range(nat_err, 2024), (yl["fit_through_2020"]["YL"]["a"], yl["fit_through_2020"]["YL"]["b"]), atol=1e-9))
+    report("the national range is section 22's adopted fit: the stored YL lines for 2008 to 2020 and through 2020, by value", got)
+    pre = {k: v for k, v in nat_err.items() if k[0] >= RANGE_START}
+    report("it reads no election before 1980 and none from the scored one on",
+           all(national_range(pre, y) == national_range(nat_err, y) == national_range({k: v for k, v in nat_err.items() if k[0] < y}, y) for y in SCORED))
+    try:
+        national_range(nat_err, 1992); few = False
+    except AssertionError:
+        few = True
+    report("it refuses a fit on fewer than four elections from 1980", few)
     print("all checks pass" if ok else "SOME CHECKS FAIL")
     return ok
 
@@ -1129,11 +1177,11 @@ def run():
         raw_df = float(student_t.fit(np.concatenate([row["r"] / np.sqrt(spread2(base[y]["theta"], row, "R0", None)) for row in range_rows(cells, y)]), floc=0)[0])
         nus[int(y)] = {"nu": nu, "nu_unfloored": raw_df, "scale": sc, "implied_sd": sc * float(np.sqrt(nu / (nu - 2))) if nu < 1e5 else sc, "n": nz}
     out["nu"] = nus
-    nat = {}
+    nat = {}                                        # EC-6's one-round reports: least squares from 1952, as run (section 15)
     for y in SCORED:
-        ab = national_range(nat_err, y)
+        ab = national_range_ls(nat_err, y)
         nat[int(y)] = {"a": ab[0], "b": ab[1], "sigma_by_day": {d: sigma_nat(ab, d) for d in ALL_DAYS}}
-    ab_all = national_range(nat_err, 2024)
+    ab_all = national_range_ls(nat_err, 2024)
     nat["all_to_2020"] = {"a": ab_all[0], "b": ab_all[1], "sigma_by_day": {d: sigma_nat(ab_all, d) for d in ALL_DAYS}}
     zn = [nat_err[(y, 7)] for y in range(1952, 2021, 4) if (y, 7) in nat_err]
     dfn, _, scn = student_t.fit(np.array(zn) / np.std(zn), floc=0)
@@ -1141,7 +1189,7 @@ def run():
     # national coverage, as of each election from 1980
     cov_n = {"p50": [], "p80": []}
     for y in range(1980, 2021, 4):
-        ab = national_range(nat_err, y)
+        ab = national_range_ls(nat_err, y)
         for d in SIM_DAYS:
             if (y, d) in nat_err:
                 e = abs(nat_err[(y, d)]); sN = sigma_nat(ab, d)

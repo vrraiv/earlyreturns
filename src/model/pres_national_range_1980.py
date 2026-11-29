@@ -42,9 +42,9 @@ def from_start(nat_err):
 
 def fit(nat_err, kind, before):
     if kind == "base":
-        return S.national_range(nat_err, before)
+        return S.national_range_ls(nat_err, before)
     sub = from_start(nat_err)
-    return S.national_range(sub, before) if kind == "Y" else NR.fit_L(sub, before)
+    return S.national_range_ls(sub, before) if kind == "Y" else NR.fit_L(sub, before)
 
 
 def fits(nat_err, years=SCORED):
