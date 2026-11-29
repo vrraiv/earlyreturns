@@ -6159,8 +6159,8 @@ The line is still section 15's. What changes is which elections are fitted and h
 Each command's checks were run first and pass (EC-7 19 of 19, EC-12 11 of 11).
 
 - **What cannot move, and did not:** the national range enters no centre. Every state's centre, the state error,
-  the wrong calls and the median electoral vote count are the same by value at every election and date. Only the
-  ranges and the odds change.
+  the wrong calls and the exact median electoral vote count are the same by value at every election and date. Only
+  the ranges and the odds change. (The simulated median moves by one vote in one cell each at 100, 60 and 30 days.)
 - **No EC-7 flag fires,** at 7 days or at day 0. No earlier verdict is judged again.
 
 **EC-7, pooled over the four elections, by days out** (before, after):
@@ -6205,11 +6205,19 @@ Each command's checks were run first and pass (EC-7 19 of 19, EC-12 11 of 11).
 - **Three figures on the model page corrected,** as the rerun made them false: states inside the 80% range 88% to
   81%; the count inside its 80% range in 4 of 4 elections to 3 of 4 (2016 now outside); the 2016 winner "1 in 4"
   to "1 in 5". The explorer's 2020 figures follow the draws (Biden reaches 270: 87% to 93%).
-- **`pres_backtest_plain7.json` changed** only in which contests count as competitive, a set drawn by the model's
-  odds. `pres_backtest_rungs.json` did not change.
+- **The plain 7-day average's diagnostic (`plain7`):** its pooled, by-election and by-poll-count figures did not
+  change. Its competitive split did, because that set is drawn by the model's own odds (5% to 95%) and is now
+  smaller. Polled competitive contests, state error (wrong calls), before and after:
+
+  | | Contests | Plain average | Model |
+  |---|---|---|---|
+  | 7 days before the forecast date | 58, 49 | 5.73 (12), 5.73 (12) | 4.60 (11), 4.57 (11) |
+  | Final 7 days before the election | 63, 51 | 4.45 (9), 4.38 (9) | 4.47 (11), 4.50 (11) |
+
+  Section 16's figures for that split describe the old set. `pres_backtest_rungs.json` did not change.
 - **Stale by design:** section 15's and 16's entries describe the range as it was; `pres_sim.json`'s
-  `national_range` block is EC-6's report of the least-squares fit. `pres_state_odds_guard.py` builds its
-  baseline through the forecast's own assembly, which is now YL, so it no longer compares the two; its stored
-  output is the record.
+  `national_range` block is EC-6's report of the least-squares fit. `pres_state_odds_guard.py` takes its
+  baseline range from the forecast's own assembly (`meta["sigma_N"]`), which is now YL, so a rerun would compare
+  YL with itself. It was not rerun; its stored output is the record.
 - No 2024 presidential poll or result was loaded. `data/final/`, `poll_settings.json` and `planning/plan.js` are
   unchanged.
