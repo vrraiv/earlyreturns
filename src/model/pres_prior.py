@@ -45,6 +45,7 @@ ALL_DAYS = SCORE_DAYS + REPORT_DAYS
 HL = float(P.BASE["half_life"])         # 60 days: the nowcast's half-life, reused for the effective count
 LEAN_FROM = 1980                        # first election M is fitted on (its two earlier leans are 1976 and 1972)
 SHUFFLES = 200
+ADOPTED = "V"                           # the state blend later stages read: V, adopted by the user on 2026-11-28 (section 19); F before
 STARTS = ((0.25, 0.0), (1.0, 1.0), (0.25, 4.0))
 BETA_ZERO = 1e-4                        # a fitted beta below this is zero: the bounded fit stops just inside the bound
 GROUPS = ("none", "0", "1-3", "4-9", "10+")
@@ -104,8 +105,9 @@ def all_cells():
 
 
 def poll_cell(q, y, d):
-    """For one election and date, by state: has a poll, the nowcast p, the effective count n, polls in the last 30
-    days. Reads polls that ended before the date and nothing else."""
+    """For one election and date, by state: has a poll, the nowcast p, the effective count n, firms with a poll in
+    the last 30 days. Reads polls that ended before the date and nothing else. The count is one per firm (section
+    19): the sum over firms of the largest 0.5^(age / 60) among the firm's polls, the same with or without thinning."""
     qy = q[(q.cycle == y) & (q.geo != "US")]
     el = q[q.cycle == y].election.iloc[0]
     t = el - pd.Timedelta(days=d)
@@ -113,10 +115,11 @@ def poll_cell(q, y, d):
     age = (t - x.end).dt.days.values
     x = x.assign(_w=0.5 ** (age / HL), _rec=(age <= 30))
     grp = {s: g for s, g in x.groupby("geo")}
+    thinned = {s: g for s, g in P.thin(x).groupby("geo")}          # the average is taken on the thinned pool (section 19)
     has = np.array([s in grp for s in STATES])
-    p = np.array([P.average(grp[s], t, P.BASE) if s in grp else np.nan for s in STATES])
-    n = np.array([float(grp[s]._w.sum()) if s in grp else 0.0 for s in STATES])
-    rec = np.array([int(grp[s]._rec.sum()) if s in grp else 0 for s in STATES])
+    p = np.array([P.average(thinned[s], t, P.BASE) if s in grp else np.nan for s in STATES])
+    n = np.array([float(grp[s].groupby("pkey")._w.max().sum()) if s in grp else 0.0 for s in STATES])
+    rec = np.array([int(grp[s][grp[s]._rec].pkey.nunique()) if s in grp else 0 for s in STATES])
     assert not np.isnan(p[has]).any()
     return {"has": has, "p": p, "n": n, "recent": rec}
 
@@ -709,6 +712,25 @@ def checks():
         not o5["rungs"]["F"]["passes"] and not o5["rungs"]["V"]["passes"] and o5["standing"]["for_M"] is None
         and not o5["rungs"]["M"]["tested"])
     json.dumps(o1, default=float)                                    # the output serialises
+    # section 19's corrections: the lookup file, the thinning, the count, and 2000's unlabelled polls
+    import primary_avg as PV
+    ok["every pollster name in the poll table is in the lookup file"] = not P.NOT_IN_FILE
+    same_thin = same_n = True
+    for y, d in ((2012, 30), (2016, 7), (2020, 100), (2020, 7)):
+        t = q[q.cycle == y].election.iloc[0] - pd.Timedelta(days=d)
+        x = q[(q.cycle == y) & (q.geo != "US") & (q.end < t)]
+        xt = P.thin(x)
+        other = PV.thin(x.drop(columns="pollster").rename(columns={"pkey": "pollster", "poll_id": "poll"}))
+        same_thin &= set(xt.poll_id) == set(other.poll) and len(xt) < len(x)
+        cnt = lambda z: z.assign(_w=0.5 ** ((t - z.end).dt.days / HL)).groupby(["geo", "pkey"])._w.max().groupby("geo").sum()  # noqa: E731
+        same_n &= bool(np.allclose(cnt(x).values, cnt(xt).reindex(cnt(x).index).values))
+    ok["thinning keeps the polls primary_avg.thin keeps, and removes some"] = bool(same_thin)
+    ok["the count is the same with or without thinning"] = bool(same_n)
+    x00 = q[(q.cycle == 2000) & (q.geo != "US")]
+    t00 = x00.election.iloc[0] - pd.Timedelta(days=7)
+    ok["2000 has no population label, and reading it as likely voters gives the same averages"] = bool(
+        (x00["pop"] == "u").all() and all(abs(P.average(g, t00, P.BASE) - P.average(g.assign(pop="lv"), t00, P.BASE)) < 1e-9
+                                         for _, g in x00.groupby("geo")))
     for k, v in ok.items():
         print(f"{k}: {'PASS' if v else 'FAIL'}")
     if not all(ok.values()):

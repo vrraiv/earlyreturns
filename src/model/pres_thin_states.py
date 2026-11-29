@@ -89,9 +89,9 @@ def table(q, Nd, R, days=SCORE_DAYS + REPORT_DAYS):
         for d in days:
             t = el - pd.Timedelta(days=d)
             x = qy[qy.end < t]
-            recent = x[x.end >= t - pd.Timedelta(days=30)].groupby("geo").size()
+            recent = x[x.end >= t - pd.Timedelta(days=30)].groupby("geo").pkey.nunique()      # firms, not polls (section 19)
             n60 = nat(Nd, y, d, 60.0)
-            now = {s: P.average(g, t, P.BASE) for s, g in x.groupby("geo")}
+            now = {s: P.average(g, t, P.BASE) for s, g in P.thin(x).groupby("geo")}      # thinned (section 19)
             polled = [s for s in recent.index if s in now and (y - 4, s) in R]
             swing = float(np.mean([now[s] - R[(y - 4, s)][0] for s in polled])) if polled else np.nan
             for s in STATES:

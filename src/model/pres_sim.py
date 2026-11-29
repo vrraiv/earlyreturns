@@ -68,11 +68,12 @@ NU_MIN = 2.5                           # a fitted nu below this is set to it: th
 # ------------------------------------------------------------------------------------------------ inputs
 def load():
     """Per (election, date): the centre as EC-2 to EC-4 leave it, the result, the miss, the previous lean, the baseline
-    prior, the effective poll count, the turnout shares, F's weight and the national forecast. 2000 and 2004 at 30 and
+    prior, the effective poll count, the turnout shares, F's weight (for districts) and the national forecast. 2000 and 2004 at 30 and
     7 days only (2004's earlier dates kept stage 4's estimate and are not used here)."""
     q, R, Nd, L, votes = PP.load_all()
     A = PP.assemble(PP.poll_cells(q), Nd, R, L, votes)
-    EF, wF = PP.rung(A, "F")
+    EA, fA = PP.rung(A, PP.ADOPTED)                 # the adopted blend: each state's centre before the shift
+    _, wF = PP.rung(A, "F")                         # F's weight, which a polled district still uses (A5; section 19)
     E = RV.load()
     assert 2024 not in E and max(y for y, _ in R) <= 2020
     cells = {}
@@ -80,7 +81,8 @@ def load():
         for d in RANGE_DAYS[y]:
             a = A[(y, d)]
             if y in PP.SCORED and wF.get((y, d)):
-                mu, w = EF[(y, d)], float(wF[(y, d)][0])
+                assert fA.get((y, d))
+                mu, w = EA[(y, d)], float(wF[(y, d)][0])
             else:
                 mu, w = PP.estimate(a, "prior0", 1.0), 1.0
             natF = float(E[y]["N"][d]) * (1 - float(E[y]["u"][d]) / 100)
@@ -433,7 +435,7 @@ def district_poll(q, y, d, contest):
     """The district's nowcast at the date, from its own polls (none before 2016), or nan."""
     el = q[q.cycle == y].election.iloc[0]
     tdate = el - pd.Timedelta(days=d)
-    pool = q[(q.cycle == y) & (q.geo == contest) & (q.end < tdate)]
+    pool = P.thin(q[(q.cycle == y) & (q.geo == contest) & (q.end < tdate)])      # thinned (section 19)
     if not len(pool):
         return np.nan
     return float(P.average(pool, tdate, P.BASE))
@@ -446,10 +448,14 @@ def district_centres(cells, q, D, y, d, states, beta_x=None):
     out = {}
     for contest in DISTRICTS:
         st = contest[:2]
-        prior = float(c["mu"][states.index(st)]) + district_lean(D, y, contest) + (0.0 if beta_x is None else beta_x.get(contest, 0.0))
-        p = district_poll(q, y, d, contest)
+        si = states.index(st)
+        prior = float(c["mu"][si]) + district_lean(D, y, contest) + (0.0 if beta_x is None else beta_x.get(contest, 0.0))
+        p_raw = district_poll(q, y, d, contest)
+        # the prior sits after the state's even shift, so the district's poll is moved by the same shift (section 19)
+        p = p_raw + float(c["mu"][si] - c["mu0"][si])
         est = prior if np.isnan(p) else prior + c["w"] * (p - prior)
-        out[contest] = {"state": st, "prior": prior, "poll": None if np.isnan(p) else p, "est": est}
+        out[contest] = {"state": st, "prior": prior, "poll": None if np.isnan(p) else p,
+                        "poll_before_shift": None if np.isnan(p_raw) else p_raw, "est": est}
     return out
 
 
@@ -622,7 +628,7 @@ def draws(n_states, r, nsim, seed, n_dist=len(DISTRICTS)):
 def chi_rng(dr):
     """A generator placed where the normals of `dr` ended. Each simulation takes one and draws its chi-squares from it
     in a fixed order (the national draw, the states, then the districts in turn); `dr` itself is never advanced."""
-    bg = np.random.PCG64()
+    bg = getattr(np.random, dr["chi_state"]["bit_generator"])()      # the kind of generator that made the draws
     bg.state = dr["chi_state"]
     return np.random.Generator(bg)
 
@@ -744,6 +750,7 @@ class Model:
         gap = tp_margin - pv
         tp_counts = pd.Series([contests[i] for i in tp_idx[has_tp]]).value_counts(normalize=True)
         q = np.percentile(allm, [10, 25, 75, 90], axis=0)
+        centre = list(self.mu) + [self.districts[c]["est"] for c in self.districts]     # each contest's centre (section 19)
         out = {
             "p_dem_270_exact": float(p_dem.mean()), "p_rep_270_exact": float(1 - p_dem.mean() - p_tie.mean()), "p_tie_exact": float(p_tie.mean()),
             "count_pmf": [float(x) for x in pmf], "count_mean_exact": float(np.sum(np.arange(539) * pmf)),
@@ -755,7 +762,7 @@ class Model:
             "tipping_point": {"mode": tp_counts.index[0] if len(tp_counts) else None, "shares": {k: float(v) for k, v in tp_counts.head(12).items()}},
             "gap": ({"median": float(np.nanmedian(gap)), "p10": float(np.nanpercentile(gap, 10)), "p90": float(np.nanpercentile(gap, 90))}
                     if has_tp.any() else {"median": None, "p10": None, "p90": None}),
-            "contests": {c: {"p_dem": float(dwin[:, i].mean()), "q10": float(q[0, i]), "q25": float(q[1, i]), "q75": float(q[2, i]), "q90": float(q[3, i])}
+            "contests": {c: {"p_dem": float(dwin[:, i].mean()), "centre": float(centre[i]), "q10": float(q[0, i]), "q25": float(q[1, i]), "q75": float(q[2, i]), "q90": float(q[3, i])}
                          for i, c in enumerate(contests)},
             "identities": {"pv_sd": float(pv.std()), "sigma_eta": self.sigma_eta, "eta_flag": bool(self.eta_flag),
                            "pv_sd_from_shared": float(np.sqrt(self.pv_var_shared)), "pv_sd_from_own": float(np.sqrt(self.pv_var_from_states - self.pv_var_shared)),

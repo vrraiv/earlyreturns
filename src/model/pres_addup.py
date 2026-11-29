@@ -273,15 +273,15 @@ def run():
 
 
 def blended_table(q, Nd, R):
-    """Stage 4's table with each state's estimate replaced by EC-4's adopted blend (F: prior + w x (polls - prior), w
-    fitted per date on earlier elections) before any shift. 2004 at 150, 100 and 60 days has no earlier election to
+    """Stage 4's table with each state's estimate replaced by EC-4's adopted blend (PP.ADOPTED: prior + w x (polls -
+    prior), fitted per date on earlier elections; V's w falls with the state's poll count) before any shift. 2004 at 150, 100 and 60 days has no earlier election to
     fit on and keeps stage 4's estimate. Poll counts, results and everything else are stage 4's."""
     import pres_prior as PP
     T = TS.table(q, Nd, R, days=ALL_DAYS)
     q0, R0, Nd0, L, votes0 = PP.load_all()
     A0 = PP.assemble(PP.poll_cells(q0), Nd0, R0, L, votes0)
     Eb, _ = PP.rung(A0, "base")
-    EF, fits = PP.rung(A0, "F")
+    EF, fits = PP.rung(A0, PP.ADOPTED)
     ix = {st: i for i, st in enumerate(PP.STATES)}
     key = list(zip(T.cycle, T.d, T.state))
     base = np.array([Eb[(y, d)][ix[st]] for y, d, st in key])
@@ -302,7 +302,8 @@ def rerun():
         assert np.allclose((g.C - g.baseline).values, g.gap.iloc[0])
     F.to_csv(OUT / "pres_addup_rerun_frame.csv", index=False)
     out = evaluate(F)
-    out["state_estimate"] = "EC-4's F before any shift"
+    import pres_prior as PP
+    out["state_estimate"] = f"EC-4's {PP.ADOPTED} before any shift"
     out["weights_on_polls"] = fits
     x = F[F.d.isin(SCORE_DAYS)]
     out["state_dates_changed_from_stage4"] = int(((x.baseline - x.stage4).abs() > 1e-9).sum())

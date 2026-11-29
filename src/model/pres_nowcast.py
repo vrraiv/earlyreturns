@@ -44,9 +44,11 @@ OUT = ROOT / "data" / "processed"
 CYCLES = (2004, 2008, 2012, 2016, 2020)
 _PS = json.loads((OUT / "poll_settings.json").read_text())["chosen"]
 BASE = {"half_life": float(_PS["half_life_races"]),                        # 60 days
-        "pop_w": {"lv": 1.0, "v": 1.0, "rv": _PS["pop_weight"]["rv"], "a": _PS["pop_weight"]["a"]},
-        "pop_lean": {"lv": 0.0, "v": 0.0, "rv": _PS["pop_dem_lean"]["rv"], "a": _PS["pop_dem_lean"]["a"]},
+        "pop_w": {"lv": 1.0, "v": 1.0, "rv": _PS["pop_weight"]["rv"], "a": _PS["pop_weight"]["a"],
+                  "u": _PS["pop_weight"]["rv"]},                         # u: no population given; the registered-voter weight (section 19)
+        "pop_lean": {"lv": 0.0, "v": 0.0, "rv": 0.0, "a": 0.0},        # no lean (section 19); the Senate's is SENATE_LEAN
         "sponsor_shift": float(_PS["partisan_shift_statewide"]), "house": None}
+SENATE_LEAN = {"lv": 0.0, "v": 0.0, "rv": _PS["pop_dem_lean"]["rv"], "a": _PS["pop_dem_lean"]["a"]}   # the borrowed 0.45, for the parity check
 POP_RANK = {"lv": 0, "v": 1, "rv": 2, "a": 3}
 WEEKS = 23                       # target weeks: polls ending 1 to 161 days before the election
 ELIG_DAYS = 60
@@ -57,16 +59,38 @@ BANDS = [(1, 30), (31, 90), (91, 161)]
 STOP = {"the", "inc", "llc", "corporation", "corp", "co", "and", "of"}
 
 
-def firm_key(name, poll_id):
-    """The firm that fielded the poll: the last part of a sponsor/firm name ("KATU-TV Portland/SurveyUSA",
-    "Fox News/Rasmussen Reports/Pulse Opinion Research"), lower case, without notes in brackets, punctuation or
-    filler words, its words sorted ("Mason-Dixon Polling & Research" = "Mason-Dixon Research & Polling"). A poll with
-    no pollster name gets a key of its own."""
-    if not isinstance(name, str) or not name.strip():
-        return f"unknown-{poll_id}"
+def rule_key(name):
+    """The old rule, kept as the fallback: the last part of a sponsor/firm name ("KATU-TV Portland/SurveyUSA"), lower
+    case, without notes in brackets, punctuation or filler words, its words sorted."""
     s = re.sub(r"\(.*?\)", " ", name.split("/")[-1].lower())
     words = sorted(set(re.sub(r"[^a-z0-9 ]", " ", s.replace("&", " ")).split()) - STOP)
     return " ".join(words) or name.lower()
+
+
+_FIRMS = None
+NOT_IN_FILE = set()                     # names the lookup file does not hold; they get the old rule and are printed
+
+
+def firm_names():
+    """data/supplement/pres_pollster_names.csv: pollster name -> the firm that fielded the poll (section 19)."""
+    global _FIRMS
+    if _FIRMS is None:
+        m = pd.read_csv(ROOT / "data" / "supplement" / "pres_pollster_names.csv", keep_default_na=False)
+        assert m.raw_name.is_unique
+        _FIRMS = dict(zip(m.raw_name, m.firm))
+    return _FIRMS
+
+
+def firm_key(name, poll_id):
+    """The firm that fielded the poll, from the hand-checked lookup file. A name the file does not hold gets the old
+    rule and is recorded in NOT_IN_FILE. A poll with no pollster name gets a key of its own."""
+    if not isinstance(name, str) or not name.strip():
+        return f"unknown-{poll_id}"
+    firm = firm_names().get(name)
+    if firm is None:
+        NOT_IN_FILE.add(name)
+        return rule_key(name)
+    return firm
 
 
 def load(cycles=CYCLES):
@@ -74,7 +98,7 @@ def load(cycles=CYCLES):
     assert 2024 not in cycles, "2024 is held out"
     p = p[p.cycle.isin(cycles) & ~p.presumptive & ~p.state_subsample.fillna(False).astype(bool)].copy()
     assert 2024 not in set(p.cycle)
-    p["pop"] = p.population.fillna("lv").str.lower()
+    p["pop"] = p.population.fillna("u").str.lower()                # a missing population is unknown, not likely voters (section 19)
     p["h2h"] = p.head_to_head.fillna(False).astype(bool)
     p["rank"] = p["pop"].map(POP_RANK).fillna(4)
     p = p[p.h2h == p.groupby("poll_id").h2h.transform("max")]
@@ -82,15 +106,34 @@ def load(cycles=CYCLES):
     p["m"] = 100 * (p.d_pct - p.r_pct) / (p.d_pct + p.r_pct)
     q = p.groupby("poll_id").agg(cycle=("cycle", "first"), geo=("geo", "first"), pollster=("pollster", "first"),
                                  pop=("pop", "first"), n=("sample_size", "first"), partisan=("partisan", "first"),
-                                 end=("end_date", "first"), mid=("mid_date", "first"),
+                                 start=("start_date", "first"), end=("end_date", "first"), mid=("mid_date", "first"),
                                  election=("election_date", "first"), m=("m", "mean")).reset_index()
     q["end"] = pd.to_datetime(q.end.fillna(q.mid))
+    q["start"] = pd.to_datetime(q.start.fillna(q.mid))             # a poll with only a middle date starts and ends on it
     q["election"] = pd.to_datetime(q.election)
     q["dte"] = (q.election - q.end).dt.days
     q["pkey"] = [firm_key(n, i) for n, i in zip(q.pollster, q.poll_id)]
+    if NOT_IN_FILE:
+        print(f"pollster names not in pres_pollster_names.csv (old rule used): {sorted(NOT_IN_FILE)}")
     q["n"] = q.n.fillna(600)
     q["sg"] = np.where(q.partisan == "DEM", 1, np.where(q.partisan == "REP", -1, 0))
     return q.dropna(subset=["m"]).sort_values(["cycle", "geo", "end"]).reset_index(drop=True)
+
+
+def thin(pool):
+    """Overlapping releases of one firm (section 19; PRIMARIES.md, rule 6, as primary_avg.thin): within a firm and a
+    place keep the latest release, then the latest that ended before it started, and so on. `pool` holds only polls
+    that ended before the date. Ties on end date: the later start, then the lower poll number."""
+    if not len(pool):
+        return pool
+    keep = []
+    for _, g in pool.sort_values(["end", "start", "poll_id"], ascending=[False, False, True]).groupby(["cycle", "geo", "pkey"], sort=False):
+        bound = None
+        for pid, start, end in zip(g.poll_id, g.start, g.end):
+            if bound is None or end < bound:
+                keep.append(pid)
+                bound = start
+    return pool[pool.poll_id.isin(keep)]
 
 
 def adjusted(pool, s):
@@ -130,7 +173,7 @@ def weights(pool, t, s):
         w = w * np.sqrt(np.minimum(pool.n.values, 3000) / 600)
     if s.get("method_w") is not None:                   # round 2, candidate 8
         w = w * pool.method.map(s["method_w"]).fillna(1.0).values
-    w = w * pool["pop"].map(s["pop_w"]).fillna(0.7).values
+    w = w * pool["pop"].map(s["pop_w"]).values
     k = pool.groupby("pkey").pkey.transform("size").values
     return w / np.sqrt(k)
 
@@ -164,7 +207,7 @@ def targets(q):
 def firm_readings(e, s):
     """Round 3, candidate 10: each firm's latest reading (its polls on its latest end date, weighted mean of the
     adjusted margins) with its weight (mean sample-size x population weight) and date, newest first."""
-    w0 = np.sqrt(np.minimum(e.n.values, 3000) / 600) * e["pop"].map(s["pop_w"]).fillna(0.7).values
+    w0 = np.sqrt(np.minimum(e.n.values, 3000) / 600) * e["pop"].map(s["pop_w"]).values
     a = adjusted(e, s)
     x = pd.DataFrame({"pkey": e.pkey.values, "end": e.end.values, "aw": a * w0, "w": w0})
     x = x[x.end.values == x.groupby("pkey").end.transform("max").values]
@@ -270,18 +313,21 @@ def checks():
           f"{'PASS' if bad == 0 else f'FAIL in {bad}'}")
     import pollavg as PA
     PA.PE_EST = None
-    worst = 0.0
+    worst, compared = 0.0, 0
     for _ in range(25):
         r = q.sample(1, random_state=int(rng.integers(1e9))).iloc[0]
         t = r.end + pd.Timedelta(days=1)
-        d = q[(q.cycle == r.cycle) & (q.geo == r.geo) & (q.end < t)]
+        d = q[(q.cycle == r.cycle) & (q.geo == r.geo) & (q.end < t) & (q["pop"] != "u")]      # labelled polls only
+        if not len(d):
+            continue
         rows = [({"pollster": x.pkey, "end": x.end, "sample_size": x.n, "population": x["pop"],
                   "partisan": {1: "DEM", -1: "REP"}.get(x.sg, "")}, x.m) for _, x in d.iterrows()]
         PA.ASOF = t
         ref = PA.weighted_avg(rows, BASE["half_life"], shift=BASE["sponsor_shift"])["avg"]
-        worst = max(worst, abs(ref - average(d, t, BASE)))
+        worst = max(worst, abs(ref - average(d, t, dict(BASE, pop_lean=SENATE_LEAN))))      # with the Senate's lean passed in
+        compared += 1
     print(f"parity with pollavg.weighted_avg (25 random places and dates): largest gap {worst:.2e} "
-          f"{'PASS' if worst < 1e-9 else 'FAIL'}")
+          f"{'PASS' if worst < 1e-9 and compared >= 20 else 'FAIL'} ({compared} compared)")
 
 
 # ---------------- candidates ----------------
@@ -432,7 +478,7 @@ def house_week_fn(q, corrected=False):
         if len(d) < 2:
             continue
         a = adjusted(d, s0)
-        w0 = np.sqrt(np.minimum(d.n.values, 3000) / 600) * d["pop"].map(s0["pop_w"]).fillna(0.7).values
+        w0 = np.sqrt(np.minimum(d.n.values, 3000) / 600) * d["pop"].map(s0["pop_w"]).values
         e = d.end.values.astype("datetime64[D]").astype(int)
         f = d.pkey.to_numpy(dtype=object)
         I, J = np.where((np.abs(e[:, None] - e[None, :]) <= WEEK_DAYS) & (f[:, None] != f[None, :]))
