@@ -6002,3 +6002,18 @@ user, and are not reproduced here.
   badly at 7 days. It is still registered: it is the rung the review agreed, and its failure is a result.
 - **YL is expected to gain.** Its declaration as a candidate suggested by results is therefore the strong form:
   a close version of it has been scored on these elections, at two of the five dates, and looked better.
+
+### The national range, the 1980 rung: the pre-registration confirmed (2026-11-28, before any fit from 1980)
+
+The user agreed to all four open proposals; question 5 was answered above. The reviewing agent gave the same four
+answers.
+
+1. **Both candidates are registered,** each against the baseline, Y first. YL is declared as suggested by results.
+   If both pass every gate and guard, the one with the higher pooled score goes to the user, flagged as one of two
+   tried; if one passes, it goes to the user flagged the same way.
+2. **A minimum of four fitting elections:** seven elections are scored, 1996 to 2020. Chosen with the first
+   rung's result in view.
+3. **The guards are computed only if every gate passes.**
+4. **On adoption,** the as-of file, EC-7 and EC-12 are rerun once and reported beside their current figures.
+
+YL's fit is the first rung's, written by its two ends. It is not the bounded fit the reviewing agent ran.
