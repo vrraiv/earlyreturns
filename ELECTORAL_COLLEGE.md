@@ -6501,10 +6501,10 @@ $\hat N - P$.
   `pres_addup_rerun_frame.csv` now reads the polls' own centre; the assembly's range is the adopted fit on the
   blended misses and reads none from the scored election on.
 - **The invariance, by value** (blend on against blend off, and against the stored outputs):
-  - the states' misses with the national level removed are the same to 0^{-14}$ in every cell;
+  - the states' misses with the national level removed are the same to $10^{-14}$ in every cell;
   - every state's and district's centre moves by exactly the shift;
-  - the district spread is identical; the correlation fit agrees to 0^{-5}$ and the state range's fit to
-     	imes 10^{-4}$, the size by which a refit with the blend off also differs from the stored values (the
+  - the district spread is identical; the correlation fit agrees to $10^{-5}$ and the state range's fit to
+    $5 	imes 10^{-4}$, the size by which a refit with the blend off also differs from the stored values (the
     optimizer's tolerance on inputs that differ in the fifteenth digit).
-- 's checks all pass and EC-7's 19 of 19. EC-12's two checks against the stored 7-day forecast fail
+- `pres_sim.py`'s checks all pass and EC-7's 19 of 19. EC-12's two checks against the stored 7-day forecast fail
   until the as-of file is rerun, as they must; they are run again after it.
