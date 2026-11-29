@@ -1,6 +1,6 @@
 """EC-5: how state errors move together (ELECTORAL_COLLEGE.md, section 14).
 
-A state's miss is its result less the forecast as EC-2 to EC-4 leave it: the prior plus F's weight times the gap to its
+A state's miss is its result less the forecast as EC-2 to EC-4 leave it: the prior plus the adopted blend's weight (V since 2026-11-28; F before) times the gap to its
 polls (pres_prior.py), then the even shift to stage 3's national forecast (pres_addup.py). 2000's estimate is its own
 polls (w = 1). Each election's 51 misses are centred on their plain mean and scored by the Gaussian log density of the
 50 contrasts under a structure fitted on the elections before it.
@@ -63,7 +63,7 @@ def load_misses():
     the previous election and the states. 2000 to 2020 at 7 and 30 days; 2000's estimate is its own polls."""
     q, R, Nd, L, votes = PP.load_all()
     A = PP.assemble(PP.poll_cells(q), Nd, R, L, votes)
-    EF, _ = PP.rung(A, "F")
+    EF, _ = PP.rung(A, PP.ADOPTED)                  # the adopted blend (section 19)
     E = RV.load()
     assert 2024 not in E and max(y for y, _ in R) <= 2020
     out = {}

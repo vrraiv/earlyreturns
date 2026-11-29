@@ -38,6 +38,7 @@ WINDOW = 30                                         # B2, rung 1: days before th
 NEED = 3                                            # B2: firms (rung 1) or polls (rung 2)
 BANDS = ((0.0, 0.05), (0.05, 0.25), (0.25, 0.75), (0.75, 0.95), (0.95, 1.0000001))
 PLEDGED = {2008: 365, 2012: 332, 2016: 232, 2020: 306}
+ADOPTED = "V"                                       # EC-4's adopted blend, the column of pres_prior_frame.csv (section 19)
 MID_TOL = 0.15                                      # section 16's first figure, restored with the point margin (section 19)
 
 
@@ -495,7 +496,7 @@ def _plain_frame(q, T, states, outputs):
     plain: the plain mean of the raw two-party margin of every poll of the contest (the loader's polls, one row a
     poll) that ended in the 7 days before the window's reference date. No firm rule, no weights, no corrections.
     model, B1, B2: EC-7's. poll_avg and after_pull (the 51 states): the model's own poll average before any prior
-    (stage 1's nowcast, `p` in pres_prior_frame.csv) and after EC-4's fixed pull toward the prior (`F`), before the
+    (stage 1's nowcast, `p` in pres_prior_frame.csv) and after EC-4's adopted pull toward the prior (`V` since 2026-11-28), before the
     even shift. filled (all 56): a contest with no poll in the window takes the window's plain national average
     plus its lean four years earlier, B2's last rung."""
     pf = pd.read_csv(OUT / "pres_prior_frame.csv")
@@ -514,7 +515,7 @@ def _plain_frame(q, T, states, outputs):
             chk["point_vs_C"] = max(chk["point_vs_C"], abs(model[c]["point"] - float(au.loc[(y, c), "C"])))
             if bool(pf.loc[(y, c), "has"]):
                 chk["addup_input_vs_F"] = max(chk["addup_input_vs_F"],
-                                              abs(float(au.loc[(y, c), "baseline"]) - float(pf.loc[(y, c), "F"])))
+                                              abs(float(au.loc[(y, c), "baseline"]) - float(pf.loc[(y, c), ADOPTED])))
         chk["calls_differ"] += sum((model[c]["point"] > 0) != (model[c]["p"] >= 0.5) for c in cs)
         for wname, _, back in PLAIN_WINDOWS:
             ref = elec - pd.Timedelta(days=back)
@@ -529,7 +530,7 @@ def _plain_frame(q, T, states, outputs):
                              "model": model[c]["point"], "p_dem": model[c]["p"], "competitive": model[c]["competitive"],
                              "B2": bm["B2"][c], "B1": bm["B1"][c],
                              "poll_avg": float(pf.loc[(y, c), "p"]) if st else np.nan,
-                             "after_pull": float(pf.loc[(y, c), "F"]) if st else np.nan})
+                             "after_pull": float(pf.loc[(y, c), ADOPTED]) if st else np.nan})
             nat = float(avg["US"]) if "US" in avg.index else float("nan")
             filled = {c: (float(avg[c]) if c in avg.index else nat + T[y - 4]["lean"][c]) for c in cs}
             ps = point_scores(filled, T[y], states, T[y - 4]["votes"])

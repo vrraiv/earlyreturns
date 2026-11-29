@@ -128,14 +128,14 @@
   "lambda": 0.35
  },
  "model": {
-  "p_dem_270_exact": 0.8617530853486416,
-  "p_rep_270_exact": 0.13408227877307696,
-  "p_tie_exact": 0.0041646358782814405,
-  "count_median_exact": 335,
-  "count_p10_exact": 254,
+  "p_dem_270_exact": 0.8678601960177621,
+  "p_rep_270_exact": 0.12741341019159097,
+  "p_tie_exact": 0.004726393790646946,
+  "count_median_exact": 336,
+  "count_p10_exact": 258,
   "count_p90_exact": 413,
-  "pv_median": 7.870290852967459,
-  "p_dem_270_sim": 0.86305
+  "pv_median": 7.8755394809658075,
+  "p_dem_270_sim": 0.867275
  },
  "result": {
   "won": [

@@ -68,11 +68,12 @@ NU_MIN = 2.5                           # a fitted nu below this is set to it: th
 # ------------------------------------------------------------------------------------------------ inputs
 def load():
     """Per (election, date): the centre as EC-2 to EC-4 leave it, the result, the miss, the previous lean, the baseline
-    prior, the effective poll count, the turnout shares, F's weight and the national forecast. 2000 and 2004 at 30 and
+    prior, the effective poll count, the turnout shares, F's weight (for districts) and the national forecast. 2000 and 2004 at 30 and
     7 days only (2004's earlier dates kept stage 4's estimate and are not used here)."""
     q, R, Nd, L, votes = PP.load_all()
     A = PP.assemble(PP.poll_cells(q), Nd, R, L, votes)
-    EF, wF = PP.rung(A, "F")
+    EA, fA = PP.rung(A, PP.ADOPTED)                 # the adopted blend: each state's centre before the shift
+    _, wF = PP.rung(A, "F")                         # F's weight, which a polled district still uses (A5; section 19)
     E = RV.load()
     assert 2024 not in E and max(y for y, _ in R) <= 2020
     cells = {}
@@ -80,7 +81,8 @@ def load():
         for d in RANGE_DAYS[y]:
             a = A[(y, d)]
             if y in PP.SCORED and wF.get((y, d)):
-                mu, w = EF[(y, d)], float(wF[(y, d)][0])
+                assert fA.get((y, d))
+                mu, w = EA[(y, d)], float(wF[(y, d)][0])
             else:
                 mu, w = PP.estimate(a, "prior0", 1.0), 1.0
             natF = float(E[y]["N"][d]) * (1 - float(E[y]["u"][d]) / 100)

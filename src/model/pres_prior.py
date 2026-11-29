@@ -45,6 +45,7 @@ ALL_DAYS = SCORE_DAYS + REPORT_DAYS
 HL = float(P.BASE["half_life"])         # 60 days: the nowcast's half-life, reused for the effective count
 LEAN_FROM = 1980                        # first election M is fitted on (its two earlier leans are 1976 and 1972)
 SHUFFLES = 200
+ADOPTED = "V"                           # the state blend later stages read: V, adopted by the user on 2026-11-28 (section 19); F before
 STARTS = ((0.25, 0.0), (1.0, 1.0), (0.25, 4.0))
 BETA_ZERO = 1e-4                        # a fitted beta below this is zero: the bounded fit stops just inside the bound
 GROUPS = ("none", "0", "1-3", "4-9", "10+")
