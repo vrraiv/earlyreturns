@@ -1,0 +1,59 @@
+{
+ "cutoff": "2024-06-08",
+ "limits": {
+  "carry_over": 1.5,
+  "month_error": 3.0
+ },
+ "sources": {
+  "Reuters/Ipsos": {
+   "population": "a",
+   "months_trump": 49,
+   "months_biden": 39,
+   "offset_trump": 0.69,
+   "offset_biden": -0.36,
+   "offset_pooled": 0.22,
+   "gap_sd_trump": 2.87,
+   "gap_sd_biden": 2.31,
+   "carry_over": 1.05,
+   "month_error": 2.51,
+   "month_error_reverse": 3.03,
+   "corr_monthly_changes": 0.37,
+   "corr_levels_trump": 0.51,
+   "corr_levels_biden": 0.92,
+   "passes": true,
+   "check_2025": {
+    "months": 12,
+    "polls": 24,
+    "mean_gap": -0.93,
+    "mean_error_with_pooled_offset": -1.15,
+    "mean_error_with_trump_offset": -1.62,
+    "rms_error_with_pooled_offset": 2.35
+   }
+  },
+  "Economist/YouGov": {
+   "population": "rv",
+   "months_trump": 49,
+   "months_biden": 39,
+   "offset_trump": -2.41,
+   "offset_biden": -1.88,
+   "offset_pooled": -2.18,
+   "gap_sd_trump": 2.66,
+   "gap_sd_biden": 3.39,
+   "carry_over": 0.53,
+   "month_error": 3.38,
+   "month_error_reverse": 2.69,
+   "corr_monthly_changes": 0.11,
+   "corr_levels_trump": 0.62,
+   "corr_levels_biden": 0.84,
+   "passes": false,
+   "check_2025": {
+    "months": 12,
+    "polls": 48,
+    "mean_gap": -3.87,
+    "mean_error_with_pooled_offset": -1.7,
+    "mean_error_with_trump_offset": -1.46,
+    "rms_error_with_pooled_offset": 2.52
+   }
+  }
+ }
+}
