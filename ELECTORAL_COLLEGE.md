@@ -5557,3 +5557,11 @@ but not put to the user. It removes eight polls in 2012 and none elsewhere.
 - 2024 is not run. The same module runs it once at the design freeze (EC-9), where a loss to B3 opens a round.
 - Files: `pres_day0.json` (the outputs, in the as-of file's shape), `pres_day0_frame.csv`,
   `pres_day0_backtest.json`, `pres_day0_contests.csv`. No existing file changed.
+
+#### The user's word on the result (2026-11-28)
+
+- **The undecided-share rule is accepted for this run.** The user would not have chosen it, and sees no need to
+  rerun: it will not matter for a live forecast.
+- **Where the result is published:** in EC-12's card and on the model page.
+- **Later, after the 2024 holdout:** the backtest and model pages get a short discussion of how the model did at
+  each distance from election day (100, 60, 30, 7 and 0 days). Everything it needs is already in this note.
