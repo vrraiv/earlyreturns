@@ -24,6 +24,11 @@ walk from election day to the date) as one sum q_s ~ N(0, lam_s tau_s^2), tau_s^
 (sigma_B a^B_s)^2 + d sigma_w^2, and the split is exact afterwards (23.5):
   k_s = (sigma_T a^T_s)^2 / tau_s^2,  mu_s = level_s + k_s q_s,  psi_s^2 = lam_s k_s (tau_s^2 - (sigma_T a^T_s)^2).
 
+Optionally (PARAM["level"] = "sum", 23.3 item 3) the forecast's alpha, beta and national walk to the date are drawn
+as their sum S, which is all the polls see, and split exactly afterwards given S and the fundamentals' reading
+(level_split gives the algebra). Optionally (PARAM["centre_min"]) heavily polled states are drawn centred. Both
+leave the posterior unchanged and are checked to.
+
 Nothing here prints a forecast, a margin or a probability, for any election, made-up or real. 2024 is refused by
 every loader.
 
@@ -31,6 +36,7 @@ Run:  python src/model/pres_joint.py checks       (inputs, leak tests, counts, t
                                                   pass or fail only; reads the recovery summary if it exists)
       python src/model/pres_joint.py recovery     (23.7: 20 made-up histories at the reduced size, resumable;
                                                   writes ci_out/ec10/recovery/, prints pass or fail lines and counts)
+      python src/model/pres_joint.py level_compare  (one reduced made-up history fitted with the level split and as a sum)
       python src/model/pres_joint.py timing [L0|L1] (23.4: one made-up fit at the largest cell's size; prints the
                                                   wall time, effective draws per minute and the diagnostics)
 """
@@ -91,7 +97,7 @@ PRIOR_NU = (2.0, 0.1)                   # Gamma(shape 2, rate 0.1), kept above N
 WARMUP, SAMPLES, TARGET_ACCEPT, MAX_TREE_DEPTH = 1000, 2000, 0.90, 10
 BUDGET_MIN = 60.0                       # 23.4: a fit must finish inside 60 minutes
 # parameterization switches (23.3, item 3: changes that leave the posterior unchanged)
-PARAM = {"house": "noncentred", "tails": "standardized", "centre_min": None}
+PARAM = {"house": "noncentred", "tails": "standardized", "centre_min": None, "level": "split"}
 CENTRE_MIN = 20                         # state polls in an election for its state to be drawn centred (a candidate setting)
 # made-up data (23.7)
 RECOVERY_HISTORIES = 20
@@ -406,6 +412,29 @@ def core_tail(p, H, path0, st, jnp):
     return dict(H, path=path, npath=npath, k=k, mu=level[-1] + k * q, psi2=lam[-1] * k * (tau2 - tT2))
 
 
+def level_split(S, z_a, z_s, f, A, B, W, Vf, jnp):
+    """The forecast's national level drawn as one sum and split exactly (23.3, item 3; PARAM["level"] = "sum").
+
+    In the forecast's election the polls see alpha, beta and the national walk to the date w0 = sigma_W sqrt(d) zW0
+    only through S = alpha + beta + w0; alpha alone also enters the fundamentals' reading f = F - c, with
+    c = sum_s v_s (b1 lean1_s + b2 lean2_s), and the conditional means mu_s. Priors: alpha ~ N(0, A), A = 20^2;
+    beta ~ N(0, B), B = sigma_beta^2; w0 ~ N(0, W), W = sigma_W^2 d; f | alpha ~ N(alpha, V_F). With R = beta + w0:
+
+      S ~ N(0, A + B + W)
+      f | S ~ N(A S / (A + B + W),  A + V_F - A^2 / (A + B + W))
+      alpha | S, f ~ N(m, 1 / P),  P = 1/A + 1/(B + W) + 1/V_F,  m = (S / (B + W) + f / V_F) / P
+      beta | R ~ N(R B / (B + W),  B W / (B + W)),  w0 = R - beta,  R = S - alpha
+
+    The sampler draws S (centred: the polls fix it), z_a and z_s ~ N(0, 1), and alpha = m + z_a / sqrt(P),
+    beta = R B / (B + W) + z_s sqrt(B W / (B + W)). The Jacobians of the two conditional draws cancel their
+    densities, so the posterior of every quantity is unchanged. At d = 0, W = 0: beta = R and w0 = 0."""
+    P = 1.0 / A + 1.0 / (B + W) + 1.0 / Vf
+    alpha = (S / (B + W) + f / Vf) / P + z_a / jnp.sqrt(P)
+    R = S - alpha
+    beta = R * B / (B + W) + z_s * jnp.sqrt(B * W / (B + W))
+    return alpha, beta, R - beta
+
+
 def make_model(I, cfg=None):
     jax, jnp, numpyro, dist, constraints = _jax()
     cfg = dict(PARAM, **(cfg or {}))
@@ -429,8 +458,27 @@ def make_model(I, cfg=None):
         p["nu_ex"] = numpyro.sample("nu_ex", dist.ImproperUniform(constraints.positive, (), ()))
         numpyro.factor("nu_prior", dist.Gamma(*PRIOR_NU).log_prob(NU_FLOOR + p["nu_ex"]))
         nu = NU_FLOOR + p["nu_ex"]
-        p["alpha"] = numpyro.sample("alpha", dist.Normal(0.0, PRIOR_ALPHA).expand([E]).to_event(1))
-        p["z_beta"] = std("z_beta", (E,))
+        if cfg["level"] == "split":
+            p["alpha"] = numpyro.sample("alpha", dist.Normal(0.0, PRIOR_ALPHA).expand([E]).to_event(1))
+            p["z_beta"] = std("z_beta", (E,))
+            p["zW0"] = numpyro.sample("zW0", dist.Normal(0.0, 1.0))
+        else:
+            # the forecast's national level drawn as the sum the polls see, S = alpha + beta + w0, and split exactly
+            # (see level_split); the earlier elections keep alpha and beta as they are
+            alpha_e = numpyro.sample("alpha_early", dist.Normal(0.0, PRIOR_ALPHA).expand([E - 1]).to_event(1))
+            zb_e = std("z_beta_early", (E - 1,))
+            A_, B_, W_ = PRIOR_ALPHA ** 2, p["sigma_beta"] ** 2, p["sigma_W"] ** 2 * st["d"]
+            c_ = jnp.sum(st["v"][-1] * (p["b1"] * st["lean1"][-1] + p["b2"] * st["lean2"][-1]))
+            S_ = numpyro.sample("S_level", dist.Normal(0.0, jnp.sqrt(A_ + B_ + W_)))
+            numpyro.sample("F", dist.Normal(c_ + A_ / (A_ + B_ + W_) * S_, jnp.sqrt(A_ + st["Vf"] - A_ ** 2 / (A_ + B_ + W_))),
+                           obs=data["F"])
+            z_a = numpyro.sample("z_alpha_f", dist.Normal(0.0, 1.0))
+            z_s = numpyro.sample("z_split_f", dist.Normal(0.0, 1.0))
+            a_f, b_f, w_f = level_split(S_, z_a, z_s, data["F"] - c_, A_, B_, W_, st["Vf"], jnp)
+            p["alpha"] = numpyro.deterministic("alpha", jnp.concatenate([alpha_e, a_f[None]]))
+            p["z_beta"] = numpyro.deterministic("z_beta", jnp.concatenate([zb_e, (b_f / p["sigma_beta"])[None]]))
+            p["zW0"] = numpyro.deterministic(
+                "zW0", w_f / (p["sigma_W"] * np.sqrt(st["d"])) if st["d"] > 0 else jnp.zeros(()))
         z_omega = std("z_omega", (E,))
         for c in ("T", "B"):
             p[f"z{c}_k"] = std(f"z{c}_k", (E, 51))
@@ -449,7 +497,6 @@ def make_model(I, cfg=None):
             p["lt"] = numpyro.deterministic("lt", lt)
         else:
             p["lt"] = numpyro.sample("lt", ig.expand([E, 51]).to_event(2))
-        p["zW0"] = numpyro.sample("zW0", dist.Normal(0.0, 1.0))
         p["zW"] = std("zW", (Ktot,))
         eps_D = std("eps_D", (5,))
         if cfg["house"] == "noncentred":
@@ -515,7 +562,8 @@ def make_model(I, cfg=None):
                 + h[st["n_firm"]] + pi0[st["n_pop"]] + p["gamma"] * st["n_sg"])
         numpyro.sample("yn", dist.Normal(mu_n, jnp.sqrt(data["sen"] ** 2 + p["sigma_xN"] ** 2)).to_event(1), obs=data["yn"])
         # fundamentals: a reading of the forecast's shared level
-        numpyro.sample("F", dist.Normal(jnp.sum(st["v"][-1] * C["level"][-1]), np.sqrt(st["Vf"])), obs=data["F"])
+        if cfg["level"] == "split":     # (with level=sum the reading entered above, through S)
+            numpyro.sample("F", dist.Normal(jnp.sum(st["v"][-1] * C["level"][-1]), np.sqrt(st["Vf"])), obs=data["F"])
         if NAT_HISTORY:
             sdM = jnp.sqrt(p["sigma_beta"] ** 2 + p["sigma_omega"] ** 2 + NAT_HISTORY_ALLOWANCE)
             numpyro.sample("M", dist.Normal(0.0, sdM).expand([len(NAT_HISTORY_YEARS)]).to_event(1), obs=data["M"])
@@ -853,6 +901,42 @@ def centring_check(I, obs, cmin=5):
     return gap < 1e-12 and zgap < 1e-10 and sB["centred"], gap, zgap, sB["n_centred"]
 
 
+def level_density_check(I, obs):
+    """PARAM["level"] = "sum" leaves the posterior unchanged: at one point (d > 0), the log density of the sum form
+    equals the split form's plus log(sigma_a sigma_b) - log(sigma_beta sigma_W sqrt(d)), the two forms' Jacobians
+    to (alpha, beta, w0)."""
+    jax, jnp, *_ = _jax()
+    from numpyro.infer.util import initialize_model, log_density
+    from numpyro.handlers import seed as seed_h, trace, substitute
+    assert I["d"] > 0
+    data = {k: jnp.asarray(v) for k, v in data_arrays(I, obs).items()}
+    mA, sA = make_model(I, {"level": "split"})
+    mB, _ = make_model(I, {"level": "sum"})
+    info = initialize_model(jax.random.PRNGKey(2), mA, model_args=(data,))
+    tr = trace(substitute(seed_h(mA, 0), data=info.postprocess_fn(info.param_info.z))).get_trace(data)
+    c = {k: np.asarray(v["value"]) for k, v in tr.items() if v["type"] == "sample" and not v["is_observed"]}
+    d, Vf = I["d"], I["Vf"]
+    sb, sW = float(c["sigma_beta"]), float(c["sigma_W"])
+    A, B, W = PRIOR_ALPHA ** 2, sb ** 2, sW ** 2 * d
+    a_f, b_f, w_f = float(c["alpha"][-1]), sb * float(c["z_beta"][-1]), sW * np.sqrt(d) * float(c["zW0"])
+    cc = float(I["v"][-1] @ (c["b1"] * I["lean1"][-1] + c["b2"] * I["lean2"][-1]))
+    f = float(obs["F"]) - cc
+    P = 1 / A + 1 / (B + W) + 1 / Vf
+    S = a_f + b_f + w_f
+    R = b_f + w_f
+    sa, sbb = 1 / np.sqrt(P), np.sqrt(B * W / (B + W))
+    pB = {k: v for k, v in c.items() if k not in ("alpha", "z_beta", "zW0")}
+    pB.update(alpha_early=c["alpha"][:-1], z_beta_early=c["z_beta"][:-1], S_level=np.array(S),
+              z_alpha_f=np.array((a_f - (S / (B + W) + f / Vf) / P) / sa), z_split_f=np.array((b_f - R * B / (B + W)) / sbb))
+    lA, _ = log_density(mA, (data,), {}, c)
+    lB, trB = log_density(mB, (data,), {}, pB)
+    expect = np.log(sa * sbb) - np.log(sb * sW * np.sqrt(d))
+    gap = abs(float(lB) - float(lA) - expect) / max(1.0, abs(float(lA)))
+    back = max(abs(float(trB["alpha"]["value"][-1]) - a_f), abs(float(trB["zW0"]["value"]) - float(c["zW0"])),
+               abs(float(trB["z_beta"]["value"][-1]) - float(c["z_beta"][-1])))
+    return gap < 1e-12 and back < 1e-9, gap, back
+
+
 def conditional_check(I, seed=5):
     """23.7, the conditional form: draw each state's three own parts apart (400,000 times, plain NumPy), and compare
     the share with c_s + u^T_s > 0 against the mean of Phi((c_s + k_s q_s) / psi_s) with k and psi^2 from `core`;
@@ -992,6 +1076,17 @@ def checks():
            f"standardized draws recovered to {zgap:.1e}; states centred per election {ncen})", passed)
     passed, worst = gradient_check(Ir, obs, cfg={"centre_min": CENTRE_MIN})
     report(f"the same gradient check with heavily polled states centred (largest relative gap {worst:.1e})", passed)
+    passed, gap, back = level_density_check(Ir, obs)
+    report(f"the forecast's level drawn as a sum leaves the log density unchanged up to its Jacobian (relative gap "
+           f"{gap:.1e}; alpha, beta and the walk to the date recovered to {back:.1e})", passed)
+    passed, worst = gradient_check(Ir, obs, cfg={"level": "sum"})
+    report(f"the same gradient check with the level drawn as a sum (largest relative gap {worst:.1e})", passed)
+    f = CI / "level_compare.json"
+    if f.exists():
+        lc = json.loads(f.read_text())
+        report(f"the level as a sum against the split form, fitted on one reduced made-up history: largest difference "
+               f"{lc['max_abs_z']:.2f} Monte Carlo standard errors over {lc['n']} posterior means (at most "
+               f"{LEVEL_COMPARE_Z}); largest gap in a model probability {lc['max_abs_dP']:.4f}", lc["passed"])
     # 7. the conditional form, at 7 and 100 days
     for (yy, dd) in ((2020, 7), (2016, 100)):
         wp, wk, wv = conditional_check(inputs(yy, dd))
@@ -1126,6 +1221,63 @@ def recovery():
     print("written: ci_out/ec10/recovery/summary.json")
 
 
+# ------------------------------------------------------------------------------------------------ level=sum against split
+LEVEL_COMPARE_HISTORY = 0               # the reduced made-up history fitted both ways
+LEVEL_COMPARE_Z = 3.5                   # every difference of posterior means within 3.5 Monte Carlo standard errors
+
+
+def level_compare():
+    """One reduced made-up history fitted with the forecast's national level split (as written) and as a sum (item 3):
+    the monitored scales, nu, rho, slopes, pi, gamma, the 56 conditional means and the 56 model probabilities agree
+    within Monte Carlo error. Prints pass or fail lines and the largest standardized differences only."""
+    I = recovery_design()
+    h = LEVEL_COMPARE_HISTORY
+    obs, _ = simulate(I, np.random.default_rng(10_000 + h))
+    res = {}
+    for form in ("split", "sum"):
+        out = fit(I, obs, seed=h, warmup=RECOVERY_WARMUP, samples=RECOVERY_SAMPLES, cfg={"level": form},
+                  log=CI / f"level_compare_{form}.log")
+        mu = np.concatenate([out["mu"].reshape(-1, 51), out["muD"].reshape(-1, 5)], axis=1)
+        psi = np.sqrt(out["psi2"].reshape(-1, 51))
+        psi = np.concatenate([psi, psi[:, I["Dstate"]]], axis=1)
+        q = {}
+        for k, v in out["draws"].items():
+            if v.ndim == 2:
+                q[k] = v.ravel()
+            else:
+                for i in range(v.shape[2]):
+                    q[f"{k}[{i}]"] = v[:, :, i].ravel()
+        names = I["states"] + DISTRICTS
+        for i, s in enumerate(names):
+            q[f"mu[{s}]"] = mu[:, i]
+            q[f"P[{s}]"] = norm.cdf(mu[:, i] / psi[:, i])
+        rows = out["diag"]["rows"]
+        ess = {k: rows[k][1] if k in rows else rows[k.replace("P[", "mu[")][1] for k in q}
+        res[form] = {"mean": {k: float(v.mean()) for k, v in q.items()}, "sd": {k: float(v.std()) for k, v in q.items()},
+                     "ess": ess, "diag": {k: v for k, v in out["diag"].items() if k != "rows"}}
+    a, b = res["split"], res["sum"]
+    z = {k: (b["mean"][k] - a["mean"][k]) / np.sqrt(a["sd"][k] ** 2 / a["ess"][k] + b["sd"][k] ** 2 / b["ess"][k] + 1e-300)
+         for k in a["mean"]}
+    dP = max(abs(b["mean"][k] - a["mean"][k]) for k in a["mean"] if k.startswith("P["))
+    worst = sorted(z, key=lambda k: -abs(z[k]))[:5]
+    passed = all(abs(v) <= LEVEL_COMPARE_Z for v in z.values())
+    zs = np.array(list(z.values()))
+    sm = {"passed": passed, "max_abs_z": float(np.abs(zs).max()), "worst": {k: z[k] for k in worst},
+          "sd_of_z": float(zs.std()), "n": len(zs), "max_abs_dP": dP,
+          "diag": {f: res[f]["diag"] for f in res}}
+    (CI / "level_compare.json").write_text(json.dumps(sm, indent=1, default=float))
+    line = (f"the forecast's level drawn as a sum agrees with the split form on one reduced made-up history: {len(zs)} "
+            f"posterior means (scales, nu, rho, slopes, pi, gamma, 56 conditional means, 56 model probabilities), largest "
+            f"difference {np.abs(zs).max():.2f} Monte Carlo standard errors (at most {LEVEL_COMPARE_Z}), spread of the "
+            f"standardized differences {zs.std():.2f}; largest gap in a model probability {dP:.4f}")
+    print(f"  {'pass' if passed else 'FAIL'}  {line}")
+    for f in res:
+        dg = res[f]["diag"]
+        print(f"  level={f}: wall {dg['wall_min']:.1f} min; divergences {dg['divergences']}; median leapfrog "
+              f"{dg['median_leapfrog']:.0f}; step sizes {np.round(dg['chains']['step_size'], 4).tolist()}")
+    print("written: ci_out/ec10/level_compare.json")
+
+
 # ------------------------------------------------------------------------------------------------ timing (23.4)
 def timing():
     """One made-up fit at the largest cell's size: the real design of 2020 on election day (who polled where and
@@ -1160,4 +1312,5 @@ def timing():
 
 
 if __name__ == "__main__":
-    {"checks": checks, "recovery": recovery, "timing": timing}[sys.argv[1] if len(sys.argv) > 1 else "checks"]()
+    {"checks": checks, "recovery": recovery, "timing": timing, "level_compare": level_compare}[
+        sys.argv[1] if len(sys.argv) > 1 else "checks"]()
