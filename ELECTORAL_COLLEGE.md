@@ -5795,3 +5795,59 @@ The user agreed to all four proposals.
 2. **Positivity:** the line is fitted by its two ends, both positive, with no sign put on the slope or intercept.
 3. **The guards are computed only if every gate passes.**
 4. **On adoption,** the as-of file, EC-7 and EC-12 are rerun once and reported beside their current figures.
+
+### The national range, the estimator rung: results (run once, 2026-11-28). L fails the sign-flip gate. Nothing changes.
+
+Run after the confirmation above (`pres_national_range.py checks`, eight of eight, then `run`).
+
+| Gate or flag | Result | |
+|---|---|---|
+| Positive gain | +0.663 per election | holds |
+| Election-level sign-flip, $p \le 0.05$ | $p$ = 0.250; L is better in 4 of 16 elections | **fails** |
+| Flag: one election carries the gain | best election 1964; without it +0.033 | does not fire |
+| Flag: early dates | gain at 150, 100 and 60 days −0.036 | fires |
+| Guards | | not run: a gate failed |
+
+**The pooled gain is two early elections at the floor.**
+
+- 1960 and 1964 are the two fits on two and three elections that question 1 was about. Both least squares and the
+  likelihood give a negative intercept there, so both ranges sit on the floor of 1 at 7 days, and the scores are
+  dominated by the late dates. In 1964 the miss is 20 to 21 points at 30 and 7 days; the baseline's range there is
+  1.9 and 1.0 points, and L's is 4.4 and 1.0.
+  - 1964: −58.5 for the baseline against −48.4 for L, a gain of +10.1. 1960: +0.91.
+  - The gain by date shows it: +3.54 at 30 days, and negative at the other four (−0.04, −0.04, −0.02, −0.12).
+- From 1968 on, L is worse in 12 of the 14 elections, by 0.03 per election on average. It is better in 1976 and 1996
+  only, by 0.02 each.
+- The one-election flag does not fire, because 1960 still carries the total when 1964 is left out. The sign-flip
+  gate is what stops it.
+
+**What the likelihood does to the line.** It makes the late range wider and the early range a little narrower:
+
+| As of | Baseline $(a, b)$ | L $(a, b)$ | $\sigma_N$ at 7 days, baseline | L | at 150 days, baseline | L |
+|---|---|---|---|---|---|---|
+| 1980 | (29.2, 1.57) | (46.1, 1.33) | 6.3 | 7.4 | 16.3 | 15.7 |
+| 2000 | (14.4, 1.35) | (30.8, 1.12) | 4.9 | 6.2 | 14.7 | 14.1 |
+| 2020 | (11.4, 0.98) | (22.5, 0.82) | 4.3 | 5.3 | 12.6 | 12.0 |
+
+- **Why, in the algebra.** Write $v_d = a + b d$. Least squares solves $\sum (x^2 - v_d)\,(1, d) = 0$: every day
+  counts the same. The likelihood solves $\sum (x^2 - v_d)\,(1, d) / v_d^2 = 0$: a day counts by $1 / v_d^2$.
+  - As of 2020 that is $v_7 \approx 28$ against $v_{150} \approx 145$, so a 7-day row weighs about 26 times a
+    150-day row.
+  - The likelihood therefore fits the late days and lets the early days follow. One large late miss costs
+    $x^2 / v$ with $v$ small, so the fit widens the late range to cover it.
+- **So it moves the wrong way for the problem that motivated it.** The early ranges were the ones too wide (section
+  16). L narrows them by about half a point at 150 days and widens the 7-day range by a point.
+- **Coverage, 1980 to 2020, five dates (55 cells):** the 50% range holds 76% under the baseline and 80% under L;
+  the 80% range holds 100% and 98%. Over 1960 to 2020 (80 cells): 70% and 71%; 91% both.
+- **At day 0** (2008 to 2020, reported): L's range is 4.7 to 5.1 points against 3.4 to 3.6, and its score is lower
+  in all four.
+
+**What stands.**
+
+- L is not adopted. `national_range` is unchanged and nothing is rerun.
+- The guards were not computed, as registered, so the state-odds module was not built.
+- The second rung (the 1980 start) is judged against the baseline (section 21.5). It is registered separately.
+- **Seen now, and to be declared in that pre-registration:** the baseline's and L's fitted lines and scores for
+  every election from 1960, including that the two-election fits sit on the floor, and that fits on recent
+  elections alone would be narrower (the intercept falls from 29 as of 1980 to 11 as of 2020).
+- Files: `pres_national_range.json`. No existing file changed.
