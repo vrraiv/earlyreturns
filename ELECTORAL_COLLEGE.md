@@ -6017,3 +6017,85 @@ answers.
 4. **On adoption,** the as-of file, EC-7 and EC-12 are rerun once and reported beside their current figures.
 
 YL's fit is the first rung's, written by its two ends. It is not the bounded fit the reviewing agent ran.
+
+### The national range, the 1980 rung: results (run once, 2026-11-28). Y fails. YL passes every gate and the 7-day guard; the state-odds guard flags it. It goes to the user.
+
+Run after the confirmation above: `pres_national_range_1980.py checks` (seven of seven) and `run`; then, because
+YL passed its gates, `pres_state_odds_guard.py checks` (seven of seven) and `run YL`.
+
+| | Y (start year alone) | YL (start year, likelihood fit) |
+|---|---|---|
+| Pooled gain per election | −0.247 | **+0.226** |
+| Elections better, of 7 | 6 | **7** |
+| Sign-flip, $p \le 0.05$ | 0.508, **fails** | 0.0078 (1 in 128), **passes** |
+| Flag: one election carries the gain | fires | does not fire (without 2016: +0.212) |
+| Gain without the best two (reported) | −0.508 | +0.194 |
+| Flag: early dates | does not fire | does not fire (+0.267) |
+| 7-day guard | not run | mean change +0.105; worse in 1 of 7 (1996, −0.31); **not flagged** |
+| State-odds guard | not run | mean change +0.0017, beyond seed noise (0.0006); worse in 1 of 4 (2016); **flagged, does not fail** |
+
+**The lines, and the national range they give.**
+
+| As of | Baseline $(a, b)$ | Y | YL | $\sigma_N$ at 7 days: baseline, Y, YL | at 150 days |
+|---|---|---|---|---|---|
+| 1996 | (12.2, 1.48) | (−17.4, 1.31) | (6.3, 0.95) | 4.8, 1.0, 3.6 | 15.3, 13.4, 12.2 |
+| 2008 | (12.7, 1.18) | (−3.9, 0.79) | (7.4, 0.62) | 4.6, 1.3, 3.4 | 13.8, 10.7, 10.0 |
+| 2020 | (11.4, 0.98) | (−1.1, 0.56) | (6.4, 0.45) | 4.3, 1.7, 3.1 | 12.6, 9.1, 8.6 |
+| Through 2020 (what 2028 would use) | (11.4, 0.92) | (0.0, 0.51) | (6.6, 0.41) | 4.2, 1.9, 3.1 | 12.2, 8.7, 8.2 |
+
+**Y fails as expected, at 7 days.**
+
+- Least squares from 1980 gives a negative intercept in every fit, so its 7-day range is 1.0 to 1.8 points against
+  7-day misses of 0.8 to 6.0 points (1996 the largest). It gains at the four other dates (+0.22 to +0.30) and loses 2.25 at 7 days.
+- It is better in six of seven elections, and 1996 alone (−3.05, the range on the floor) makes the pooled gain
+  negative. The sign-flip test fails it at $p$ = 0.51.
+- Through 2020 its line is $0.02 + 0.51 d$: the floor would bind on election day.
+
+**YL passes on every election and every date.**
+
+- Gain by election, 1996 to 2020: +0.04, +0.19, +0.26, +0.22, +0.30, +0.31, +0.27.
+- Gain by date: +0.29 at 150 days, +0.27 at 100, +0.25 at 60, +0.22 at 30, +0.10 at 7.
+- **Why it differs from both failures.** The first rung showed the likelihood counts a day by $1 / v_d^2$ and so
+  fits the late days' mean squared miss. From 1952 that mean was set by a few very large late misses, which made
+  the late range too wide. From 1980 those elections are gone, and the same weighting gives a late range near the
+  size of the late misses: 3.1 to 4.0 points, where least squares from 1980 extrapolates its early-day slope below
+  zero.
+- **It is still wide.** Over 1996 to 2020 at the five dates (35 cells) YL's 50% range holds 83% and its 80% range
+  97%. The baseline's hold 91% and 100%; Y's 71% and 86%.
+- At day 0 (reported): YL's range is 2.5 to 2.7 points against the baseline's 3.4 to 3.6; its score is higher in
+  2008, 2012 and 2016 and lower in 2020 (−0.08, a miss of 3.3 points).
+- The floor never binds for YL.
+
+**The state-odds guard (2008 to 2020, 7 days, the 56 contests).**
+
+| | $\sigma_N$: baseline, YL | Loss: baseline | YL | Change | Seed noise |
+|---|---|---|---|---|---|
+| 2008 | 4.58, 3.42 | 0.1200 | 0.1069 | −0.0132 | 0.0012 |
+| 2012 | 4.52, 3.37 | 0.1406 | 0.1298 | −0.0108 | 0.0016 |
+| 2016 | 4.39, 3.21 | 0.3326 | 0.3713 | +0.0387 | 0.0033 |
+| 2020 | 4.27, 3.09 | 0.1688 | 0.1609 | −0.0079 | 0.0009 |
+| Mean | | | | +0.0017 | 0.0006 |
+
+- Better in three elections, worse in one. The mean is worse by more than seed noise, so it is flagged; worse in
+  3 of 4 would fail it, and it is worse in 1.
+- **The mechanism.** A narrower national range makes every state's odds more confident. Where the calls were
+  right that lowers the loss a little in many states; in 2016, where three states were called wrong at 86% to
+  96%, $-\log(1 - p)$ rises faster than the others fall.
+- **No call changes** in any of the four: 3, 2, 4 and 4 wrong, carrying 27, 42, 75 and 61 electoral votes, on
+  both sides.
+- The national remainder is positive in all four (3.0 to 3.4 points against 4.2 to 4.6).
+
+**What goes to the user, and how it is flagged.**
+
+- YL passed every gate and both guards' fail lines. It carries three marks:
+  1. **suggested by results,** in the strong form: the reviewing agent had scored a close version on these
+     elections at two of the five dates before it was registered;
+  2. **one of two tried** in this rung, and the third fit of the national range tried in all;
+  3. **the state-odds guard's flag:** the states' odds are slightly worse on average, all of it 2016.
+- **Not yet known, and to be reported by the reruns if it is adopted:** what a national range a quarter narrower
+  does to the electoral college figures. It will make the winner's chance more confident. In 2016 that means a
+  smaller chance for the actual winner than the 26% the model gave at 7 days, and EC-7's flag on the winner's log
+  loss (0.503 against a line of 0.693) moves toward its line.
+- Adoption is the user's decision. If adopted, `national_range` changes provisionally until 2024, and the as-of
+  file, EC-7 and EC-12 are rerun once and reported beside their current figures.
+- Files: `pres_national_range_1980.json`, `pres_state_odds_guard_YL.json`. No existing file changed.
