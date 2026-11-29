@@ -7192,3 +7192,89 @@ here is checked against refits of J.
 13. **Revisions after the run:** one round of at most two changes before the freeze.
 14. **2004 as the one real election for building,** with diagnostics and timings the only things read.
 15. **The scenario tool in this card,** after the run, or as a session of its own.
+
+### EC-10: the user's first answers (2026-11-29, before any fit; questions 5, 8 and 10 still open)
+
+**Confirmed as proposed:** questions 1, 2, 3, 4, 6, 7, 9, 11, 12, 13, 14 and 15.
+
+- The result decides nothing by itself; J is judged on the no-shuffle row; the 1980 to 1996 misses are in;
+  two-party margins throughout; J's own tails only, with the review's C6 left parked; 100, 60, 30, 7 and 0 days
+  with no 150-day fits; J's noise is the range across its four chains; no port of The Economist's model; 60 minutes
+  a fit and the ladder; one round of at most two changes before the freeze; 2004 for building, with diagnostics
+  and timings the only things read; the scenario tool in this card, after the run.
+- **Still open:** question 5 (the priors; the user's question on the tails is below), question 8 (polls admitted
+  by end date with no lag) and question 10 (the guardrail's form). No fit on the project's data starts before
+  they are answered.
+
+#### Added by the user to question 1: what is laid beside the decision
+
+The decision to carry J to the freeze and to show it on the site is the user's. These are reported for it, for J
+and the assembled model side by side. None is a gate and none has a threshold.
+
+| What | How it is read | The assembled model's figure today |
+|---|---|---|
+| **Early dates.** At 100 days and at 60 days, on 2012 to 2020 | the primary score (23.6) pooled and by election, with the number of the three elections J is better in; the winner's log loss; the states' root-mean-square error | winner's log loss 0.780 at 100 days and 0.790 at 60, up from 0.675 and 0.717 before the early fundamentals (section 22) |
+| **Section 16's flags** | how many of the six fire for J at 7 days, and which. The same six computed at 100, 60, 30 and 0 days are reported and counted apart, since they were registered at 7 days | none fires at 7 days |
+| **Election day against B3** | elections won of the four under section 20's criterion (state error and count error, a tie to the model); and J against the assembled model on the same two numbers, by election | 2 of 4 (2016 and 2020) |
+| **The registered verdict** | the gates and the guardrail of 23.6 | |
+| **Whether J can be run** | the ladder step taken, the time a fit takes, what was changed under 23.3 | |
+
+- The reason for the first row: the assembled model became worse on the winner's odds at 100 and 60 days when the
+  early fundamentals were adopted. A second model earns its place most plainly where the first is weakest.
+- These were already in 23.6's list of reports, scattered. They are now one table at the head of the results.
+
+#### Question 5, the tails: a floor of 5 on $\nu$ is proposed, awaiting the user's word
+
+The user's point: the guardrail estimates variances from draws, and the tail draw $\lambda$ has infinite variance
+when $\nu \le 4$.
+
+$$\mathrm{Var}(\lambda) = \frac{2}{\nu - 4} \quad (\nu > 4), \qquad \text{relative error of a state's estimated own variance} \approx \sqrt{\frac{2 + 6/(\nu - 4)}{n}}$$
+
+$\lambda$ is scaled to mean 1, and $n$ is the number of effective draws. The first formula is the spread of the
+tail draw. The second is how well $n$ draws pin down the variance of a state's own part, which the guardrail's
+covariance needs.
+
+- At $\nu = 10$: $\mathrm{Var}(\lambda) = 0.33$, and with 4,000 draws the error is $\sqrt{3/4000} = 2.7\%$. A normal
+  gives 2.2%.
+- At $\nu = 5$: $\mathrm{Var}(\lambda) = 2$, error 4.5%. At $\nu = 4.1$: $\mathrm{Var}(\lambda) = 20$, error 12%.
+  At $\nu \le 4$ the error does not shrink with more draws in the usual way.
+- **What is affected and what is not.** Only the guardrail, which is built from second moments. The model's own
+  probabilities and the count average bounded quantities and are safe at any $\nu$. The effect is largest for
+  states with few polls, whose $\lambda$ keeps its prior.
+
+**Proposed: raise the floor to 5, and keep the tails in the states' own parts.**
+
+- A floor just above 4 would make the variance finite and still leave it too large to estimate: 12% at 4.1. At 5
+  the worst case is 4.5% a state, which costs the guardrail about $50 \times 0.045^2 / 4 = 0.03$ against its
+  tolerance of 0.50.
+- **Why not move the tails into the shared draws.**
+  - It does not remove the problem. One tail draw per election would scale every state's shared part, so it would
+    enter every entry of the covariance, and with a single draw per election the data could not tighten it.
+  - It is the review's C6 (one shared scale draw across states), which question 6 has just left parked.
+  - Section 15 and the Senate model put the tails in each race's own error. J keeps that.
+- **What the floor gives up.** Tails heavier than $\nu = 5$. The Senate and governor fit is $\nu = 3.9$
+  (`poll_settings.py`), so such tails are not implausible in this project's data. The review's reading of the
+  presidential fit is about 10, so the floor is not expected to bind. **Reported:** the share of $\nu$'s posterior
+  within 1 of the floor, in every fit. If it exceeds a quarter in any fit, that goes to the user with the results.
+- The prior stays Gamma(2, 0.1), now kept above 5. The guardrail's bias measurement (23.6) is done on planted
+  draws with tails at the floor, the worst case.
+
+#### The reviewing agent's note on the ladder, and a check added for L2
+
+The reviewing agent's note, passed on by the user: the full model puts about 17,000 parameters into the sampler
+and may miss the 60-minute budget or sample badly; the timing stop will show it; step L1 loses almost nothing;
+step L2 can distort posteriors that are skewed, such as those of $\nu$ and the $\rho$, because it replaces them
+with a normal on the log scale.
+
+Agreed, and registered now:
+
+- **If L2 or L3 is taken, it is first checked against the full model** on five of the reduced made-up histories
+  (23.7), where both can be fitted. It passes if:
+  - every contest's centre is within 0.10 of the full model's posterior standard deviation, and every model
+    probability within 0.02;
+  - for $\nu$ and each of the six $\rho$, the 10th, 50th and 90th percentiles are within a fifth of the full
+    model's 10th-to-90th range.
+- If it fails, L2 is not taken. The timing and the failure go to the user, who chooses between a longer budget
+  on L1 and a different approximation.
+- The same tolerances as the scenario tool's (23.11), for the same reason: both replace a refit with something
+  cheaper.
