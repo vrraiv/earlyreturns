@@ -91,7 +91,8 @@ PRIOR_NU = (2.0, 0.1)                   # Gamma(shape 2, rate 0.1), kept above N
 WARMUP, SAMPLES, TARGET_ACCEPT, MAX_TREE_DEPTH = 1000, 2000, 0.90, 10
 BUDGET_MIN = 60.0                       # 23.4: a fit must finish inside 60 minutes
 # parameterization switches (23.3, item 3: changes that leave the posterior unchanged)
-PARAM = {"house": "noncentred", "tails": "standardized"}
+PARAM = {"house": "noncentred", "tails": "standardized", "centre_min": None}
+CENTRE_MIN = 20                         # state polls in an election for its state to be drawn centred (a candidate setting)
 # made-up data (23.7)
 RECOVERY_HISTORIES = 20
 RECOVERY_NEED = 17                      # each planted scale inside its 90% range in at least 17 of 20
@@ -287,11 +288,11 @@ def _jax():
     return jax, jnp, numpyro, dist, constraints
 
 
-def _static(I):
+def _static(I, cfg=None):
     """The fixed design the model closes over (index arrays, covariates); data values are passed separately."""
     P = I["polls"]
     sm = I["S_mask"]
-    return {
+    out = {
         "E": I["E"], "d": I["d"], "K": I["K"], "off": I["off"], "nfirm": I["nfirm"],
         "lean1": I["lean1"], "lean2": I["lean2"], "v": I["v"], "ltil": I["ltil"], "w": I["w"], "Ksqrt": I["Ksqrt"],
         "leanD": I["leanD"], "Dstate": I["Dstate"], "sqrtgap": np.sqrt(I["gaps"]), "step_e": I["step_e"],
@@ -304,6 +305,34 @@ def _static(I):
         "n_sg": P.sg.values[~sm].astype(float), "n_e": P.e.values[~sm],
         "S_mask": sm,
     }
+    # which (election, state) pairs are drawn centred: at least CENTRE_MIN state polls admitted
+    cmin = dict(PARAM, **(cfg or {}))["centre_min"]
+    E, K, off = I["E"], I["K"], I["off"]
+    Ktot = int(off[-1])
+    n_es = np.zeros((E, 51), int)
+    st_polls = P[P.kind == 0]
+    np.add.at(n_es, (st_polls.e.values, st_polls.s.values), 1)
+    cen = (n_es >= cmin) if cmin is not None else np.zeros((E, 51), bool)
+    out["centred"] = bool(cen.any())
+    out["n_centred"] = cen.sum(1).tolist()
+    flatB = np.arange((E - 1) * 51).reshape(E - 1, 51)
+    out["Bc"], out["Bn"] = flatB[cen[:-1]], flatB[~cen[:-1]]
+    out["Qc"], out["Qn"] = np.where(cen[-1])[0], np.where(~cen[-1])[0]
+    rows_l, seg_l, used, X_init = [], [], [], []
+    pos = 0
+    means = st_polls.groupby(["e", "s"]).y.mean() if len(st_polls) else None
+    for e in range(E):
+        rows = np.where(cen[e])[0] if K[e] > 1 else np.zeros(0, int)
+        rows_l.append(rows)
+        seg_l.append((pos, pos + len(rows) * (K[e] - 1)))
+        pos += len(rows) * (K[e] - 1)
+        for s in rows:
+            used.extend(s * Ktot + np.arange(off[e], off[e + 1]))
+            X_init.extend([float(means[(e, s)])] * (K[e] - 1))
+    out["Wc_rows"], out["Wc_seg"], out["nX"] = rows_l, seg_l, pos
+    out["Wn"] = np.setdiff1d(np.arange(51 * Ktot), np.array(used, int))
+    out["X_init"] = np.array(X_init)
+    return out
 
 
 def data_arrays(I, obs=None):
@@ -314,9 +343,17 @@ def data_arrays(I, obs=None):
 
 
 def core(p, st, data, jnp):
-    """The deterministic part of J given one draw `p` (constrained values) and the data: per election the level,
-    the shared miss, the own shares a^T, a^B and lam; the paths; the forecast's k, mu and psi^2."""
-    E, d = st["E"], st["d"]
+    """The deterministic part of J given one draw `p` (constrained values, every standardized draw in full) and the
+    data: per election the level, the shared miss, the own shares a^T, a^B and lam; the paths; the forecast's k, mu
+    and psi^2."""
+    H = core_head(p, st, data, jnp)
+    path0 = first_knot(p, H, st, data, jnp)
+    return core_tail(p, H, path0, st, jnp)
+
+
+def core_head(p, st, data, jnp):
+    """Everything before the first knot: lam, the level, the shared miss, the own shares, tau^2."""
+    d = st["d"]
     sT, sB = p["sigma_T"], p["sigma_B"]
     rT, rB = p["rho_T"], p["rho_B"]
     nu = NU_FLOOR + p["nu_ex"]
@@ -334,16 +371,26 @@ def core(p, st, data, jnp):
     beta = p["sigma_beta"] * p["z_beta"]
     level = p["alpha"][:, None] + p["b1"] * st["lean1"] + p["b2"] * st["lean2"] + sT * shT
     miss = beta[:, None] + sB * shB
-    # the first knot: earlier elections from their results, the forecast's from the collapsed own sum q
-    own_miss = sB * aB[:-1] * jnp.sqrt(lam[:-1]) * p["eps_B"]
-    path0_early = data["r"] + miss[:-1] + own_miss
     tT2 = (sT * aT[-1]) ** 2
     tau2 = tT2 + (sB * aB[-1]) ** 2 + d * p["sigma_w"] ** 2
-    q = jnp.sqrt(lam[-1] * tau2) * p["eps_q"]
-    path0_f = level[-1] + miss[-1] + p["sigma_W"] * np.sqrt(d) * p["zW0"] + q
-    path0 = jnp.concatenate([path0_early, path0_f[None, :]], axis=0)
-    # the walks
-    inc_nat = p["sigma_W"] * st["sqrtgap"] * p["zW"]
+    return {"lam": lam, "level": level, "miss": miss, "aT": aT, "aB": aB, "beta": beta, "tT2": tT2, "tau2": tau2,
+            "nu": nu, "sd_B": sB * aB[:-1] * jnp.sqrt(lam[:-1]), "sd_q": jnp.sqrt(lam[-1] * tau2),
+            "inc_nat": p["sigma_W"] * st["sqrtgap"] * p["zW"]}
+
+
+def first_knot(p, H, st, data, jnp):
+    """The first knot: earlier elections from their results, the forecast's from the collapsed own sum q."""
+    path0_early = data["r"] + H["miss"][:-1] + H["sd_B"] * p["eps_B"]
+    path0_f = H["level"][-1] + H["miss"][-1] + p["sigma_W"] * np.sqrt(st["d"]) * p["zW0"] + H["sd_q"] * p["eps_q"]
+    return jnp.concatenate([path0_early, path0_f[None, :]], axis=0)
+
+
+def core_tail(p, H, path0, st, jnp):
+    """The walks from the first knot, and the forecast's k, mu and psi^2."""
+    E = st["E"]
+    lam, level, tT2, tau2 = H["lam"], H["level"], H["tT2"], H["tau2"]
+    q = H["sd_q"] * p["eps_q"]
+    inc_nat = H["inc_nat"]
     inc_own = p["sigma_w"] * jnp.sqrt(lam[st["step_e"]].T) * st["sqrtgap"][None, :] * p["zw"]
     flat, nflat = [], []
     for e in range(E):
@@ -355,14 +402,13 @@ def core(p, st, data, jnp):
     path = jnp.concatenate(flat)
     npath = jnp.concatenate(nflat)
     k = tT2 / tau2
-    return {"lam": lam, "level": level, "miss": miss, "aT": aT, "aB": aB, "path": path, "npath": npath, "beta": beta,
-            "k": k, "mu": level[-1] + k * q, "psi2": lam[-1] * k * (tau2 - tT2), "nu": nu}
+    return dict(H, path=path, npath=npath, k=k, mu=level[-1] + k * q, psi2=lam[-1] * k * (tau2 - tT2))
 
 
 def make_model(I, cfg=None):
     jax, jnp, numpyro, dist, constraints = _jax()
     cfg = dict(PARAM, **(cfg or {}))
-    st = _static(I)
+    st = _static(I, cfg)
     E, Ktot, nfirm = st["E"], int(st["off"][-1]), st["nfirm"]
     hn = dist.HalfNormal
 
@@ -402,17 +448,54 @@ def make_model(I, cfg=None):
             p["lt"] = numpyro.deterministic("lt", lt)
         else:
             p["lt"] = numpyro.sample("lt", ig.expand([E, 51]).to_event(2))
-        p["eps_B"] = std("eps_B", (E - 1, 51))
-        p["eps_q"] = std("eps_q", (51,))
         p["zW0"] = numpyro.sample("zW0", dist.Normal(0.0, 1.0))
         p["zW"] = std("zW", (Ktot,))
-        p["zw"] = std("zw", (51, Ktot))
         eps_D = std("eps_D", (5,))
         if cfg["house"] == "noncentred":
             h = p["sigma_h"] * std("z_h", (nfirm,))
         else:
             h = numpyro.sample("h", dist.Normal(0.0, p["sigma_h"]).expand([nfirm]).to_event(1))
-        C = core(p, st, data, jnp)
+        H = core_head(p, st, data, jnp)
+        n01 = dist.Normal(0.0, 1.0)
+        if not st["centred"]:
+            p["eps_B"] = std("eps_B", (E - 1, 51))
+            p["eps_q"] = std("eps_q", (51,))
+            path0 = first_knot(p, H, st, data, jnp)
+            p["zw"] = std("zw", (51, Ktot))
+        else:
+            # heavily polled states (CENTRE_MIN): the own miss, the own sum q and the walk's knots are drawn as
+            # values, centred; the standardized draws are implied and the density carries the Jacobian, so the
+            # posterior is unchanged (23.3, item 3). The rest stay non-centred.
+            def split(name, n_total, idx_n, idx_c, sd_flat):
+                zn = std(f"{name}_n", (len(idx_n),))
+                full = jnp.zeros(n_total).at[idx_n].set(zn)
+                if len(idx_c):
+                    val = numpyro.sample(f"{name}_c", dist.ImproperUniform(constraints.real, (), (len(idx_c),)))
+                    zc = val / sd_flat[idx_c]
+                    numpyro.factor(f"{name}_c_prior", jnp.sum(n01.log_prob(zc) - jnp.log(sd_flat[idx_c])))
+                    full = full.at[idx_c].set(zc)
+                return full
+            p["eps_B"] = numpyro.deterministic("eps_B", split("eps_B", (E - 1) * 51, st["Bn"], st["Bc"],
+                                                              H["sd_B"].ravel()).reshape(E - 1, 51))
+            p["eps_q"] = numpyro.deterministic("eps_q", split("eps_q", 51, st["Qn"], st["Qc"], H["sd_q"]))
+            path0 = first_knot(p, H, st, data, jnp)
+            zw = jnp.zeros(51 * Ktot).at[st["Wn"]].set(std("zw_n", (len(st["Wn"]),)))
+            X = numpyro.sample("X_c", dist.ImproperUniform(constraints.real, (), (st["nX"],)))
+            logp = 0.0
+            for e in range(E):
+                rows, seg = st["Wc_rows"][e], st["Wc_seg"][e]
+                if not len(rows):
+                    continue
+                a, b = int(st["off"][e]), int(st["off"][e + 1])
+                Xe = X[seg[0]:seg[1]].reshape(len(rows), b - a)
+                prev = jnp.concatenate([path0[e][rows][:, None], Xe[:, :-1]], axis=1)
+                sd = p["sigma_w"] * jnp.sqrt(H["lam"][e][rows][:, None] * st["sqrtgap"][None, a:b] ** 2)
+                z = (Xe - prev - H["inc_nat"][None, a:b]) / sd
+                logp = logp + jnp.sum(n01.log_prob(z) - jnp.log(sd))
+                zw = zw.at[(rows[:, None] * Ktot + np.arange(a, b)[None, :]).ravel()].set(z.ravel())
+            numpyro.factor("X_c_prior", logp)
+            p["zw"] = numpyro.deterministic("zw", zw.reshape(51, Ktot))
+        C = core_tail(p, H, path0, st, jnp)
         # earlier elections: results and district results are data
         numpyro.sample("r", dist.Normal(C["level"][:-1], p["sigma_T"] * C["aT"][:-1] * jnp.sqrt(C["lam"][:-1])).to_event(2),
                        obs=data["r"])
@@ -553,7 +636,16 @@ def fit(I, obs=None, seed=0, warmup=WARMUP, samples=SAMPLES, chains=CHAINS, chun
             with open(log, "a") as fh:
                 fh.write(line + "\n")
 
-    kernel = NUTS(model, target_accept_prob=target_accept, max_tree_depth=MAX_TREE_DEPTH, dense_mass=False)
+    from numpyro.infer import init_to_value
+    init = {}
+    if st["centred"]:                    # centred knot values start at the state's mean poll; centred own parts at 0
+        init = {"X_c": jnp.asarray(st["X_init"])}
+        if len(st["Bc"]):
+            init["eps_B_c"] = jnp.zeros(len(st["Bc"]))
+        if len(st["Qc"]):
+            init["eps_q_c"] = jnp.zeros(len(st["Qc"]))
+    kernel = NUTS(model, target_accept_prob=target_accept, max_tree_depth=MAX_TREE_DEPTH, dense_mass=False,
+                  init_strategy=init_to_value(values=init))
     mcmc = MCMC(kernel, num_warmup=warmup, num_samples=chunk, num_chains=chains, chain_method="parallel",
                 progress_bar=False)
     fields = ("diverging", "num_steps", "energy", "accept_prob")
@@ -694,12 +786,12 @@ def _planted_poll(q, y, d, geo, end_shift):
     return pd.concat([q, row.to_frame().T.astype(q.dtypes.to_dict())], ignore_index=True)
 
 
-def gradient_check(I, obs, step=1e-4, tol=1e-3):
+def gradient_check(I, obs, step=1e-4, tol=1e-3, cfg=None):
     """The log density's gradient against a central finite difference at NumPyro's starting point: the first,
     middle and last entry of every sampled site."""
     jax, jnp, *_ = _jax()
     from numpyro.infer.util import initialize_model
-    model, _ = make_model(I)
+    model, _ = make_model(I, cfg)
     data = {k: jnp.asarray(v) for k, v in data_arrays(I, obs).items()}
     info = initialize_model(jax.random.PRNGKey(0), model, model_args=(data,))
     pe = jax.jit(info.potential_fn)
@@ -716,6 +808,44 @@ def gradient_check(I, obs, step=1e-4, tol=1e-3):
             an = float(np.asarray(g[k]).ravel()[idx])
             worst = max(worst, abs(num - an) / max(1.0, abs(an)))
     return worst <= tol, worst
+
+
+def centring_check(I, obs, cmin=5):
+    """The centred parameterization (23.3, item 3) leaves the posterior unchanged: at one point, its log density
+    equals the non-centred one less the log Jacobian of the change, and the standardized draws it implies are the
+    non-centred ones."""
+    jax, jnp, *_ = _jax()
+    from numpyro.infer.util import initialize_model, log_density
+    from numpyro.handlers import seed as seed_h, trace, substitute
+    data = {k: jnp.asarray(v) for k, v in data_arrays(I, obs).items()}
+    mA, sA = make_model(I, {"centre_min": None})
+    mB, sB = make_model(I, {"centre_min": cmin})
+    info = initialize_model(jax.random.PRNGKey(1), mA, model_args=(data,))
+    tr = trace(substitute(seed_h(mA, 0), data=info.postprocess_fn(info.param_info.z))).get_trace(data)
+    cons = {k: v["value"] for k, v in tr.items() if v["type"] == "sample" and not v["is_observed"]}
+    lt = tr["lt"]["value"]
+    C = core(dict(cons, lt=lt), sA, data, jnp)
+    pB = {k: v for k, v in cons.items() if k not in ("eps_B", "eps_q", "zw")}
+    pB["eps_B_n"] = cons["eps_B"].ravel()[sB["Bn"]]
+    pB["eps_q_n"] = cons["eps_q"][sB["Qn"]]
+    pB["zw_n"] = cons["zw"].ravel()[sB["Wn"]]
+    sdB, sdq, lam = np.asarray(C["sd_B"]).ravel(), np.asarray(C["sd_q"]), np.asarray(C["lam"])
+    pB["eps_B_c"] = (sdB * np.asarray(cons["eps_B"]).ravel())[sB["Bc"]]
+    pB["eps_q_c"] = (sdq * np.asarray(cons["eps_q"]))[sB["Qc"]]
+    path = np.asarray(C["path"])
+    jac = float(np.sum(np.log(sdB[sB["Bc"]])) + np.sum(np.log(sdq[sB["Qc"]])))
+    Xs = []
+    for e in range(I["E"]):
+        rows, K = sB["Wc_rows"][e], I["K"][e]
+        Xs.append(path[I["base"][e]: I["base"][e] + 51 * K].reshape(51, K)[rows, 1:].ravel())
+        a, b = int(sA["off"][e]), int(sA["off"][e + 1])
+        jac += float(np.sum(np.log(float(cons["sigma_w"]) * np.sqrt(lam[e][rows])[:, None] * sA["sqrtgap"][None, a:b])))
+    pB["X_c"] = np.concatenate(Xs)
+    lA, _ = log_density(mA, (data,), {}, cons)
+    lB, trB = log_density(mB, (data,), {}, pB)
+    gap = abs(float(lA) - float(lB) - jac) / max(1.0, abs(float(lA)))
+    zgap = float(np.abs(np.asarray(trB["zw"]["value"]) - np.asarray(cons["zw"])).max())
+    return gap < 1e-12 and zgap < 1e-10 and sB["centred"], gap, zgap, sB["n_centred"]
 
 
 def conditional_check(I, seed=5):
@@ -852,6 +982,11 @@ def checks():
     passed, worst = gradient_check(Ir, obs)
     report(f"the log density's gradient matches a central finite difference at the starting point (largest relative "
            f"gap {worst:.1e})", passed)
+    passed, gap, zgap, ncen = centring_check(Ir, obs)
+    report(f"the centred parameterization leaves the log density unchanged up to its Jacobian (relative gap {gap:.1e}; "
+           f"standardized draws recovered to {zgap:.1e}; states centred per election {ncen})", passed)
+    passed, worst = gradient_check(Ir, obs, cfg={"centre_min": CENTRE_MIN})
+    report(f"the same gradient check with heavily polled states centred (largest relative gap {worst:.1e})", passed)
     # 7. the conditional form, at 7 and 100 days
     for (yy, dd) in ((2020, 7), (2016, 100)):
         wp, wk, wv = conditional_check(inputs(yy, dd))
