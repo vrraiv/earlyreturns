@@ -6116,3 +6116,11 @@ YL passed its gates, `pres_state_odds_guard.py checks` (seven of seven) and `run
 - Adoption is the user's decision. If adopted, `national_range` changes provisionally until 2024, and the as-of
   file, EC-7 and EC-12 are rerun once and reported beside their current figures.
 - Files: `pres_national_range_1980.json`, `pres_state_odds_guard_YL.json`. No existing file changed.
+
+#### The 7-day guard's reading: the user's provisional ruling (2026-11-28)
+
+- **The 0.20 applies to the mean change,** not to any single election. That is how the user read it when the
+  tolerance was set. On that reading YL passes the 7-day guard.
+- The ruling is provisional, and the user wants the 1996 fall put in front of the reviewer: a fall of 0.31 in one
+  election of seven suggests fragility, whatever the mean says.
+- Adoption is still undecided. Nothing is changed or rerun.
