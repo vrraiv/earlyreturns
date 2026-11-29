@@ -466,9 +466,9 @@
         "text": "The elections of 2008 to 2020 were forecast again at 100, 60, 30 and 7 days out, with every number fitted on earlier elections only. The figures are a week out. The test checks for a plainly wrong model; it tested no change.",
         "stats": [
           {"v": "5.3 pts", "l": "Typical miss on a state's margin (8.7 repeating the last election, 6.9 from recent polls alone)"},
-          {"v": "88%", "l": "Of results inside the forecast's 80% range"},
-          {"v": "4 of 4", "l": "Elections with the electoral vote count inside its 80% range; 2016 by one vote"},
-          {"v": "3 of 4", "l": "Elections where the winner was the favourite; the 2016 winner was given 1 in 4"}
+          {"v": "81%", "l": "Of results inside the forecast's 80% range"},
+          {"v": "3 of 4", "l": "Elections with the electoral vote count inside its 80% range; 2016 fell outside"},
+          {"v": "3 of 4", "l": "Elections where the winner was the favourite; the 2016 winner was given 1 in 5"}
         ],
         "notes": [
           "Four elections cannot show the model is right, only that it is not plainly wrong.",
