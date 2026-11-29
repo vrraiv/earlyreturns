@@ -6124,3 +6124,92 @@ YL passed its gates, `pres_state_odds_guard.py checks` (seven of seven) and `run
 - The ruling is provisional, and the user wants the 1996 fall put in front of the reviewer: a fall of 0.31 in one
   election of seven suggests fragility, whatever the mean says.
 - Adoption is still undecided. Nothing is changed or rerun.
+
+### The national range from 1980 by likelihood: adopted by the user through the 2024 holdout (2026-11-29), and the reruns
+
+- **The user's decision (2026-11-29):** YL is adopted through the 2024 holdout, and is to be reassessed then. The
+  reviewer's reading of the PR came back clean.
+- **Both flags travel with it:** the 7-day guard passes on the mean while 1996 alone fell by 0.31, and the
+  state-odds guard flags it on 2016 alone.
+- **The reviewer's suggestion, not acted on:** section 21.3's "0.20 per election" could say "in the mean, per
+  election". Section 21 is agreed text and is the user's to change.
+
+#### The change
+
+$$\sigma_N^2(d) = \max(a + b\,d,\ 1), \qquad (a, b) = \arg\max \sum_{e \ge 1980,\ e < y} \sum_{d=7}^{150} \log \phi\big(x_{e,d};\ 0,\ a + b\,d\big)$$
+
+Here $x_{e,d}$ is the national forecast's miss in election $e$ at $d$ days out, and $y$ is the election forecast.
+The line is still section 15's. What changes is which elections are fitted and how.
+
+- `national_range` in `pres_sim.py` is now this fit. It refuses fewer than four fitting elections.
+- The least-squares fit from 1952 stays as `national_range_ls`. EC-6's one-round reports and this section's
+  baselines use it, so their stored figures still reproduce.
+- **Checked before any rerun** (committed first): the function gives back the stored YL lines for 2008 to 2020 and
+  through 2020 by value; it reads no election before 1980 and none from the scored one on. `pres_sim.py`'s 33
+  checks and both range modules' 8 checks pass.
+
+| As of | 7 days: before | after | 100 days: before | after |
+|---|---|---|---|---|
+| 2008 | 4.58 | 3.42 | 11.44 | 8.33 |
+| 2016 | 4.39 | 3.21 | 10.75 | 7.50 |
+| 2020 | 4.27 | 3.09 | 10.45 | 7.17 |
+
+#### The reruns (once each, 2026-11-29): `pres_sim.py asof`, then EC-7 (`run`, `rungs`, `plain7`), then EC-12 (`run`)
+
+Each command's checks were run first and pass (EC-7 19 of 19, EC-12 11 of 11).
+
+- **What cannot move, and did not:** the national range enters no centre. Every state's centre, the state error,
+  the wrong calls and the median electoral vote count are the same by value at every election and date. Only the
+  ranges and the odds change.
+- **No EC-7 flag fires,** at 7 days or at day 0. No earlier verdict is judged again.
+
+**EC-7, pooled over the four elections, by days out** (before, after):
+
+| | 100 | 60 | 30 | 7 |
+|---|---|---|---|---|
+| States inside the 80% range | 98.8%, 95.2% | 97.0%, 91.7% | 94.2%, 90.2% | 87.5%, 80.8% |
+| States inside the 50% range | 83.9%, 77.4% | 80.4%, 73.2% | 67.4%, 57.1% | 53.6%, 47.3% |
+| State win log loss (unweighted) | 0.218, 0.193 | 0.191, 0.173 | 0.167, 0.154 | 0.146, 0.143 |
+| Winner log loss | 0.659, 0.675 | 0.684, 0.717 | 0.542, 0.535 | 0.503, 0.518 |
+| Count inside its 80% range, elections | 3, 3 (of 3) | 3, 3 (of 3) | 4, 4 | 4, 3 |
+
+**EC-7 at 7 days, by election** (before, after):
+
+| | Winner's chance | Count's 80% range | Result | States inside 80% |
+|---|---|---|---|---|
+| 2008 | 87%, 93% | 264 to 387, 279 to 381 | 365 | 84%, 80% |
+| 2012 | 68%, 73% | 211 to 358, 232 to 348 | 332 | 96%, 96% |
+| 2016 | 26%, 20% | 231 to 373, 251 to 358 | 232 | 75%, 66% |
+| 2020 | 87%, 93% | 258 to 413, 274 to 398 | 306 | 95%, 80% |
+
+- **States are closer to calibrated late and still too wide early.** A week out 80.8% sit inside the 80% range
+  (87.5% before); at 100 days 95.2% still do.
+- **2016 is the cost.** The winner's chance falls from 26% to 20%, and the count (232) now falls outside the 80%
+  range, which had held it by one vote. The other three winners gain 5 to 6 points each.
+- **The winner log loss is worse at 100, 60 and 7 days** and better at 30. It is four elections, one of them 2016.
+- The 50% range is now too narrow a week out (47.3%) where it was a little wide.
+
+**EC-12 (day 0):**
+
+- **Against B3 nothing changes:** the model does at least as well in 2 of 4 (2016 and 2020), on the same figures.
+  The criterion reads the state error and the median count, which the range does not enter.
+- States inside the 80% range: 83.0% before, 79.0% after; inside the 50% range: 46.4%, 42.0%.
+- Winner's chance by election: 94% to 98%, 72% to 77%, 22% to 17% (2016), 91% to 95%. Winner log loss 0.501 to
+  0.536.
+- 2020's popular vote now falls outside its 80% range at day 0 (one election of four; the flag does not fire).
+
+#### Outside the three registered reruns
+
+- **Display files regenerated,** because they are built from the as-of file: the per-draw file
+  (`pres_sim.py draws 2020 7`; its three checks against the as-of file hold) and the model page.
+- **Three figures on the model page corrected,** as the rerun made them false: states inside the 80% range 88% to
+  81%; the count inside its 80% range in 4 of 4 elections to 3 of 4 (2016 now outside); the 2016 winner "1 in 4"
+  to "1 in 5". The explorer's 2020 figures follow the draws (Biden reaches 270: 87% to 93%).
+- **`pres_backtest_plain7.json` changed** only in which contests count as competitive, a set drawn by the model's
+  odds. `pres_backtest_rungs.json` did not change.
+- **Stale by design:** section 15's and 16's entries describe the range as it was; `pres_sim.json`'s
+  `national_range` block is EC-6's report of the least-squares fit. `pres_state_odds_guard.py` builds its
+  baseline through the forecast's own assembly, which is now YL, so it no longer compares the two; its stored
+  output is the record.
+- No 2024 presidential poll or result was loaded. `data/final/`, `poll_settings.json` and `planning/plan.js` are
+  unchanged.
