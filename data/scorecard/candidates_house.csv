@@ -1,9 +1,11 @@
 race_key,party,party_code,candidate,pct_first,votes_first,votes_final
-2026|AK|H|0,Republican,R,Nick Begich III,47.53,136337.0,140346.0
-2026|AK|H|0,Independent,I,Bill Hill,41.77,119826.0,132961.0
-2026|AK|H|0,Democratic,D,Eric Hafner,7.92,22715.0,
-2026|AK|H|0,Libertarian,O,"James C. ""Jim"" McDermott",2.63,7543.0,
+2026|AK|H|0,Republican,R,Nick Begich III,47.52,136403.0,140412.0
+2026|AK|H|0,Independent,I,Bill Hill,41.77,119899.0,133044.0
+2026|AK|H|0,Democratic,D,Eric Hafner,7.92,22734.0,
+2026|AK|H|0,Libertarian,O,"James C. ""Jim"" McDermott",2.63,7544.0,
 2026|AK|H|0,Write-in,O,Write-in,0.15,439.0,
+2026|DE|H|0,Democratic,D,Sarah McBride,64.35,243687.0,243687.0
+2026|DE|H|0,Republican,R,Joseph Arminio,35.65,135016.0,135016.0
 2026|SD|H|0,Republican,R,Marty Jackley,64.0,195589.0,195589.0
 2026|SD|H|0,Democratic,D,Nikki Gronli,36.0,109997.0,109997.0
 2026|VT|H|0,Democratic,D,Becca Balint,65.22,198766.0,198766.0
@@ -18,66 +20,77 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|WY|H|0,Libertarian,O,Shawn Johnson,7.42,13667.0,13667.0
 2026|WY|H|0,Constitution,O,Jeffrey Haggit,4.32,7961.0,7961.0
 2026|WY|H|0,Write-in,O,Write-in,0.56,1031.0,1031.0
-2026|AL|H|1,Republican,R,Jerry Carl,59.07,137025.0,137025.0
-2026|AL|H|1,Democratic,D,Clyde Jones,40.93,94940.0,94940.0
-2026|AL|H|2,Democratic,D,Shomari Figures,53.75,124422.0,124422.0
-2026|AL|H|2,Republican,R,Rhett Marques,46.25,107049.0,107049.0
-2026|AL|H|2,Write-in,O,Write-in,,,
-2026|AL|H|3,Republican,R,Mike Rogers,64.0,141800.0,141800.0
-2026|AL|H|3,Democratic,D,Lee McInnis,36.0,79926.0,79926.0
-2026|AL|H|3,Write-in,O,Write-in,,,
-2026|AL|H|4,Republican,R,Robert Aderholt,74.9,160008.0,160008.0
-2026|AL|H|4,Democratic,D,Amanda Pusczek,25.1,53633.0,53633.0
-2026|AL|H|4,Write-in,O,Write-in,,,
-2026|AL|H|5,Republican,R,Dale Strong,53.2,152080.0,152080.0
-2026|AL|H|5,Democratic,D,Andrew Sneed,46.8,124763.0,124763.0
-2026|AL|H|5,Write-in,O,Write-in,,,
-2026|AL|H|6,Republican,R,Gary Palmer,57.5,149921.0,149921.0
-2026|AL|H|6,Democratic,D,Maurice Mercer,42.5,110957.0,110957.0
-2026|AL|H|6,Write-in,O,Write-in,,,
-2026|AL|H|7,Democratic,D,Terri Sewell,69.4,174823.0,174823.0
-2026|AL|H|7,Republican,R,Ammie Akin,30.6,77085.0,77085.0
-2026|AL|H|7,Write-in,O,Write-in,,,
-2026|AZ|H|1,Republican,R,Jay Feely,,,
-2026|AZ|H|1,Democratic,D,Amish Shah,,,
-2026|AZ|H|1,Libertarian,O,Monica Alponte,,,
-2026|AZ|H|2,Republican,R,Eli Crane,,,
-2026|AZ|H|2,Democratic,D,Jonathan Nez,,,
-2026|AZ|H|2,Libertarian,O,Curtis Goodwin,,,
-2026|AZ|H|3,Democratic,D,Yassamin Ansari,,,
-2026|AZ|H|3,Republican,R,Jacob Parkman,,,
-2026|AZ|H|3,No Labels,O,Alan Aversa,,,
-2026|AZ|H|3,Green,O,David Redkey,,,
-2026|AZ|H|4,Democratic,D,Greg Stanton,,,
-2026|AZ|H|4,Republican,R,Zuhdi Jasser,,,
-2026|AZ|H|4,No Labels,O,Tisha Benoit,,,
-2026|AZ|H|5,Republican,R,Mark Lamb,,,
-2026|AZ|H|5,Democratic,D,Elizabeth Lee,,,
-2026|AZ|H|6,Republican,R,Juan Ciscomani,,,
-2026|AZ|H|6,Democratic,D,JoAnna Mendoza,,,
-2026|AZ|H|6,Libertarian,O,Jereme Peters,,,
-2026|AZ|H|6,Green,O,Gary Swing,,,
-2026|AZ|H|7,Democratic,D,Adelita Grijalva,,,
-2026|AZ|H|7,Republican,R,Daniel Butierez,,,
-2026|AZ|H|8,Republican,R,Abraham Hamadeh,,,
-2026|AZ|H|8,Democratic,D,Bernadette Greene-Placentia,,,
-2026|AZ|H|9,Republican,R,Paul Gosar,,,
-2026|AZ|H|9,Democratic,D,Danielle Sterbinsky,,,
-2026|AR|H|1,Republican,R,Rick Crawford,65.5,127100.0,127100.0
-2026|AR|H|1,Democratic,D,Terri Yarbrough,31.0,60150.0,60150.0
-2026|AR|H|1,Libertarian,O,Steve Parsons,3.6,6944.0,6944.0
-2026|AR|H|2,Republican,R,French Hill,50.9,127452.0,127452.0
-2026|AR|H|2,Democratic,D,Chris Jones,49.1,123096.0,123096.0
-2026|AR|H|3,Republican,R,Steve Womack,,,
-2026|AR|H|3,Democratic,D,Robb Ryerse,,,
-2026|AR|H|3,Libertarian,O,Bobby Wilson,,,
-2026|AR|H|4,Republican,R,Bruce Westerman,,,
-2026|AR|H|4,Democratic,D,James Russell,,,
+2026|AL|H|1,Republican,R,Jerry Carl,58.9,137025.0,137025.0
+2026|AL|H|1,Democratic,D,Clyde Jones,41.02,94940.0,94940.0
+2026|AL|H|1,Write-in,O,Write-in,0.08,191.0,191.0
+2026|AL|H|2,Democratic,D,Shomari Figures,53.72,124822.0,124822.0
+2026|AL|H|2,Republican,R,Rhett Marques,46.14,107209.0,107209.0
+2026|AL|H|2,Write-in,O,Write-in,0.15,339.0,339.0
+2026|AL|H|3,Republican,R,Mike Rogers,63.83,141964.0,141964.0
+2026|AL|H|3,Democratic,D,Lee McInnis,36.03,80124.0,80124.0
+2026|AL|H|3,Write-in,O,Write-in,0.14,306.0,306.0
+2026|AL|H|4,Republican,R,Robert Aderholt,74.79,160203.0,160203.0
+2026|AL|H|4,Democratic,D,Amanda Pusczek,25.09,53740.0,53740.0
+2026|AL|H|4,Write-in,O,Write-in,0.13,271.0,271.0
+2026|AL|H|5,Republican,R,Dale Strong,53.13,152386.0,152386.0
+2026|AL|H|5,Democratic,D,Andrew Sneed,46.76,125311.0,125311.0
+2026|AL|H|5,Write-in,O,Write-in,0.11,294.0,294.0
+2026|AL|H|6,Republican,R,Gary Palmer,57.39,150107.0,150107.0
+2026|AL|H|6,Democratic,D,Maurice Mercer,42.51,111203.0,111203.0
+2026|AL|H|6,Write-in,O,Write-in,0.1,258.0,258.0
+2026|AL|H|7,Democratic,D,Terri Sewell,69.47,173034.0,173034.0
+2026|AL|H|7,Republican,R,Ammie Akin,30.46,75872.0,75872.0
+2026|AL|H|7,Write-in,O,Write-in,0.07,170.0,170.0
+2026|AZ|H|1,Democratic,D,Amish Shah,52.36,185813.0,185813.0
+2026|AZ|H|1,Republican,R,Jay Feely,45.4,161118.0,161118.0
+2026|AZ|H|1,Libertarian,O,Monica Alponte,2.17,7700.0,7700.0
+2026|AZ|H|1,Write-in,O,Write-in,0.08,272.0,272.0
+2026|AZ|H|2,Republican,R,Eli Crane,49.58,163530.0,163530.0
+2026|AZ|H|2,Democratic,D,Jonathan Nez,48.53,160084.0,160084.0
+2026|AZ|H|2,Libertarian,O,Curtis Goodwin,1.83,6042.0,6042.0
+2026|AZ|H|2,Write-in,O,Write-in,0.06,201.0,201.0
+2026|AZ|H|3,Democratic,D,Yassamin Ansari,86.64,130716.0,130716.0
+2026|AZ|H|3,No Labels,O,Alan Aversa,6.01,9068.0,9068.0
+2026|AZ|H|3,Green,O,David Redkey,5.16,7782.0,7782.0
+2026|AZ|H|3,Republican,R,Jacob Parkman (write-in),1.34,2020.0,2020.0
+2026|AZ|H|3,Write-in,O,Write-in,0.85,1286.0,1286.0
+2026|AZ|H|4,Democratic,D,Greg Stanton,62.3,159251.0,159251.0
+2026|AZ|H|4,Republican,R,Zuhdi Jasser,35.14,89811.0,89811.0
+2026|AZ|H|4,No Labels,O,Tisha Benoit,2.34,5986.0,5986.0
+2026|AZ|H|4,Write-in,O,Write-in,0.22,563.0,563.0
+2026|AZ|H|5,Republican,R,Mark Lamb,51.59,167969.0,167969.0
+2026|AZ|H|5,Democratic,D,Elizabeth Lee,48.23,157036.0,157036.0
+2026|AZ|H|5,Write-in,O,Write-in,0.17,569.0,569.0
+2026|AZ|H|6,Democratic,D,JoAnna Mendoza,52.91,190058.0,190058.0
+2026|AZ|H|6,Republican,R,Juan Ciscomani,44.81,160972.0,160972.0
+2026|AZ|H|6,Libertarian,O,Jereme Peters,1.26,4514.0,4514.0
+2026|AZ|H|6,Green,O,Gary Swing,0.91,3264.0,3264.0
+2026|AZ|H|6,Write-in,O,Write-in,0.12,416.0,416.0
+2026|AZ|H|7,Democratic,D,Adelita Grijalva,71.84,148177.0,148177.0
+2026|AZ|H|7,Republican,R,Daniel Butierez,27.98,57712.0,57712.0
+2026|AZ|H|7,Write-in,O,Write-in,0.18,374.0,374.0
+2026|AZ|H|8,Republican,R,Abraham Hamadeh,51.08,147023.0,147023.0
+2026|AZ|H|8,Democratic,D,Bernadette Greene-Placentia,48.71,140203.0,140203.0
+2026|AZ|H|8,Write-in,O,Write-in,0.21,601.0,601.0
+2026|AZ|H|9,Republican,R,Paul Gosar,57.41,166469.0,166469.0
+2026|AZ|H|9,Democratic,D,Danielle Sterbinsky,42.46,123129.0,123129.0
+2026|AZ|H|9,Write-in,O,Write-in,0.14,389.0,389.0
+2026|AR|H|1,Republican,R,Rick Crawford,65.41,127253.0,127253.0
+2026|AR|H|1,Democratic,D,Terri Yarbrough,31.01,60338.0,60338.0
+2026|AR|H|1,Libertarian,O,Steve Parsons,3.58,6955.0,6955.0
+2026|AR|H|2,Republican,R,French Hill,50.81,127649.0,127649.0
+2026|AR|H|2,Democratic,D,Chris Jones,49.19,123567.0,123567.0
+2026|AR|H|3,Republican,R,Steve Womack,54.83,127497.0,127497.0
+2026|AR|H|3,Democratic,D,Robb Ryerse,41.54,96591.0,96591.0
+2026|AR|H|3,Libertarian,O,Bobby Wilson,3.63,8427.0,8427.0
+2026|AR|H|4,Republican,R,Bruce Westerman,65.47,131513.0,131513.0
+2026|AR|H|4,Democratic,D,James Russell,34.53,69376.0,69376.0
 2026|CO|H|1,Democratic,D,Melat Kiros,78.36,239082.0,239082.0
 2026|CO|H|1,Republican,R,Christy Peterson,14.12,43070.0,43070.0
 2026|CO|H|1,Independent,I,Shumon Blau,5.46,16650.0,16650.0
 2026|CO|H|1,Libertarian,O,Chad Humphrey,1.7,5172.0,5172.0
 2026|CO|H|1,Unity,O,Critter Milton,0.37,1136.0,1136.0
+2026|CO|H|1,Write-in,O,Write-in,0.0,18.0,18.0
 2026|CO|H|2,Democratic,D,Joe Neguse,74.68,278547.0,278547.0
 2026|CO|H|2,Republican,R,Kelly Anne Dennison,23.42,87372.0,87372.0
 2026|CO|H|2,Libertarian,O,Gaylon Kent,1.9,7078.0,7078.0
@@ -85,13 +98,15 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|CO|H|3,Democratic,D,Dwayne L. Romero,47.47,159516.0,159516.0
 2026|CO|H|3,Libertarian,O,Cory Robertson,1.68,5648.0,5648.0
 2026|CO|H|3,Independent,I,Clifton Brown,1.61,5401.0,5401.0
-2026|CO|H|4,Democratic,D,Eileen Laubacher,48.8,187752.0,187752.0
-2026|CO|H|4,Republican,R,Lauren Boebert,47.89,184226.0,184226.0
+2026|CO|H|4,Democratic,D,Eileen Laubacher,48.79,187752.0,187752.0
+2026|CO|H|4,Republican,R,Lauren Boebert,47.87,184226.0,184226.0
 2026|CO|H|4,Libertarian,O,Douglas Mangeris,3.31,12742.0,12742.0
-2026|CO|H|5,Democratic,D,Jessica Killin,50.7,157803.0,157803.0
-2026|CO|H|5,Republican,R,Jeff Crank,45.61,141986.0,141986.0
-2026|CO|H|5,Libertarian,O,Mark 'Marky Jr' Elworth,1.96,6088.0,6088.0
+2026|CO|H|4,Write-in,O,Write-in,0.02,88.0,88.0
+2026|CO|H|5,Democratic,D,Jessica Killin,50.66,157803.0,157803.0
+2026|CO|H|5,Republican,R,Jeff Crank,45.58,141986.0,141986.0
+2026|CO|H|5,Libertarian,O,Mark 'Marky Jr' Elworth,1.95,6088.0,6088.0
 2026|CO|H|5,American Constitution,O,Christopher Mitchell,1.73,5397.0,5397.0
+2026|CO|H|5,Write-in,O,Write-in,0.06,202.0,202.0
 2026|CO|H|6,Democratic,D,Jason Crow,65.73,195047.0,195047.0
 2026|CO|H|6,Republican,R,Jason Clark,31.11,92314.0,92314.0
 2026|CO|H|6,Libertarian,O,Patty McMahon,1.58,4687.0,4687.0
@@ -99,227 +114,248 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|CO|H|6,Unity,O,Meredith Ryan,0.65,1916.0,1916.0
 2026|CO|H|7,Democratic,D,Brittany Pettersen,60.71,230042.0,230042.0
 2026|CO|H|7,Republican,R,Tim Bennett,36.12,136990.0,136990.0
-2026|CO|H|7,Libertarian,O,"Dan ""Kilo"" Sallis",1.11,4218.0,4218.0
 2026|CO|H|7,Independent,I,Joe Krzeczkowski,1.2,4540.0,4540.0
+2026|CO|H|7,Libertarian,O,"Dan ""Kilo"" Sallis",1.11,4218.0,4218.0
 2026|CO|H|7,Unity,O,Susan Hall,0.48,1802.0,1802.0
 2026|CO|H|7,American Constitution,O,Lawrence Kyle Clark,0.35,1323.0,1323.0
 2026|CO|H|8,Democratic,D,Manny Rutinel,55.51,160955.0,160955.0
 2026|CO|H|8,Republican,R,Gabe Evans,40.6,117709.0,117709.0
 2026|CO|H|8,Libertarian,O,Dave Wood,3.89,11268.0,11268.0
-2026|CT|H|1,Democratic,D,Luke Bronin,67.28,170479.0,170479.0
+2026|CT|H|1,Democratic,D,Luke Bronin,67.28,170477.0,170477.0
 2026|CT|H|1,Republican,R,Amy Chai,30.96,78461.0,78461.0
 2026|CT|H|1,Green,O,Mary L. Sanders,1.75,4435.0,4435.0
 2026|CT|H|1,Write-in,O,Mark Stewart Greenstein,0.01,17.0,17.0
-2026|CT|H|2,Democratic,D,Joe Courtney,62.45,182381.0,182381.0
-2026|CT|H|2,Republican,R,George Austin,35.47,103585.0,103585.0
-2026|CT|H|2,Independent Party,I,George Austin,2.08,6068.0,6068.0
-2026|CT|H|2,Total,O,George Austin,37.55,109653.0,109653.0
-2026|CT|H|2,Write-in,O,Kyle Gauck,0.01,30.0,30.0
+2026|CT|H|2,Democratic,D,Joe Courtney,62.45,180834.0,180834.0
+2026|CT|H|2,Republican,R,George Austin,35.56,103157.0,103157.0
+2026|CT|H|2,Independent Party,I,George Austin,2.08,6045.0,6045.0
+2026|CT|H|2,Total,O,George Austin,37.64,109202.0,109202.0
+2026|CT|H|2,Write-in,O,Kyle Gauck,0.01,31.0,31.0
 2026|CT|H|3,Democratic,D,Rosa DeLauro,61.21,151261.0,151261.0
 2026|CT|H|3,Republican,R,Christopher Lancia,35.56,87885.0,87885.0
 2026|CT|H|3,Independent Party,I,Thomas Egan,2.96,7322.0,7322.0
 2026|CT|H|3,Write-in,O,Andrew Rice,0.27,663.0,663.0
-2026|CT|H|4,Democratic,D,Jim Himes,65.58,157485.0,157485.0
-2026|CT|H|4,Republican,R,Michael Goldstein,32.51,78059.0,78059.0
-2026|CT|H|4,Independent Party,I,Benjamin Wesley,1.91,4594.0,4594.0
+2026|CT|H|4,Democratic,D,Jim Himes,65.58,157412.0,157412.0
+2026|CT|H|4,Republican,R,Michael Goldstein,32.51,78052.0,78052.0
+2026|CT|H|4,Independent Party,I,Benjamin Wesley,1.91,4593.0,4593.0
 2026|CT|H|5,Democratic,D,Jahana Hayes,54.92,139012.0,139012.0
-2026|CT|H|5,Working Families,O,Jahana Hayes,2.91,7353.0,7353.0
-2026|CT|H|5,Total,O,Jahana Hayes,57.84,146365.0,146365.0
+2026|CT|H|5,Working Families,O,Jahana Hayes,2.91,7356.0,7356.0
+2026|CT|H|5,Total,O,Jahana Hayes,57.83,146368.0,146368.0
 2026|CT|H|5,Republican,R,Chris Shea,42.15,106670.0,106670.0
 2026|CT|H|5,Write-in,O,Jonathan De Barros,0.02,62.0,62.0
-2026|FL|H|1,Republican,R,Jimmy Patronis,62.5,181944.0,181944.0
-2026|FL|H|1,Democratic,D,Gay Valimont,35.6,103729.0,103729.0
-2026|FL|H|1,Independent,I,Tyler Davis,1.8,5337.0,5337.0
-2026|FL|H|2,Republican,R,Austin Rogers,52.1,161148.0,161148.0
-2026|FL|H|2,Democratic,D,Amanda Green,47.9,148215.0,148215.0
-2026|FL|H|3,Republican,R,Kat Cammack,55.1,165655.0,165655.0
-2026|FL|H|3,Democratic,D,Seth Harp,43.0,129139.0,129139.0
-2026|FL|H|3,Independent,I,Mike Klein,1.9,5617.0,5617.0
-2026|FL|H|4,Republican,R,Aaron Bean,50.2,151163.0,151163.0
-2026|FL|H|4,Democratic,D,LaShonda Holloway,48.1,144796.0,144796.0
-2026|FL|H|4,Independent,I,Todd Schaefer,1.1,3194.0,3194.0
-2026|FL|H|4,Forward,O,Mike Sell,0.6,1832.0,1832.0
-2026|FL|H|5,Republican,R,John Rutherford,56.4,188062.0,188062.0
-2026|FL|H|5,Democratic,D,Rachel Grage,43.6,145296.0,145296.0
-2026|FL|H|6,Republican,R,Randy Fine,,,
-2026|FL|H|6,Democratic,D,Eric Yonce,,,
-2026|FL|H|6,Libertarian,O,Andrew Parrott,,,
-2026|FL|H|6,Independent,I,Michael Gist,,,
-2026|FL|H|6,Write-In,O,Alec Pavlik,,,
-2026|FL|H|7,Republican,R,Ryan Elijah,49.7,161303.0,161303.0
-2026|FL|H|7,Democratic,D,Bale Dalton,49.2,159689.0,159689.0
-2026|FL|H|7,Libertarian,O,Christopher Dennison,1.1,3486.0,3486.0
-2026|FL|H|8,Republican,R,Mike Haridopolos,,,
-2026|FL|H|8,Democratic,D,Jennifer Jenkins,,,
-2026|FL|H|9,Democratic,D,Darren Soto,,,
-2026|FL|H|9,Republican,R,Dan Green,,,
+2026|FL|H|1,Republican,R,Jimmy Patronis,62.51,181972.0,181972.0
+2026|FL|H|1,Democratic,D,Gay Valimont,35.66,103812.0,103812.0
+2026|FL|H|1,Independent,I,Tyler Davis,1.83,5339.0,5339.0
+2026|FL|H|2,Republican,R,Austin Rogers,52.08,161191.0,161191.0
+2026|FL|H|2,Democratic,D,Amanda Green,47.92,148322.0,148322.0
+2026|FL|H|3,Republican,R,Kat Cammack,55.14,165666.0,165666.0
+2026|FL|H|3,Democratic,D,Seth Harp,42.99,129176.0,129176.0
+2026|FL|H|3,Independent,I,Mike Klein,1.87,5621.0,5621.0
+2026|FL|H|4,Republican,R,Aaron Bean,50.21,151217.0,151217.0
+2026|FL|H|4,Democratic,D,LaShonda Holloway,48.12,144926.0,144926.0
+2026|FL|H|4,Independent,I,Todd Schaefer,1.06,3195.0,3195.0
+2026|FL|H|4,Forward,O,Mike Sell,0.61,1835.0,1835.0
+2026|FL|H|5,Republican,R,John Rutherford,56.4,188076.0,188076.0
+2026|FL|H|5,Democratic,D,Rachel Grage,43.59,145296.0,145296.0
+2026|FL|H|5,Write-in,O,William Upham,0.01,26.0,26.0
+2026|FL|H|6,Republican,R,Randy Fine,58.93,195391.0,195391.0
+2026|FL|H|6,Democratic,D,Eric Yonce,39.93,132393.0,132393.0
+2026|FL|H|6,Libertarian,O,Andrew Parrott,1.12,3729.0,3729.0
+2026|FL|H|6,Write-In,O,Alec Pavlik,0.01,49.0,49.0
+2026|FL|H|7,Republican,R,Ryan Elijah,49.71,161303.0,161303.0
+2026|FL|H|7,Democratic,D,Bale Dalton,49.21,159689.0,159689.0
+2026|FL|H|7,Libertarian,O,Christopher Dennison,1.07,3486.0,3486.0
+2026|FL|H|8,Republican,R,Mike Haridopolos,53.16,169945.0,169945.0
+2026|FL|H|8,Democratic,D,Jennifer Jenkins,46.84,149741.0,149741.0
+2026|FL|H|9,Democratic,D,Darren Soto,50.27,143354.0,143354.0
+2026|FL|H|9,Republican,R,Dan Green,49.73,141814.0,141814.0
 2026|FL|H|10,Democratic,D,Maxwell Frost,,,
-2026|FL|H|11,Republican,R,Joe Strada,,,
-2026|FL|H|11,Democratic,D,James Pericola,,,
-2026|FL|H|11,Libertarian,O,Ralph Groves,,,
-2026|FL|H|12,Republican,R,Gus Bilirakis,,,
-2026|FL|H|12,Democratic,D,Kimberly Overman,,,
-2026|FL|H|12,Independent,I,Branden Scrivener,,,
-2026|FL|H|13,Republican,R,Anna Paulina Luna,,,
-2026|FL|H|13,Democratic,D,Leela Gray,,,
-2026|FL|H|13,Independent,I,Tony D'Arrigo,,,
-2026|FL|H|14,Democratic,D,Kathy Castor,,,
-2026|FL|H|14,Republican,R,Mike Beltran,,,
-2026|FL|H|14,Libertarian,O,Brian Lambert,,,
-2026|FL|H|15,Republican,R,Laurel Lee,,,
-2026|FL|H|15,Democratic,D,Robert People,,,
-2026|FL|H|16,Republican,R,Sydney Gruters,,,
-2026|FL|H|16,Democratic,D,Kelly Kirschner,,,
-2026|FL|H|16,Independent,I,Mark Davis,,,
-2026|FL|H|17,Republican,R,Greg Steube,,,
-2026|FL|H|17,Democratic,D,Matthew Montavon,,,
-2026|FL|H|17,Independent,I,Michael Quirk,,,
-2026|FL|H|18,Republican,R,Scott Franklin,,,
-2026|FL|H|18,Democratic,D,Curtis Gibson,,,
-2026|FL|H|18,Independent,I,Deva Simmons,,,
-2026|FL|H|19,Republican,R,Jim Schwartzel,,,
-2026|FL|H|19,Democratic,D,Victor Arias,,,
-2026|FL|H|19,Independent,I,Seth Haskins,,,
+2026|FL|H|11,Republican,R,Joe Strada,52.92,193595.0,193595.0
+2026|FL|H|11,Democratic,D,James Pericola,45.99,168246.0,168246.0
+2026|FL|H|11,Libertarian,O,Ralph Groves,1.08,3961.0,3961.0
+2026|FL|H|12,Republican,R,Gus Bilirakis,52.73,150879.0,150879.0
+2026|FL|H|12,Democratic,D,Kimberly Overman,45.95,131468.0,131468.0
+2026|FL|H|12,Independent,I,Branden Scrivener,1.32,3790.0,3790.0
+2026|FL|H|13,Republican,R,Anna Paulina Luna,49.47,155193.0,155193.0
+2026|FL|H|13,Democratic,D,Leela Gray,48.69,152731.0,152731.0
+2026|FL|H|13,Independent,I,Tony D'Arrigo,1.84,5783.0,5783.0
+2026|FL|H|14,Democratic,D,Kathy Castor,51.23,153841.0,153841.0
+2026|FL|H|14,Republican,R,Mike Beltran,45.86,137716.0,137716.0
+2026|FL|H|14,Libertarian,O,Brian Lambert,2.91,8748.0,8748.0
+2026|FL|H|14,Write-in,O,Keith Varian,0.01,16.0,16.0
+2026|FL|H|14,Write-in,O,Salomon Hernandez Sr.,0.0,3.0,3.0
+2026|FL|H|15,Republican,R,Laurel Lee,54.28,163377.0,163377.0
+2026|FL|H|15,Democratic,D,Robert People,45.71,137564.0,137564.0
+2026|FL|H|15,Write-in,O,Angie Boone,0.01,26.0,26.0
+2026|FL|H|16,Republican,R,Sydney Gruters,51.2,175656.0,175656.0
+2026|FL|H|16,Democratic,D,Kelly Kirschner,46.97,161159.0,161159.0
+2026|FL|H|16,Independent,I,Mark Davis,1.83,6283.0,6283.0
+2026|FL|H|17,Republican,R,Greg Steube,58.45,209193.0,209193.0
+2026|FL|H|17,Democratic,D,Matthew Montavon,40.15,143724.0,143724.0
+2026|FL|H|17,Independent,I,Michael Quirk,1.4,5014.0,5014.0
+2026|FL|H|18,Republican,R,Scott Franklin,50.33,137715.0,137715.0
+2026|FL|H|18,Democratic,D,Curtis Gibson,46.7,127776.0,127776.0
+2026|FL|H|18,Independent,I,Deva Simmons,2.97,8132.0,8132.0
+2026|FL|H|19,Republican,R,Jim Schwartzel,61.11,198768.0,198768.0
+2026|FL|H|19,Democratic,D,Victor Arias,37.65,122468.0,122468.0
+2026|FL|H|19,Independent,I,Seth Haskin,1.23,3998.0,3998.0
+2026|FL|H|19,Write-in,O,Alexandra Zakhvatayev,0.0,12.0,12.0
 2026|FL|H|20,Democratic,D,Debbie Wasserman Schultz,74.36,182752.0,182752.0
 2026|FL|H|20,Republican,R,Brent Andersen,21.73,53403.0,53403.0
 2026|FL|H|20,Independent Party,I,Kedner Maxime,3.91,9599.0,9599.0
-2026|FL|H|21,Republican,R,Brian Mast,,,
-2026|FL|H|21,Democratic,D,James Martin,,,
-2026|FL|H|21,Independent,I,Alexander Cooke,,,
-2026|FL|H|22,Democratic,D,Pia Dandiya,,,
-2026|FL|H|22,Republican,R,Casey Askar,,,
-2026|FL|H|23,Democratic,D,Lois Frankel,,,
-2026|FL|H|23,Republican,R,Deborah Adeimy,,,
-2026|FL|H|24,Democratic,D,Oliver Gilbert,,,
-2026|FL|H|24,Republican,R,Mayonna Te Brown,,,
-2026|FL|H|24,Independent,I,Andy Daro,,,
-2026|FL|H|25,Democratic,D,Jared Moskowitz,,,
-2026|FL|H|25,Republican,R,Scott Singer,,,
-2026|FL|H|25,Libertarian,O,Peter Jassenoff,,,
-2026|FL|H|26,Republican,R,Mario Díaz-Balart,,,
-2026|FL|H|26,Democratic,D,Nicole Locklin,,,
-2026|FL|H|26,Independent,I,Deborah Ann Meidinger Hosey,,,
-2026|FL|H|27,Republican,R,María Elvira Salazar,,,
-2026|FL|H|27,Democratic,D,Eliott Rodriguez,,,
-2026|FL|H|28,Republican,R,Carlos Giménez,,,
-2026|FL|H|28,Democratic,D,Phil Ehr,,,
-2026|FL|H|28,Independent,I,Eddy Rojas,,,
+2026|FL|H|21,Republican,R,Brian Mast,53.88,184339.0,184339.0
+2026|FL|H|21,Democratic,D,James Martin,44.81,153310.0,153310.0
+2026|FL|H|21,Independent,I,Alexander Cooke,1.31,4476.0,4476.0
+2026|FL|H|21,Write-in,O,David Fabrikant,0.0,11.0,11.0
+2026|FL|H|22,Democratic,D,Pia Dandiya,51.91,153223.0,153223.0
+2026|FL|H|22,Republican,R,Casey Askar,48.09,141948.0,141948.0
+2026|FL|H|22,Democratic win (new seat),D,Democratic win (new seat),,,
+2026|FL|H|23,Democratic,D,Lois Frankel,65.66,170113.0,170113.0
+2026|FL|H|23,Republican,R,Deborah Adeimy,34.34,88965.0,88965.0
+2026|FL|H|24,Democratic,D,Oliver Gilbert,80.65,164899.0,164899.0
+2026|FL|H|24,Republican,R,Mayonna Te Brown,19.34,39548.0,39548.0
+2026|FL|H|24,Write-in,O,Patricia Gonzalez,0.01,21.0,21.0
+2026|FL|H|25,Democratic,D,Jared Moskowitz,51.28,143985.0,143985.0
+2026|FL|H|25,Republican,R,Scott Singer,46.62,130899.0,130899.0
+2026|FL|H|25,Libertarian,O,Peter Jassenoff,2.1,5884.0,5884.0
+2026|FL|H|26,Republican,R,Mario Díaz-Balart,49.85,114581.0,114581.0
+2026|FL|H|26,Democratic,D,Nicole Locklin,49.13,112911.0,112911.0
+2026|FL|H|26,Independent,I,Deborah Ann Meidinger Hosey,1.02,2352.0,2352.0
+2026|FL|H|27,Republican,R,María Elvira Salazar,50.22,124519.0,124519.0
+2026|FL|H|27,Democratic,D,Eliott Rodriguez,49.78,123433.0,123433.0
+2026|FL|H|28,Republican,R,Carlos Giménez,52.89,125037.0,125037.0
+2026|FL|H|28,Democratic,D,Phil Ehr,45.65,107917.0,107917.0
+2026|FL|H|28,Independent,I,Eddy Rojas,1.46,3445.0,3445.0
 2026|GA|H|1,Republican,R,Jim Kingston,51.4,140266.0,140266.0
-2026|GA|H|1,Democratic,D,Amanda Hollowell,48.6,132609.0,132609.0
-2026|GA|H|2,Democratic,D,Sanford Bishop,,,
-2026|GA|H|2,Republican,R,Matt Day,,,
-2026|GA|H|3,Republican,R,Brian Jack,,,
-2026|GA|H|3,Democratic,D,Maura Keller,,,
-2026|GA|H|4,Democratic,D,Hank Johnson,,,
-2026|GA|H|4,Republican,R,James Duffe,,,
-2026|GA|H|5,Democratic,D,Nikema Williams,,,
-2026|GA|H|5,Republican,R,John Salvesen,,,
-2026|GA|H|6,Democratic,D,Lucy McBath,,,
-2026|GA|H|6,Republican,R,Kevin Martin,,,
-2026|GA|H|7,Republican,R,Rich McCormick,,,
-2026|GA|H|7,Democratic,D,Anthony Kozycki,,,
-2026|GA|H|8,Republican,R,Austin Scott,,,
-2026|GA|H|8,Democratic,D,Kelly Esti,,,
-2026|GA|H|9,Republican,R,Andrew Clyde,59.3,182886.0,182886.0
-2026|GA|H|9,Democratic,D,Caitlyn Gegan,40.7,125526.0,125526.0
-2026|GA|H|10,Republican,R,Houston Gaines,,,
-2026|GA|H|10,Democratic,D,Pamela DeLancy,,,
-2026|GA|H|11,Republican,R,John Cowan,,,
-2026|GA|H|11,Democratic,D,Chris Harden,,,
-2026|GA|H|12,Republican,R,Rick Allen,,,
-2026|GA|H|12,Democratic,D,Ceretta Smith,,,
-2026|GA|H|13,Democratic,D,Jasmine Clark,,,
-2026|GA|H|13,Republican,R,Jonathan Chavez,,,
-2026|GA|H|14,Republican,R,Clay Fuller,,,
-2026|GA|H|14,Democratic,D,Shawn Harris,,,
-2026|ID|H|1,Republican,R,Russ Fulcher,64.2,244717.0,244717.0
-2026|ID|H|1,Democratic,D,Kaylee Peterson,28.9,110112.0,110112.0
-2026|ID|H|1,Independent,I,Sarah Zabel Peterson,6.1,23106.0,23106.0
+2026|GA|H|1,Democratic,D,Amanda Hollowell,48.6,132611.0,132611.0
+2026|GA|H|2,Democratic,D,Sanford Bishop,60.81,148422.0,148422.0
+2026|GA|H|2,Republican,R,Matt Day,39.19,95638.0,95638.0
+2026|GA|H|3,Republican,R,Brian Jack,58.6,188624.0,188624.0
+2026|GA|H|3,Democratic,D,Maura Keller,41.4,133240.0,133240.0
+2026|GA|H|4,Democratic,D,Hank Johnson,82.64,217340.0,217340.0
+2026|GA|H|4,Republican,R,James Duffe,17.36,45644.0,45644.0
+2026|GA|H|5,Democratic,D,Nikema Williams,90.2,274922.0,274922.0
+2026|GA|H|5,Republican,R,John Salvesen,9.8,29862.0,29862.0
+2026|GA|H|6,Democratic,D,Lucy McBath,80.89,264024.0,264024.0
+2026|GA|H|6,Republican,R,Kevin Martin,19.11,62379.0,62379.0
+2026|GA|H|7,Republican,R,Rich McCormick,56.18,191625.0,191625.0
+2026|GA|H|7,Democratic,D,Anthony Kozycki,43.82,149457.0,149457.0
+2026|GA|H|8,Republican,R,Austin Scott,60.4,160171.0,160171.0
+2026|GA|H|8,Democratic,D,Kelly Esti,39.6,105008.0,105008.0
+2026|GA|H|9,Republican,R,Andrew Clyde,59.29,182986.0,182986.0
+2026|GA|H|9,Democratic,D,Caitlyn Gegan,40.71,125653.0,125653.0
+2026|GA|H|10,Republican,R,Houston Gaines,53.64,174845.0,174845.0
+2026|GA|H|10,Democratic,D,Pamela DeLancy,46.36,151125.0,151125.0
+2026|GA|H|11,Republican,R,John Cowan,55.36,182230.0,182230.0
+2026|GA|H|11,Democratic,D,Chris Harden,44.64,146967.0,146967.0
+2026|GA|H|12,Republican,R,Rick Allen,52.08,140905.0,140905.0
+2026|GA|H|12,Democratic,D,Ceretta Smith,47.92,129637.0,129637.0
+2026|GA|H|13,Democratic,D,Jasmine Clark,79.83,248094.0,248094.0
+2026|GA|H|13,Republican,R,Jonathan Chavez,20.17,62680.0,62680.0
+2026|GA|H|14,Republican,R,Clay Fuller,58.77,168830.0,168830.0
+2026|GA|H|14,Democratic,D,Shawn Harris,41.23,118446.0,118446.0
+2026|HI|H|1,Democratic,D,Ed Case,71.78,126337.0,126337.0
+2026|HI|H|1,Republican,R,Adriel Lam,22.9,40308.0,40308.0
+2026|HI|H|1,Green,O,Jordan Conley,3.98,7011.0,7011.0
+2026|HI|H|1,Independent,I,Nathan Berning,1.33,2348.0,2348.0
+2026|HI|H|2,Democratic,D,Jill Tokuda,66.5,129931.0,129931.0
+2026|HI|H|2,Republican,R,Brenton Awa,33.5,65441.0,65441.0
+2026|ID|H|1,Republican,R,Russ Fulcher,64.17,244717.0,244717.0
+2026|ID|H|1,Democratic,D,Kaylee Peterson,28.87,110112.0,110112.0
+2026|ID|H|1,Independent,I,Sarah Zabel,6.06,23106.0,23106.0
 2026|ID|H|1,Constitution,O,Brendan Gomez,0.9,3421.0,3421.0
-2026|ID|H|2,Republican,R,Mike Simpson,51.7,170868.0,170868.0
-2026|ID|H|2,Democratic,D,Ellie Gilbreath,40.3,133156.0,133156.0
-2026|ID|H|2,Independent,I,Tripp Hutchinson,3.5,11641.0,11641.0
-2026|ID|H|2,Independent,I,Emre Houser,2.4,7857.0,7857.0
-2026|ID|H|2,Libertarian,O,Will Johanson,2.2,7145.0,7145.0
-2026|IL|H|1,Democratic,D,Jonathan Jackson,,,
-2026|IL|H|1,Republican,R,Christian Maxwell,,,
-2026|IL|H|2,Democratic,D,Donna Miller,,,
-2026|IL|H|2,Republican,R,Michael Noack,,,
-2026|IL|H|2,Independent,I,Ashley Banks,,,
-2026|IL|H|3,Democratic,D,Delia Ramirez,,,
-2026|IL|H|3,Republican,R,Angel Oakley,,,
-2026|IL|H|4,Democratic,D,Patty Garcia,,,
-2026|IL|H|4,Republican,R,Lupe Castillo,,,
-2026|IL|H|4,Working Class,O,Ed Hershey,,,
-2026|IL|H|4,Independent,I,Chris Getty,,,
-2026|IL|H|4,Independent,I,Lindsay Church,,,
-2026|IL|H|5,Democratic,D,Mike Quigley,,,
-2026|IL|H|5,Republican,R,Tommy Hanson,,,
-2026|IL|H|6,Democratic,D,Sean Casten,,,
-2026|IL|H|6,Republican,R,Niki Conforti,,,
-2026|IL|H|7,Democratic,D,La Shawn Ford,,,
-2026|IL|H|7,Republican,R,Chad Koppie,,,
-2026|IL|H|8,Democratic,D,Melissa Bean,,,
-2026|IL|H|8,Republican,R,Jennifer Davis,,,
-2026|IL|H|9,Democratic,D,Daniel Biss,,,
-2026|IL|H|9,Republican,R,John Elleson,,,
-2026|IL|H|10,Democratic,D,Brad Schneider,,,
-2026|IL|H|10,Republican,R,Carl Lambrecht,,,
-2026|IL|H|11,Democratic,D,Bill Foster,,,
-2026|IL|H|11,Republican,R,Jeff Walter,,,
-2026|IL|H|12,Republican,R,Mike Bost,,,
-2026|IL|H|12,Democratic,D,Julie Fortier,,,
-2026|IL|H|13,Democratic,D,Nikki Budzinski,,,
-2026|IL|H|13,Republican,R,Jeff Wilson,,,
-2026|IL|H|14,Democratic,D,Lauren Underwood,,,
-2026|IL|H|14,Republican,R,James Marter,,,
-2026|IL|H|15,Republican,R,Mary Miller,,,
-2026|IL|H|15,Democratic,D,Jennifer Todd,,,
-2026|IL|H|16,Republican,R,Darin LaHood,,,
-2026|IL|H|16,Democratic,D,Paul Nolley,,,
-2026|IL|H|17,Democratic,D,Eric Sorensen,,,
-2026|IL|H|17,Republican,R,Dillan Vancil,,,
-2026|IN|H|1,Democratic,D,Frank Mrvan,63.0,142213.0,142213.0
-2026|IN|H|1,Republican,R,Barb Regnitz,37.0,83468.0,83468.0
-2026|IN|H|3,Republican,R,Marlin Stutzman,54.9,109692.0,109692.0
-2026|IN|H|3,Democratic,D,Kelly Thompson,45.1,90180.0,90180.0
-2026|IN|H|4,Republican,R,Jim Baird,54.2,115014.0,115014.0
-2026|IN|H|4,Democratic,D,Drew Cox,45.8,97142.0,97142.0
-2026|IN|H|5,Democratic,D,J.D. Ford,51.7,134476.0,134476.0
-2026|IN|H|5,Republican,R,Victoria Spartz,48.3,125851.0,125851.0
-2026|IN|H|6,Republican,R,Jefferson Shreve,55.1,111116.0,111116.0
-2026|IN|H|6,Democratic,D,Cynthia Wirth,44.9,90576.0,90576.0
-2026|IN|H|7,Democratic,D,André Carson,77.0,159211.0,159211.0
-2026|IN|H|7,Republican,R,Patrick McAuley,20.4,42208.0,42208.0
-2026|IN|H|7,Libertarian,O,James Sceniak,2.6,5452.0,5452.0
-2026|IN|H|8,Republican,R,Mark Messmer,55.2,117667.0,117667.0
-2026|IN|H|8,Democratic,D,Mary Allen,44.8,95317.0,95317.0
-2026|IN|H|9,Republican,R,Erin Houchin,54.0,122326.0,122326.0
-2026|IN|H|9,Democratic,D,Brad Meyer,43.5,98480.0,98480.0
-2026|IN|H|9,Libertarian,O,Tonya Hudson,2.4,5530.0,5530.0
-2026|IN|H|9,Independent,I,Floyd Taylor,,,
-2026|IA|H|1,Democratic,D,Christina Bohannan,53.0,184144.0,184144.0
-2026|IA|H|1,Republican,R,Mariannette Miller-Meeks,43.4,150926.0,150926.0
-2026|IA|H|1,Independent,I,Michael Bridgford,3.6,12656.0,12656.0
-2026|IA|H|2,Democratic,D,Lindsay James,49.5,171604.0,171604.0
-2026|IA|H|2,Republican,R,Joe Mitchell,45.6,157773.0,157773.0
-2026|IA|H|2,Libertarian,O,Rick Stewart,2.7,9505.0,9505.0
-2026|IA|H|2,Independent,I,Dave Bushaw,2.2,7477.0,7477.0
-2026|IA|H|3,Democratic,D,Sarah Trone Garriott,53.6,189435.0,189435.0
-2026|IA|H|3,Republican,R,Zach Nunn,46.6,163687.0,163687.0
-2026|IA|H|4,Republican,R,Chris McGowan,59.0,178959.0,178959.0
-2026|IA|H|4,Democratic,D,Dave Dawson,41.0,124128.0,124128.0
+2026|ID|H|2,Republican,R,Mike Simpson,51.67,170868.0,170868.0
+2026|ID|H|2,Democratic,D,Ellie Gilbreath,40.27,133156.0,133156.0
+2026|ID|H|2,Independent,I,Tripp Hutchinson,3.52,11641.0,11641.0
+2026|ID|H|2,Independent,I,Emre Houser,2.38,7857.0,7857.0
+2026|ID|H|2,Libertarian,O,Will Johanson,2.16,7145.0,7145.0
+2026|IL|H|1,Democratic,D,Jonathan Jackson,72.54,176829.0,176829.0
+2026|IL|H|1,Republican,R,Christian Maxwell,27.46,66948.0,66948.0
+2026|IL|H|2,Democratic,D,Donna Miller,73.15,164626.0,164626.0
+2026|IL|H|2,Republican,R,Michael Noack,26.85,60432.0,60432.0
+2026|IL|H|3,Democratic,D,Delia Ramirez,77.56,158936.0,158936.0
+2026|IL|H|3,Republican,R,Angel Oakley,22.44,45981.0,45981.0
+2026|IL|H|4,Democratic,D,Patty Garcia,71.39,117273.0,117273.0
+2026|IL|H|4,Republican,R,Lupe Castillo,15.79,25936.0,25936.0
+2026|IL|H|4,Independent,I,Chris Getty,9.14,15020.0,15020.0
+2026|IL|H|4,Working Class,O,Ed Hershey,3.67,6032.0,6032.0
+2026|IL|H|5,Democratic,D,Mike Quigley,77.3,216862.0,216862.0
+2026|IL|H|5,Republican,R,Tommy Hanson,22.7,63673.0,63673.0
+2026|IL|H|6,Democratic,D,Sean Casten,63.0,169468.0,169468.0
+2026|IL|H|6,Republican,R,Niki Conforti,37.0,99524.0,99524.0
+2026|IL|H|7,Democratic,D,La Shawn Ford,89.35,187845.0,187845.0
+2026|IL|H|7,Republican,R,Chad Koppie,10.65,22379.0,22379.0
+2026|IL|H|8,Democratic,D,Melissa Bean,66.43,140071.0,140071.0
+2026|IL|H|8,Republican,R,Jennifer Davis,35.57,77335.0,77335.0
+2026|IL|H|9,Democratic,D,Daniel Biss,76.95,204450.0,204450.0
+2026|IL|H|9,Republican,R,John Elleson,23.05,61256.0,61256.0
+2026|IL|H|10,Democratic,D,Brad Schneider,70.45,171351.0,171351.0
+2026|IL|H|10,Republican,R,Carl Lambrecht,29.55,71862.0,71862.0
+2026|IL|H|11,Democratic,D,Bill Foster,64.48,174344.0,174344.0
+2026|IL|H|11,Republican,R,Jeff Walter,35.52,96060.0,96060.0
+2026|IL|H|12,Republican,R,Mike Bost,69.49,196089.0,196089.0
+2026|IL|H|12,Democratic,D,Julie Fortier,30.51,86092.0,86092.0
+2026|IL|H|13,Democratic,D,Nikki Budzinski,62.71,158289.0,158289.0
+2026|IL|H|13,Republican,R,Jeff Wilson,37.29,94115.0,94115.0
+2026|IL|H|14,Democratic,D,Lauren Underwood,62.88,156983.0,156983.0
+2026|IL|H|14,Republican,R,James Marter,37.12,92673.0,92673.0
+2026|IL|H|15,Republican,R,Mary Miller,66.87,192933.0,192933.0
+2026|IL|H|15,Democratic,D,Jennifer Todd,33.13,95603.0,95603.0
+2026|IL|H|16,Republican,R,Darin LaHood,58.69,173911.0,173911.0
+2026|IL|H|16,Democratic,D,Paul Nolley,41.31,122396.0,122396.0
+2026|IL|H|17,Democratic,D,Eric Sorensen,60.18,142220.0,142220.0
+2026|IL|H|17,Republican,R,Dillan Vancil,39.82,94122.0,94122.0
+2026|IN|H|1,Democratic,D,Frank Mrvan,63.01,142270.0,142270.0
+2026|IN|H|1,Republican,R,Barb Regnitz,36.96,83468.0,83468.0
+2026|IN|H|1,Write-in,O,Alexander Degman,0.02,50.0,50.0
+2026|IN|H|1,Write-in,O,James Johnson,0.01,17.0,17.0
+2026|IN|H|2,Republican,R,Rudy Yakym,51.2,98918.0,98918.0
+2026|IN|H|2,Democratic,D,Jamee Decio,46.11,89077.0,89077.0
+2026|IN|H|2,Libertarian,O,William Henry,2.7,5209.0,5209.0
+2026|IN|H|3,Republican,R,Marlin Stutzman,54.85,109736.0,109736.0
+2026|IN|H|3,Democratic,D,Kelly Thompson,45.11,90254.0,90254.0
+2026|IN|H|3,Write-in,O,Phillip Beachy,0.03,69.0,69.0
+2026|IN|H|4,Republican,R,Jim Baird,54.18,115174.0,115174.0
+2026|IN|H|4,Democratic,D,Drew Cox,45.74,97224.0,97224.0
+2026|IN|H|4,Write-in,O,David Bokash,0.08,170.0,170.0
+2026|IN|H|5,Democratic,D,J.D. Ford,51.66,134511.0,134511.0
+2026|IN|H|5,Republican,R,Victoria Spartz,48.34,125884.0,125884.0
+2026|IN|H|6,Republican,R,Jefferson Shreve,55.08,111179.0,111179.0
+2026|IN|H|6,Democratic,D,Cynthia Wirth,44.92,90672.0,90672.0
+2026|IN|H|7,Democratic,D,André Carson,76.96,159348.0,159348.0
+2026|IN|H|7,Republican,R,Patrick McAuley,20.41,42252.0,42252.0
+2026|IN|H|7,Libertarian,O,James Sceniak,2.63,5453.0,5453.0
+2026|IN|H|8,Republican,R,Mark Messmer,55.24,117718.0,117718.0
+2026|IN|H|8,Democratic,D,Mary Allen,44.76,95375.0,95375.0
+2026|IN|H|9,Republican,R,Erin Houchin,54.06,122206.0,122206.0
+2026|IN|H|9,Democratic,D,Brad Meyer,43.47,98250.0,98250.0
+2026|IN|H|9,Libertarian,O,Tonya Hudson,2.44,5520.0,5520.0
+2026|IN|H|9,Write-in,O,Floyd Taylor,0.03,60.0,60.0
+2026|IA|H|1,Democratic,D,Christina Bohannan,52.97,184011.0,184011.0
+2026|IA|H|1,Republican,R,Mariannette Miller-Meeks,43.39,150720.0,150720.0
+2026|IA|H|1,Independent,I,Michael Bridgford,3.56,12376.0,12376.0
+2026|IA|H|1,Write-in,O,Write-in,0.08,287.0,287.0
+2026|IA|H|2,Democratic,D,Lindsay James,49.51,171577.0,171577.0
+2026|IA|H|2,Republican,R,Joe Mitchell,45.53,157775.0,157775.0
+2026|IA|H|2,Libertarian,O,Rick Stewart,2.74,9505.0,9505.0
+2026|IA|H|2,Independent,I,Dave Bushaw,2.16,7477.0,7477.0
+2026|IA|H|2,Write-in,O,Write-in,0.07,226.0,226.0
+2026|IA|H|3,Democratic,D,Sarah Trone Garriott,53.51,189435.0,189435.0
+2026|IA|H|3,Republican,R,Zach Nunn,46.24,163687.0,163687.0
+2026|IA|H|3,Write-in,O,Write-in,0.25,869.0,869.0
+2026|IA|H|4,Republican,R,Chris McGowan,58.97,178960.0,178960.0
+2026|IA|H|4,Democratic,D,Dave Dawson,40.9,124128.0,124128.0
+2026|IA|H|4,Write-in,O,Write-in,0.13,402.0,402.0
 2026|KS|H|1,Republican,R,Tracey Mann,59.2,151805.0,151805.0
-2026|KS|H|1,Democratic,D,Lauren Reinhold,38.1,97628.0,97628.0
+2026|KS|H|1,Democratic,D,Lauren Reinhold,38.07,97628.0,97628.0
 2026|KS|H|1,Libertarian,O,Steven Jacob,2.7,6978.0,6978.0
-2026|KS|H|2,Republican,R,Derek Schmidt,51.0,126915.0,126915.0
-2026|KS|H|2,Democratic,D,Don Coover,45.2,112365.0,112365.0
-2026|KS|H|2,Libertarian,O,John Hauer,3.8,9404.0,9404.0
-2026|KS|H|3,Democratic,D,Sharice Davids,59.6,204626.0,204626.0
+2026|KS|H|2,Republican,R,Derek Schmidt,51.03,126915.0,126915.0
+2026|KS|H|2,Democratic,D,Don Coover,45.18,112365.0,112365.0
+2026|KS|H|2,Libertarian,O,John Hauer,3.79,9404.0,9404.0
+2026|KS|H|3,Democratic,D,Sharice Davids,59.64,204626.0,204626.0
 2026|KS|H|3,Republican,R,Eric Jenkins,38.3,131418.0,131418.0
-2026|KS|H|3,Libertarian,O,Steven A. Hohe,2.1,7086.0,7086.0
-2026|KS|H|4,Republican,R,Ron Estes,53.3,141285.0,141285.0
-2026|KS|H|4,Democratic,D,Katy Tyndell,44.3,117274.0,117274.0
+2026|KS|H|3,Libertarian,O,Steven A. Hohe,2.07,7086.0,7086.0
+2026|KS|H|4,Republican,R,Ron Estes,53.33,141285.0,141285.0
+2026|KS|H|4,Democratic,D,Katy Tyndell,44.27,117274.0,117274.0
 2026|KS|H|4,Libertarian,O,Drew Cranmer,2.4,6347.0,6347.0
 2026|KY|H|1,Republican,R,James R. Comer,67.6,154910.0,154910.0
 2026|KY|H|1,Democratic,D,"John ""Drew"" Williams",32.4,74260.0,74260.0
@@ -346,45 +382,43 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|LA|H|1,Democratic,D,Lauren Jewett,33.96,89440.0,89440.0
 2026|LA|H|1,Republican,R,Randall Arrington,3.71,9776.0,9776.0
 2026|LA|H|1,Independent,I,E. Glass,1.62,4279.0,4279.0
-2026|LA|H|2,Democratic,D,Troy Carter,79.9,192286.0,192286.0
-2026|LA|H|2,Republican,R,Peter Williams,15.1,36369.0,36369.0
-2026|LA|H|2,Libertarian,O,Lisa Ballay,2.7,6409.0,6409.0
-2026|LA|H|2,Democratic,D,Renada Collins,1.2,2999.0,2999.0
-2026|LA|H|2,Independent,I,Walker Beach,1.1,2553.0,2553.0
-2026|LA|H|3,Republican,R,Clay Higgins,55.0,129203.0,129203.0
-2026|LA|H|3,Democratic,D,John Day,20.9,49163.0,49163.0
-2026|LA|H|3,Democratic,D,Caleb Walker,8.5,19932.0,19932.0
-2026|LA|H|3,Democratic,D,Priscilla Gonzalez,7.2,16828.0,16828.0
-2026|LA|H|3,Republican,R,Kate Cotten,6.7,15661.0,15661.0
-2026|LA|H|3,Independent,I,Tia LeBrun,1.8,4208.0,4208.0
+2026|LA|H|2,Democratic,D,Troy Carter,79.91,192286.0,192286.0
+2026|LA|H|2,Republican,R,Peter Williams,15.11,36369.0,36369.0
+2026|LA|H|2,Libertarian,O,Lisa Ballay,2.66,6409.0,6409.0
+2026|LA|H|2,Democratic,D,Renada Collins,1.25,2999.0,2999.0
+2026|LA|H|2,Independent,I,Walker Beach,1.06,2553.0,2553.0
+2026|LA|H|3,Republican,R,Clay Higgins,54.98,129203.0,129203.0
+2026|LA|H|3,Democratic,D,John Day,20.92,49163.0,49163.0
+2026|LA|H|3,Democratic,D,Caleb Walker,8.48,19932.0,19932.0
+2026|LA|H|3,Democratic,D,Priscilla Gonzalez,7.16,16828.0,16828.0
+2026|LA|H|3,Republican,R,Kate Cotten,6.66,15661.0,15661.0
+2026|LA|H|3,Independent,I,Tia LeBrun,1.79,4208.0,4208.0
 2026|LA|H|4,Republican,R,Mike Johnson,58.5,134750.0,134750.0
-2026|LA|H|4,Democratic,D,Conrad Cable,23.0,52899.0,52899.0
-2026|LA|H|4,Democratic,D,Matt Gromlich,14.3,32868.0,32868.0
-2026|LA|H|4,Republican,R,Mike Nichols,3.2,7271.0,7271.0
-2026|LA|H|4,Republican,R,Gordon Heslop,1.1,2571.0,2571.0
-2026|LA|H|5,Democratic,D,Patricia Moore,17.9,40796.0,40796.0
-2026|LA|H|5,Republican,R,Gabe Firment,17.2,39131.0,39131.0
-2026|LA|H|5,Republican,R,Misti Cordell,14.6,33381.0,33381.0
-2026|LA|H|5,Republican,R,Michael Echols,14.4,32915.0,32915.0
-2026|LA|H|5,Republican,R,Stewart Cathey Jr.,12.4,28173.0,28173.0
-2026|LA|H|5,Democratic,D,Antonio Wilson,12.0,27378.0,27378.0
-2026|LA|H|5,Democratic,D,Dan McKay,7.0,16056.0,16056.0
-2026|LA|H|5,Republican,R,Austin Magee,3.5,7920.0,7920.0
-2026|LA|H|5,Republican,R,Oscar Dantzler,1.0,2238.0,2238.0
-2026|LA|H|6,Democratic,D,Chauna Banks,19.4,50882.0,50882.0
-2026|LA|H|6,Republican,R,Blake Miguez,19.2,50214.0,50214.0
-2026|LA|H|6,Republican,R,Rick Edmonds,18.8,49242.0,49242.0
+2026|LA|H|4,Democratic,D,Conrad Cable,22.96,52899.0,52899.0
+2026|LA|H|4,Democratic,D,Matt Gromlich,14.27,32868.0,32868.0
+2026|LA|H|4,Republican,R,Mike Nichols,3.16,7271.0,7271.0
+2026|LA|H|4,Republican,R,Gordon Heslop,1.12,2571.0,2571.0
+2026|LA|H|5,Democratic,D,Patricia Moore,17.89,40796.0,40796.0
+2026|LA|H|5,Republican,R,Gabe Firment,17.17,39131.0,39131.0
+2026|LA|H|5,Republican,R,Misti Cordell,14.64,33381.0,33381.0
+2026|LA|H|5,Republican,R,Michael Echols,14.44,32915.0,32915.0
+2026|LA|H|5,Republican,R,Stewart Cathey Jr.,12.36,28173.0,28173.0
+2026|LA|H|5,Democratic,D,Antonio Wilson,12.01,27378.0,27378.0
+2026|LA|H|5,Democratic,D,Dan McKay,7.04,16056.0,16056.0
+2026|LA|H|5,Republican,R,Austin Magee,3.47,7920.0,7920.0
+2026|LA|H|5,Republican,R,Oscar Dantzler,0.98,2238.0,2238.0
+2026|LA|H|6,Democratic,D,Chauna Banks,19.41,50882.0,50882.0
+2026|LA|H|6,Republican,R,Blake Miguez,19.18,50214.0,50214.0
+2026|LA|H|6,Republican,R,Rick Edmonds,18.81,49242.0,49242.0
 2026|LA|H|6,Democratic,D,Lindsay Garcia,12.8,33544.0,33544.0
-2026|LA|H|6,Republican,R,Stephen Wagley,10.8,28169.0,28169.0
-2026|LA|H|6,Democratic,D,Pat Forbes,9.1,23822.0,23822.0
-2026|LA|H|6,Republican,R,Larry Davis,4.3,11359.0,11359.0
+2026|LA|H|6,Republican,R,Stephen Wagley,10.75,28169.0,28169.0
+2026|LA|H|6,Democratic,D,Pat Forbes,9.09,23822.0,23822.0
+2026|LA|H|6,Republican,R,Larry Davis,4.33,11359.0,11359.0
 2026|LA|H|6,Republican,R,Monique Appeaning,3.1,8110.0,8110.0
-2026|LA|H|6,Libertarian,O,Rufus Craig,1.3,3461.0,3461.0
-2026|LA|H|6,Republican,R,Michael Mebruer,1.2,3160.0,3160.0
-2026|ME|H|1,Democratic,D,Chellie Pingree,,,
-2026|ME|H|1,Republican,R,Ronald Russell,,,
-2026|ME|H|2,Democratic,D,Matthew Dunlap,,,
-2026|ME|H|2,Republican,R,Paul LePage,,,
+2026|LA|H|6,Libertarian,O,Rufus Craig,1.32,3461.0,3461.0
+2026|LA|H|6,Republican,R,Michael Mebruer,1.21,3160.0,3160.0
+2026|ME|H|1,Democratic,D,Chellie Pingree,65.96,252194.0,252194.0
+2026|ME|H|1,Republican,R,Ronald Russell,34.04,130155.0,130155.0
 2026|MD|H|1,Republican,R,Andy Harris,52.12,165256.0,165256.0
 2026|MD|H|1,Democratic,D,Dan Schwartz,47.71,151285.0,151285.0
 2026|MD|H|1,Write-in,O,Write-in,0.17,542.0,542.0
@@ -394,13 +428,13 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|MD|H|3,Democratic,D,Sarah Elfreth,67.74,212087.0,212087.0
 2026|MD|H|3,Republican,R,Berney Flowers,31.97,100088.0,100088.0
 2026|MD|H|3,Write-in,O,Write-in,0.29,892.0,892.0
-2026|MD|H|4,Democratic,D,Glenn Ivey,,,
-2026|MD|H|4,Republican,R,George McDermott,,,
-2026|MD|H|4,Green,O,Sam Husseini,,,
-2026|MD|H|4,Write-in,O,Write-in,,,
-2026|MD|H|5,Democratic,D,Adrian Boafo,,,
-2026|MD|H|5,Republican,R,Chris Chaffee,,,
-2026|MD|H|5,Write-in,O,Write-in,,,
+2026|MD|H|4,Democratic,D,Glenn Ivey,89.25,186302.0,186302.0
+2026|MD|H|4,Republican,R,George McDermott,5.93,12379.0,12379.0
+2026|MD|H|4,Green,O,Sam Husseini,4.65,9713.0,9713.0
+2026|MD|H|4,Write-in,O,Write-in,0.16,343.0,343.0
+2026|MD|H|5,Democratic,D,Adrian Boafo,70.72,229408.0,229408.0
+2026|MD|H|5,Republican,R,Chris Chaffee,28.56,92643.0,92643.0
+2026|MD|H|5,Write-in,O,Write-in,0.72,2339.0,2339.0
 2026|MD|H|6,Democratic,D,April McClain Delaney,59.32,165031.0,165031.0
 2026|MD|H|6,Republican,R,Robin Ficker,37.63,104682.0,104682.0
 2026|MD|H|6,Green,O,Moshe Landman,2.8,7786.0,7786.0
@@ -408,9 +442,36 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|MD|H|7,Democratic,D,Kweisi Mfume,85.12,186984.0,186984.0
 2026|MD|H|7,Republican,R,Scott Collier,14.48,31818.0,31818.0
 2026|MD|H|7,Write-in,O,Write-in,0.39,862.0,862.0
-2026|MD|H|8,Democratic,D,Jamie Raskin,,,
-2026|MD|H|8,Republican,R,Cheryl Riley,,,
-2026|MD|H|8,Write-in,O,Write-in,,,
+2026|MD|H|8,Democratic,D,Jamie Raskin,83.49,245950.0,245950.0
+2026|MD|H|8,Republican,R,Cheryl Riley,14.58,42947.0,42947.0
+2026|MD|H|8,Green,O,Nancy Wallace,1.74,5122.0,5122.0
+2026|MD|H|8,Write-in,O,Write-in,0.19,550.0,550.0
+2026|MA|H|1,Democratic,D,Richard Neal,65.03,180528.0,180528.0
+2026|MA|H|1,Independent,I,Nadia Milleron,34.17,94868.0,94868.0
+2026|MA|H|1,Write-in,O,Write-in,0.8,2225.0,2225.0
+2026|MA|H|2,Democratic,D,Richard Neal,97.74,234435.0,234435.0
+2026|MA|H|2,Write-in,O,Write-in,2.26,5409.0,5409.0
+2026|MA|H|3,Democratic,D,Lori Trahan,67.27,180235.0,180235.0
+2026|MA|H|3,Republican,R,Gary Grossi,30.1,80639.0,80639.0
+2026|MA|H|3,Independent,I,Dennis R. Conlon,2.51,6727.0,6727.0
+2026|MA|H|3,Write-in,O,Write-in,0.11,308.0,308.0
+2026|MA|H|4,Democratic,D,Jake Auchincloss,66.5,201643.0,201643.0
+2026|MA|H|4,Republican,R,Tom Stalcup,33.09,100330.0,100330.0
+2026|MA|H|4,Write-in,O,Write-in,0.41,1243.0,1243.0
+2026|MA|H|5,Democratic,D,Katherine Clark,97.78,233768.0,233768.0
+2026|MA|H|5,Write-in,O,Write-in,2.22,5309.0,5309.0
+2026|MA|H|6,Democratic,D,Dan Koh,63.39,211483.0,211483.0
+2026|MA|H|6,Republican,R,Tom Stalcup,36.47,121683.0,121683.0
+2026|MA|H|6,Write-in,O,Write-in,0.14,452.0,452.0
+2026|MA|H|7,Democratic,D,Ayanna Pressley,97.26,185849.0,185849.0
+2026|MA|H|7,Write-in,O,Write-in,2.74,5245.0,5245.0
+2026|MA|H|8,Democratic,D,Stephen Lynch,69.7,204532.0,204532.0
+2026|MA|H|8,Republican,R,Robert Burke,26.29,77158.0,77158.0
+2026|MA|H|8,Independent,I,Rasheed Nicholas Walters,3.76,11030.0,11030.0
+2026|MA|H|8,Write-in,O,Write-in,0.25,734.0,734.0
+2026|MA|H|9,Democratic,D,Bill Keating,60.92,218204.0,218204.0
+2026|MA|H|9,Republican,R,Tyler MacAllister,38.99,139667.0,139667.0
+2026|MA|H|9,Write-in,O,Write-in,0.09,315.0,315.0
 2026|MI|H|1,Republican,R,Jack Bergman,53.78,217741.0,217741.0
 2026|MI|H|1,Democratic,D,Callie Barr,44.23,179114.0,179114.0
 2026|MI|H|1,Libertarian,O,Arnett Satterla,0.68,2765.0,2765.0
@@ -475,43 +536,43 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|MI|H|13,U.S. Taxpayers,O,Chris Dardzinski,0.97,2670.0,2670.0
 2026|MI|H|13,Green,O,Raelyn Light,0.57,1554.0,1554.0
 2026|MI|H|13,Write-in,O,Write-in,0.01,43.0,43.0
-2026|MN|H|1,Democratic (DFL),D,Jake Johnson,49.9989,163055.0,163055.0
-2026|MN|H|1,Republican,R,Brad Finstad,49.8906,162733.0,162733.0
-2026|MN|H|1,Write-in,O,Write-in,0.1199,391.0,391.0
-2026|MN|H|2,Democratic (DFL),D,Matt Little,57.1,214255.0,214255.0
-2026|MN|H|2,Republican,R,Eric Pratt,42.8,160636.0,160636.0
-2026|MN|H|2,Write-in,O,Write-in,0.1,335.0,335.0
-2026|MN|H|3,Democratic (DFL),D,Kelly Morrison,64.0,242079.0,242079.0
-2026|MN|H|3,Republican,R,Tyler Bass,35.8,135505.0,135505.0
-2026|MN|H|3,Write-in,O,Write-in,0.1,413.0,413.0
-2026|MN|H|4,Democratic (DFL),D,Betty McCollum,73.1,245699.0,245699.0
-2026|MN|H|4,Republican,R,Paul Wikstrom,26.8,90068.0,90068.0
-2026|MN|H|4,Write-in,O,Write-in,0.1,477.0,477.0
-2026|MN|H|5,Democratic (DFL),D,Ilhan Omar,76.5,262702.0,262702.0
-2026|MN|H|5,Republican,R,Joe Nagel,16.2,55765.0,55765.0
-2026|MN|H|5,Independent,I,DeVelle L. Jackson,7.0,24110.0,24110.0
-2026|MN|H|5,Write-in,O,Write-in,0.3,931.0,931.0
-2026|MN|H|6,Republican,R,Tom Emmer,55.7,204706.0,204706.0
-2026|MN|H|6,Democratic (DFL),D,Doug Chapin,44.2,162213.0,162213.0
-2026|MN|H|6,Write-in,O,Write-in,0.1,427.0,427.0
-2026|MN|H|7,Republican,R,Michelle Fischbach,64.9,214503.0,214503.0
-2026|MN|H|7,Democratic (DFL),D,Erik Osberg,35.0,115805.0,115805.0
-2026|MN|H|7,Write-in,O,Write-in,0.1,565.0,565.0
-2026|MN|H|8,Republican,R,Pete Stauber,53.1,190744.0,190744.0
-2026|MN|H|8,Democratic (DFL),D,Trina Swanson,46.8,168350.0,168350.0
-2026|MN|H|8,Write-in,O,Write-in,0.1,359.0,359.0
-2026|MS|H|1,Republican,R,Trent Kelly,58.0,141401.0,141401.0
-2026|MS|H|1,Democratic,D,Cliff Johnson,40.6,99147.0,99147.0
-2026|MS|H|1,Libertarian,O,Johnny Baucom,1.4,3390.0,3390.0
+2026|MN|H|1,Democratic (DFL),D,Jake Johnson,49.99,163065.0,163065.0
+2026|MN|H|1,Republican,R,Brad Finstad,49.89,162741.0,162741.0
+2026|MN|H|1,Write-in,O,Write-in,0.12,391.0,391.0
+2026|MN|H|2,Democratic (DFL),D,Matt Little,57.1,214282.0,214282.0
+2026|MN|H|2,Republican,R,Eric Pratt,42.81,160646.0,160646.0
+2026|MN|H|2,Write-in,O,Write-in,0.08,315.0,315.0
+2026|MN|H|3,Democratic (DFL),D,Kelly Morrison,64.04,242087.0,242087.0
+2026|MN|H|3,Republican,R,Tyler Bass,35.85,135511.0,135511.0
+2026|MN|H|3,Write-in,O,Write-in,0.11,412.0,412.0
+2026|MN|H|4,Democratic (DFL),D,Betty McCollum,73.07,245700.0,245700.0
+2026|MN|H|4,Republican,R,Paul Wikstrom,26.79,90067.0,90067.0
+2026|MN|H|4,Write-in,O,Write-in,0.14,477.0,477.0
+2026|MN|H|5,Democratic (DFL),D,Ilhan Omar,76.48,263500.0,263500.0
+2026|MN|H|5,Republican,R,Joe Nagel,16.21,55851.0,55851.0
+2026|MN|H|5,Independent,I,DeVelle L. Jackson,7.03,24236.0,24236.0
+2026|MN|H|5,Write-in,O,Write-in,0.27,935.0,935.0
+2026|MN|H|6,Republican,R,Tom Emmer,55.72,204709.0,204709.0
+2026|MN|H|6,Democratic (DFL),D,Doug Chapin,44.16,162220.0,162220.0
+2026|MN|H|6,Write-in,O,Write-in,0.12,429.0,429.0
+2026|MN|H|7,Republican,R,Michelle Fischbach,64.88,214691.0,214691.0
+2026|MN|H|7,Democratic (DFL),D,Erik Osberg,35.02,115869.0,115869.0
+2026|MN|H|7,Write-in,O,Write-in,0.1,322.0,322.0
+2026|MN|H|8,Republican,R,Pete Stauber,53.04,190671.0,190671.0
+2026|MN|H|8,Democratic (DFL),D,Trina Swanson,46.86,168432.0,168432.0
+2026|MN|H|8,Write-in,O,Write-in,0.1,360.0,360.0
+2026|MS|H|1,Republican,R,Trent Kelly,57.97,141401.0,141401.0
+2026|MS|H|1,Democratic,D,Cliff Johnson,40.64,99147.0,99147.0
+2026|MS|H|1,Libertarian,O,Johnny Baucom,1.39,3390.0,3390.0
 2026|MS|H|2,Democratic,D,Bennie Thompson,67.89,169048.0,169048.0
 2026|MS|H|2,Republican,R,Ron Eller,29.7,73941.0,73941.0
 2026|MS|H|2,Libertarian,O,Johnny Baucom,2.41,6004.0,6004.0
-2026|MS|H|3,Republican,R,Michael Guest,57.3,147295.0,147295.0
-2026|MS|H|3,Democratic,D,Michael Chiaradio,41.5,106650.0,106650.0
-2026|MS|H|3,Libertarian,O,Erik Kiehle,1.3,3225.0,3225.0
-2026|MS|H|4,Republican,R,Mike Ezell,60.8,133614.0,133614.0
-2026|MS|H|4,Democratic,D,Jeffrey Hulum III,36.1,79367.0,79367.0
-2026|MS|H|4,Independent,I,Carl Boyanton,3.1,6726.0,6726.0
+2026|MS|H|3,Republican,R,Michael Guest,57.28,147295.0,147295.0
+2026|MS|H|3,Democratic,D,Michael Chiaradio,41.47,106650.0,106650.0
+2026|MS|H|3,Libertarian,O,Erik Kiehle,1.25,3225.0,3225.0
+2026|MS|H|4,Republican,R,Mike Ezell,60.81,133614.0,133614.0
+2026|MS|H|4,Democratic,D,Jeffrey Hulum III,36.12,79367.0,79367.0
+2026|MS|H|4,Independent,I,Carl Boyanton,3.07,6726.0,6726.0
 2026|MO|H|1,Democratic,D,Wesley Bell,81.51,189175.0,189175.0
 2026|MO|H|1,Republican,R,Paul Berry III,13.92,32308.0,32308.0
 2026|MO|H|1,Libertarian,O,Tom Schmitz,4.57,10613.0,10613.0
@@ -540,30 +601,30 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|MO|H|8,Republican,R,Jason Smith,67.73,152677.0,152677.0
 2026|MO|H|8,Democratic,D,Chris Reichard,29.17,65751.0,65751.0
 2026|MO|H|8,Libertarian,O,Rebecca Sharpe Lombard,3.1,6996.0,6996.0
-2026|MT|H|1,Democratic,D,Sam Forstag,50.5,135132.0,135132.0
-2026|MT|H|1,Republican,R,Aaron Flint,46.6,124854.0,124854.0
-2026|MT|H|1,Libertarian,O,Nick Sheedy,2.9,7721.0,7721.0
+2026|MT|H|1,Democratic,D,Sam Forstag,50.48,135132.0,135132.0
+2026|MT|H|1,Republican,R,Aaron Flint,46.64,124854.0,124854.0
+2026|MT|H|1,Libertarian,O,Nick Sheedy,2.88,7721.0,7721.0
 2026|MT|H|2,Republican,R,Troy Downing,58.1,128172.0,128172.0
-2026|MT|H|2,Democratic,D,Brian Miller,32.3,71179.0,71179.0
+2026|MT|H|2,Democratic,D,Brian Miller,32.27,71179.0,71179.0
 2026|MT|H|2,Independent,I,Michael Eisenhauer,7.8,17199.0,17199.0
-2026|MT|H|2,Libertarian,O,Patrick McCracken,1.8,4046.0,4046.0
-2026|NE|H|1,Republican,R,Mike Flood,,,
-2026|NE|H|1,Democratic,D,Chris Backemeyer,,,
-2026|NE|H|1,Libertarian,O,Nik Sandman,,,
-2026|NE|H|1,America First,O,Daniel Hartong,,,
-2026|NE|H|2,Democratic,D,Denise Powell,56.69,145402.0,145402.0
-2026|NE|H|2,Republican,R,Brinker Harding,40.72,104498.0,104498.0
-2026|NE|H|2,Libertarian,O,Eric Foreman,2.6,6677.0,6677.0
-2026|NE|H|3,Republican,R,Adrian Smith,,,
-2026|NE|H|3,Democratic,D,Becky Stille,,,
-2026|NE|H|3,Legal Marijuana Now,O,David Else,,,
-2026|NE|H|3,Working People,O,Macey Budke,,,
-2026|NE|H|3,Independent,I,Mark Cohen,,,
+2026|MT|H|2,Libertarian,O,Patrick McCracken,1.83,4046.0,4046.0
+2026|NE|H|1,Republican,R,Mike Flood,49.67,128955.0,128955.0
+2026|NE|H|1,Democratic,D,Chris Backemeyer,46.76,121416.0,121416.0
+2026|NE|H|1,Libertarian,O,Nik Sandman,1.83,4749.0,4749.0
+2026|NE|H|1,America First,O,Daniel Hartong,1.74,4517.0,4517.0
+2026|NE|H|2,Democratic,D,Denise Powell,56.82,147699.0,147699.0
+2026|NE|H|2,Republican,R,Brinker Harding,40.56,105417.0,105417.0
+2026|NE|H|2,Libertarian,O,Eric Foreman,2.62,6818.0,6818.0
+2026|NE|H|3,Republican,R,Adrian Smith,71.0,174552.0,174552.0
+2026|NE|H|3,Democratic,D,Becky Stille,19.98,49109.0,49109.0
+2026|NE|H|3,Independent,I,Mark Cohen,3.3,8117.0,8117.0
+2026|NE|H|3,Legal Marijuana Now,O,David Else,2.91,7161.0,7161.0
+2026|NE|H|3,Working People,O,Macey Budke,2.8,6894.0,6894.0
 2026|NV|H|1,Democratic,D,Dina Titus,59.31,142035.0,142035.0
 2026|NV|H|1,Republican,R,Carrie Ann Buck,37.59,90024.0,90024.0
-2026|NV|H|1,Independent (politician),I,"Steven ""Chap"" St John",1.73,4146.0,4146.0
-2026|NV|H|1,Independent (politician),I,"Afzal ""Bobby"" Khan",1.37,3283.0,3283.0
-2026|NV|H|2,Democratic,D,Teresa F. Benitez-Thompson,50.41,163773.0,163773.0
+2026|NV|H|1,Independent,I,"Steven ""Chap"" St John",1.73,4146.0,4146.0
+2026|NV|H|1,Independent,I,"Afzal ""Bobby"" Khan",1.37,3283.0,3283.0
+2026|NV|H|2,Democratic,D,Teresa Benitez-Thompson,50.41,163773.0,163773.0
 2026|NV|H|2,Republican,R,David Flippo,44.12,143336.0,143336.0
 2026|NV|H|2,Independent American,I,Lynn Chapman,5.47,17757.0,17757.0
 2026|NV|H|3,Democratic,D,Susie Lee,59.63,162520.0,162520.0
@@ -572,48 +633,55 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|NV|H|4,Democratic,D,Steven Horsford,60.47,153396.0,153396.0
 2026|NV|H|4,Republican,R,Cody K. Whipple,37.61,95401.0,95401.0
 2026|NV|H|4,Independent American,I,Russell Best,1.01,2570.0,2570.0
-2026|NV|H|4,Independent (politician),I,William Johnson,0.91,2308.0,2308.0
-2026|NJ|H|1,Democratic,D,Donald Norcross,,,
-2026|NJ|H|1,Republican,R,Damon Galdo,,,
-2026|NJ|H|2,Republican,R,Jeff Van Drew,48.1,130631.0,130631.0
-2026|NJ|H|2,Democratic,D,Zack Mullock,50.8,137999.0,137999.0
-2026|NJ|H|2,Independent,I,Ramon Mora Jr.,1.0,2836.0,2836.0
-2026|NJ|H|3,Democratic,D,Herb Conaway,,,
-2026|NJ|H|3,Republican,R,Michael McGuire,,,
-2026|NJ|H|3,"Affordability, Accountability, People",O,Ryan Michael Kelly,,,
-2026|NJ|H|3,Green,O,Steven Welzer,,,
-2026|NJ|H|4,Republican,R,Chris Smith,,,
-2026|NJ|H|4,Democratic,D,Rachel Peace,,,
-2026|NJ|H|5,Democratic,D,Josh Gottheimer,,,
-2026|NJ|H|5,Republican,R,Sean Kirrane,,,
-2026|NJ|H|5,Humane Sustainable Future,O,Adam Rueda,,,
-2026|NJ|H|6,Democratic,D,Frank Pallone,,,
-2026|NJ|H|6,Republican,R,Hillary Herzig,,,
-2026|NJ|H|7,Democratic,D,Rebecca Bennett,57.54,193473.0,193473.0
-2026|NJ|H|7,Republican,R,Thomas Kean Jr.,40.91,137562.0,137562.0
-2026|NJ|H|7,Stop Israel's Genocide,O,Seamus Patrick O'Toole,1.55,5228.0,5228.0
-2026|NJ|H|8,Democratic,D,Rob Menendez,88.57,112079.0,112079.0
-2026|NJ|H|8,Socialist Workers,O,Craig Honts,4.27,5406.0,5406.0
-2026|NJ|H|8,Independent,I,Aristotle Eliopoulos,4.23,5350.0,5350.0
-2026|NJ|H|8,We The People,O,Da’Shone Hughey,2.93,3708.0,3708.0
-2026|NJ|H|9,Democratic,D,Nellie Pou,,,
-2026|NJ|H|9,Republican,R,Rosie Pino,,,
-2026|NJ|H|9,Save Our Babies,O,Terrisa Bukovinac,,,
-2026|NJ|H|10,Democratic,D,LaMonica McIver,,,
-2026|NJ|H|10,Republican,R,Carmen Bucco,,,
-2026|NJ|H|11,Democratic,D,Analilia Mejia,,,
-2026|NJ|H|11,Republican,R,Joe Hathaway,,,
-2026|NJ|H|11,Hope for Tomorrow,O,Alan B. Bond,,,
-2026|NJ|H|12,Democratic,D,Adam Hamawy,,,
-2026|NJ|H|12,Republican,R,Gregg Mele,,,
-2026|NJ|H|12,Green,O,Andres Jinete,,,
-2026|NJ|H|12,Get Money Out,O,Winston Jordan,,,
-2026|NM|H|1,Democratic,D,Melanie Stansbury,,,
-2026|NM|H|1,Republican,R,Didi Okapareke,,,
-2026|NM|H|2,Democratic,D,Gabe Vasquez,,,
-2026|NM|H|2,Republican,R,Greg Cunningham,,,
-2026|NM|H|3,Democratic,D,Teresa Leger Fernández,,,
-2026|NM|H|3,Republican,R,Martin Zamora,,,
+2026|NV|H|4,Independent,I,William Johnson,0.91,2308.0,2308.0
+2026|NH|H|1,Democratic,D,Stefany Shaheen,56.95,180763.0,180763.0
+2026|NH|H|1,Republican,R,Anthony DiLorenzo,42.88,136115.0,136115.0
+2026|NH|H|1,Write-in,O,Write-in,0.17,536.0,536.0
+2026|NH|H|2,Democratic,D,Maggie Goodlander,58.78,185900.0,185900.0
+2026|NH|H|2,Republican,R,Lily Tang Williams,38.78,122645.0,122645.0
+2026|NH|H|2,Independent,I,Robbie Mahrou,2.36,7478.0,7478.0
+2026|NH|H|2,Write-in,O,Write-in,0.07,234.0,234.0
+2026|NJ|H|1,Democratic,D,Donald Norcross,70.61,185431.0,185431.0
+2026|NJ|H|1,Republican,R,Damon Galdo,29.39,77181.0,77181.0
+2026|NJ|H|2,Democratic,D,Zack Mullock,51.12,141141.0,141141.0
+2026|NJ|H|2,Republican,R,Jeff Van Drew,47.82,132030.0,132030.0
+2026|NJ|H|2,Independent,I,Ramon Mora Jr.,1.06,2916.0,2916.0
+2026|NJ|H|3,Democratic,D,Herb Conaway,62.89,176468.0,176468.0
+2026|NJ|H|3,Republican,R,Michael McGuire,35.14,98595.0,98595.0
+2026|NJ|H|3,"Affordability, Accountability, People",O,Ryan Michael Kelly,1.34,3771.0,3771.0
+2026|NJ|H|3,Green,O,Steven Welzer,0.63,1772.0,1772.0
+2026|NJ|H|4,Republican,R,Chris Smith,58.9,158256.0,158256.0
+2026|NJ|H|4,Democratic,D,Rachel Peace,41.1,110452.0,110452.0
+2026|NJ|H|5,Democratic,D,Josh Gottheimer,62.58,172794.0,172794.0
+2026|NJ|H|5,Republican,R,Sean Kirrane,34.42,95039.0,95039.0
+2026|NJ|H|5,Humane Sustainable Future,O,Adam Rueda,3.0,8287.0,8287.0
+2026|NJ|H|6,Democratic,D,Frank Pallone,69.66,152107.0,152107.0
+2026|NJ|H|6,Republican,R,Hillary Herzig,30.34,66264.0,66264.0
+2026|NJ|H|7,Democratic,D,Rebecca Bennett,57.57,194292.0,194292.0
+2026|NJ|H|7,Republican,R,Thomas Kean Jr.,40.86,137903.0,137903.0
+2026|NJ|H|7,Stop Israel's Genocide,O,Seamus Patrick O'Toole,1.56,5269.0,5269.0
+2026|NJ|H|8,Democratic,D,Rob Menendez,88.58,112422.0,112422.0
+2026|NJ|H|8,Socialist Workers,O,Craig Honts,4.27,5417.0,5417.0
+2026|NJ|H|8,Independent,I,Aristotle Eliopoulos,4.22,5359.0,5359.0
+2026|NJ|H|8,We The People,O,Da’Shone Hughey,2.93,3724.0,3724.0
+2026|NJ|H|9,Democratic,D,Nellie Pou,67.05,127426.0,127426.0
+2026|NJ|H|9,Republican,R,Rosie Pino,31.48,59820.0,59820.0
+2026|NJ|H|9,Save Our Babies,O,Terrisa Bukovinac,1.48,2809.0,2809.0
+2026|NJ|H|10,Democratic,D,LaMonica McIver,84.76,156778.0,156778.0
+2026|NJ|H|10,Republican,R,Carmen Bucco,15.24,28198.0,28198.0
+2026|NJ|H|11,Democratic,D,Analilia Mejia,61.17,176545.0,176545.0
+2026|NJ|H|11,Republican,R,Joe Hathaway,37.93,109459.0,109459.0
+2026|NJ|H|11,Hope for Tomorrow,O,Alan B. Bond,0.9,2604.0,2604.0
+2026|NJ|H|12,Democratic,D,Adam Hamawy,70.65,171346.0,171346.0
+2026|NJ|H|12,Republican,R,Gregg Mele,27.82,67470.0,67470.0
+2026|NJ|H|12,Get Money Out,O,Winston Jordan,0.79,1918.0,1918.0
+2026|NJ|H|12,Green,O,Andres Jinete,0.74,1788.0,1788.0
+2026|NM|H|1,Democratic,D,Melanie Stansbury,63.64,179880.0,179880.0
+2026|NM|H|1,Republican,R,Didi Okapareke,36.36,102788.0,102788.0
+2026|NM|H|2,Democratic,D,Gabe Vasquez,58.76,123757.0,123757.0
+2026|NM|H|2,Republican,R,Greg Cunningham,41.24,86875.0,86875.0
+2026|NM|H|3,Democratic,D,Teresa Leger Fernández,61.67,141512.0,141512.0
+2026|NM|H|3,Republican,R,Martin Zamora,38.33,87969.0,87969.0
 2026|NY|H|1,Republican,R,Nick LaLota,,,
 2026|NY|H|1,Conservative,O,Nick LaLota,,,
 2026|NY|H|1,Total,O,Nick LaLota,,,
@@ -745,46 +813,46 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|NY|H|26,Republican,R,Dennis Hannon,,,
 2026|NY|H|26,Conservative,O,Dennis Hannon,,,
 2026|NY|H|26,Total,O,Dennis Hannon,,,
-2026|NC|H|1,Democratic,D,Don Davis,50.1,157483.0,157483.0
-2026|NC|H|1,Republican,R,Laurie Buckhout,46.7,146684.0,146684.0
-2026|NC|H|1,Libertarian,O,Tom Bailey,3.1,9944.0,9944.0
-2026|NC|H|2,Democratic,D,Deborah Ross,75.0,246446.0,246446.0
-2026|NC|H|2,Republican,R,Gene Douglass,23.4,76976.0,76976.0
-2026|NC|H|2,Libertarian,O,Matt Laszacs,1.3,4299.0,4299.0
-2026|NC|H|2,None,O,Brian McGinnis (Write-in),0.1,270.0,270.0
-2026|NC|H|2,Write-in,O,Write-in,0.1,265.0,265.0
-2026|NC|H|3,Democratic,D,Raymond Smith Jr.,49.4,118434.0,118434.0
-2026|NC|H|3,Republican,R,Greg Murphy,49.3,118176.0,118176.0
-2026|NC|H|3,Libertarian,O,Daniel Cavender,1.2,3004.0,3004.0
-2026|NC|H|4,Democratic,D,Valerie Foushee,79.1,284548.0,284548.0
-2026|NC|H|4,Republican,R,Max Ganorkar,18.9,68019.0,68019.0
-2026|NC|H|4,Libertarian,O,Guy Meilleur,1.9,7004.0,7004.0
-2026|NC|H|5,Democratic,D,Chuck Hubbard,48.7,139769.0,139769.0
-2026|NC|H|5,Republican,R,Virginia Foxx,48.6,139439.0,139439.0
-2026|NC|H|5,Libertarian,O,Robert Luffman,2.6,7578.0,7578.0
+2026|NC|H|1,Democratic,D,Don Davis,50.14,157485.0,157485.0
+2026|NC|H|1,Republican,R,Laurie Buckhout,46.7,146685.0,146685.0
+2026|NC|H|1,Libertarian,O,Tom Bailey,3.17,9944.0,9944.0
+2026|NC|H|2,Democratic,D,Deborah Ross,75.08,246446.0,246446.0
+2026|NC|H|2,Republican,R,Gene Douglass,23.45,76976.0,76976.0
+2026|NC|H|2,Libertarian,O,Matt Laszacs,1.31,4299.0,4299.0
+2026|NC|H|2,Write-in,O,Brian McGinnis,0.08,270.0,270.0
+2026|NC|H|2,Write-in,O,Write-in,0.08,265.0,265.0
+2026|NC|H|3,Democratic,D,Raymond Smith Jr.,49.43,118434.0,118434.0
+2026|NC|H|3,Republican,R,Greg Murphy,49.32,118176.0,118176.0
+2026|NC|H|3,Libertarian,O,Daniel Cavender,1.25,3004.0,3004.0
+2026|NC|H|4,Democratic,D,Valerie Foushee,79.14,284548.0,284548.0
+2026|NC|H|4,Republican,R,Max Ganorkar,18.92,68019.0,68019.0
+2026|NC|H|4,Libertarian,O,Guy Meilleur,1.95,7004.0,7004.0
+2026|NC|H|5,Democratic,D,Chuck Hubbard,48.74,139769.0,139769.0
+2026|NC|H|5,Republican,R,Virginia Foxx,48.62,139439.0,139439.0
+2026|NC|H|5,Libertarian,O,Robert Luffman,2.64,7578.0,7578.0
 2026|NC|H|6,Democratic,D,Cyril Jefferson,51.2,140707.0,140707.0
 2026|NC|H|6,Republican,R,Addison McDowell,48.8,134103.0,134103.0
-2026|NC|H|7,Republican,R,David Rouzer,49.8,160702.0,160702.0
-2026|NC|H|7,Democratic,D,Kim Hardy,49.1,158391.0,158391.0
-2026|NC|H|7,Libertarian,O,Maad Abu-Ghazalah,0.9,3173.0,3173.0
-2026|NC|H|8,Republican,R,Mark Harris,50.3,147683.0,147683.0
-2026|NC|H|8,Democratic,D,Colby Watson,48.6,142659.0,142659.0
-2026|NC|H|8,Green,O,Bo Whitehead,0.9,2909.0,2909.0
-2026|NC|H|9,Democratic,D,Richard Ojeda,51.1,139456.0,139456.0
-2026|NC|H|9,Republican,R,Richard Hudson,48.8,133196.0,133196.0
-2026|NC|H|10,Republican,R,Pat Harrigan,49.6,146589.0,146589.0
-2026|NC|H|10,Democratic,D,Ashley Bell,48.7,144073.0,144073.0
-2026|NC|H|10,Libertarian,O,Steve Feldman,1.6,4711.0,4711.0
-2026|NC|H|11,Democratic,D,Jamie Ager,57.1,196251.0,196251.0
-2026|NC|H|11,Republican,R,Jennifer Balkcom,41.3,141885.0,141885.0
-2026|NC|H|11,Libertarian,O,Travis Groo,1.5,5369.0,5369.0
-2026|NC|H|12,Democratic,D,Alma Adams,81.2,220770.0,220770.0
-2026|NC|H|12,Republican,R,Jack Codiga,18.7,51022.0,51022.0
-2026|NC|H|13,Democratic,D,Paul Barringer,50.5,160860.0,160860.0
-2026|NC|H|13,Republican,R,Brad Knott,48.0,152864.0,152864.0
-2026|NC|H|13,Libertarian,O,Steven Swinton,1.4,4511.0,4511.0
-2026|NC|H|14,Democratic,D,LaKesha Womack,51.1,147920.0,147920.0
-2026|NC|H|14,Republican,R,Tim Moore,48.8,141353.0,141353.0
+2026|NC|H|7,Republican,R,David Rouzer,49.87,160701.0,160701.0
+2026|NC|H|7,Democratic,D,Kim Hardy,49.15,158391.0,158391.0
+2026|NC|H|7,Libertarian,O,Maad Abu-Ghazalah,0.98,3173.0,3173.0
+2026|NC|H|8,Republican,R,Mark Harris,50.36,147687.0,147687.0
+2026|NC|H|8,Democratic,D,Colby Watson,48.65,142671.0,142671.0
+2026|NC|H|8,Green,O,Bo Whitehead,0.99,2910.0,2910.0
+2026|NC|H|9,Democratic,D,Richard Ojeda,51.15,139457.0,139457.0
+2026|NC|H|9,Republican,R,Richard Hudson,48.85,133199.0,133199.0
+2026|NC|H|10,Republican,R,Pat Harrigan,49.63,146589.0,146589.0
+2026|NC|H|10,Democratic,D,Ashley Bell,48.78,144073.0,144073.0
+2026|NC|H|10,Libertarian,O,Steve Feldman,1.59,4711.0,4711.0
+2026|NC|H|11,Democratic,D,Jamie Ager,57.13,196252.0,196252.0
+2026|NC|H|11,Republican,R,Jennifer Balkcom,41.31,141886.0,141886.0
+2026|NC|H|11,Libertarian,O,Travis Groo,1.56,5369.0,5369.0
+2026|NC|H|12,Democratic,D,Alma Adams,81.23,220770.0,220770.0
+2026|NC|H|12,Republican,R,Jack Codiga,18.77,51022.0,51022.0
+2026|NC|H|13,Democratic,D,Paul Barringer,50.55,160860.0,160860.0
+2026|NC|H|13,Republican,R,Brad Knott,48.04,152865.0,152865.0
+2026|NC|H|13,Libertarian,O,Steven Swinton,1.41,4511.0,4511.0
+2026|NC|H|14,Democratic,D,LaKesha Womack,51.14,147920.0,147920.0
+2026|NC|H|14,Republican,R,Tim Moore,48.86,141353.0,141353.0
 2026|OH|H|1,Democratic,D,Greg Landsman,54.4,176453.0,176453.0
 2026|OH|H|1,Republican,R,Eric Conroy,42.9,139343.0,139343.0
 2026|OH|H|1,Libertarian,O,Nathan Weise,2.7,8675.0,8675.0
@@ -1052,26 +1120,25 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|VA|H|11,Republican,R,Arthur Purves,,,
 2026|VA|H|11,Green,O,Dianne Blais,,,
 2026|VA|H|11,Write-in,O,Write-in,,,
-2026|WA|H|1,Democratic,D,Suzan DelBene,,,
-2026|WA|H|1,Republican,R,Mary Silva,,,
-2026|WA|H|2,Democratic,D,Rick Larsen,,,
-2026|WA|H|2,Republican,R,Edwin H. Feller,,,
-2026|WA|H|3,Democratic,D,Marie Gluesenkamp Perez,,,
-2026|WA|H|3,Republican,R,John Braun,,,
-2026|WA|H|4,Republican,R,Amanda McKinney,,,
-2026|WA|H|4,Democratic,D,John Duresky,,,
-2026|WA|H|5,Republican,R,Michael Baumgartner,,,
-2026|WA|H|5,Democratic,D,Carmela Conroy,,,
-2026|WA|H|6,Democratic,D,Emily Randall,,,
-2026|WA|H|6,Republican,R,Teresa Fox,,,
-2026|WA|H|7,Democratic,D,Pramila Jayapal,,,
-2026|WA|H|7,Republican,R,Nirav Sheth,,,
-2026|WA|H|8,Democratic,D,Kim Schrier,,,
-2026|WA|H|8,Republican,R,Spencer Meline,,,
-2026|WA|H|9,Democratic,D,Adam Smith,,,
-2026|WA|H|9,Republican,R,Doug Basler,,,
-2026|WA|H|10,Democratic,D,Marilyn Strickland,,,
-2026|WA|H|10,Republican,R,Chris D. Chung,,,
+2026|WA|H|1,Democratic,D,Suzan DelBene,67.5,199779.0,199779.0
+2026|WA|H|1,Republican,R,Mary Silva,32.2,95216.0,95216.0
+2026|WA|H|2,Democratic,D,Rick Larsen,66.5,232344.0,232344.0
+2026|WA|H|2,Republican,R,Edwin H. Feller,33.1,115537.0,115537.0
+2026|WA|H|3,Democratic,D,Marie Gluesenkamp Perez,53.68,190680.0,190680.0
+2026|WA|H|3,Republican,R,John Braun,45.39,161207.0,161207.0
+2026|WA|H|3,Write-in,O,Write-in,0.93,3311.0,3311.0
+2026|WA|H|5,Republican,R,Michael Baumgartner,52.1,173026.0,173026.0
+2026|WA|H|5,Democratic,D,Carmela Conroy,47.5,157718.0,157718.0
+2026|WA|H|6,Democratic,D,Emily Randall,62.5,225213.0,225213.0
+2026|WA|H|6,Republican,R,Teresa Fox,37.3,134575.0,134575.0
+2026|WA|H|7,Democratic,D,Pramila Jayapal,87.6,328359.0,328359.0
+2026|WA|H|7,Republican,R,Nirav Sheth,12.0,45013.0,45013.0
+2026|WA|H|8,Democratic,D,Kim Schrier,57.2,195458.0,195458.0
+2026|WA|H|8,Republican,R,Spencer Meline,42.6,145683.0,145683.0
+2026|WA|H|9,Democratic,D,Adam Smith,75.7,192103.0,192103.0
+2026|WA|H|9,Republican,R,Doug Basler,23.5,59705.0,59705.0
+2026|WA|H|10,Democratic,D,Marilyn Strickland,64.0,178607.0,178607.0
+2026|WA|H|10,Republican,R,Chris D. Chung,35.4,98656.0,98656.0
 2026|WV|H|1,Republican,R,Carol Miller,57.0,119087.0,119087.0
 2026|WV|H|1,Democratic,D,Vince George,39.6,82705.0,82705.0
 2026|WV|H|1,Constitution,O,Belinda Fox-Spencer,3.3,6921.0,6921.0
@@ -1085,7 +1152,7 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|CA|H|3,Rep,R,Robb Tucker,41.2,127308.0,127308.0
 2026|CA|H|4,Dem,D,Eric Jones,52.5,136385.0,136385.0
 2026|CA|H|4,Dem,D,Mike Thompson,47.5,123334.0,123334.0
-2026|CA|H|5,Dem,D,Michael Masuda,44.4,131716.0,131716.0
+2026|CA|H|5,Dem,D,Michael Masuda,44.4,131717.0,131717.0
 2026|CA|H|5,Rep,R,Tom McClintock,55.6,164788.0,164788.0
 2026|CA|H|6,Dem,D,Richard Pan,58.9,164074.0,164074.0
 2026|CA|H|6,NPP,I,Kevin Kiley,41.1,114569.0,114569.0
