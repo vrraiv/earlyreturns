@@ -5970,3 +5970,35 @@ the 50% and 80% ranges. The score at day 0. Whether and where the floor binds.
    the first rung. Proposed: yes.
 5. **The reviewing agent's source run.** Proposed: the user asks for it to be named, and it is recorded above before
    the run. If it cannot be named, the claim stays recorded as unsourced.
+
+#### What has been seen, continued: the reviewing agent's source runs (recorded 2026-11-28, before any fit from 1980 here)
+
+Question 5 is answered. The reviewing agent named the runs behind its claim. They are its figures, relayed by the
+user, and are not reproduced here.
+
+- **What they were:** three uncommitted scratch scripts, run on 2026-11-28 against `main` at `5cc5e87`, on the
+  same national misses as today's (`pres_sim.national_errors`). No 2024 data.
+- **National, as of each election 1988 to 2020 (nine elections, fitted on the elections from 1980 before it, days
+  7 to 150, read at 100 and 7 days only):**
+
+  | | Mean $\sigma_N$ at 100 days | at 7 days | 80% coverage at 100 days | at 7 days | Mean log density |
+  |---|---|---|---|---|---|
+  | Least squares from 1980 | 8.03 | 1.62 | 8 of 9 | 4 of 9 | −3.708 |
+  | Likelihood from 1980, bounded | 7.74 | 3.64 | 8 of 9 | 8 of 9 | −2.985 |
+
+  - Least squares from 1980 at 7 days, 2008 to 2020: 1.30, 1.76, 1.72 and 1.68 points, against the baseline's 4.58,
+    4.52, 4.39 and 4.27.
+  - Its likelihood fit was bounded, $a \ge 0.5$ and $b \ge 0$. That is not the fit registered here, which is written
+    by its two ends and puts no sign on the slope or intercept.
+- **States' 80% coverage, 2008 to 2020, with each national range beside the states' range R0 of `5cc5e87`:**
+  the baseline 99.0% at 100 days and 83.3% at 7; least squares from 1980, 97.5% and 64.2%; the likelihood from 1980,
+  97.1% and 76.5% (79.4% with the count per firm).
+- **Not computed in those runs:** section 21's five-date score, a minimum of four fitting elections, the fit by
+  its two ends, the sign-flip gate, and the state-odds guard.
+
+**What this means for the two candidates, said before the run.**
+
+- **Y is expected to fail.** A range of 1.3 to 1.8 points at 7 days, covering four of nine results, will score
+  badly at 7 days. It is still registered: it is the rung the review agreed, and its failure is a result.
+- **YL is expected to gain.** Its declaration as a candidate suggested by results is therefore the strong form:
+  a close version of it has been scored on these elections, at two of the five dates, and looked better.
