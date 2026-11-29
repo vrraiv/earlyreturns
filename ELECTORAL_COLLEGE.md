@@ -7368,3 +7368,63 @@ and, for each group:
   the last rung (section 16). The counts are shown by election so that one election cannot pass for a pattern.
 - **2008 has three dates,** so a lock-in there can be no earlier than 30 days.
 - Everything here comes from the two models' stored centres and the results. It needs no new fit.
+
+### EC-10: the timing stop, and a correction to the made-up-data checks (2026-11-29, before any fit on the project's data)
+
+Everything here is from made-up data: the real poll design with every margin and result simulated. No election
+has been fitted, 2004 included. The figures are the build's own report (`pres_joint.py`, commit `1d3806e`).
+
+**The timing.** The full model, L0, on the largest cell's design (9,099 polls after thinning, 14,100 parameters),
+4 chains of 1,000 and 2,000: 33.9 minutes against the budget of 60.
+
+**The user's decision: L0.** No step down the ladder is taken, so the check on L2 does not arise.
+
+**One diagnostic fails on that fit and is not yet resolved.** 25% of draws reached the tree-depth limit, against
+23.3's limit of 1%. It is one chain of the four, which adapted a smaller step (0.0047 against 0.0071 to 0.0079)
+and ran at the limit on every draw. The other three sit one doubling below it (511 steps). Largest R-hat 1.004;
+1 divergent transition in 8,000.
+
+- **Next, in 23.3's order:** 2,000 warm-up draws, on the same made-up fit (item 2).
+- **Then, if any chain still reaches the limit or the others still sit one doubling below it:** item 3, a change
+  of parameterization that leaves the posterior unchanged, for the forecast election's national level. The polls
+  see only the sum $\alpha_e + \beta_e + \sigma_W\sqrt{d}\,z$ and fix it tightly, while each term alone is loose.
+  That is a long narrow direction, and a sampler with one step size per parameter crosses it slowly. The sum is
+  drawn, and the split is made exactly afterwards, as 23.5 does for each state's own parts.
+  - $\alpha_e$ also enters the fundamentals' reading, which the states' own parts do not. So the split is a normal
+    draw of $\alpha_e$ given both the sum and the reading, not a copy of 23.5's.
+  - It must first be shown to leave the posterior unchanged, on a made-up fit drawn both ways.
+- The reviewing agent read the step sizes from the timing log and suggested this order.
+
+#### The correction: two of 23.7's checks could not be passed by a correct model
+
+The fault is in the rule as written here, not in the model. 23.7 asked that each planted scale lie inside its 90%
+range in at least 17 of 20 histories.
+
+$$P(\text{one scale passes}) = P\big(\mathrm{Binomial}(20,\ 0.9) \ge 17\big) = 0.867, \qquad P(\text{all 17 pass}) = 0.867^{17} = 0.09$$
+
+- The check reads 17 quantities. A model that is exactly right clears all of them 9 times in 100.
+- **Seen before this correction:** the result under the old rule. Pooled over the 17 quantities and 20 histories,
+  90.6% are inside; the three lowest quantities reach 16, 16 and 15 of 20.
+- 23.7 also asked that the planted election-day margins lie inside their 80% ranges 75% to 85% of the time. With
+  20 histories the mean's standard error is about 6 points, because every state in a history shares one miss. The
+  band was a third of that wide. The result was 74.5%.
+
+**The rule as amended (the user's decision, 2026-11-29).** It replaces those two lines of 23.7 and nothing else.
+
+| Check | Rule | What a correct model does |
+|---|---|---|
+| Recovery, pooled | the share of all quantity-histories inside their 90% ranges is within two standard errors of 90%: with $17 \times 20 = 340$, $\sqrt{0.9 \times 0.1 / 340} = 1.6\%$, so 86.7% to 93.3% | passes about 95 times in 100, treating the 340 as independent, which they are not quite |
+| Recovery, each quantity | none is inside in fewer than 14 of 20 | $P(\mathrm{Binomial}(20, 0.9) \le 13) = 0.0024$, so about 4 in 100 over the 17 |
+| Coverage of the 80% ranges | the mean over histories is within two of its own standard errors of 80%, the standard error taken across the histories | passes about 95 times in 100 |
+
+- **What the amended coverage check can and cannot show.** With a standard error of 6 points it would pass a
+  model whose 80% ranges cover 70%. Twenty histories cannot do better. The winner's log loss against its expected
+  value, which passed, is the sharper check of the same thing.
+- **A question put to the build before the result is accepted:** two histories drew a shared miss of +26 and −24
+  points. Which term produced it? Under the priors of 23.1 the national walk over 100 days can reach that size
+  (a drawn $\sigma_W$ of 1.0 a root-day gives $1.0 \times \sqrt{100} = 10$ points, and 2.5 of those is 25); the
+  polls' shared miss cannot plausibly. If it is not the walk, the generator is checked for a fault.
+- The checks stay on made-up data and decide nothing about any election.
+
+**A correction of fact in 23.2.** It says 2000 and 2004 have no T1 fit. A T1 fit exists in the code for 2004.
+The input stands as registered: the previous election's shares for 2000 and 2004.
