@@ -5785,3 +5785,13 @@ judged again. If it fails, nothing changes and the result is recorded.
    looked at. The alternative reports the guards whatever the gates say.
 4. **The reruns on adoption.** Proposed: the as-of file, EC-7 and EC-12 are rerun once if L is adopted, as
    written above.
+
+### The national range, the estimator rung: the pre-registration confirmed (2026-11-28, before any run)
+
+The user agreed to all four proposals.
+
+1. **The first fits:** the 16 elections from 1960 are scored, with a minimum of two fitting elections. The flag
+   for one election carrying the gain is the protection.
+2. **Positivity:** the line is fitted by its two ends, both positive, with no sign put on the slope or intercept.
+3. **The guards are computed only if every gate passes.**
+4. **On adoption,** the as-of file, EC-7 and EC-12 are rerun once and reported beside their current figures.
