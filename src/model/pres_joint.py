@@ -1,0 +1,1005 @@
+"""EC-10: the joint Bayesian model J of the 56 presidential contests (ELECTORAL_COLLEGE.md, section 23).
+
+One probability model of every poll and every result, fitted in one pass with NumPyro's NUTS on the CPU. For the
+forecast of election y at d days out, every election from 2000 to y - 4 is in the same fit with its polls and its
+results; y enters with the polls that ended before the date. e is an election, s one of the 51 states, t days before
+election day, i a poll. Margins are Democratic minus Republican, two-party, in points.
+
+  election day   r_es = alpha_e + b1 lean1_es + b2 lean2_es + sigma_T U^T_es
+  polls' miss    m_es = beta_e + sigma_B U^B_es
+  the path       p_es(t) = r_es + m_es + sigma_W B_e(t) + sigma_w sqrt(lam_es) B_es(t)     (walks on a 7-day grid)
+  a state poll   y_i ~ N(p_es(t_i) + h_ef + pi_g + gamma a_i, se_i^2 + sigma_x^2)
+  national poll  y_i ~ N(sum_s v_es p_es(t_i) + omega_e + h_ef + pi_g + gamma a_i, se_i^2 + sigma_xN^2)
+  shared/own     U^c_es = (a^c G^c - sum_t v_t a^c_t G^c_t)_s + a^c_s sqrt(lam_es) eps^c_es,
+                 G^c = sqrt(rho_k) K^(1/2) z_k + sqrt(rho_b) ltil z_b + sqrt(rho_w) w z_w,
+                 a^c_s = 1 / sqrt(1 + rho_k + rho_b ltil_s^2 + rho_w w_s^2)
+  tails          lam_es = (nu - 2) / nu * InvGamma(nu / 2, nu / 2), nu > NU_FLOOR = 5
+  fundamentals   F_y(d) ~ N(sum_s v_ys (r_ys - its own part), V_F(d))           (the forecast's election only)
+  districts      r_ej = r_e,s(j) + lean_ej + sigma_D eps_ej
+  1980 to 1996   M_e ~ N(0, sigma_beta^2 + sigma_omega^2 + 1)                    (question 3)
+  se_i           100 sqrt((1 - (y_i / 100)^2) / n_i)
+
+For the forecast's election the sampler draws each state's three own parts (election day, the polls' miss, the own
+walk from election day to the date) as one sum q_s ~ N(0, lam_s tau_s^2), tau_s^2 = (sigma_T a^T_s)^2 +
+(sigma_B a^B_s)^2 + d sigma_w^2, and the split is exact afterwards (23.5):
+  k_s = (sigma_T a^T_s)^2 / tau_s^2,  mu_s = level_s + k_s q_s,  psi_s^2 = lam_s k_s (tau_s^2 - (sigma_T a^T_s)^2).
+
+Nothing here prints a forecast, a margin or a probability, for any election, made-up or real. 2024 is refused by
+every loader.
+
+Run:  python src/model/pres_joint.py checks       (inputs, leak tests, counts, the gradient, the conditional form;
+                                                  pass or fail only; reads the recovery summary if it exists)
+      python src/model/pres_joint.py recovery     (23.7: 20 made-up histories at the reduced size, resumable;
+                                                  writes ci_out/ec10/recovery/, prints pass or fail lines and counts)
+      python src/model/pres_joint.py timing [L0|L1] (23.4: one made-up fit at the largest cell's size; prints the
+                                                  wall time, effective draws per minute and the diagnostics)
+"""
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+CHAINS = 4
+os.environ.setdefault("XLA_FLAGS", f"--xla_force_host_platform_device_count={CHAINS}")
+os.environ.setdefault("JAX_PLATFORMS", "cpu")
+
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+from scipy.stats import norm  # noqa: E402
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent / "collect"))
+from common import ROOT  # noqa: E402
+import pres_prior as PP  # noqa: E402
+import pres_nowcast as PN  # noqa: E402
+import pres_thin_states as TS  # noqa: E402
+import pres_errors as PE  # noqa: E402
+import pres_sim as S  # noqa: E402
+import pres_fund_blend as FB  # noqa: E402
+
+INTERIM = ROOT / "data" / "interim"
+CI = ROOT / "ci_out" / "ec10"
+
+# ------------------------------------------------------------------------------------------------ registered constants
+FIRST = 2000                            # every election from 2000 to y - 4 is in the fit
+LAST = 2020                             # no row after 2020 is read: 2024 is sealed
+YEARS = (2000, 2004, 2008, 2012, 2016, 2020)
+CELLS = [(2008, d) for d in (30, 7, 0)] + [(y, d) for y in (2012, 2016, 2020) for d in (100, 60, 30, 7, 0)]
+BUILD_CELLS = [(2004, 30), (2004, 7)]   # 2004, the one real election for building (Phase 5, after S2)
+MAX_DAYS = 308                          # polls with mid more than 308 days out are left out
+KNOT = 7                                # knots every 7 days
+L1_KNOT, L1_NEAR = 14, 56               # ladder step L1: every 14 days beyond 56 days before the date
+POP_EFFECTS = ("rv", "a", "u")          # lv and v are the reference
+DISTRICTS = list(S.DISTRICTS)
+NAT_HISTORY = True                      # question 3: the 1980 to 1996 national misses are in
+NAT_HISTORY_YEARS = (1980, 1984, 1988, 1992, 1996)
+NAT_HISTORY_READINGS = 7                # the mean of the last 7 readings before election day
+NAT_HISTORY_ALLOWANCE = 1.0             # squared points for the series being a plain average
+NU_FLOOR = 5.0                          # question 5, confirmed 2026-11-29
+# the priors (23.1); half-normal scales
+PRIOR_ALPHA = 20.0
+PRIOR_B1 = (1.0, 0.5)
+PRIOR_B2 = (0.0, 0.5)
+SCALE_PRIORS = {"sigma_T": 8.0, "sigma_B": 4.0, "sigma_beta": 4.0, "sigma_omega": 2.0, "sigma_W": 0.5,
+                "sigma_w": 0.5, "sigma_h": 3.0, "sigma_x": 3.0, "sigma_xN": 3.0, "sigma_D": 5.0}
+PRIOR_RHO = 1.0                         # half-normal(1) for each of rho_T[k, b, w] and rho_B[k, b, w]
+PRIOR_PI = 2.0
+PRIOR_GAMMA = 3.0
+PRIOR_NU = (2.0, 0.1)                   # Gamma(shape 2, rate 0.1), kept above NU_FLOOR
+# the sampler (23.3)
+WARMUP, SAMPLES, TARGET_ACCEPT, MAX_TREE_DEPTH = 1000, 2000, 0.90, 10
+BUDGET_MIN = 60.0                       # 23.4: a fit must finish inside 60 minutes
+# parameterization switches (23.3, item 3: changes that leave the posterior unchanged)
+PARAM = {"house": "noncentred", "tails": "standardized"}
+# made-up data (23.7)
+RECOVERY_HISTORIES = 20
+RECOVERY_NEED = 17                      # each planted scale inside its 90% range in at least 17 of 20
+RECOVERY_DESIGN = (2020, 7)             # the reduced size: the last three elections of this cell's design ...
+RECOVERY_ELECTIONS = 3
+RECOVERY_FRAC = 1.0 / 3.0               # ... and a third of the polls (one fixed subset)
+RECOVERY_WARMUP, RECOVERY_SAMPLES = 1000, 1000
+COVER_LO, COVER_HI = 0.75, 0.85         # planted margins inside their 80% ranges
+LOGLOSS_Z = 2.0                         # "within simulation error": |realized - expected| <= 2 standard errors
+CONDITIONAL_DRAWS = 400_000
+CONDITIONAL_TOL = 0.005
+TIMING_DESIGN = (2020, 0)               # the largest cell
+
+MONITOR_SCALARS = list(SCALE_PRIORS) + ["b1", "b2", "nu", "gamma"]
+MONITOR_VECTORS = {"rho_T": 3, "rho_B": 3, "pi": 3}
+RECOVERY_SCALES = list(SCALE_PRIORS) + ["nu"] + [f"rho_T[{i}]" for i in range(3)] + [f"rho_B[{i}]" for i in range(3)]
+
+
+# ------------------------------------------------------------------------------------------------ Phase 1: inputs
+def knots(start, maxday, ladder="L0"):
+    """Knot times from the date (election day for an earlier election) back to the first knot at or beyond the
+    election's earliest poll (no poll is more than MAX_DAYS out)."""
+    end = min(float(maxday), MAX_DAYS) if maxday is not None else start
+    t = [float(start)]
+    while t[-1] < end:
+        step = L1_KNOT if (ladder in ("L1", "L3") and t[-1] - start >= L1_NEAR) else KNOT
+        t.append(t[-1] + step)
+    return np.array(t)
+
+
+def _national_history():
+    d = pd.read_csv(INTERIM / "president_national_poll_days.csv", parse_dates=["date", "election_date"])
+    d = d[d.cycle.isin(NAT_HISTORY_YEARS)]
+    out = []
+    for y in NAT_HISTORY_YEARS:
+        x = d[(d.cycle == y) & (d.date < d.election_date)].sort_values("date")
+        out.append(float(x.margin_2p.tail(NAT_HISTORY_READINGS).mean() - x.result_margin_2p.iloc[0]))
+    return np.array(out)
+
+
+_CACHE = {}
+
+
+def _sources():
+    """The loaders, read once: polls, results, leans, shares, demographics, districts. All refuse 2024."""
+    if not _CACHE:
+        q = PP.load_polls()
+        assert q.cycle.max() <= LAST and 2024 not in set(q.cycle), "2024 is held out"
+        R = TS.load_results()
+        assert max(y for y, _ in R) <= LAST
+        L = PP.load_leans(R)
+        sh, marg, nat = S.shares()
+        pop, vint = S.populations()
+        D = S.district_table()
+        assert D.year.max() <= LAST
+        _CACHE.update(q=q, R=R, L=L, sh=sh, pop=pop, vint=vint, D=D, demo=PE.Demo(),
+                      states=sorted({s for (_, s) in R if s != "US"}), weights={})
+    return _CACHE
+
+
+def turnout_weights(e):
+    """v_e: T1 through pres_sim.asof_weights for 2008 to 2020; the previous election's two-party vote shares for 2000
+    and 2004 (23.2)."""
+    c = _sources()
+    if e not in c["weights"]:
+        if e in (2000, 2004):
+            v = c["sh"][e - 4].values
+            v = v / v.sum()
+        else:
+            v, _ = S.asof_weights("T1", e, c["sh"], c["pop"], c["vint"])
+        assert list(c["sh"].index) == c["states"]
+        c["weights"][e] = np.asarray(v, float)
+    return c["weights"][e]
+
+
+def poll_pool(q, e, t):
+    """The polls of election e admitted at date t: ended before t, thinned, mid at most MAX_DAYS out."""
+    x = q[q.cycle == e]
+    x = x[x.end < t]
+    x = PN.thin(x)
+    el = x.election.iloc[0] if len(x) else None
+    if el is not None:
+        day = (el - pd.to_datetime(x.mid)).dt.days
+        x = x.assign(day=day.values)
+        x = x[x.day <= MAX_DAYS]
+    return x
+
+
+def inputs(y, d, polls=None, results=None, districts=None, first=FIRST, ladder="L0", frac=None, frac_seed=0):
+    """The arrays J is given for the forecast of election y at d days out, with the elections from `first` to y - 4
+    stacked in. `polls` and `results` replace the loaders' frames (the leak tests plant rows this way). `frac` keeps
+    a fixed random share of each election's admitted polls (the reduced size of 23.7)."""
+    assert y <= LAST and 2024 not in (y,), "2024 is held out"
+    c = _sources()
+    q = c["q"] if polls is None else polls
+    R = c["R"] if results is None else results
+    assert q.cycle.max() <= LAST and max(yy for yy, _ in R) <= LAST, "2024 is held out"
+    states = c["states"]
+    D = c["D"] if districts is None else districts
+    years = [e for e in YEARS if first <= e <= y]
+    E = len(years)
+    el_dates = q.groupby("cycle").election.first()
+    sidx = {s: i for i, s in enumerate(states)}
+    rng = np.random.default_rng(frac_seed)
+
+    lean1, lean2, v, ltil, wz, Ksqrt, Kmat, leanD = [], [], [], [], [], [], [], []
+    tk, polls_e, counts = [], [], {}
+    for e in years:
+        el = el_dates[e]
+        start = d if e == y else 0
+        t = el - pd.Timedelta(days=start)
+        allq = q[(q.cycle == e) & (q.end < t)]
+        dist = allq.geo.isin(DISTRICTS)
+        counts[e] = {"state": int((~dist & (allq.geo != "US")).sum()), "national": int((allq.geo == "US").sum()),
+                     "district": int(dist.sum())}
+        x = poll_pool(q, e, t)
+        if frac is not None and len(x):
+            x = x.iloc[np.sort(rng.choice(len(x), int(round(frac * len(x))), replace=False))]
+        counts[e]["admitted"] = int(len(x))
+        polls_e.append(x)
+        tk.append(knots(start, x.day.max() if len(x) else None, ladder))
+        l1 = np.array([c["L"][(e - 4, s)] for s in states]); l2 = np.array([c["L"][(e - 8, s)] for s in states])
+        lean1.append(l1); lean2.append(l2)
+        v.append(turnout_weights(e))
+        feat = c["demo"].features(e, "year_before", states)
+        K = PE.kernel(feat["M"])
+        lam_, U = np.linalg.eigh(K)
+        Ksqrt.append(U * np.sqrt(np.clip(lam_, 0.0, None)) @ U.T)
+        Kmat.append(K)
+        ltil.append((l1 - l1.mean()) / PE.LEAN_SCALE)
+        wz.append(feat["z_w"])
+        leanD.append(np.array([S.district_lean(D, e, j) for j in DISTRICTS]))
+
+    K_e = [len(t_) for t_ in tk]
+    base = np.cumsum([0] + [51 * k for k in K_e])[:-1]          # flat offsets of each election's (51, K) path
+    nbase = np.cumsum([0] + K_e)[:-1]                            # flat offsets of each election's national path
+    off = np.cumsum([0] + [k - 1 for k in K_e])                  # column offsets of each election's walk steps
+    gaps = np.concatenate([np.diff(t_) for t_ in tk]) if off[-1] else np.zeros(0)
+    step_e = np.concatenate([np.full(k - 1, i) for i, k in enumerate(K_e)]).astype(int)
+
+    # polls, flat
+    rows = []
+    firm_of = {}
+    for i, (e, x) in enumerate(zip(years, polls_e)):
+        for r in x.itertuples(index=False):
+            kind = 1 if r.geo == "US" else (2 if r.geo in DISTRICTS else 0)
+            st = sidx[r.geo[:2]] if kind != 1 else -1
+            jd = DISTRICTS.index(r.geo) if kind == 2 else -1
+            fk = (e, r.pkey)
+            if fk not in firm_of:
+                firm_of[fk] = len(firm_of)
+            tt = tk[i]
+            j0 = int(np.searchsorted(tt, r.day, side="right") - 1)
+            j0 = min(max(j0, 0), len(tt) - 2)
+            f = (r.day - tt[j0]) / (tt[j0 + 1] - tt[j0])
+            rows.append((i, kind, st, jd, float(r.day), float(r.m), float(r.n), POP_EFFECTS.index(r.pop) + 1
+                         if r.pop in POP_EFFECTS else 0, firm_of[fk], int(r.sg), j0, f, r.poll_id))
+    P = pd.DataFrame(rows, columns=["e", "kind", "s", "j", "day", "y", "n", "pop", "firm", "sg", "j0", "f", "poll_id"])
+    se = 100.0 * np.sqrt((1.0 - (P.y.values / 100.0) ** 2) / P.n.values)
+    st_ = P.kind.values != 1
+    i0 = np.where(st_, base[P.e.values] + np.maximum(P.s.values, 0) * np.array(K_e)[P.e.values] + P.j0.values,
+                  nbase[P.e.values] + P.j0.values)
+    dk = np.where(P.kind.values == 2, P.e.values * 5 + np.maximum(P.j.values, 0), E * 5)
+
+    # results of the earlier elections; the forecast's election's result is never read
+    r = np.array([[R[(e, s)][0] for s in states] for e in years[:-1]])
+    rD = np.array([[float(D[(D.year == e) & (D.contest == j)].margin_2p.iloc[0]) for j in DISTRICTS] for e in years[:-1]])
+    fb = FB.table()[str(y)][str(max(int(d), 7))]
+    I = {
+        "y": y, "d": float(d), "years": years, "E": E, "ladder": ladder, "states": states, "K": K_e, "tk": tk,
+        "base": base, "nbase": nbase, "off": off, "gaps": gaps, "step_e": step_e, "counts": counts,
+        "lean1": np.array(lean1), "lean2": np.array(lean2), "v": np.array(v), "ltil": np.array(ltil), "w": np.array(wz),
+        "Ksqrt": np.array(Ksqrt), "K_kernel": np.array(Kmat), "leanD": np.array(leanD),
+        "Dstate": np.array([sidx[j[:2]] for j in DISTRICTS]),
+        "polls": P, "nfirm": len(firm_of),
+        "S_mask": st_, "i0": i0, "f": P.f.values, "dk": dk,
+        "obs": {"y": P.y.values.astype(float), "se": se, "r": r, "rD": rD, "F": float(fb["fund"]),
+                "M": _national_history()},
+        "Vf": float(fb["Vf"]),
+        "ev": S.electoral_votes(y),
+    }
+    return I
+
+
+# ------------------------------------------------------------------------------------------------ Phase 2: the model
+def _jax():
+    import jax
+    jax.config.update("jax_enable_x64", True)
+    import jax.numpy as jnp
+    import numpyro
+    import numpyro.distributions as dist
+    from numpyro.distributions import constraints
+    return jax, jnp, numpyro, dist, constraints
+
+
+def _static(I):
+    """The fixed design the model closes over (index arrays, covariates); data values are passed separately."""
+    P = I["polls"]
+    sm = I["S_mask"]
+    return {
+        "E": I["E"], "d": I["d"], "K": I["K"], "off": I["off"], "nfirm": I["nfirm"],
+        "lean1": I["lean1"], "lean2": I["lean2"], "v": I["v"], "ltil": I["ltil"], "w": I["w"], "Ksqrt": I["Ksqrt"],
+        "leanD": I["leanD"], "Dstate": I["Dstate"], "sqrtgap": np.sqrt(I["gaps"]), "step_e": I["step_e"],
+        "Vf": I["Vf"],
+        # state and district polls
+        "s_i0": I["i0"][sm], "s_f": I["f"][sm], "s_firm": P.firm.values[sm], "s_pop": P["pop"].values[sm],
+        "s_sg": P.sg.values[sm].astype(float), "s_dk": I["dk"][sm],
+        # national polls
+        "n_i0": I["i0"][~sm], "n_f": I["f"][~sm], "n_firm": P.firm.values[~sm], "n_pop": P["pop"].values[~sm],
+        "n_sg": P.sg.values[~sm].astype(float), "n_e": P.e.values[~sm],
+        "S_mask": sm,
+    }
+
+
+def data_arrays(I, obs=None):
+    o = I["obs"] if obs is None else obs
+    sm = I["S_mask"]
+    return {"ys": o["y"][sm], "ses": o["se"][sm], "yn": o["y"][~sm], "sen": o["se"][~sm], "r": o["r"], "rD": o["rD"],
+            "F": o["F"], "M": o["M"]}
+
+
+def core(p, st, data, jnp):
+    """The deterministic part of J given one draw `p` (constrained values) and the data: per election the level,
+    the shared miss, the own shares a^T, a^B and lam; the paths; the forecast's k, mu and psi^2."""
+    E, d = st["E"], st["d"]
+    sT, sB = p["sigma_T"], p["sigma_B"]
+    rT, rB = p["rho_T"], p["rho_B"]
+    nu = NU_FLOOR + p["nu_ex"]
+    lam = (nu - 2.0) / nu * p["lt"]                                                       # (E, 51)
+
+    def shared(r, zk, zb, zw):
+        G = (jnp.sqrt(r[0]) * jnp.einsum("eij,ej->ei", st["Ksqrt"], zk) + jnp.sqrt(r[1]) * st["ltil"] * zb[:, None]
+             + jnp.sqrt(r[2]) * st["w"] * zw[:, None])
+        a = 1.0 / jnp.sqrt(1.0 + r[0] + r[1] * st["ltil"] ** 2 + r[2] * st["w"] ** 2)
+        x = a * G
+        return x - jnp.sum(st["v"] * x, axis=1, keepdims=True), a
+
+    shT, aT = shared(rT, p["zT_k"], p["zT_b"], p["zT_w"])
+    shB, aB = shared(rB, p["zB_k"], p["zB_b"], p["zB_w"])
+    beta = p["sigma_beta"] * p["z_beta"]
+    level = p["alpha"][:, None] + p["b1"] * st["lean1"] + p["b2"] * st["lean2"] + sT * shT
+    miss = beta[:, None] + sB * shB
+    # the first knot: earlier elections from their results, the forecast's from the collapsed own sum q
+    own_miss = sB * aB[:-1] * jnp.sqrt(lam[:-1]) * p["eps_B"]
+    path0_early = data["r"] + miss[:-1] + own_miss
+    tT2 = (sT * aT[-1]) ** 2
+    tau2 = tT2 + (sB * aB[-1]) ** 2 + d * p["sigma_w"] ** 2
+    q = jnp.sqrt(lam[-1] * tau2) * p["eps_q"]
+    path0_f = level[-1] + miss[-1] + p["sigma_W"] * np.sqrt(d) * p["zW0"] + q
+    path0 = jnp.concatenate([path0_early, path0_f[None, :]], axis=0)
+    # the walks
+    inc_nat = p["sigma_W"] * st["sqrtgap"] * p["zW"]
+    inc_own = p["sigma_w"] * jnp.sqrt(lam[st["step_e"]].T) * st["sqrtgap"][None, :] * p["zw"]
+    flat, nflat = [], []
+    for e in range(E):
+        a, b = int(st["off"][e]), int(st["off"][e + 1])
+        steps = inc_nat[None, a:b] + inc_own[:, a:b]
+        pe = path0[e][:, None] + jnp.concatenate([jnp.zeros((51, 1)), jnp.cumsum(steps, axis=1)], axis=1)
+        flat.append(pe.ravel())
+        nflat.append(st["v"][e] @ pe)
+    path = jnp.concatenate(flat)
+    npath = jnp.concatenate(nflat)
+    k = tT2 / tau2
+    return {"lam": lam, "level": level, "miss": miss, "aT": aT, "aB": aB, "path": path, "npath": npath, "beta": beta,
+            "k": k, "mu": level[-1] + k * q, "psi2": lam[-1] * k * (tau2 - tT2), "nu": nu}
+
+
+def make_model(I, cfg=None):
+    jax, jnp, numpyro, dist, constraints = _jax()
+    cfg = dict(PARAM, **(cfg or {}))
+    st = _static(I)
+    E, Ktot, nfirm = st["E"], int(st["off"][-1]), st["nfirm"]
+    hn = dist.HalfNormal
+
+    def std(name, shape):
+        return numpyro.sample(name, dist.Normal(0.0, 1.0).expand(list(shape)).to_event(len(shape)))
+
+    def model(data):
+        p = {}
+        p["b1"] = numpyro.sample("b1", dist.Normal(*PRIOR_B1))
+        p["b2"] = numpyro.sample("b2", dist.Normal(*PRIOR_B2))
+        for k_, sc in SCALE_PRIORS.items():
+            p[k_] = numpyro.sample(k_, hn(sc))
+        p["rho_T"] = numpyro.sample("rho_T", hn(PRIOR_RHO).expand([3]).to_event(1))
+        p["rho_B"] = numpyro.sample("rho_B", hn(PRIOR_RHO).expand([3]).to_event(1))
+        p["pi"] = numpyro.sample("pi", dist.Normal(0.0, PRIOR_PI).expand([3]).to_event(1))
+        p["gamma"] = numpyro.sample("gamma", dist.Normal(0.0, PRIOR_GAMMA))
+        p["nu_ex"] = numpyro.sample("nu_ex", dist.ImproperUniform(constraints.positive, (), ()))
+        numpyro.factor("nu_prior", dist.Gamma(*PRIOR_NU).log_prob(NU_FLOOR + p["nu_ex"]))
+        nu = NU_FLOOR + p["nu_ex"]
+        p["alpha"] = numpyro.sample("alpha", dist.Normal(0.0, PRIOR_ALPHA).expand([E]).to_event(1))
+        p["z_beta"] = std("z_beta", (E,))
+        z_omega = std("z_omega", (E,))
+        for c in ("T", "B"):
+            p[f"z{c}_k"] = std(f"z{c}_k", (E, 51))
+            p[f"z{c}_b"] = std(f"z{c}_b", (E,))
+            p[f"z{c}_w"] = std(f"z{c}_w", (E,))
+        ig = dist.InverseGamma(nu / 2.0, nu / 2.0)
+        if cfg["tails"] == "standardized":
+            # the same InvGamma(nu/2, nu/2) draw, written as log lt = m(nu) + s(nu) zeta with m and s the mean and
+            # standard deviation of log lt given nu; the density carries the Jacobian lt * s, so the posterior is unchanged
+            zeta = numpyro.sample("zeta_lt", dist.ImproperUniform(constraints.real, (), (E, 51)))
+            m_ = jnp.log(nu / 2.0) - jax.scipy.special.digamma(nu / 2.0)
+            s_ = jnp.sqrt(jax.scipy.special.polygamma(1, nu / 2.0))
+            log_lt = m_ + s_ * zeta
+            lt = jnp.exp(log_lt)
+            numpyro.factor("lt_prior", jnp.sum(ig.log_prob(lt) + log_lt + jnp.log(s_)))
+            p["lt"] = numpyro.deterministic("lt", lt)
+        else:
+            p["lt"] = numpyro.sample("lt", ig.expand([E, 51]).to_event(2))
+        p["eps_B"] = std("eps_B", (E - 1, 51))
+        p["eps_q"] = std("eps_q", (51,))
+        p["zW0"] = numpyro.sample("zW0", dist.Normal(0.0, 1.0))
+        p["zW"] = std("zW", (Ktot,))
+        p["zw"] = std("zw", (51, Ktot))
+        eps_D = std("eps_D", (5,))
+        if cfg["house"] == "noncentred":
+            h = p["sigma_h"] * std("z_h", (nfirm,))
+        else:
+            h = numpyro.sample("h", dist.Normal(0.0, p["sigma_h"]).expand([nfirm]).to_event(1))
+        C = core(p, st, data, jnp)
+        # earlier elections: results and district results are data
+        numpyro.sample("r", dist.Normal(C["level"][:-1], p["sigma_T"] * C["aT"][:-1] * jnp.sqrt(C["lam"][:-1])).to_event(2),
+                       obs=data["r"])
+        numpyro.sample("rD", dist.Normal(data["r"][:, st["Dstate"]] + st["leanD"][:-1], p["sigma_D"]).to_event(2),
+                       obs=data["rD"])
+        # district offsets: the earlier elections' known r_j - r_s(j); the forecast's lean_j + sigma_D eps_j
+        doff = jnp.concatenate([(data["rD"] - data["r"][:, st["Dstate"]]).ravel(), st["leanD"][-1] + p["sigma_D"] * eps_D,
+                                jnp.zeros(1)])
+        pi0 = jnp.concatenate([jnp.zeros(1), p["pi"]])
+        path, npath = C["path"], C["npath"]
+        mu_s = ((1.0 - st["s_f"]) * path[st["s_i0"]] + st["s_f"] * path[st["s_i0"] + 1] + h[st["s_firm"]]
+                + pi0[st["s_pop"]] + p["gamma"] * st["s_sg"] + doff[st["s_dk"]])
+        numpyro.sample("ys", dist.Normal(mu_s, jnp.sqrt(data["ses"] ** 2 + p["sigma_x"] ** 2)).to_event(1), obs=data["ys"])
+        omega = p["sigma_omega"] * z_omega
+        mu_n = ((1.0 - st["n_f"]) * npath[st["n_i0"]] + st["n_f"] * npath[st["n_i0"] + 1] + omega[st["n_e"]]
+                + h[st["n_firm"]] + pi0[st["n_pop"]] + p["gamma"] * st["n_sg"])
+        numpyro.sample("yn", dist.Normal(mu_n, jnp.sqrt(data["sen"] ** 2 + p["sigma_xN"] ** 2)).to_event(1), obs=data["yn"])
+        # fundamentals: a reading of the forecast's shared level
+        numpyro.sample("F", dist.Normal(jnp.sum(st["v"][-1] * C["level"][-1]), np.sqrt(st["Vf"])), obs=data["F"])
+        if NAT_HISTORY:
+            sdM = jnp.sqrt(p["sigma_beta"] ** 2 + p["sigma_omega"] ** 2 + NAT_HISTORY_ALLOWANCE)
+            numpyro.sample("M", dist.Normal(0.0, sdM).expand([len(NAT_HISTORY_YEARS)]).to_event(1), obs=data["M"])
+
+    return model, st
+
+
+def forecast_draws(samples, st, data):
+    """mu_s, psi_s^2 for the 51 states and mu_j for the five districts, per posterior draw (flat over chains)."""
+    jax, jnp, *_ = _jax()
+
+    def one(p):
+        C = core(p, st, data, jnp)
+        dev = st["leanD"][-1] + p["sigma_D"] * p["eps_D"]
+        return C["mu"], C["psi2"], C["mu"][st["Dstate"]] + dev
+
+    keys = ["b1", "b2", "rho_T", "rho_B", "nu_ex", "alpha", "z_beta", "zT_k", "zT_b", "zT_w", "zB_k", "zB_b", "zB_w",
+            "lt", "eps_B", "eps_q", "zW0", "zW", "zw", "eps_D"] + list(SCALE_PRIORS)
+    sub = {k: samples[k] for k in keys}
+    mu, psi2, muD = jax.jit(jax.vmap(one))(sub)
+    return np.asarray(mu), np.asarray(psi2), np.asarray(muD)
+
+
+# ------------------------------------------------------------------------------------------------ made-up data (independent of core)
+def prior_draw(rng, E):
+    """Planted parameters drawn from the priors of 23.1 (nu by rejection above the floor)."""
+    g = {"b1": rng.normal(*PRIOR_B1), "b2": rng.normal(*PRIOR_B2)}
+    for k_, sc in SCALE_PRIORS.items():
+        g[k_] = abs(rng.normal(0.0, sc))
+    g["rho_T"] = np.abs(rng.normal(0.0, PRIOR_RHO, 3)); g["rho_B"] = np.abs(rng.normal(0.0, PRIOR_RHO, 3))
+    g["pi"] = rng.normal(0.0, PRIOR_PI, 3); g["gamma"] = rng.normal(0.0, PRIOR_GAMMA)
+    while True:
+        nu = rng.gamma(PRIOR_NU[0], 1.0 / PRIOR_NU[1])
+        if nu > NU_FLOOR:
+            break
+    g["nu"] = nu
+    g["alpha"] = rng.normal(0.0, PRIOR_ALPHA, E)
+    g["beta"] = rng.normal(0.0, 1.0, E) * g["sigma_beta"]
+    g["omega"] = rng.normal(0.0, 1.0, E) * g["sigma_omega"]
+    return g
+
+
+def simulate(I, rng, g=None):
+    """One made-up history drawn from J's four layers as 23.1 writes them, in plain NumPy and without the collapsed
+    form: each state's three own parts are drawn apart; walks are Brownian at the knots. Returns the observed arrays
+    (in I["obs"]'s form), the planted parameters and the forecast's planted results. The sampling error of each poll
+    is computed from its planted mean (clipped at 99 points) and passed to the model as given."""
+    E, d = I["E"], I["d"]
+    g = prior_draw(rng, E) if g is None else g
+    nu = g["nu"]
+    lam = (nu - 2.0) / nu / rng.gamma(nu / 2.0, 2.0 / nu, (E, 51))                     # InvGamma(nu/2, nu/2)
+    r_all, path = [], []
+    for e in range(E):
+        U = {}
+        for c in ("T", "B"):
+            rho = g[f"rho_{c}"]
+            G = (np.sqrt(rho[0]) * I["Ksqrt"][e] @ rng.normal(size=51) + np.sqrt(rho[1]) * I["ltil"][e] * rng.normal()
+                 + np.sqrt(rho[2]) * I["w"][e] * rng.normal())
+            a = 1.0 / np.sqrt(1.0 + rho[0] + rho[1] * I["ltil"][e] ** 2 + rho[2] * I["w"][e] ** 2)
+            x = a * G
+            U[c] = (x - I["v"][e] @ x) + a * np.sqrt(lam[e]) * rng.normal(size=51)
+        r = g["alpha"][e] + g["b1"] * I["lean1"][e] + g["b2"] * I["lean2"][e] + g["sigma_T"] * U["T"]
+        m = g["beta"][e] + g["sigma_B"] * U["B"]
+        tk = I["tk"][e]
+        # Brownian walks at the knots, zero on election day
+        dt = np.diff(np.concatenate([[0.0], tk]))
+        BW = np.cumsum(np.sqrt(dt) * rng.normal(size=len(tk)))
+        Bs = np.cumsum(np.sqrt(dt)[None, :] * rng.normal(size=(51, len(tk))), axis=1)
+        path.append(r[:, None] + m[:, None] + g["sigma_W"] * BW[None, :] + g["sigma_w"] * np.sqrt(lam[e])[:, None] * Bs)
+        r_all.append(r)
+    r_all = np.array(r_all)
+    rD = r_all[:, I["Dstate"]] + I["leanD"] + g["sigma_D"] * rng.normal(size=(E, 5))
+    h = g["sigma_h"] * rng.normal(size=I["nfirm"])
+    P = I["polls"]
+    pi0 = np.concatenate([[0.0], g["pi"]])
+    mean = np.empty(len(P))
+    for idx, row in enumerate(P.itertuples(index=False)):
+        e, j0, f = row.e, row.j0, row.f
+        if row.kind == 1:
+            nat = I["v"][e] @ path[e]
+            base_ = (1 - f) * nat[j0] + f * nat[j0 + 1] + g["omega"][e]
+        else:
+            base_ = (1 - f) * path[e][row.s, j0] + f * path[e][row.s, j0 + 1]
+            if row.kind == 2:
+                base_ += rD[e, row.j] - r_all[e, I["Dstate"][row.j]]
+        mean[idx] = base_ + h[row.firm] + pi0[row.pop] + g["gamma"] * row.sg
+    se = 100.0 * np.sqrt((1.0 - np.minimum((mean / 100.0) ** 2, 0.99 ** 2)) / P.n.values)
+    extra = np.where(P.kind.values == 1, g["sigma_xN"], g["sigma_x"])
+    y = mean + np.sqrt(se ** 2 + extra ** 2) * rng.normal(size=len(P))
+    Fbar = g["alpha"][-1] + I["v"][-1] @ (g["b1"] * I["lean1"][-1] + g["b2"] * I["lean2"][-1])
+    F = Fbar + np.sqrt(I["Vf"]) * rng.normal()
+    M = np.sqrt(g["sigma_beta"] ** 2 + g["sigma_omega"] ** 2 + NAT_HISTORY_ALLOWANCE) * rng.normal(size=len(NAT_HISTORY_YEARS))
+    obs = {"y": y, "se": se, "r": r_all[:-1], "rD": rD[:-1], "F": float(F), "M": M}
+    truth = {"r": r_all[-1], "rD": rD[-1], "params": g}
+    return obs, truth
+
+
+# ------------------------------------------------------------------------------------------------ fitting
+def _ess_rhat(x):
+    """Split R-hat, bulk and tail effective sample size of draws shaped (chains, draws)."""
+    import arviz as az
+    x = np.asarray(x, float)
+    return (float(az.rhat(x)), float(az.ess(x, method="bulk")), float(az.ess(x, method="tail", prob=(0.05, 0.95))))
+
+
+def fit(I, obs=None, seed=0, warmup=WARMUP, samples=SAMPLES, chains=CHAINS, chunk=250, log=None, cfg=None,
+        target_accept=TARGET_ACCEPT, keep_full=False):
+    """One fit. Returns the monitored draws (scales, slopes, rho, nu, pi, gamma), the forecast's mu, psi^2 and
+    districts' mu, and the diagnostics. Prints timings and diagnostics only."""
+    jax, jnp, numpyro, dist, constraints = _jax()
+    from numpyro.infer import MCMC, NUTS
+    model, st = make_model(I, cfg)
+    data = {k: jnp.asarray(v) for k, v in data_arrays(I, obs).items()}
+
+    def say(msg):
+        line = f"[{time.strftime('%H:%M:%S')}] {msg}"
+        print(line, flush=True)
+        if log:
+            with open(log, "a") as fh:
+                fh.write(line + "\n")
+
+    kernel = NUTS(model, target_accept_prob=target_accept, max_tree_depth=MAX_TREE_DEPTH, dense_mass=False)
+    mcmc = MCMC(kernel, num_warmup=warmup, num_samples=chunk, num_chains=chains, chain_method="parallel",
+                progress_bar=False)
+    fields = ("diverging", "num_steps", "energy", "accept_prob")
+    t0 = time.time()
+    mcmc.warmup(jax.random.PRNGKey(seed), data, extra_fields=fields, collect_warmup=False)
+    t_warm = time.time() - t0
+    ws = mcmc.last_state
+    say(f"warm-up done: {t_warm / 60:.1f} min (compilation included); step size per chain "
+        f"{np.round(np.asarray(ws.adapt_state.step_size), 4).tolist()}")
+    mon = {k: [] for k in MONITOR_SCALARS + list(MONITOR_VECTORS)}
+    mu_l, psi_l, muD_l, ex = [], [], [], {f: [] for f in fields}
+    full = []
+    done = 0
+    while done < samples:
+        mcmc.post_warmup_state = mcmc.last_state
+        mcmc.run(mcmc.post_warmup_state.rng_key, data, extra_fields=fields)
+        sm = mcmc.get_samples(group_by_chain=True)
+        flat = {k: np.asarray(v).reshape((-1,) + v.shape[2:]) for k, v in sm.items()}
+        mu, psi2, muD = forecast_draws(flat, st, data)
+        nch = chains
+        mu_l.append(mu.reshape(nch, -1, 51)); psi_l.append(psi2.reshape(nch, -1, 51)); muD_l.append(muD.reshape(nch, -1, 5))
+        for k in MONITOR_SCALARS:
+            src = "nu_ex" if k == "nu" else k
+            val = np.asarray(sm[src]) + (NU_FLOOR if k == "nu" else 0.0)
+            mon[k].append(val)
+        for k in MONITOR_VECTORS:
+            mon[k].append(np.asarray(sm[k]))
+        e_ = mcmc.get_extra_fields(group_by_chain=True)
+        for f_ in fields:
+            ex[f_].append(np.asarray(e_[f_]))
+        if keep_full:
+            full.append({k: np.asarray(v) for k, v in sm.items()})
+        done += chunk
+        el = time.time() - t0
+        ns = np.concatenate(ex["num_steps"], axis=1)
+        say(f"draws {done}/{samples} per chain: {el / 60:.1f} min elapsed; divergences "
+            f"{int(np.concatenate(ex['diverging'], axis=1).sum())}; median leapfrog steps {int(np.median(ns))}; "
+            f"at the depth limit {float((ns >= 2 ** MAX_TREE_DEPTH - 1).mean()):.3f}")
+        del sm, flat
+    wall = time.time() - t0
+    draws = {k: np.concatenate(v, axis=1) for k, v in mon.items()}
+    out = {"mu": np.concatenate(mu_l, axis=1), "psi2": np.concatenate(psi_l, axis=1), "muD": np.concatenate(muD_l, axis=1),
+           "draws": draws, "extra": {f_: np.concatenate(v, axis=1) for f_, v in ex.items()},
+           "wall_min": wall / 60, "warmup_min": t_warm / 60, "full": full}
+    out["diag"] = diagnostics(out, I)
+    return out
+
+
+def diagnostics(out, I):
+    """23.3's diagnostics: R-hat and bulk and tail ESS for every scale, slope, rho, nu and the 56 contests'
+    conditional means; divergences; E-BFMI per chain; the tree-depth limit; the share of nu within 1 of the floor."""
+    rows = {}
+    for k, v in out["draws"].items():
+        if v.ndim == 2:
+            rows[k] = _ess_rhat(v)
+        else:
+            for i in range(v.shape[2]):
+                rows[f"{k}[{i}]"] = _ess_rhat(v[:, :, i])
+    for i in range(51):
+        rows[f"mu[{I['states'][i]}]"] = _ess_rhat(out["mu"][:, :, i])
+    for i in range(5):
+        rows[f"mu[{DISTRICTS[i]}]"] = _ess_rhat(out["muD"][:, :, i])
+    E_ = out["extra"]["energy"]
+    bfmi = (np.sum(np.diff(E_, axis=1) ** 2, axis=1) / np.sum((E_ - E_.mean(1, keepdims=True)) ** 2, axis=1)).tolist()
+    ns = out["extra"]["num_steps"]
+    n_draws = int(ns.size)
+    worst_ess = min(rows, key=lambda k: min(rows[k][1], rows[k][2]))
+    worst_rhat = max(rows, key=lambda k: rows[k][0])
+    state_ess = min(min(rows[f"mu[{s}]"][1], rows[f"mu[{s}]"][2]) for s in I["states"])
+    nu = out["draws"]["nu"]
+    d = {
+        "wall_min": out["wall_min"], "warmup_min": out["warmup_min"], "draws": n_draws,
+        "divergences": int(out["extra"]["diverging"].sum()),
+        "bfmi": bfmi, "tree_depth_limit_share": float((ns >= 2 ** MAX_TREE_DEPTH - 1).mean()),
+        "median_leapfrog": float(np.median(ns)), "max_tree_depth_seen": int(np.ceil(np.log2(ns.max() + 1))),
+        "max_rhat": rows[worst_rhat][0], "max_rhat_at": worst_rhat,
+        "min_ess": min(rows[worst_ess][1], rows[worst_ess][2]), "min_ess_at": worst_ess,
+        "min_state_ess": state_ess,
+        "ess_per_min": min(rows[worst_ess][1], rows[worst_ess][2]) / out["wall_min"],
+        "nu_near_floor": float((nu < NU_FLOOR + 1.0).mean()),
+        "rows": rows,
+    }
+    d7 = I["d"] == 7
+    d["passes"] = bool(d["max_rhat"] <= 1.01 and d["min_ess"] >= 1000 and (not d7 or state_ess >= 4000)
+                       and d["divergences"] <= 0.001 * n_draws and min(bfmi) >= 0.3 and d["tree_depth_limit_share"] < 0.01)
+    return d
+
+
+def print_diag(dg, label):
+    print(f"{label}: wall {dg['wall_min']:.1f} min (warm-up {dg['warmup_min']:.1f}); draws {dg['draws']}; "
+          f"divergences {dg['divergences']}; E-BFMI min {min(dg['bfmi']):.2f}; at the depth limit "
+          f"{dg['tree_depth_limit_share']:.3f}; median leapfrog {dg['median_leapfrog']:.0f}; largest R-hat "
+          f"{dg['max_rhat']:.3f} ({dg['max_rhat_at']}); smallest ESS {dg['min_ess']:.0f} ({dg['min_ess_at']}); "
+          f"ESS per minute {dg['ess_per_min']:.1f}; nu within 1 of the floor {dg['nu_near_floor']:.3f}; "
+          f"diagnostics {'pass' if dg['passes'] else 'FAIL'}", flush=True)
+
+
+
+
+# ------------------------------------------------------------------------------------------------ checks (23.8)
+COUNTS_23_2 = {(2008, 100): (623, 268, 0), (2008, 7): (1414, 495, 0), (2008, 0): (1609, 523, 0),
+               (2012, 100): (484, 68, 0), (2012, 7): (1095, 167, 0), (2012, 0): (1254, 183, 0),
+               (2016, 100): (295, 457, 2), (2016, 7): (920, 1044, 29), (2016, 0): (1129, 1106, 29),
+               (2020, 100): (685, 518, 7), (2020, 7): (2416, 1055, 31), (2020, 0): (3010, 1119, 40)}
+
+
+def _same_inputs(A, B):
+    """Every array the model is given, compared exactly."""
+    if A["years"] != B["years"] or A["K"] != B["K"] or A["nfirm"] != B["nfirm"]:
+        return False
+    if not A["polls"].drop(columns=["poll_id"]).equals(B["polls"].drop(columns=["poll_id"])):
+        return False
+    keys = ["lean1", "lean2", "v", "ltil", "w", "Ksqrt", "leanD", "gaps", "i0", "f", "dk"]
+    if not all(np.array_equal(A[k], B[k]) for k in keys):
+        return False
+    if not all(np.array_equal(a, b) for a, b in zip(A["tk"], B["tk"])):
+        return False
+    oa, ob = A["obs"], B["obs"]
+    return all(np.array_equal(np.asarray(oa[k]), np.asarray(ob[k])) for k in oa) and A["Vf"] == B["Vf"]
+
+
+def _planted_poll(q, y, d, geo, end_shift):
+    """A poll of election y in `geo` by the firm of the latest admitted poll there, starting the day before that
+    poll ended (so thinning would drop the admitted poll if the planted one were admitted), ending `end_shift` days
+    after the date."""
+    x = q[q.cycle == y]
+    el = x.election.iloc[0]
+    t = el - pd.Timedelta(days=d)
+    adm = x[(x.geo == geo) & (x.end < t)].sort_values("end")
+    src = adm.iloc[-1]
+    row = src.copy()
+    row["poll_id"] = f"planted-{geo}-{end_shift}"
+    row["start"] = src.end - pd.Timedelta(days=1)
+    row["end"] = t + pd.Timedelta(days=end_shift)
+    row["mid"] = (row["start"] + (row["end"] - row["start"]) / 2).strftime("%Y-%m-%d")
+    row["m"] = 30.0
+    row["dte"] = int((el - row["end"]).days)
+    return pd.concat([q, row.to_frame().T.astype(q.dtypes.to_dict())], ignore_index=True)
+
+
+def gradient_check(I, obs, step=1e-4, tol=1e-3):
+    """The log density's gradient against a central finite difference at NumPyro's starting point: the first,
+    middle and last entry of every sampled site."""
+    jax, jnp, *_ = _jax()
+    from numpyro.infer.util import initialize_model
+    model, _ = make_model(I)
+    data = {k: jnp.asarray(v) for k, v in data_arrays(I, obs).items()}
+    info = initialize_model(jax.random.PRNGKey(0), model, model_args=(data,))
+    pe = jax.jit(info.potential_fn)
+    p0 = info.param_info.z
+    _, g = jax.jit(jax.value_and_grad(info.potential_fn))(p0)
+    worst = 0.0
+    for k in p0:
+        x = np.asarray(p0[k]); flat = x.ravel()
+        for idx in sorted({0, flat.size // 2, flat.size - 1}):
+            def at(delta):
+                z = flat.copy(); z[idx] += delta
+                return float(pe({**p0, k: jnp.asarray(z.reshape(x.shape))}))
+            num = (at(step) - at(-step)) / (2 * step)
+            an = float(np.asarray(g[k]).ravel()[idx])
+            worst = max(worst, abs(num - an) / max(1.0, abs(an)))
+    return worst <= tol, worst
+
+
+def conditional_check(I, seed=5):
+    """23.7, the conditional form: draw each state's three own parts apart (400,000 times, plain NumPy), and compare
+    the share with c_s + u^T_s > 0 against the mean of Phi((c_s + k_s q_s) / psi_s) with k and psi^2 from `core`;
+    also the regression of u^T on q against k and psi^2. c_s is a test offset within one own spread of zero."""
+    jax, jnp, *_ = _jax()
+    rng = np.random.default_rng(seed)
+    E = I["E"]
+    g = prior_draw(rng, E)
+    st = _static(I)
+    Ktot = int(st["off"][-1])
+    nu = g["nu"]
+    lt = 1.0 / rng.gamma(nu / 2.0, 2.0 / nu, (E, 51))
+    p = {k: g[k] for k in list(SCALE_PRIORS) + ["b1", "b2", "rho_T", "rho_B"]}
+    p.update(nu_ex=nu - NU_FLOOR, alpha=g["alpha"], z_beta=rng.normal(size=E), lt=lt, eps_B=rng.normal(size=(E - 1, 51)),
+             eps_q=rng.normal(size=51), zW0=rng.normal(), zW=rng.normal(size=Ktot), zw=rng.normal(size=(51, Ktot)))
+    for c in ("T", "B"):
+        p[f"z{c}_k"] = rng.normal(size=(E, 51)); p[f"z{c}_b"] = rng.normal(size=E); p[f"z{c}_w"] = rng.normal(size=E)
+    data = {k: jnp.asarray(v) for k, v in data_arrays(I).items()}
+    C = core({k: jnp.asarray(v) for k, v in p.items()}, st, data, jnp)
+    k_, psi2 = np.asarray(C["k"]), np.asarray(C["psi2"])
+    # independent: the own shares and spreads from 23.1 directly
+    lam = (nu - 2.0) / nu * lt[-1]
+    a = {c: 1.0 / np.sqrt(1.0 + g[f"rho_{c}"][0] + g[f"rho_{c}"][1] * I["ltil"][-1] ** 2 + g[f"rho_{c}"][2] * I["w"][-1] ** 2)
+         for c in ("T", "B")}
+    sdT = g["sigma_T"] * a["T"] * np.sqrt(lam)
+    sdB = g["sigma_B"] * a["B"] * np.sqrt(lam)
+    sdw = g["sigma_w"] * np.sqrt(lam * I["d"])
+    worst_p, worst_k, worst_v = 0.0, 0.0, 0.0
+    cs = rng.uniform(-1, 1, 51) * sdT
+    for s in range(51):
+        uT = rng.normal(0, sdT[s], CONDITIONAL_DRAWS)
+        q = uT + rng.normal(0, sdB[s], CONDITIONAL_DRAWS) + rng.normal(0, sdw[s], CONDITIONAL_DRAWS)
+        plain = float(np.mean(cs[s] + uT > 0))
+        model_p = float(np.mean(norm.cdf((cs[s] + k_[s] * q) / np.sqrt(psi2[s]))))
+        worst_p = max(worst_p, abs(plain - model_p))
+        slope = float(np.dot(q, uT) / np.dot(q, q))
+        resid = float(np.var(uT - slope * q))
+        worst_k = max(worst_k, abs(slope - k_[s]))
+        worst_v = max(worst_v, abs(resid / psi2[s] - 1.0))
+    return worst_p, worst_k, worst_v
+
+
+def checks():
+    ok = []
+
+    def report(name, passed):
+        ok.append(bool(passed))
+        print(f"  {'pass' if passed else 'FAIL'}  {name}", flush=True)
+
+    print("loading (polls, results, leans, shares, demographics, districts)")
+    c = _sources()
+    q, R, D = c["q"], c["R"], c["D"]
+    # 1. 2024
+    try:
+        inputs(2024, 7)
+        refused = False
+    except AssertionError:
+        refused = True
+    report("2024 is absent from the polls, results, leans, shares and districts, and inputs(2024, d) is refused",
+           q.cycle.max() <= LAST and max(y for y, _ in R) <= LAST and max(y for y, _ in c["L"]) <= LAST
+           and max(c["sh"].columns) <= LAST and D.year.max() <= LAST and refused)
+    # 2. counts against 23.2 (polls that ended before the date, before thinning)
+    bad = []
+    for (y, d), (ns, nn, nd) in COUNTS_23_2.items():
+        I = inputs(y, d)
+        cc = I["counts"][y]
+        if (cc["state"], cc["national"], cc["district"]) != (ns, nn, nd):
+            bad.append((y, d))
+    report(f"counts before thinning equal 23.2's table in all 12 cells (mismatches: {bad})", not bad)
+    # 3. structure of every registered cell
+    probs = []
+    for (y, d) in CELLS + BUILD_CELLS:
+        I = inputs(y, d)
+        P = I["polls"]
+        tk0 = np.array([I["tk"][e][j] for e, j in zip(P.e, P.j0)])
+        tk1 = np.array([I["tk"][e][j + 1] for e, j in zip(P.e, P.j0)])
+        if not ((tk0 <= P.day.values) & (P.day.values <= tk1)).all():
+            probs.append((y, d, "knots"))
+        if not np.allclose(I["v"].sum(1), 1.0, atol=1e-12):
+            probs.append((y, d, "weights"))
+        if any(sum(S.electoral_votes(e).values()) != 538 for e in I["years"]):
+            probs.append((y, d, "votes"))
+        if I["years"][-1] != y or I["years"][0] != FIRST or len(I["obs"]["r"]) != I["E"] - 1:
+            probs.append((y, d, "elections"))
+        if P.day.max() > MAX_DAYS or (P.day.values <= np.where(P.e.values == I["E"] - 1, I["d"], 0.0)).any():
+            probs.append((y, d, "days"))
+        if not np.isfinite(I["obs"]["se"]).all():
+            probs.append((y, d, "se"))
+    report(f"every poll sits between two knots; weights sum to one; 538 votes; the date after every poll's middle; "
+           f"in all {len(CELLS) + len(BUILD_CELLS)} cells (problems: {probs})", not probs)
+    # 4. kernel inputs equal pres_errors's
+    I = inputs(2020, 0)
+    worst = 0.0
+    for i, e in enumerate(I["years"]):
+        feat = c["demo"].features(e, "year_before", c["states"])
+        comps = PE.comps_for("c3c2", None, I["lean1"][i], feat)
+        worst = max(worst, np.abs(comps["sim"] - I["K_kernel"][i]).max(),
+                    np.abs(comps["tilt"] - np.outer(I["ltil"][i], I["ltil"][i])).max(),
+                    np.abs(comps["feat"] - np.outer(I["w"][i], I["w"][i])).max())
+    sq = max(np.abs(I["Ksqrt"][i] @ I["Ksqrt"][i] - I["K_kernel"][i]).max() for i in range(I["E"]))
+    report(f"kernel, tilt and white-without-a-degree inputs equal pres_errors.comps_for('c3c2') (largest gap {worst:.1e}); "
+           f"the kernel's root squares back to it (largest gap {sq:.1e})", worst < 1e-12 and sq < 1e-8)
+    # 5. leak tests on planted rows (2020 at 7 days: districts are polled that year)
+    y, d = 2020, 7
+    I0 = inputs(y, d)
+    for geo, label in (("PA", "state"), ("US", "national"), ("NE-2", "district")):
+        same = all(_same_inputs(I0, inputs(y, d, polls=_planted_poll(q, y, d, geo, sh))) for sh in (0, 3))
+        report(f"a {label} poll ending on or after the date (same firm and place, overlapping an admitted poll) "
+               f"changes nothing", same)
+    R2 = {k: ((v[0] + 10.0,) + v[1:]) if k[0] == y else v for k, v in R.items()}
+    D2 = D.copy()
+    D2.loc[D2.year == y, "margin_2p"] += 10.0
+    shares0 = S.shares
+
+    def shares_moved():
+        sh_, marg_, nat_ = shares0()
+        marg_ = marg_.copy(); marg_[y] = marg_[y] + 10.0
+        sh_ = sh_.copy(); sh_[y] = sh_[y][::-1].values
+        return sh_, marg_, nat_ + 10.0 * (nat_.index == y)
+    c["weights"].clear()
+    S.shares = shares_moved
+    try:
+        I1 = inputs(y, d, results=R2, districts=D2)
+    finally:
+        S.shares = shares0
+        c["weights"].clear()
+    report("the forecast's election's results (states, districts, turnout shares) moved by 10 points change nothing",
+           _same_inputs(I0, I1))
+    # 6. the gradient, on made-up data at the reduced size
+    Ir = recovery_design()
+    obs, _ = simulate(Ir, np.random.default_rng(11))
+    passed, worst = gradient_check(Ir, obs)
+    report(f"the log density's gradient matches a central finite difference at the starting point (largest relative "
+           f"gap {worst:.1e})", passed)
+    # 7. the conditional form, at 7 and 100 days
+    for (yy, dd) in ((2020, 7), (2016, 100)):
+        wp, wk, wv = conditional_check(inputs(yy, dd))
+        report(f"the conditional form at {dd} days: model probability against {CONDITIONAL_DRAWS:,} plain draws of the "
+               f"three own parts, largest gap {wp:.4f} (at most {CONDITIONAL_TOL}); k by regression within {wk:.4f}; "
+               f"psi^2 within {100 * wv:.2f}%", wp <= CONDITIONAL_TOL and wk <= 0.01 and wv <= 0.02)
+    # 8. recovery (read, not run)
+    f = CI / "recovery" / "summary.json"
+    if f.exists():
+        sm = json.loads(f.read_text())
+        for line, passed in sm["lines"]:
+            report(line, passed)
+    else:
+        print("  (recovery not run yet: python src/model/pres_joint.py recovery)")
+    print(f"{sum(ok)} of {len(ok)} checks pass")
+    if not all(ok):
+        sys.exit(1)
+
+
+# ------------------------------------------------------------------------------------------------ recovery (23.7)
+def recovery_design():
+    y, d = RECOVERY_DESIGN
+    return inputs(y, d, first=YEARS[-RECOVERY_ELECTIONS], frac=RECOVERY_FRAC, frac_seed=2028)
+
+
+def _flat_param(g, name):
+    if "[" in name:
+        k, i = name[:-1].split("[")
+        return float(g[k][int(i)])
+    return float(g[name])
+
+
+def recovery_one(I, h, outdir):
+    f = outdir / f"h{h:02d}.json"
+    if f.exists():
+        return json.loads(f.read_text())
+    obs, truth = simulate(I, np.random.default_rng(10_000 + h))
+    out = fit(I, obs, seed=h, warmup=RECOVERY_WARMUP, samples=RECOVERY_SAMPLES, log=outdir / f"recovery_h{h:02d}.log")
+    dr = out["draws"]
+    g = truth["params"]
+    par = {}
+    for name in RECOVERY_SCALES + ["b1", "b2", "gamma", "pi[0]", "pi[1]", "pi[2]"]:
+        if "[" in name:
+            k, i = name[:-1].split("[")
+            x = dr[k][:, :, int(i)].ravel()
+        else:
+            x = dr[name].ravel()
+        lo, hi = np.quantile(x, [0.05, 0.95])
+        v = _flat_param(g, name)
+        par[name] = {"inside90": bool(lo <= v <= hi), "rank": float(np.mean(x < v))}
+    mu = out["mu"].reshape(-1, 51); psi = np.sqrt(out["psi2"].reshape(-1, 51)); muD = out["muD"].reshape(-1, 5)
+    rng = np.random.default_rng(h)
+    reps = int(np.ceil(CONDITIONAL_DRAWS / mu.shape[0]))
+    z = rng.normal(size=(reps,) + mu.shape)
+    sims = mu[None] + psi[None] * z                                          # plain draws of the states
+    simsD = muD[None] + psi[None][:, :, I["Dstate"]] * z[:, :, I["Dstate"]]
+    allsim = np.concatenate([sims, simsD], axis=2).reshape(-1, 56)
+    planted = np.concatenate([truth["r"], truth["rD"]])
+    lo, hi = np.quantile(allsim, [0.10, 0.90], axis=0)
+    P = np.concatenate([norm.cdf(mu / psi).mean(0), norm.cdf(muD / psi[:, I["Dstate"]]).mean(0)])
+    share = (allsim > 0).mean(0)
+    Pc = np.clip(P, 1e-6, 1 - 1e-6)
+    realized = -np.log(np.where(planted > 0, Pc, 1 - Pc))
+    expected = -(Pc * np.log(Pc) + (1 - Pc) * np.log(1 - Pc))
+    res = {"h": h, "params": par, "inside80": ((planted >= lo) & (planted <= hi)).tolist(),
+           "logloss_realized": float(realized.mean()), "logloss_expected": float(expected.mean()),
+           "p_vs_plain": float(np.abs(P - share).max()),
+           "diag": {k: v for k, v in out["diag"].items() if k != "rows"}}
+    f.write_text(json.dumps(res, indent=1, default=float))
+    return res
+
+
+def recovery_summary(outdir):
+    rs = [json.loads(f.read_text()) for f in sorted(outdir.glob("h*.json"))]
+    n = len(rs)
+    lines = []
+    if n < RECOVERY_HISTORIES:
+        return {"n": n, "lines": [(f"recovery: {n} of {RECOVERY_HISTORIES} histories fitted", False)]}
+    counts = {k: sum(r["params"][k]["inside90"] for r in rs) for k in rs[0]["params"]}
+    fails = {k: v for k, v in counts.items() if k in RECOVERY_SCALES and v < RECOVERY_NEED}
+    lines.append((f"recovery: each planted scale, rho and nu inside its 90% range in at least {RECOVERY_NEED} of {n} "
+                  f"histories (counts: {counts}; short: {fails})", not fails))
+    pooled = sum(counts[k] for k in RECOVERY_SCALES) / (n * len(RECOVERY_SCALES))
+    lines.append((f"recovery, pooled over the {len(RECOVERY_SCALES)} scales: {100 * pooled:.1f}% inside their 90% ranges "
+                  f"(reported; the registered rule is per scale)", True))
+    cov = float(np.mean([np.mean(r["inside80"]) for r in rs]))
+    lines.append((f"calibration: planted election-day margins inside their 80% ranges {100 * cov:.1f}% of the time "
+                  f"(between {100 * COVER_LO:.0f}% and {100 * COVER_HI:.0f}%)", COVER_LO <= cov <= COVER_HI))
+    dl = np.array([r["logloss_realized"] - r["logloss_expected"] for r in rs])
+    se = float(dl.std(ddof=1) / np.sqrt(n))
+    lines.append((f"calibration: the planted winners' log loss against its expected value, difference {dl.mean():+.4f} "
+                  f"with standard error {se:.4f} (within {LOGLOSS_Z:.0f} standard errors)", abs(dl.mean()) <= LOGLOSS_Z * se))
+    wp = max(r["p_vs_plain"] for r in rs)
+    lines.append((f"the model's own probabilities against {CONDITIONAL_DRAWS:,} plain draws of the fitted posterior: "
+                  f"largest gap {wp:.4f} (at most {CONDITIONAL_TOL})", wp <= CONDITIONAL_TOL))
+    dg = [r["diag"] for r in rs]
+    lines.append((f"recovery fits' diagnostics (reported): divergences {sum(x['divergences'] for x in dg)} in "
+                  f"{sum(x['draws'] for x in dg)} draws; largest R-hat {max(x['max_rhat'] for x in dg):.3f}; smallest ESS "
+                  f"{min(x['min_ess'] for x in dg):.0f}; median wall {np.median([x['wall_min'] for x in dg]):.1f} min", True))
+    sm = {"n": n, "counts": counts, "pooled": pooled, "coverage80": cov, "logloss_diff": float(dl.mean()),
+          "logloss_se": se, "p_vs_plain": wp, "lines": lines}
+    return sm
+
+
+def recovery():
+    """23.7: 20 made-up histories at the reduced size. Resumable; `recovery <start> <step>` fits h = start, start +
+    step, ... so that several processes can share the work. Prints pass or fail lines and counts only."""
+    start = int(sys.argv[2]) if len(sys.argv) > 2 else 0
+    step = int(sys.argv[3]) if len(sys.argv) > 3 else 1
+    outdir = CI / "recovery"
+    outdir.mkdir(parents=True, exist_ok=True)
+    I = recovery_design()
+    print(f"reduced design: elections {I['years']}, {len(I['polls'])} polls, {I['nfirm']} firm-elections, knots {I['K']}")
+    for h in range(start, RECOVERY_HISTORIES, step):
+        r = recovery_one(I, h, outdir)
+        print(f"history {h}: fitted; diagnostics {'pass' if r['diag']['passes'] else 'FAIL'}", flush=True)
+    sm = recovery_summary(outdir)
+    (outdir / "summary.json").write_text(json.dumps(sm, indent=1, default=float))
+    for line, passed in sm["lines"]:
+        print(f"  {'pass' if passed else 'FAIL'}  {line}")
+    print("written: ci_out/ec10/recovery/summary.json")
+
+
+# ------------------------------------------------------------------------------------------------ timing (23.4)
+def timing():
+    """One made-up fit at the largest cell's size: the real design of 2020 on election day (who polled where and
+    when, sample sizes, firms, covariates) with every margin, result, F and M drawn from J. No real margin is fitted."""
+    ladder = sys.argv[2] if len(sys.argv) > 2 else "L0"
+    assert ladder in ("L0", "L1"), "L2 and L3 need the check against the full model first"
+    y, d = TIMING_DESIGN
+    CI.mkdir(parents=True, exist_ok=True)
+    I = inputs(y, d, ladder=ladder)
+    obs, _ = simulate(I, np.random.default_rng(2028))
+    Ktot = int(I["off"][-1])
+    n_par = 51 * Ktot + Ktot + I["nfirm"] + I["E"] * (3 + 2 * 53 + 51) + 51 * (I["E"] - 1) + 51 + 5 + 1 + 23
+    log = CI / f"timing_{ladder}.log"
+    msg = (f"timing {ladder}: elections {I['years']}, {len(I['polls'])} polls after thinning, knots {I['K']}, "
+           f"{n_par} parameters; {CHAINS} chains of {WARMUP} + {SAMPLES}")
+    print(msg, flush=True)
+    with open(log, "a") as fh:
+        fh.write(msg + "\n")
+    out = fit(I, obs, seed=y * 1000 + d, log=log)
+    dg = out["diag"]
+    print_diag(dg, f"timing {ladder}")
+    print(f"budget: {dg['wall_min']:.1f} min against {BUDGET_MIN:.0f} ({'met' if dg['wall_min'] <= BUDGET_MIN else 'missed'})")
+    (CI / f"timing_{ladder}.json").write_text(json.dumps(dg, indent=1, default=float))
+    print(f"written: ci_out/ec10/timing_{ladder}.json")
+
+
+if __name__ == "__main__":
+    {"checks": checks, "recovery": recovery, "timing": timing}[sys.argv[1] if len(sys.argv) > 1 else "checks"]()
