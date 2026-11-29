@@ -4,7 +4,7 @@
    Public file: findings quoted here come from PLAN.md, src/postmortem/README.md and the public scorecard page.
    No provisional numbers and nothing private; those belong in notes on the hosted page. */
 window.PLAN = {
-  version: "2026-11-28a",
+  version: "2026-11-29a",
 
   deadlines: [
     { id: "primaries", label: "Primaries model, first version", date: "2027-05-31", display: "May 2027", note: "Decided 2026-11-20 (PP-1): the track goes ahead, both parties." },
@@ -744,7 +744,7 @@ window.PLAN = {
             "Report the small sample plainly.",
             "Decided at EC-1: 2008 to 2020 are scored as of each election, at four dates before it; 2024 is held out of every fit and choice and scored once when the design is frozen. The popular vote and the gap to the tipping-point state are scored beside the states and the count.",
             "Decided 2026-11-24: this card scores 2008 to 2020 only. 2024 is scored once at the design freeze (EC-9), by the recipe fixed here. The scoring plan is section 16 of the note, written and confirmed before any output was read: the scores for each target, two naive benchmarks (last election's result repeated; recent polls with a fallback for thinly polled states), and six signs of a plainly wrong model. The card tests no candidate and changes nothing in the model.",
-            "Run 2026-11-24, once (section 16 of the note): none of the six signs fires. A week out, the model's state error is 5.6 points against 8.7 for last time's result and 6.9 for recent polls; its 50% and 80% ranges held 51% and 83% of results; the electoral vote count and the popular vote were inside their 80% ranges in all four elections; it favoured the winner in three of four and gave the 2016 winner 1 in 4. Each benchmark beats it on state error in one election of four. Four elections cannot show the model is right, only that it is not plainly wrong.",
+            "Run 2026-11-24, rerun 2026-11-28 on corrected inputs and 2026-11-29 with the national range fitted from 1980 (sections 16, 19 and 22 of the note): none of the six signs fires. A week out, the model's state error is 5.3 points against 8.7 for last time's result and 6.9 for recent polls; its 50% and 80% ranges held 47% and 81% of results; the popular vote was inside its 80% range in all four elections and the electoral vote count in three (2016 fell outside); it favoured the winner in three of four and gave the 2016 winner 1 in 5. Last time's result beats it on state error in one election of four, and recent polls in none. Four elections cannot show the model is right, only that it is not plainly wrong.",
             "Carried to EC-9, suggested by these results: the forecast's centre is no closer a week out than 100 days out on 2012 to 2020; the ranges are too wide early (85% of results inside the 50% range at 100 days); the gap between the tipping-point state and the popular vote is forecast too close to zero, outside its 80% range in two of four.",
             "Retitled 2026-11-24: the card was \"Backtest, 2008 to 2020, and the 2024 holdout\". The 2024 holdout is scored at EC-9.",
             "Corrected before the run: the coverage reported here (51% and 83% a week out) is of each state's whole margin, national miss included. EC-6's 42% and 73% are of the states' part alone, with the national miss taken out, and still stand. The scoring plan first said the two would agree; that was caught before any score was read. Whole-margin coverage is reported and is not one of the six signs.",
