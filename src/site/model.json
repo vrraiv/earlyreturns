@@ -347,20 +347,21 @@
       "key": "electoral-college",
       "name": "Electoral college",
       "status": {"kind": "design", "label": "In design"},
-      "summary": "A presidential forecast for each state, added up to electoral votes. National polls set the popular vote, each state is placed against the nation, and the simulation decides how often the states fall together.",
+      "summary": "A presidential forecast for each state, added up to electoral votes. National polls set the popular vote, with the fundamentals counting early on; each state is placed against the nation, and the simulation decides how often the states fall together.",
       "flow": {
         "steps": [
           {
             "title": "National forecast",
-            "text": "The margin between the two candidates in national polls, among all respondents, with recent polls counting more. Fundamentals were tested and are not used.",
-            "fit": "",
+            "text": "The margin between the two candidates in national polls, among all respondents, with recent polls counting more, blended with an estimate from the fundamentals. The fundamentals get about three quarters of the weight five months out, half at 100 days, a tenth a month out and almost none in the final week.",
+            "fit": "The fundamentals and their weight are fitted on elections from 1952.",
             "reads": [
-              {"t": "National polls of the two nominees"}
+              {"t": "National polls of the two nominees"},
+              {"t": "The president's approval, the economy, whether the president is term-limited"}
             ]
           },
           {
             "title": "A starting point for each state",
-            "text": "The national forecast plus the state's lean at the last election.",
+            "text": "The national poll average plus the state's lean at the last election.",
             "fit": "",
             "reads": [
               {"t": "The last election's result in each state"}
@@ -466,7 +467,7 @@
         "text": "The elections of 2008 to 2020 were forecast again at 100, 60, 30 and 7 days out, with every number fitted on earlier elections only. The figures are a week out. The test checks for a plainly wrong model; it tested no change.",
         "stats": [
           {"v": "5.3 pts", "l": "Typical miss on a state's margin (8.7 repeating the last election, 6.9 from recent polls alone)"},
-          {"v": "81%", "l": "Of results inside the forecast's 80% range"},
+          {"v": "84%", "l": "Of results inside the forecast's 80% range"},
           {"v": "3 of 4", "l": "Elections with the electoral vote count inside its 80% range; 2016 fell outside"},
           {"v": "3 of 4", "l": "Elections where the winner was the favourite; the 2016 winner was given 1 in 5"}
         ],
