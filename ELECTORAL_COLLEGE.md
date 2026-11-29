@@ -5391,3 +5391,50 @@ result is reported whichever way it goes.
 - 2024, which is run once at the design freeze.
 - The adoption rule agreed for future candidates: nothing is a candidate here.
 - The 2028 season's election-day forecast, which uses the same build.
+
+### EC-12: the pre-registration confirmed (2026-11-28, before anything is computed at day 0)
+
+**The user's answers.**
+
+1. **The lag at day 0 is zero.** The user adds that this may not hold in 2028: many state polls in the 2026
+   midterms were released a day after they closed, and polls that fresh could matter to the national average too.
+   That is for the joint model's candidate (EC-10), not for this card.
+2. **2000 is in the day-0 fits,** as at 30 and 7 days.
+3. **Reported election by election,** the number won out of four, no pooled verdict; wrong calls beside it; the six
+   flags reported and deciding nothing.
+
+**Definitions the build forces, written down now.** None was computed from a margin or a forecast; the counts
+behind them read dates only.
+
+- **Which national figures take the zero lag: all three.** The national average inside each state's prior (EC-4),
+  the national average of the national forecast, and the undecided share (stage 3).
+- **The boundary is "dated before election day".** A reading dated on election day or later is not read. The
+  series has none in 2000 to 2020.
+- **The undecided share, 2008 to 2016, also needs the poll to have ended before election day.** It is built from
+  the national polls in the poll table, dated by the middle of the field period. Eight of them, all in 2012, are
+  dated 2 or 3 days before the election and ended on election day. They are not read, which is the rule state
+  polls follow at every date.
+- **A limit that stays.** The national margin series is daily readings, not polls, so the same eight polls cannot
+  be taken out of it. Its readings dated before election day are read as they are.
+- **Where it is built: a module of its own** (`pres_election_day.py`), not day 0 added to the existing lists of
+  dates as "What is built" above says. The existing stages' code and files are not edited, so the existing dates
+  cannot move. The module calls their functions.
+- **The same recipe is proved, not assumed.** The module's path takes a date and a lag. Run at 7 days with the
+  3-day lag it must give back the stored 7-day forecast of each of the four elections, by value. This replaces
+  "every committed output unchanged" as the check that carries weight.
+- **The pooled fits are read, not refitted.** At day 0 each election's range numbers, tails, error structure,
+  national range, district spread and turnout weight must equal the ones stored with its 7-day forecast.
+- **The remainder of the national range can come out negative at day 0.** The national range at 0 days is its
+  intercept or its floor, while the states keep their own range. If the states' errors alone already exceed the
+  national range, the national remainder is set to zero, as the simulation does at every date. It is reported and
+  changes nothing.
+- **The criterion's two numbers, as flag 6 of section 16 defines them.** State error: root mean square, over the
+  56 contests, of the result less the point margin (the model's centre; B3's plain average, filled). Count error:
+  the absolute difference of the actual count from the model's exact median count, or from the count B3's 56
+  margins give. The model wins an election if it is less than or equal to B3 on both.
+- **B1 and B2 at day 0** are computed by section 16's functions and reported. They decide nothing here.
+- **B3 is checked against the committed file** before any result is read: it must equal window B's filled figures
+  in `pres_backtest_plain7.json`.
+- **The leak tests use planted rows,** since no real state poll ends on or after election day: a planted state
+  poll ending on election day, a planted national reading dated on it, and a planted national poll ending on it
+  must each change nothing.
