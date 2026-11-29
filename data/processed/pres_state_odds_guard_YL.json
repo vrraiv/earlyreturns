@@ -1,0 +1,102 @@
+{
+ "candidate": "YL",
+ "by_election": {
+  "2008": {
+   "sigma_base": 4.575107126109181,
+   "sigma_cand": 3.424859898056095,
+   "sigma_eta_base": 4.560664703455705,
+   "sigma_eta_cand": 3.4055429292969595,
+   "eta_flag_cand": false,
+   "loss_base": 0.12004222216830648,
+   "loss_cand": 0.10688456632564372,
+   "change": -0.013157655842662763,
+   "seed_noise": 0.0012350356634021342,
+   "baseline_by_seed": {
+    "2028": 0.12004222216830648,
+    "1": 0.12003512564008174,
+    "2": 0.11983067093724933,
+    "3": 0.11961710328734008,
+    "4": 0.11880718650490435
+   },
+   "worse": false,
+   "wrong_calls_base": 3,
+   "wrong_calls_cand": 3,
+   "wrong_ev_base": 27,
+   "wrong_ev_cand": 27
+  },
+  "2012": {
+   "sigma_base": 4.51622801008074,
+   "sigma_cand": 3.366554092031686,
+   "sigma_eta_base": 4.480319090848636,
+   "sigma_eta_cand": 3.318226962002478,
+   "eta_flag_cand": false,
+   "loss_base": 0.14059549932812154,
+   "loss_cand": 0.12982796256575113,
+   "change": -0.010767536762370411,
+   "seed_noise": 0.0016063520730694447,
+   "baseline_by_seed": {
+    "2028": 0.14059549932812154,
+    "1": 0.14108042311047198,
+    "2": 0.1403869035053304,
+    "3": 0.14021761845320888,
+    "4": 0.13947407103740253
+   },
+   "worse": false,
+   "wrong_calls_base": 2,
+   "wrong_calls_cand": 2,
+   "wrong_ev_base": 42,
+   "wrong_ev_cand": 42
+  },
+  "2016": {
+   "sigma_base": 4.3860793533701985,
+   "sigma_cand": 3.2134513793518917,
+   "sigma_eta_base": 4.36167815003326,
+   "sigma_eta_cand": 3.180065087050232,
+   "eta_flag_cand": false,
+   "loss_base": 0.3325754034041483,
+   "loss_cand": 0.3712673120620539,
+   "change": 0.03869190865790556,
+   "seed_noise": 0.0033013128060805363,
+   "baseline_by_seed": {
+    "2028": 0.3325754034041483,
+    "1": 0.3302273594867309,
+    "2": 0.3313635338121036,
+    "3": 0.3314108743751614,
+    "4": 0.3335286722928114
+   },
+   "worse": true,
+   "wrong_calls_base": 4,
+   "wrong_calls_cand": 4,
+   "wrong_ev_base": 75,
+   "wrong_ev_cand": 75
+  },
+  "2020": {
+   "sigma_base": 4.267497518209657,
+   "sigma_cand": 3.08688060717352,
+   "sigma_eta_base": 4.2351572080848605,
+   "sigma_eta_cand": 3.0420146929644387,
+   "eta_flag_cand": false,
+   "loss_base": 0.1687823899826335,
+   "loss_cand": 0.16088299044506071,
+   "change": -0.007899399537572793,
+   "seed_noise": 0.0009341738113237963,
+   "baseline_by_seed": {
+    "2028": 0.1687823899826335,
+    "1": 0.16829206825210352,
+    "2": 0.1689218147641545,
+    "3": 0.16899441596839496,
+    "4": 0.16922624206342732
+   },
+   "worse": false,
+   "wrong_calls_base": 4,
+   "wrong_calls_cand": 4,
+   "wrong_ev_base": 61,
+   "wrong_ev_cand": 61
+  }
+ },
+ "mean_change": 0.0017168291288248982,
+ "mean_seed_noise": 0.000590134598455444,
+ "elections_worse": 1,
+ "flagged": true,
+ "fails": false
+}
