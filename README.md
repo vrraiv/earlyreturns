@@ -44,6 +44,12 @@ In PowerShell:
    & "$HOME\.venvs\polling2026\Scripts\python.exe" -c "import numpy, pandas, scipy, statsmodels, lxml, PIL; print('ok')"
    ```
 
+   JAX, NumPyro and ArviZ (for EC-10's joint Bayesian model) run on the CPU; no CUDA is needed. To check them:
+
+   ```powershell
+   & "$HOME\.venvs\polling2026\Scripts\python.exe" src/model/ec10_smoke.py   # 9 of 9 checks pass
+   ```
+
    `run_scorecard.py --parse` re-parses saved snapshots, some of which are gitignored (see `.gitignore`), so on a
    bare `git clone` run `python src/run_scorecard.py` (which fetches) before `--parse`.
 

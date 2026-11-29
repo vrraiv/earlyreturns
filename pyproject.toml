@@ -22,6 +22,9 @@ dependencies = [
     "pillow>=12.1.1,<13",        # src/site/og_image.py
     "tzdata>=2025.3",            # zoneinfo on Windows (America/New_York)
     "pymupdf>=1.27.2,<2",        # src/collect/primary_results_states.py: state PDF canvasses
+    "jax>=0.12.1,<0.13",         # EC-10, the joint Bayesian rival: CPU-only (no CUDA extra)
+    "numpyro>=0.22.0,<0.23",     # EC-10: the model and its sampler (NUTS), on JAX
+    "arviz>=1.3.0,<2",           # EC-10: sampler diagnostics (R-hat, effective sample size, divergences)
 ]
 
 [tool.uv]
