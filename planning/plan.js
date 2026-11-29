@@ -4,7 +4,7 @@
    Public file: findings quoted here come from PLAN.md, src/postmortem/README.md and the public scorecard page.
    No provisional numbers and nothing private; those belong in notes on the hosted page. */
 window.PLAN = {
-  version: "2026-11-29c",
+  version: "2026-11-29d",
 
   deadlines: [
     { id: "primaries", label: "Primaries model, first version", date: "2027-05-31", display: "May 2027", note: "Decided 2026-11-20 (PP-1): the track goes ahead, both parties." },
@@ -808,6 +808,7 @@ window.PLAN = {
             "The rival: a Bayesian model of the 56 margins fitted jointly (state trends, polling errors, house effects, a fundamentals prior, a demographic correlation structure), run as of 2008 to 2020 at the same four dates as the assembled model and scored on EC-7's targets, then once on 2024 at the design freeze. A design of this family has seen those elections, which is declared with any result.",
             "Then the meta-posterior as the live season's scenario tool: polling-bias what-ifs, inserted polls, sensitivity to the priors.",
             "Needs a probabilistic-programming toolchain that the machine does not have (none of Stan, PyMC or JAX, and no C++ compiler, as of 2026-11-22): the install is a go-ahead item.",
+            "Toolchain decided by the project owner on 2026-11-29: JAX, NumPyro and ArviZ, run on the CPU, in place of the Stan toolchain planned on 2026-11-22 (CmdStan with BridgeStan), which was never installed. They are in the locked environment (`pyproject.toml`, `uv.lock`), and `src/model/ec10_smoke.py` checks them on a toy model: parallel chains on the CPU, the sampler's diagnostics, and the log density's gradient that the meta-posterior's rejuvenation step needs (9 of 9 on 2026-11-29). The Economist's model, the paper's baseline, is written in Stan, so reproducing it here means porting it.",
             "Decided at EC-6 (2026-11-22): whether the site shows two different models or variants of one is settled here, on how the rival does; part of this work feeds the site cards (SI-5, SI-7)."
           ] },
         { id: "EC-11", title: "Memory in the poll averages, against results", kind: "story", phase: "p4", optional: true, needs: ["DA-13"],
