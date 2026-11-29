@@ -5438,3 +5438,98 @@ behind them read dates only.
 - **The leak tests use planted rows,** since no real state poll ends on or after election day: a planted state
   poll ending on election day, a planted national reading dated on it, and a planted national poll ending on it
   must each change nothing.
+
+### EC-12: results (run once, 2026-11-28). The model beats B3 in 2 of 4 elections: 2016 and 2020.
+
+Run after the confirmation above (`pres_election_day.py checks`, then `run`). All eleven checks passed before any
+day-0 figure was read. Among them: the module's path at 7 days with the 3-day lag gives back the stored 7-day
+forecast of each election by value, and the pooled fits at day 0 are the 7-day forecast's.
+
+#### What day 0 is, in formulas
+
+- The national forecast: $F = N \cdot (1 - u/100)$, with $N$ the national average and $u$ the undecided share,
+  both now reading every reading dated before election day.
+- A state's centre: $\mu_s = \text{prior}_s + w(n_s)\,(p_s - \text{prior}_s) + D$, with
+  $w(n) = 1 / (1 + \alpha + \beta / (1 + n))$ fitted on earlier elections at day 0, and the even shift
+  $D = F - \sum_s v_s \cdot (\text{state estimate})_s$.
+- A state's range: $s_s^2 = a + b / (1 + n_s) + c \cdot 0$. The term in days is gone, so the ranges are the
+  narrowest the model gives.
+- The national range: $\sigma_N^2 = \max(a_N + b_N \cdot 0,\ 1)$, about 3.4 to 3.6 points in the four elections.
+  The national remainder is never negative.
+
+| | 2008 | 2012 | 2016 | 2020 |
+|---|---|---|---|---|
+| National average $N$ | 5.48 | 1.89 | 4.61 | 8.37 |
+| Undecided share $u$ | 8.3 | 6.7 | 15.3 | 6.5 |
+| National forecast $F$ | 5.02 | 1.76 | 3.91 | 7.82 |
+| V's $\alpha$, $\beta$ | 0.04, 0.46 | 0, 0.56 | 0, 1.03 | 0, 1.35 |
+| Weight on a state's polls at 1, 5 and 10 firms' worth | 0.79, 0.90, 0.93 | 0.78, 0.92, 0.95 | 0.66, 0.85, 0.91 | 0.60, 0.82, 0.89 |
+| The even shift $D$ | 0.06 | −0.88 | −1.20 | −0.68 |
+
+#### The criterion, election by election
+
+The model wins an election only if it is no worse than B3 on both numbers.
+
+| | State error, model | B3 | Count error, model | B3 | Wrong calls, model | B3 | Verdict |
+|---|---|---|---|---|---|---|---|
+| 2008 | 5.02 | 5.79 | 16 | 12 | 2 | 2 | **B3 wins** (on the count) |
+| 2012 | 4.62 | 4.57 | 35 | 29 | 2 | 1 | **B3 wins** (on both) |
+| 2016 | 6.46 | 7.60 | 75 | 91 | 4 | 6 | **the model wins** |
+| 2020 | 4.67 | 6.12 | 29 | 45 | 4 | 3 | **the model wins** |
+
+- **Two of four.** This is the pattern the nearest comparison already showed (section 16): the model wins where
+  the polls overstated the Democrat, and loses where they understated him.
+- **Wrong calls, all four elections:** the model 12, B3 12.
+  - The model: Indiana and NE-2 in 2008; Florida and NE-2 in 2012; Florida, Michigan, Pennsylvania and Wisconsin
+    in 2016; Florida, Georgia, North Carolina and ME-2 in 2020.
+  - B3: the same two in 2008; Florida in 2012; the model's four plus North Carolina and ME-2 in 2016; Florida,
+    North Carolina and ME-2 in 2020.
+  - Georgia in 2020 is the model's narrowest miss: a centre of −0.1 against a result of +0.2, at a 49% chance.
+
+#### Why it loses the two it loses
+
+- **2008, the count.** The model's 56 centres give 353 electoral votes, the same as B3's 56 margins (off by 12).
+  The criterion reads the median of the model's simulated count, as flag 6 defines it, and that is 349 (off by
+  16). The median sits below the centres' count because a leader's count has more room to fall than to rise. The
+  verdict stands as registered; the criterion is not changed here.
+- **2012, the even shift.** The states' estimates before the shift had a state error of 4.28 over the 51 states.
+  The national forecast sat below their weighted sum, so every state moved 0.88 points toward the Republican, in a
+  year when the polls already understated the Democrat. After the shift the 51 states' error is 4.57.
+  - The algebra: a common shift $D$ changes the mean squared error by $D^2 - 2 D \bar e$, where $\bar e$ is the
+    mean miss before the shift. It helps only when $D$ has the sign of $\bar e$ and is less than twice its size.
+  - It helped in 2016 (7.28 to 6.51) and 2020 (5.03 to 4.47), where it moved the states the right way, and did
+    nothing in 2008 ($D$ = 0.06).
+  - This is a look after the result. The even shift passed its test in stage 5 on five elections and is not
+    reopened by one election here.
+
+#### Day 0 beside 7 days (all 56 contests)
+
+| | State error, day 0 | 7 days | Wrong calls | 7 days | Count error | 7 days | 80% coverage | 7 days | Winner's chance | 7 days |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2008 | 5.02 | 5.17 | 2 | 3 | +16 | +21 | 80.4% | 83.9% | 94% | 87% |
+| 2012 | 4.62 | 4.46 | 2 | 2 | +35 | +36 | 96.4% | 96.4% | 72% | 68% |
+| 2016 | 6.46 | 6.65 | 4 | 4 | −75 | −76 | 71.4% | 75.0% | 22% | 26% |
+| 2020 | 4.67 | 4.76 | 4 | 4 | −29 | −30 | 83.9% | 94.6% | 91% | 87% |
+| Pooled | 5.25 | 5.33 | 12 | 13 | | | 83.0% | 87.5% | | |
+
+- **The last week adds little.** The state error falls by 0.08 points, and one call improves.
+- **The ranges at day 0 hold at 80%** (83.0% of 224 contests inside). The 50% ranges hold 46.4% (53.6% at 7 days).
+  The range is an extrapolation here, as declared.
+- The popular vote is inside its 80% range in all four. Its misses are +2.37, +2.18, −1.68 and −3.29.
+
+#### The six flags at day 0, and the other two benchmarks (reported; they decide nothing)
+
+- **No flag fires.** The count is outside its 80% range in 1 election (2016); the winner's mean log loss is 0.501
+  (0.503 at 7 days); the gap is outside in 1; the tipping point is listed in all four.
+- **B2, the recent-polls ladder, has the smaller state error in 2 elections** at day 0 (2008: 4.74 against 5.02;
+  2012: 4.42 against 4.62). At 7 days it had it in none. The flag needs 3. B2 has the smaller count error in 1.
+- B1 (the previous result) has the smaller state error in none and the smaller count error in 1.
+
+#### What stands
+
+- Nothing is adopted and nothing changes: no candidate was tested.
+- The result is published whichever way it went, as the user asked on 2026-11-27: on election day the model gave
+  a better idea than the last week's polls in 2016 and 2020, and not in 2008 and 2012.
+- 2024 is not run. The same module runs it once at the design freeze (EC-9), where a loss to B3 opens a round.
+- Files: `pres_day0.json` (the outputs, in the as-of file's shape), `pres_day0_frame.csv`,
+  `pres_day0_backtest.json`, `pres_day0_contests.csv`. No existing file changed.
