@@ -6704,32 +6704,45 @@ In words:
   stood from where it ended: a national random walk $B_e(t)$ and the state's own $B_{e,s}(t)$, both zero on election
   day with variance $t$, so $\sigma_W$ and $\sigma_w$ are in points per square root of a day.
 - **A poll** reads the path plus its firm's house effect $h$ (one per firm and election), an effect $\pi$ of its
-  population (registered voters, adults, unknown; likely voters are the reference), and $\gamma$ toward its sponsor's
+  population (registered voters, adults, unknown; likely voters and plain "voters" are the reference), and $\gamma$ toward its sponsor's
   party ($a_i = +1$ for a Democratic sponsor, $-1$ for a Republican one, 0 otherwise). Its noise is its sampling
   error $\mathrm{se}_i$ plus an extra $\sigma_x$.
 - **A national poll** reads the turnout-weighted sum of the states' paths, with weights $v_{e,s}$, plus an offset
   $\omega_e$ that all national polls share in that election.
 
-**Sampling error.** With $n_i$ the two-party respondents,
+**Sampling error.** With $n_i$ the poll's sample size as the loader gives it (all respondents),
 
 $$\mathrm{se}_i = 100\,\sqrt{\big(1 - (y_i/100)^2\big)/n_i}$$
 
 - A tied poll of 800: 3.5 points. Of 400: 5.0. A poll at +20 of 600: $100\sqrt{0.96/600} = 4.0$.
+- The margin is two-party, so the true error is larger by $\sqrt{100/(D + R)}$: 5% for a poll with a tenth
+  undecided. The loader carries no shares, and the extra noise $\sigma_x$ absorbs the difference.
 - The Economist's model uses a binomial count on the logit scale. The normal form on the margin is an
   approximation that is close between 30% and 70% and lets the extra noise be added to the variance, with no
   parameter per poll.
 
 **How states move together.** For the election-day deviation ($c = T$) and for the polls' miss ($c = B$):
 
-$$U^{c}_{e,s} = \frac{\sqrt{\rho^c_k}\,\big(K_e^{1/2} z^{c,k}_e\big)_s + \sqrt{\rho^c_b}\;\tilde\ell_{e,s}\,z^{c,b}_e + \sqrt{\rho^c_w}\;w_{e,s}\,z^{c,w}_e + \sqrt{\lambda_{e,s}}\;\epsilon^{c}_{e,s}}{\sqrt{1 + \rho^c_k + \rho^c_b\,\tilde\ell_{e,s}^{\,2} + \rho^c_w\,w_{e,s}^{2}}}$$
+$$G^{c}_{e,s} = \sqrt{\rho^c_k}\,\big(K_e^{1/2} z^{c,k}_e\big)_s + \sqrt{\rho^c_b}\;\tilde\ell_{e,s}\,z^{c,b}_e + \sqrt{\rho^c_w}\;w_{e,s}\,z^{c,w}_e, \qquad a^c_{e,s} = \frac{1}{\sqrt{1 + \rho^c_k + \rho^c_b\,\tilde\ell_{e,s}^{\,2} + \rho^c_w\,w_{e,s}^{2}}}$$
+
+$$U^{c}_{e,s} = \Big(a^c_{e,s}\,G^c_{e,s} - \sum_{t} v_{e,t}\,a^c_{e,t}\,G^c_{e,t}\Big) + a^c_{e,s}\,\sqrt{\lambda_{e,s}}\;\epsilon^{c}_{e,s}$$
+
+The bracket is the part states share, with its turnout-weighted level taken out. The last term is the state's own.
 
 - $K_e$ is the similarity kernel on the six by-year measures, $\tilde\ell$ the previous lean in tens of points
   (centred), $w$ the standardized share of white adults without a degree: the three inputs of the adopted
   structure (`c3c2`, section 14), from the same code and the same vintages. Every $z$ and $\epsilon$ is a standard
   normal draw.
-- The top line is section 14's $A = I + \rho_k K + \rho_b \tilde\ell\tilde\ell' + \rho_w w w'$ written as draws.
-  The bottom line rescales each state to unit variance, as `corr(A)` does. So $\sigma_T$ and $\sigma_B$ are each
-  state's whole spread, and the three $\rho$ say how much of it is shared.
+- $G$ with the own draw is section 14's $A = I + \rho_k K + \rho_b \tilde\ell\tilde\ell' + \rho_w w w'$ written as
+  draws, and $a$ rescales each state to unit variance, as `corr(A)` does. So $\sigma_T$ and $\sigma_B$ are each
+  state's spread before the level is taken out, and the three $\rho$ say how much of it is shared.
+- **Why the level is taken out.** Every entry of $K$ is positive, so a kernel draw moves all states the same way
+  as well as against each other. Left in, part of the shared miss would sit outside $\beta_e$ and part of the
+  national level outside $\alpha_e$: if the kernel averaged 0.45 across pairs, then at $\rho_k = 1$ and
+  $\sigma_B = 3$ that part is about $\sqrt{0.45} \times 0.71 \times 3 = 1.4$ points. The size of $\beta_e$ and the
+  size of the kernel would then trade off, and the 1980 to 1996 readings below, which have no kernel, would
+  measure the wrong thing. Section 15 met the same level and removed it the same way (A4). With it out,
+  $\alpha_e$ and $\beta_e$ are the levels, up to the weighted sum of the states' own parts.
 - **What differs from section 14:** the sizes $\rho$ are estimated inside the fit, once for the election-day
   deviation and once for the polls' miss. The assembled model fits one set on its 7-day misses, which mix the two.
 - With $\rho_k = 1$ and the others zero, two states with kernel value 0.6 correlate $0.6/2 = 0.30$ and each state's
@@ -7041,7 +7054,9 @@ $$\mathrm{ld}_e = -\tfrac12\Big[\,50\log 2\pi + \log\det S + \big(Q(r - \hat\mu)
 
 Everything before the run is done on data that cannot show a score.
 
-- **Made-up data.** Elections are simulated from J itself with planted scales, and J is fitted to them.
+- **Made-up data.** Elections are simulated from J itself, with the planted scales drawn from the priors, and J
+  is fitted to them. The 20 histories are at a reduced size (three elections, a third of the polls) so that each
+  fit takes minutes. One more at full size is the timing fit of 23.4.
   - Recovery: each planted scale lies inside its 90% posterior range in at least 17 of 20 simulated histories.
   - Calibration: the planted election-day margins lie inside their 80% ranges 75% to 85% of the time over those
     histories, and the planted winner's log loss matches its expected value within simulation error.
@@ -7119,7 +7134,8 @@ adaptation, so the step is a valid one. The log density and its gradient come fr
 **The scenarios built first.**
 
 1. A shared polling miss assumed in advance: the prior mean of $\beta_e$ moved from 0 to $b_0 u$, with $b_0$ up to
-   0.75 of its prior spread either way (the paper's first scenario).
+   0.75 of $\sigma_\beta$'s posterior median in the fitted model, either way (the paper's first scenario uses 0.75
+   of a fixed prior spread; here that spread is estimated).
 2. A poll that does not exist: one inserted in a named state, with a firm, a size and a margin, its likelihood
    raised from power 0 to 1.
 3. Tomorrow's polls: the next day's real polls inserted the same way, which is also the test below.
