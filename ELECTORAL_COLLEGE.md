@@ -7278,3 +7278,93 @@ Agreed, and registered now:
   on L1 and a different approximation.
 - The same tolerances as the scenario tool's (23.11), for the same reason: both replace a refit with something
   cheaper.
+
+### EC-10: the pre-registration confirmed, with a diagnostic on early calls (2026-11-29, before any fit)
+
+**Question 5: agreed.** The floor on $\nu$ is 5, with the reports proposed above. The rest of the priors table in
+23.1 stands as written.
+
+**Question 10: agreed.** The guardrail scores each model's own forecast covariance, with EC-5's stored figures
+reported beside it.
+
+**Question 8: yes.** Polls are admitted by the day they ended, with no lag, at every date including day 0. The
+release-date question is left to the 2028 season.
+
+**All fifteen questions are now answered,** twelve in the entry above and three here. No fit has been made.
+
+**The confirmed pre-registration is the draft above with these changes,** and nothing else:
+
+1. $\nu$ is kept above 5, not 2.5 (question 5), and the share of its posterior within 1 of the floor is
+   reported in every fit.
+2. The results open with the table of what is laid beside the decision (question 1), to which the diagnostic
+   below is added.
+3. Ladder steps L2 and L3 must pass the check against the full model before they are taken.
+
+#### Which model had the call first, and how close (asked for by the user; the definitions below are proposed)
+
+The user's question: among contests called correctly, how often did J have the right call at an earlier date than
+the assembled model, or have it at the same date with a better margin? It joins the table of what is laid beside
+the decision. It is a report: no gate, no threshold on the counts.
+
+**Definitions.** For election $e$ the dates run from early to late: 100, 60, 30, 7 and 0 days for 2012 to 2020,
+and 30, 7 and 0 for 2008. For contest $c$, model $M$ (J or the assembled model, A) and date $d$, the call is the
+sign of the centre $\hat\mu_M(c, e, d)$, and it is right if it is the sign of the result $r_{c,e}$.
+
+$$L_M(c, e) = \max\{\, d : \text{the call is right at } d \text{ and at every later date} \,\}$$
+
+$$\Delta(c, e) = \big|\,r_{c,e} - \hat\mu_A(c, e, d^*)\,\big| - \big|\,r_{c,e} - \hat\mu_J(c, e, d^*)\,\big|, \qquad d^* = L_J = L_A$$
+
+- $L_M$ is the **lock-in date**: the number of days out from which the model had the contest right and never lost
+  it again. A model that was right at 30 days, wrong at 7 and right on the day locks in at 0. A model wrong on
+  election day has no lock-in date.
+- $\Delta$ is used only when the two lock in at the same date: how much closer J's centre was than A's at that
+  date, in points. Positive favours J.
+
+**Each contest in each election falls in one class.** Only contests that both models call right on election day
+are classed; the rest are counted apart (they are the wrong calls 23.6 already reports).
+
+| Class | Condition |
+|---|---|
+| J earlier | $L_J > L_A$ |
+| Same date, J closer | $L_J = L_A$ and $\Delta > 1$ |
+| Level | $L_J = L_A$ and $\lvert\Delta\rvert \le 1$ |
+| Same date, A closer | $L_J = L_A$ and $\Delta < -1$ |
+| A earlier | $L_A > L_J$ |
+
+- **J earlier, an example.** The result is +2. The assembled model's centres at 30, 7 and 0 days are −0.8, +0.5
+  and +1.5, so it locks in at 7. J's are +0.6, +1.2 and +1.4, so it locks in at 30. J is earlier, by 23 days.
+- **Same date, J closer.** The result is +4.5 and both have the contest right from 100 days. At 100 days the
+  assembled model's centre is +9 and J's +5: $\Delta = 4.5 - 0.5 = 4$, above 1.
+- **Level.** Most safe states: both right from the first date, centres within a point of each other in error.
+  At a result of +20 with centres +17.4 and +18.0, $\Delta = 2.6 - 2.0 = 0.6$.
+- **The 1 point** is chosen by hand as the smallest difference worth calling better. Typical state errors are
+  about 5 points. It and the 5 points of "close" below are declared, not tuned. The user asked for the diagnostic
+  and has not yet seen these definitions; either figure may be changed at the user's word before the run.
+
+**Reported.** Counts of contests, and their electoral votes, in each class, by election and pooled, for:
+
+| Group | Definition |
+|---|---|
+| All | the 56 contests |
+| Close | the result within 5 points |
+| Lightly polled | at 7 days, not on the first rung of section 16's ladder: fewer than three firms polled it in the 30 days before the date |
+| Hardly polled | at 7 days, on the last rung: fewer than three polls of it in the cycle |
+| Districts | the five |
+
+and, for each group:
+
+- **the mean lead in days:** the mean of $L_J - L_A$ over the classed contests, and over the contests where the
+  two differ. Positive means J was earlier;
+- **the reversals:** for each model, the number of contests whose call changed more than once across the dates.
+
+**How to read it, and what it cannot show.**
+
+- **Earlier is good only if it is not bought with more early mistakes.** A model that leans harder on last
+  time's result will lock in safe-looking states sooner and will also be wrong sooner where the state moved. So
+  the table is read beside the wrong calls at each date, for both models, which 23.6 reports.
+- **The groups are defined after the fact** (a close result) or at one date (the polling at 7 days). They sort the
+  report; they select nothing.
+- **Small numbers.** Few contests in an election finish within 5 points, and at 7 days between 2 and 14 are on
+  the last rung (section 16). The counts are shown by election so that one election cannot pass for a pattern.
+- **2008 has three dates,** so a lock-in there can be no earlier than 30 days.
+- Everything here comes from the two models' stored centres and the results. It needs no new fit.
