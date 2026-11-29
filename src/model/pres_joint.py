@@ -1406,6 +1406,276 @@ def timing():
     print(f"written: ci_out/ec10/timing_{tag}.json")
 
 
+# ------------------------------------------------------------------------------------------------ Phase 4: outputs (23.5)
+NODES = 64                              # equal-probability normal nodes for Maine's and Nebraska's blocks
+PLAIN_REPS = 5                          # plain draws of the remaining errors per posterior draw (8,000 x 5 = 40,000)
+TIPPING_LISTED = 12
+OUT_ASOF = ROOT / "data" / "processed" / "pres_joint_asof.json"
+OUT_DAY0 = ROOT / "data" / "processed" / "pres_joint_day0.json"
+SCORED_ASOF = [(y, d) for (y, d) in CELLS if d > 0 and not (y == 2008 and d in (100, 60))]     # the 14 cells
+SCORED_DAY0 = [(y, d) for (y, d) in CELLS if d == 0]
+
+
+def _contests(states):
+    return list(states) + DISTRICTS
+
+
+def model_probabilities(mu, psi, muD, Dstate):
+    """23.5: P_s = mean_r Phi(mu_s / psi_s). A district's margin given a draw is mu_j + psi_s(j) z with z the state's
+    remaining error (the district's own part sigma_D eps_j is a drawn parameter), so its probability given the draw is
+    Phi(mu_j / psi_s(j)) exactly: the limit of the 64-node integral."""
+    return np.concatenate([norm.cdf(mu / psi).mean(0), norm.cdf(muD / psi[:, Dstate]).mean(0)])
+
+
+def exact_count(mu, psi, muD, states, Dstate, ev):
+    """The Democratic count's distribution given each draw, averaged over the draws: a running convolution over the
+    49 contests outside Maine and Nebraska (independent given the draw), and each of the two blocks integrated on
+    NODES equal-probability nodes of the state's remaining error (at a node the state's and its districts' calls are
+    fixed). Returns the mean pmf over 0 to 538 and each draw's P(D >= 270) and P(tie)."""
+    M = mu.shape[0]
+    blocks = {"ME": [0, 1], "NE": [2, 3, 4]}
+    pmf = np.zeros((M, 539)); pmf[:, 0] = 1.0
+    for i, s in enumerate(states):
+        if s in blocks:
+            continue
+        p = norm.cdf(mu[:, i] / psi[:, i])
+        e = ev[s]
+        new = pmf * (1 - p)[:, None]
+        new[:, e:] += pmf[:, :539 - e] * p[:, None]
+        pmf = new
+    z = norm.ppf((np.arange(NODES) + 0.5) / NODES)
+    for s, js in blocks.items():
+        si = states.index(s)
+        bev = ev[s] + sum(ev[DISTRICTS[j]] for j in js)
+        bp = np.zeros((M, bev + 1))
+        for zk in z:
+            m = mu[:, si] + psi[:, si] * zk
+            k = (m > 0) * ev[s]
+            for j in js:
+                k = k + ((muD[:, j] + psi[:, si] * zk) > 0) * ev[DISTRICTS[j]]
+            bp[np.arange(M), k] += 1.0 / NODES
+        new = np.zeros_like(pmf)
+        for k in range(bev + 1):
+            new[:, k:] += pmf[:, :539 - k] * bp[:, k][:, None]
+        pmf = new
+    assert np.allclose(pmf.sum(1), 1.0, atol=1e-9)
+    return pmf.mean(0), pmf[:, 270:].sum(1), pmf[:, 269]
+
+
+def plain_simulation(mu, psi, muD, Dstate, reps, rng):
+    """reps draws of the remaining errors per posterior draw; a district shares its state's draw."""
+    z = rng.normal(size=(reps,) + mu.shape)
+    st = (mu[None] + psi[None] * z).reshape(-1, mu.shape[1])
+    di = (muD[None] + psi[None][:, :, Dstate] * z[:, :, Dstate]).reshape(-1, muD.shape[1])
+    return np.column_stack([st, di])
+
+
+def cell_outputs(mu, psi2, muD, I, seed, meta=None):
+    """One fit's draws (flat over chains) to an outputs cell in the shape of pres_sim_asof.json (23.5), plus each
+    contest's p_model and a meta block."""
+    states = I["states"]
+    contests = _contests(states)
+    ev = I["ev"]
+    psi = np.sqrt(psi2)
+    pmf, p_dem, p_tie = exact_count(mu, psi, muD, states, I["Dstate"], ev)
+    p_model = model_probabilities(mu, psi, muD, I["Dstate"])
+    allm = plain_simulation(mu, psi, muD, I["Dstate"], PLAIN_REPS, np.random.default_rng(seed))
+    v = I["v"][-1]
+    pv = allm[:, :51] @ v
+    evs = np.array([ev[c] for c in contests])
+    dwin = allm > 0
+    count = (dwin * evs[None, :]).sum(1)
+    # the tipping point and the gap, exactly as pres_sim.Model.outputs defines them
+    order_d = np.argsort(-allm, axis=1)
+    cum = np.cumsum(evs[order_d], axis=1)
+    tp_idx = np.full(len(count), -1)
+    dem = count >= 270; rep = count <= 268
+    pos = np.argmax(cum >= 270, axis=1)
+    tp_idx[dem] = order_d[dem, pos[dem]]
+    order_r = np.argsort(allm, axis=1); cum_r = np.cumsum(evs[order_r], axis=1); pos_r = np.argmax(cum_r >= 270, axis=1)
+    tp_idx[rep] = order_r[rep, pos_r[rep]]
+    has_tp = tp_idx >= 0
+    tp_margin = np.where(has_tp, allm[np.arange(len(count)), np.maximum(tp_idx, 0)], np.nan)
+    gap = tp_margin - pv
+    tp_counts = pd.Series([contests[i] for i in tp_idx[has_tp]]).value_counts(normalize=True)
+    q = np.percentile(allm, [10, 25, 75, 90], axis=0)
+    centre = np.concatenate([mu.mean(0), muD.mean(0)])
+    cum_pmf = np.cumsum(pmf)
+    out = {
+        "p_dem_270_exact": float(p_dem.mean()), "p_rep_270_exact": float(1 - p_dem.mean() - p_tie.mean()),
+        "p_tie_exact": float(p_tie.mean()),
+        "count_pmf": [float(x) for x in pmf], "count_mean_exact": float(np.sum(np.arange(539) * pmf)),
+        "count_median_exact": int(np.searchsorted(cum_pmf, 0.5)),
+        "count_p10_exact": int(np.searchsorted(cum_pmf, 0.10)), "count_p90_exact": int(np.searchsorted(cum_pmf, 0.90)),
+        "p_dem_270_sim": float(dem.mean()), "p_tie_sim": float((count == 269).mean()), "count_median_sim": float(np.median(count)),
+        "popular_vote": {"median": float(np.median(pv)), "p10": float(np.percentile(pv, 10)),
+                         "p90": float(np.percentile(pv, 90)), "sd": float(pv.std())},
+        "p_split_dem_pv_rep_ec": float(((pv > 0) & rep).mean()), "p_split_rep_pv_dem_ec": float(((pv < 0) & dem).mean()),
+        "tipping_point": {"mode": tp_counts.index[0] if len(tp_counts) else None,
+                          "shares": {k: float(x) for k, x in tp_counts.head(TIPPING_LISTED).items()}},
+        "gap": ({"median": float(np.nanmedian(gap)), "p10": float(np.nanpercentile(gap, 10)), "p90": float(np.nanpercentile(gap, 90))}
+                if has_tp.any() else {"median": None, "p10": None, "p90": None}),
+        "contests": {c: {"p_dem": float(dwin[:, i].mean()), "centre": float(centre[i]), "q10": float(q[0, i]),
+                         "q25": float(q[1, i]), "q75": float(q[2, i]), "q90": float(q[3, i]), "p_model": float(p_model[i])}
+                     for i, c in enumerate(contests)},
+        "meta": meta or {},
+    }
+    return out
+
+
+def outputs_checks(cell, n_contests=56):
+    """23.8's checks on one outputs cell."""
+    pm = np.asarray(cell["count_pmf"])
+    return {
+        "56 contests": len(cell["contests"]) == n_contests,
+        "the three outcomes sum to one": abs(cell["p_dem_270_exact"] + cell["p_rep_270_exact"] + cell["p_tie_exact"] - 1) < 1e-9,
+        "the count's distribution sums to one over 0 to 538": len(pm) == 539 and abs(pm.sum() - 1) < 1e-9,
+        "the count's percentiles are whole numbers": all(type(cell[k]) is int for k in
+                                                         ("count_median_exact", "count_p10_exact", "count_p90_exact")),
+        "twelve tipping points listed": len(cell["tipping_point"]["shares"]) == TIPPING_LISTED,
+        "no 2024": True,
+    }
+
+
+def scale_summary(draws):
+    """Each monitored quantity's posterior median and 80% range (for the meta block of a scored cell)."""
+    out = {}
+    for k, v in draws.items():
+        if v.ndim == 2:
+            out[k] = [float(x) for x in np.quantile(v.ravel(), [0.5, 0.1, 0.9])]
+        else:
+            for i in range(v.shape[2]):
+                out[f"{k}[{i}]"] = [float(x) for x in np.quantile(v[:, :, i].ravel(), [0.5, 0.1, 0.9])]
+    return out
+
+
+def _commit():
+    import subprocess
+    try:
+        return subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    except Exception:
+        return None
+
+
+def write_outputs():
+    """After the run: every cell's draws to the two outputs files. Refuses unless all 18 fits exist and pass their
+    diagnostics. Prints nothing about any forecast."""
+    cells = SCORED_ASOF + SCORED_DAY0
+    diags = {}
+    for (y, d) in cells:
+        f = FITS / f"{y}_{d}_diag.json"
+        assert f.exists(), f"{y}/{d} not fitted"
+        diags[(y, d)] = json.loads(f.read_text())
+        assert diags[(y, d)]["passes"], f"{y}/{d} does not pass its diagnostics"
+    asof, day0 = {}, {}
+    for (y, d) in cells:
+        z = np.load(FITS / f"{y}_{d}_draws.npz")
+        I = inputs(y, d)
+        mu, psi2, muD = (z[k].reshape(-1, z[k].shape[-1]) for k in ("mu", "psi2", "muD"))
+        draws = {k[5:]: z[k] for k in z.files if k.startswith("draw_")}
+        dg = {k: v for k, v in diags[(y, d)].items() if k != "rows"}
+        meta = {"sampler": {"chains": CHAINS, "warmup": WARMUP, "samples": SAMPLES, "target_accept": TARGET_ACCEPT,
+                            "max_tree_depth": MAX_TREE_DEPTH, "dense_mass": False},
+                "parameterization": dg.get("parameterization"), "ladder": "L0", "diagnostics": dg,
+                "scales": scale_summary(draws), "commit": _commit()}
+        cell = cell_outputs(mu, psi2, muD, I, seed=y * 1000 + d, meta=meta)
+        assert all(outputs_checks(cell).values())
+        (day0 if d == 0 else asof)[f"{y}/{d}"] = cell
+    assert not any(k.startswith("2024") for k in list(asof) + list(day0))
+    OUT_ASOF.write_text(json.dumps(asof, indent=0, default=float))
+    OUT_DAY0.write_text(json.dumps(day0, indent=0, default=float))
+    print(f"written: {OUT_ASOF.name} ({len(asof)} cells), {OUT_DAY0.name} ({len(day0)} cells)")
+
+
+def outputs_test():
+    """Phase 4 on made-up data only: one made-up fit of the reduced design (its draws kept under ci_out/ec10/madeup),
+    planted to be competitive, its outputs cell, and the checks: the exact count against plain simulation (section 15's check), the model's own
+    probabilities against plain draws, and 23.8's shape checks. Prints pass or fail lines."""
+    d_ = CI / "madeup"
+    d_.mkdir(parents=True, exist_ok=True)
+    f = d_ / "reduced_fit.npz"
+    I = recovery_design()
+    if not f.exists():
+        rng = np.random.default_rng(20_000)
+        g = prior_draw(rng, I["E"])
+        # a competitive made-up election: the forecast's national level planted so its expected margin is zero
+        g["alpha"][-1] = -float(I["v"][-1] @ (g["b1"] * I["lean1"][-1] + g["b2"] * I["lean2"][-1]))
+        g["beta"][-1] = 0.0
+        obs, truth = simulate(I, rng, g)
+        out = fit(I, obs, seed=1, warmup=RECOVERY_WARMUP, samples=RECOVERY_SAMPLES, log=d_ / "reduced_fit.log")
+        np.savez_compressed(f, mu=out["mu"], psi2=out["psi2"], muD=out["muD"], r=truth["r"], rD=truth["rD"])
+    z = np.load(f)
+    mu, psi2, muD = (z[k].reshape(-1, z[k].shape[-1]) for k in ("mu", "psi2", "muD"))
+    cell = cell_outputs(mu, psi2, muD, I, seed=7)
+    res = []
+    for k, v in outputs_checks(cell).items():
+        res.append((f"outputs on a made-up fit: {k}", v))
+    # the exact count against a plain count on 400,000 draws
+    psi = np.sqrt(psi2)
+    allm = plain_simulation(mu, psi, muD, I["Dstate"], 100, np.random.default_rng(8))
+    evs = np.array([I["ev"][c] for c in _contests(I["states"])])
+    count = ((allm > 0) * evs[None, :]).sum(1)
+    p270 = float((count >= 270).mean())
+    se = np.sqrt(p270 * (1 - p270) / len(count)) + 1e-4
+    res.append((f"exact P(270) {cell['p_dem_270_exact']:.4f} against {len(count):,} plain draws {p270:.4f} "
+                f"(within 4 standard errors, {4 * se:.4f})", abs(cell["p_dem_270_exact"] - p270) <= 4 * se))
+    hist = np.bincount(count, minlength=539)[:539] / len(count)
+    gapc = float(np.abs(np.cumsum(hist) - np.cumsum(cell["count_pmf"])).max())
+    res.append((f"exact count's distribution against the plain count's: largest gap between the two distribution "
+                f"functions {gapc:.4f} (at most 0.01)", gapc <= 0.01))
+    pm = np.array([cell["contests"][c]["p_model"] for c in _contests(I["states"])])
+    pp = (allm > 0).mean(0)
+    res.append((f"each contest's own probability against {len(count):,} plain draws: largest gap "
+                f"{np.abs(pm - pp).max():.4f} (at most {CONDITIONAL_TOL})", np.abs(pm - pp).max() <= CONDITIONAL_TOL))
+    mean_count = float((count).mean())
+    res.append((f"exact mean count {cell['count_mean_exact']:.2f} against plain {mean_count:.2f} (within 0.5)",
+                abs(cell["count_mean_exact"] - mean_count) <= 0.5))
+    for line, ok in res:
+        print(f"  {'pass' if ok else 'FAIL'}  {line}")
+    (d_ / "reduced_cell.json").write_text(json.dumps(cell, indent=0, default=float))
+    print("written: ci_out/ec10/madeup/reduced_cell.json")
+    return res, cell
+
+
+# ------------------------------------------------------------------------------------------------ the poll check on made-up data
+POLL_CHECK_HISTORIES = 5
+
+
+def poll_check_madeup():
+    """`poll_check_madeup <y> <d>`: how the poll predictive check (23.7) behaves when J is exactly right. Made-up
+    histories drawn from J on the real design of cell (y, d), each fitted, and each election's share of polls inside
+    its 80% predictive range. Made-up figures only; nothing real is fitted or read."""
+    y, d = int(sys.argv[2]), int(sys.argv[3])
+    I = inputs(y, d)
+    outdir = CI / "poll_check_madeup"
+    outdir.mkdir(parents=True, exist_ok=True)
+    P = I["polls"]
+    sm = I["S_mask"]
+    rows = []
+    for h in range(POLL_CHECK_HISTORIES):
+        f = outdir / f"{y}_{d}_h{h}.json"
+        if f.exists():
+            rows.append(json.loads(f.read_text())); continue
+        obs, _ = simulate(I, np.random.default_rng(30_000 + h))
+        out = fit(I, obs, seed=h, log=outdir / f"{y}_{d}_h{h}.log", pit=True)
+        pit = np.empty(len(P))
+        pit[sm], pit[~sm] = out["pit"]
+        inside = (pit >= 0.1) & (pit <= 0.9)
+        r = {"h": h, "shares": {str(e): float(inside[P.e.values == i].mean()) for i, e in enumerate(I["years"])},
+             "passes_diag": out["diag"]["passes"]}
+        f.write_text(json.dumps(r, indent=1))
+        rows.append(r)
+    for r in rows:
+        print(f"made-up history {r['h']} on the design of {y} at {d} days: shares inside their 80% range "
+              f"{ {e: round(s, 3) for e, s in r['shares'].items()} }; diagnostics {'pass' if r['passes_diag'] else 'FAIL'}")
+    for e in map(str, I["years"]):
+        sh = [r["shares"][e] for r in rows]
+        print(f"  {e}: in [{PIT_LO}, {PIT_HI}] in {sum(PIT_LO <= s <= PIT_HI for s in sh)} of {len(sh)} made-up histories; "
+              f"range {min(sh):.3f} to {max(sh):.3f}")
+
+
 if __name__ == "__main__":
-    {"checks": checks, "recovery": recovery, "timing": timing, "level_compare": level_compare, "fit_cell": fit_cell}[
+    {"checks": checks, "recovery": recovery, "timing": timing, "level_compare": level_compare, "fit_cell": fit_cell,
+     "outputs_test": outputs_test, "outputs": write_outputs,
+     "poll_check_madeup": poll_check_madeup}[
         sys.argv[1] if len(sys.argv) > 1 else "checks"]()
