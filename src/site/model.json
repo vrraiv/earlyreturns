@@ -432,8 +432,8 @@
             "when": "The final month",
             "title": "States lean on their own polls",
             "sees": "The late national and state polls.",
-            "does": "A polled state rests mostly on its own polls, with a small pull toward its starting point.",
-            "mix": {"polls": 71, "polls_hi": 90, "label": "A polled state: 71% to 90% on its polls"}
+            "does": "A polled state rests mostly on its own polls. The pull toward its starting point is small where many firms have polled it and larger where few have.",
+            "mix": {"polls": 61, "polls_hi": 95, "label": "A polled state: 61% to 95% on its polls, more where more firms have polled it"}
           },
           {
             "when": "Election day",

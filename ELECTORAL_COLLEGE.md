@@ -5263,7 +5263,7 @@ the adopted blend from one setting (`ADOPTED` in `pres_prior.py`). A polled dist
 - Round 2 (the spread-matched control for candidate 3): passes again with no flag (gain 1.69 against a planted
   threshold of 0.38; 3 of 4).
 - The structure the simulation uses is unchanged (`c3c2` in `pres_sim.json`).
-- **Open, for the user:** candidate 1's flagged pass. It was not adopted before and nothing is changed here.
+- **The user's decision (2026-11-28): candidate 1 is not adopted.** Its pass rests on 2020 by 0.016 in log density (−0.50 before), its pooled gain fell (0.68 to 0.58), and candidate 3 has the larger gain and no flag. The combination of candidate 3 with candidate 1's draw is not taken either.
 
 #### EC-6 (`pres_sim.py run`): the same verdicts
 

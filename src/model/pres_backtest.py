@@ -23,6 +23,7 @@ from common import ROOT  # noqa: E402
 import pres_nowcast as P  # noqa: E402
 import pres_thin_states as TS  # noqa: E402
 import pres_addup as AU  # noqa: E402
+import pres_prior as PP  # noqa: E402
 
 INTERIM = ROOT / "data" / "interim"
 OUT = ROOT / "data" / "processed"
@@ -38,7 +39,7 @@ WINDOW = 30                                         # B2, rung 1: days before th
 NEED = 3                                            # B2: firms (rung 1) or polls (rung 2)
 BANDS = ((0.0, 0.05), (0.05, 0.25), (0.25, 0.75), (0.75, 0.95), (0.95, 1.0000001))
 PLEDGED = {2008: 365, 2012: 332, 2016: 232, 2020: 306}
-ADOPTED = "V"                                       # EC-4's adopted blend, the column of pres_prior_frame.csv (section 19)
+ADOPTED = PP.ADOPTED                                # EC-4's adopted blend, the column of pres_prior_frame.csv (section 19)
 MID_TOL = 0.15                                      # section 16's first figure, restored with the point margin (section 19)
 
 
