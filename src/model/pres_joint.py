@@ -97,7 +97,7 @@ PRIOR_NU = (2.0, 0.1)                   # Gamma(shape 2, rate 0.1), kept above N
 WARMUP, SAMPLES, TARGET_ACCEPT, MAX_TREE_DEPTH = 1000, 2000, 0.90, 10
 BUDGET_MIN = 60.0                       # 23.4: a fit must finish inside 60 minutes
 # parameterization switches (23.3, item 3: changes that leave the posterior unchanged)
-PARAM = {"house": "noncentred", "tails": "standardized", "centre_min": None, "level": "split"}
+PARAM = {"house": "noncentred", "tails": "standardized", "centre_min": None, "level": "sum"}       # level: the user's decision of 2026-11-29 (section 23); "split" is kept for the checks
 CENTRE_MIN = 20                         # state polls in an election for its state to be drawn centred (a candidate setting)
 # made-up data (23.7)
 RECOVERY_HISTORIES = 20
@@ -873,8 +873,8 @@ def centring_check(I, obs, cmin=5):
     from numpyro.infer.util import initialize_model, log_density
     from numpyro.handlers import seed as seed_h, trace, substitute
     data = {k: jnp.asarray(v) for k, v in data_arrays(I, obs).items()}
-    mA, sA = make_model(I, {"centre_min": None})
-    mB, sB = make_model(I, {"centre_min": cmin})
+    mA, sA = make_model(I, {"centre_min": None, "level": "split"})
+    mB, sB = make_model(I, {"centre_min": cmin, "level": "split"})
     info = initialize_model(jax.random.PRNGKey(1), mA, model_args=(data,))
     tr = trace(substitute(seed_h(mA, 0), data=info.postprocess_fn(info.param_info.z))).get_trace(data)
     cons = {k: v["value"] for k, v in tr.items() if v["type"] == "sample" and not v["is_observed"]}
@@ -1074,7 +1074,7 @@ def checks():
     Ir = recovery_design()
     obs, _ = simulate(Ir, np.random.default_rng(11))
     passed, worst = gradient_check(Ir, obs)
-    report(f"the log density's gradient matches a central finite difference at the starting point (largest relative "
+    report(f"the log density's gradient (the level as a sum, the default) matches a central finite difference at the starting point (largest relative "
            f"gap {worst:.1e})", passed)
     passed, gap, zgap, ncen = centring_check(Ir, obs)
     report(f"the centred parameterization leaves the log density unchanged up to its Jacobian (relative gap {gap:.1e}; "
@@ -1084,8 +1084,8 @@ def checks():
     passed, gap, back = level_density_check(Ir, obs)
     report(f"the forecast's level drawn as a sum leaves the log density unchanged up to its Jacobian (relative gap "
            f"{gap:.1e}; alpha, beta and the walk to the date recovered to {back:.1e})", passed)
-    passed, worst = gradient_check(Ir, obs, cfg={"level": "sum"})
-    report(f"the same gradient check with the level drawn as a sum (largest relative gap {worst:.1e})", passed)
+    passed, worst = gradient_check(Ir, obs, cfg={"level": "split"})
+    report(f"the same gradient check with the level split as first written (largest relative gap {worst:.1e})", passed)
     I0d = inputs(RECOVERY_DESIGN[0], 0, first=YEARS[-RECOVERY_ELECTIONS], frac=RECOVERY_FRAC, frac_seed=2028)
     obs0, _ = simulate(I0d, np.random.default_rng(11))
     p1, gap, back = level_density_check(I0d, obs0)
