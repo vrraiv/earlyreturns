@@ -559,8 +559,8 @@ def fit(I, obs=None, seed=0, warmup=WARMUP, samples=SAMPLES, chains=CHAINS, chun
     fields = ("diverging", "num_steps", "energy", "accept_prob")
     t0 = time.time()
     mcmc.warmup(jax.random.PRNGKey(seed), data, extra_fields=fields, collect_warmup=False)
+    ws = jax.block_until_ready(mcmc.last_state)          # JAX dispatches asynchronously: wait for the warm-up itself
     t_warm = time.time() - t0
-    ws = mcmc.last_state
     say(f"warm-up done: {t_warm / 60:.1f} min (compilation included); step size per chain "
         f"{np.round(np.asarray(ws.adapt_state.step_size), 4).tolist()}")
     mon = {k: [] for k in MONITOR_SCALARS + list(MONITOR_VECTORS)}
