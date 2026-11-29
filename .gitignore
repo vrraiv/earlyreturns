@@ -21,3 +21,5 @@ data/raw/jacobson/
 ci_out/
 # exported tracker state (statuses, private notes, provisional numbers) from the hosted workplan page
 planning/*.local.json
+# claude.md
+/.claude/claude.md
