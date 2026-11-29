@@ -24,6 +24,7 @@ import pres_nowcast as P  # noqa: E402
 import pres_thin_states as TS  # noqa: E402
 import pres_addup as AU  # noqa: E402
 import pres_prior as PP  # noqa: E402
+import pres_fund_blend as FB  # noqa: E402
 
 INTERIM = ROOT / "data" / "interim"
 OUT = ROOT / "data" / "processed"
@@ -40,6 +41,13 @@ NEED = 3                                            # B2: firms (rung 1) or poll
 BANDS = ((0.0, 0.05), (0.05, 0.25), (0.25, 0.75), (0.75, 0.95), (0.95, 1.0000001))
 PLEDGED = {2008: 365, 2012: 332, 2016: 232, 2020: 306}
 ADOPTED = PP.ADOPTED                                # EC-4's adopted blend, the column of pres_prior_frame.csv (section 19)
+def national_shift(y, d):
+    """The adopted national centre less the polls' own forecast (section 22): what every state's centre moved by.
+    pres_addup_rerun_frame.csv's C column is the centre before that shift."""
+    r = FB.table()[str(y)][str(d)]
+    return r["centre"] - r["polls"]
+
+
 MID_TOL = 0.15                                      # section 16's first figure, restored with the point margin (section 19)
 
 
@@ -360,8 +368,8 @@ def checks():
         for d in DAYS:
             g = fa[(fa.cycle == y) & (fa.d == d)].set_index("state").C
             c = raw[f"{y}/{d}"]["contests"]
-            worst = max(worst, max(abs(c[s]["centre"] - g[s]) for s in states))
-    ok[f"point margins equal the stored centre within {MID_TOL} points for the 51 states"] = worst <= MID_TOL
+            worst = max(worst, max(abs(c[s]["centre"] - national_shift(y, d) - g[s]) for s in states))
+    ok[f"point margins, less the national shift, equal the stored centre within {MID_TOL} points for the 51 states"] = worst <= MID_TOL
     if worst > MID_TOL:
         print(f"   (largest difference: {worst:.2f} points)")
     # the tipping point and the gap on made-up margins
@@ -513,7 +521,7 @@ def _plain_frame(q, T, states, outputs):
         qy = q[q.cycle == y]
         elec = qy.election.iloc[0]
         for c in states:                                          # the model's point against the stored centre; EC-4's F
-            chk["point_vs_C"] = max(chk["point_vs_C"], abs(model[c]["point"] - float(au.loc[(y, c), "C"])))
+            chk["point_vs_C"] = max(chk["point_vs_C"], abs(model[c]["point"] - national_shift(y, LEAD) - float(au.loc[(y, c), "C"])))
             if bool(pf.loc[(y, c), "has"]):
                 chk["addup_input_vs_F"] = max(chk["addup_input_vs_F"],
                                               abs(float(au.loc[(y, c), "baseline"]) - float(pf.loc[(y, c), ADOPTED])))

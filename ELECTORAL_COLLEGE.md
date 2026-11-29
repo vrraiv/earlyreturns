@@ -6508,3 +6508,95 @@ $\hat N - P$.
     optimizer's tolerance on inputs that differ in the fifteenth digit).
 - `pres_sim.py`'s checks all pass and EC-7's 19 of 19. EC-12's two checks against the stored 7-day forecast fail
   until the as-of file is rerun, as they must; they are run again after it.
+
+### Early fundamentals adopted: the reruns (once each, 2026-11-29). The refitted range crosses the state-odds guard's line, which goes to the user
+
+`pres_sim.py asof`, EC-7 (`run`, `rungs`, `plain7`), EC-12 (`run`), `pres_fund_adopt_report.py`
+(`pres_fund_adopt_report.json`) and the per-draw file. The stored outputs are now state C.
+
+- **Checks.** EC-12's 11 of 11 pass once the as-of file is rerun. EC-7's check of the point margins against
+  `pres_addup_rerun_frame.csv`, and the same guard inside `plain7`, compared with the polls' own centre and failed
+  on the shifted one. `run` does not gate on checks and had run; `plain7` refused. Both comparisons now take the
+  national shift off first; 19 of 19 pass on the same outputs, and `plain7` was then run once.
+- **No EC-7 flag fires,** at 7 days or at day 0. No earlier verdict is judged again.
+
+**The refitted range (B against C: the same blended centres, two ranges).**
+
+$$\sigma_N^2(d) = \max(a + b\,d,\ 1): \quad \text{as of 2020, } (a, b) = (6.38,\ 0.450) \text{ on the polls' misses},\quad (10.30,\ 0.171) \text{ on the blend's}$$
+
+The blend's misses fall at 150 days and not at 7, so the line is flatter and its 7-day end is higher.
+
+| $\sigma_N$ as of | 150 days | 100 | 60 | 30 | 7 | day 0 |
+|---|---|---|---|---|---|---|
+| 2020, B | 8.59 | 7.17 | 5.78 | 4.46 | 3.09 | 2.53 |
+| 2020, C | 5.99 | 5.23 | 4.53 | 3.93 | 3.39 | 3.21 |
+| through 2020 (a 2024 forecast), B | 8.22 | 6.87 | 5.57 | 4.34 | 3.08 | 2.58 |
+| through 2020, C | 5.70 | 5.00 | 4.36 | 3.82 | 3.33 | 3.17 |
+
+- **For scale:** the blended centre's root mean square miss at 7 days over 1980 to 2020 is 3.57. C's 3.33 is nearer
+  to it than B's 3.08. Neither line touches the floor at any date in any fit.
+
+| Pooled, 2008 to 2020 | 7 days: B | C | Day 0: B | C |
+|---|---|---|---|---|
+| State win log loss, weighted by electoral votes | 0.1907 | 0.1900 | 0.1847 | 0.1816 |
+| State win log loss, unweighted | 0.1420 | 0.1425 | 0.1385 | 0.1381 |
+| States inside the 80% range | 81.3% | 83.9% | 79.0% | 81.7% |
+| States inside the 50% range | 48.7% | 50.4% | 42.0% | 46.4% |
+
+**The two guards' measures.**
+
+| State-odds guard, 7 days | Change in loss, C less B | Seed noise | |
+|---|---|---|---|
+| 2008 | +0.0055 | 0.0009 | worse |
+| 2012 | +0.0031 | 0.0013 | worse |
+| 2016 | −0.0130 | 0.0036 | better |
+| 2020 | +0.0018 | 0.0008 | worse |
+| Mean | −0.0007 | | |
+
+- **Worse in 3 of the 4 elections: that is the guard's failing line** (section 21.3). The refit is not a candidate
+  under section 21 and was agreed beforehand, so by the adoption entry this goes to the user, not to a verdict.
+- **It is the national range's own result turned round.** A wider range at 7 days makes every state's odds less
+  sure. That costs a little in the three elections where the favoured states won, and gains more in 2016, where
+  three states were called wrong at high odds. The mean improves by 0.0007.
+- **The 7-day guard:** the national log density at 7 days falls by 0.033 in the mean, lower in 5 of 7 elections
+  (1996 gains 0.22). A fall is flagged; the failing lines (0.20, or 6 of 7) are not reached.
+
+**Before and after of the stored outputs (A to C). EC-7, pooled:**
+
+| Days out | 100 | 60 | 30 | 7 |
+|---|---|---|---|---|
+| State error | 5.60, 5.45 | 5.49, 5.33 | 5.39, 5.09 | 5.33, 5.29 |
+| States called wrong | 11, 12 | 11, 10 | 14, 11 | 13, 12 |
+| States inside the 80% range | 95.2%, 93.5% | 91.7%, 91.1% | 90.2%, 89.7% | 80.8%, 83.9% |
+| States inside the 50% range | 77.4%, 72.6% | 73.2%, 72.0% | 57.1%, 62.5% | 47.3%, 50.4% |
+| Popular vote, mean absolute error | 1.73, 1.15 | 1.95, 1.38 | 2.34, 1.66 | 2.45, 2.36 |
+| Count, mean absolute error | 46.3, 46.0 | 50.3, 41.7 | 44.0, 32.8 | 40.8, 39.3 |
+| Count inside its 80% range, elections | 3, 3 (of 3) | 3, 2 (of 3) | 4, 3 | 3, 3 |
+| Winner log loss | 0.675, 0.780 | 0.717, 0.790 | 0.535, 0.518 | 0.518, 0.513 |
+
+2008 has no forecast at 100 and 60 days, so those columns pool three elections.
+
+- **The points improve at every date,** most at 30 days (state error 5.39 to 5.09; three fewer wrong calls).
+- **The winner's odds are worse at 100 and 60 days.** The early range is narrower (7.17 to 5.23 at 100 days as of
+  2020), so the odds are surer, and two of the three elections lose by it:
+  - 2016's winner goes from 27% to 22% at 100 days and from 23% to 18% at 60;
+  - 2020's centre moves 2.6 points toward the loser at 100 days, and its winner goes from 72% to 60%.
+- **2016's count is now outside its 80% range at 60 and 30 days as well as at 7** (243 to 375 and 242 to 367
+  against 232).
+- **The largest national shifts:** 2008 by +4.0 at 100 days and +2.1 at 30; 2020 by −2.6 at 100 and −0.6 at 30;
+  2012 and 2016 by under 0.4 at every date.
+
+**EC-12 (day 0).** Centres, state error and wrong calls are identical, and against B3 nothing changes (2 of 4).
+States inside the 80% range 79.0% to 81.7%, the 50% range 42.0% to 46.4%; winner log loss 0.536 to 0.508; 2020's
+popular vote is back inside its 80% range.
+
+**Also reported.**
+
+- **The fundamentals' prediction jumps from day to day.** Its largest one-day move is 4.7 points (1980), 3.7 in
+  2008 and 3.0 in 2020; the centre's shift moves by up to 2.6 in a day (1988; 2.2 in 2020). Each day's fit
+  chooses its penalty afresh and the approval window turns over. A live forecast would show these steps.
+- `pres_backtest_rungs.json` and `pres_backtest_plain7.json` change in the model's columns, through the centre.
+  `pres_sim.json` changes only in its as-of identities and Monte Carlo blocks.
+- **Not yet done:** the model page's figures and files, held for the user's decision on the range.
+- No 2024 presidential poll or result was loaded. `data/final/`, `poll_settings.json` and `planning/plan.js` are
+  unchanged.
