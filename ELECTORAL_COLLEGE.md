@@ -5818,10 +5818,15 @@ Run after the confirmation above (`pres_national_range.py checks`, eight of eigh
   - The gain by date shows it: +3.54 at 30 days, and negative at the other four (−0.04, −0.04, −0.02, −0.12).
 - From 1968 on, L is worse in 12 of the 14 elections, by 0.03 per election on average. It is better in 1976 and 1996
   only, by 0.02 each.
-- The one-election flag does not fire, because 1960 still carries the total when 1964 is left out. The sign-flip
-  gate is what stops it.
+- **The protection agreed under question 1 did not work.** The one-election flag stays quiet because 1960 still
+  carries the total when 1964 is left out. The sign-flip gate is what stops the candidate. The flag is not changed
+  here: that would be a change suggested by this result.
+- **The early-dates flag fires on 1964 too.** Pooled, the gain at 150, 100 and 60 days is −0.036. 1964 alone loses
+  1.43, 1.06 and 0.20 there. From 1968 on the early gain is slightly positive (+0.035, +0.017 and −0.008 at 150,
+  100 and 60 days) and the late gain is negative (−0.056 at 30 days, −0.138 at 7).
 
-**What the likelihood does to the line.** It makes the late range wider and the early range a little narrower:
+**What the likelihood does to the line (a look after the result).** It makes the late range wider and the early
+range a little narrower:
 
 | As of | Baseline $(a, b)$ | L $(a, b)$ | $\sigma_N$ at 7 days, baseline | L | at 150 days, baseline | L |
 |---|---|---|---|---|---|---|
@@ -5829,14 +5834,26 @@ Run after the confirmation above (`pres_national_range.py checks`, eight of eigh
 | 2000 | (14.4, 1.35) | (30.8, 1.12) | 4.9 | 6.2 | 14.7 | 14.1 |
 | 2020 | (11.4, 0.98) | (22.5, 0.82) | 4.3 | 5.3 | 12.6 | 12.0 |
 
-- **Why, in the algebra.** Write $v_d = a + b d$. Least squares solves $\sum (x^2 - v_d)\,(1, d) = 0$: every day
-  counts the same. The likelihood solves $\sum (x^2 - v_d)\,(1, d) / v_d^2 = 0$: a day counts by $1 / v_d^2$.
+- **The algebra.** Write $v_d = a + b d$. Least squares solves $\sum (x^2 - v_d)\,(1, d) = 0$: every day counts
+  the same. The likelihood solves $\sum (x^2 - v_d)\,(1, d) / v_d^2 = 0$: a day counts by $1 / v_d^2$.
   - As of 2020 that is $v_7 \approx 28$ against $v_{150} \approx 145$, so a 7-day row weighs about 26 times a
-    150-day row.
-  - The likelihood therefore fits the late days and lets the early days follow. One large late miss costs
-    $x^2 / v$ with $v$ small, so the fit widens the late range to cover it.
-- **So it moves the wrong way for the problem that motivated it.** The early ranges were the ones too wide (section
-  16). L narrows them by about half a point at 150 days and widens the 7-day range by a point.
+    150-day row. The likelihood fits the late days first.
+- **What the late days say** (1952 to 2016, the rows of the 2020 fit). The squared misses do not rise in a straight
+  line:
+
+  | Days out | Mean squared miss | Median | Baseline's line | L's line |
+  |---|---|---|---|---|
+  | 7 to 30 | 40.0 | 7.8 | 29.5 | 37.6 |
+  | 31 to 90 | 63.0 | 17.2 | 70.6 | 71.9 |
+  | 91 to 150 | 132.6 | 38.4 | 129.3 | 121.0 |
+
+  - L matches the late days' mean (37.6 against 40.0), where the baseline's line sits below it (29.5).
+  - That mean is five times the median: a few elections with very large late misses set it. So the wider late
+    range fits the average squared miss and is too wide for a typical election, and the log density at 7 and 30
+    days falls.
+- **Where it helps and where it costs.** The early ranges were the ones section 16 found too wide. L narrows them
+  by about half a point at 150 days, which gains a little from 1968 on. It widens the 7-day range by a point,
+  which costs more.
 - **Coverage, 1980 to 2020, five dates (55 cells):** the 50% range holds 76% under the baseline and 80% under L;
   the 80% range holds 100% and 98%. Over 1960 to 2020 (80 cells): 70% and 71%; 91% both.
 - **At day 0** (2008 to 2020, reported): L's range is 4.7 to 5.1 points against 3.4 to 3.6, and its score is lower
