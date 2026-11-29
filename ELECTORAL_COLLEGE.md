@@ -6628,3 +6628,868 @@ popular vote is back inside its 80% range.
 
 **The range report's one empty field** (the reviewer's note): `sigma_N` under each election was written as null.
 It is now filled, and the report regenerated; nothing else in it changes.
+
+## 23. A joint Bayesian model as a rival (EC-10)
+
+The assembled model was built one piece at a time: an average, a pull toward a prior, a shift to meet the national
+figure, a range, a structure for the errors. Each piece was tested alone. EC-10 builds a different kind of model:
+one probability model of every poll and every result, fitted in one pass, in which those pieces are consequences
+and not stages. It is run as of 2008 to 2020 beside the assembled model and scored by the same code. Then the
+scenario tool of Han, Gelman and Vehtari (arXiv 2510.19133v2) is built on top of it.
+
+### EC-10: pre-registration (written 2026-11-29, before any fit on the project's data; fifteen questions await the user)
+
+Nothing below has been run. Nothing has been fitted, on real or made-up data. For this draft the repo was read for
+file names, column names, function names and counts of rows. No margin, forecast or score was computed.
+
+**What this is.**
+
+- **One model, J,** specified below in full: its layers, its priors as numbers, its inputs, its sampler.
+- **One run** as of 2008 to 2020 at 100, 60, 30, 7 and 0 days: 18 fits.
+- **One comparison** with the assembled model as it stands on `main` (commit `b8c6407`), under section 21's row
+  for a full model, with section 16's recipe and flags and section 20's benchmark B3 reported beside it.
+- **Then a build with no score:** the scenario tool (23.11).
+
+**What it is not.**
+
+- 2024 is not loaded, fitted or scored. Both models meet 2024 once, at the design freeze (section 7).
+- Nothing in the assembled model changes, whatever J scores.
+- An average or blend of the two models is not tested here. It would be a new candidate.
+
+**How blind this is: not very, and less than any card before it.**
+
+- **The family has seen these elections.** J follows The Economist's 2020 model (Heidemanns, Gelman and Morris),
+  whose scales are set by hand, by authors who had backtested it on earlier elections. A term for a miss that all polls share
+  exists in such models because 2016 and 2020 happened.
+- **Every prior on a scale below was written by someone who knows the size of those misses.** With two to five
+  earlier elections to learn from, those priors carry real weight (23.1, "The priors"). This is the main way
+  knowledge of 2008 to 2020 can leak into J, and no as-of loop removes it.
+- **The assembled model's results are known:** its scores at every date (sections 16, 19, 20, 22), the range
+  candidates that failed (wider for lopsided states, wider for demographically unusual states: section 15), the
+  fundamentals' failure at 30 days and their adoption with a fade (sections 12, 22), the structure that passed
+  (section 14).
+- **Seen in the review of November 2026, and bearing on a choice below:** the state estimator applied to the
+  national polls was further from the result than the plain daily series in 2008, 2016 and 2020 and closer in 2012
+  (the review's item B3, its author's own run). J reads the national polls themselves, with firms. That choice is
+  made on principle and with that result in view.
+- **Seen at stage 3:** for the national figure the raw margin with the undecided share scored better than the
+  two-party margin. J uses the two-party margin throughout (question 4).
+- **What nobody has computed:** anything from J.
+
+#### 23.1 The model, J
+
+All margins are Democratic minus Republican, two-party, in points. $e$ is an election, $s$ one of the 51 states,
+$t$ a number of days before election day ($t = 0$ is election day), $d$ the forecast's date, $i$ a poll.
+
+**The four layers.**
+
+$$r_{e,s} = \alpha_e + b_1\,\ell^{(1)}_{e,s} + b_2\,\ell^{(2)}_{e,s} + \sigma_T\,U^{T}_{e,s} \qquad \text{(election day)}$$
+
+$$m_{e,s} = \beta_e + \sigma_B\,U^{B}_{e,s} \qquad \text{(the polls' miss)}$$
+
+$$p_{e,s}(t) = r_{e,s} + m_{e,s} + \sigma_W\,B_{e}(t) + \sigma_w\,\sqrt{\lambda_{e,s}}\;B_{e,s}(t) \qquad \text{(what the polls measure on day } t\text{)}$$
+
+$$y_i \sim N\!\Big(p_{e,s(i)}(t_i) + h_{e,f(i)} + \pi_{g(i)} + \gamma\,a_i,\;\; \mathrm{se}_i^2 + \sigma_x^2\Big) \qquad \text{(a state poll)}$$
+
+$$y_i \sim N\!\Big(\textstyle\sum_s v_{e,s}\,p_{e,s}(t_i) + \omega_e + h_{e,f(i)} + \pi_{g(i)} + \gamma\,a_i,\;\; \mathrm{se}_i^2 + \sigma_{xN}^2\Big) \qquad \text{(a national poll)}$$
+
+In words:
+
+- **Election day.** A state's result $r$ is a national level $\alpha_e$, plus its lean at the last two elections
+  $\ell^{(1)}, \ell^{(2)}$ (its margin less the nation's) with slopes $b_1, b_2$, plus a deviation $U^T$ of size
+  $\sigma_T$.
+- **The polls' miss.** In each election the polls of state $s$ are off by $m$: a part $\beta_e$ that every state
+  shares, and a state part $U^B$ of size $\sigma_B$.
+- **The path.** On day $t$ the polls of state $s$ measure the result, plus the miss, plus how far opinion then
+  stood from where it ended: a national random walk $B_e(t)$ and the state's own $B_{e,s}(t)$, both zero on election
+  day with variance $t$, so $\sigma_W$ and $\sigma_w$ are in points per square root of a day.
+- **A poll** reads the path plus its firm's house effect $h$ (one per firm and election), an effect $\pi$ of its
+  population (registered voters, adults, unknown; likely voters and plain "voters" are the reference), and $\gamma$ toward its sponsor's
+  party ($a_i = +1$ for a Democratic sponsor, $-1$ for a Republican one, 0 otherwise). Its noise is its sampling
+  error $\mathrm{se}_i$ plus an extra $\sigma_x$.
+- **A national poll** reads the turnout-weighted sum of the states' paths, with weights $v_{e,s}$, plus an offset
+  $\omega_e$ that all national polls share in that election.
+
+**Sampling error.** With $n_i$ the poll's sample size as the loader gives it (all respondents),
+
+$$\mathrm{se}_i = 100\,\sqrt{\big(1 - (y_i/100)^2\big)/n_i}$$
+
+- A tied poll of 800: 3.5 points. Of 400: 5.0. A poll at +20 of 600: $100\sqrt{0.96/600} = 4.0$.
+- The margin is two-party, so the true error is larger by $\sqrt{100/(D + R)}$: 5% for a poll with a tenth
+  undecided. The loader carries no shares, and the extra noise $\sigma_x$ absorbs the difference.
+- The Economist's model uses a binomial count on the logit scale. The normal form on the margin is an
+  approximation that is close between 30% and 70% and lets the extra noise be added to the variance, with no
+  parameter per poll.
+
+**How states move together.** For the election-day deviation ($c = T$) and for the polls' miss ($c = B$):
+
+$$G^{c}_{e,s} = \sqrt{\rho^c_k}\,\big(K_e^{1/2} z^{c,k}_e\big)_s + \sqrt{\rho^c_b}\;\tilde\ell_{e,s}\,z^{c,b}_e + \sqrt{\rho^c_w}\;w_{e,s}\,z^{c,w}_e, \qquad a^c_{e,s} = \frac{1}{\sqrt{1 + \rho^c_k + \rho^c_b\,\tilde\ell_{e,s}^{\,2} + \rho^c_w\,w_{e,s}^{2}}}$$
+
+$$U^{c}_{e,s} = \Big(a^c_{e,s}\,G^c_{e,s} - \sum_{t} v_{e,t}\,a^c_{e,t}\,G^c_{e,t}\Big) + a^c_{e,s}\,\sqrt{\lambda_{e,s}}\;\epsilon^{c}_{e,s}$$
+
+The bracket is the part states share, with its turnout-weighted level taken out. The last term is the state's own.
+
+- $K_e$ is the similarity kernel on the six by-year measures, $\tilde\ell$ the previous lean in tens of points
+  (centred), $w$ the standardized share of white adults without a degree: the three inputs of the adopted
+  structure (`c3c2`, section 14), from the same code and the same vintages. Every $z$ and $\epsilon$ is a standard
+  normal draw.
+- $G$ with the own draw is section 14's $A = I + \rho_k K + \rho_b \tilde\ell\tilde\ell' + \rho_w w w'$ written as
+  draws, and $a$ rescales each state to unit variance, as `corr(A)` does. So $\sigma_T$ and $\sigma_B$ are each
+  state's spread before the level is taken out, and the three $\rho$ say how much of it is shared.
+- **Why the level is taken out.** Every entry of $K$ is positive, so a kernel draw moves all states the same way
+  as well as against each other. Left in, part of the shared miss would sit outside $\beta_e$ and part of the
+  national level outside $\alpha_e$: if the kernel averaged 0.45 across pairs, then at $\rho_k = 1$ and
+  $\sigma_B = 3$ that part is about $\sqrt{0.45} \times 0.71 \times 3 = 1.4$ points. The size of $\beta_e$ and the
+  size of the kernel would then trade off, and the 1980 to 1996 readings below, which have no kernel, would
+  measure the wrong thing. Section 15 met the same level and removed it the same way (A4). With it out,
+  $\alpha_e$ and $\beta_e$ are the levels, up to the weighted sum of the states' own parts.
+- **What differs from section 14:** the sizes $\rho$ are estimated inside the fit, once for the election-day
+  deviation and once for the polls' miss. The assembled model fits one set on its 7-day misses, which mix the two.
+- With $\rho_k = 1$ and the others zero, two states with kernel value 0.6 correlate $0.6/2 = 0.30$ and each state's
+  own share is one half.
+
+**Tails.** $\lambda_{e,s} = \tfrac{\nu-2}{\nu}\,\tilde\lambda_{e,s}$ with $\tilde\lambda_{e,s} \sim \text{Inverse-Gamma}(\nu/2,\ \nu/2)$.
+
+- One draw per state and election scales that state's own parts together: its election-day deviation, its polls'
+  miss and its own walk. That makes each own part a Student-t with $\nu$ degrees of freedom and unit variance, so
+  $\nu$ changes the tails and not the spreads, as in section 15.
+- A state with $\lambda = 2$ is unusual that year in all three. The shared draws are normal.
+
+**The walks on a grid.** Knots every 7 days counting back from the forecast's date (from election day for an earlier
+election) to the first knot at or beyond 308 days, or beyond the election's earliest poll if that is nearer.
+Between knots the path is a straight line. For the forecast's
+election the first step runs from election day to the date and has variance $d$.
+
+**Fundamentals (the forecast's election only).**
+
+$$F_e(d) \sim N\!\Big(\textstyle\sum_s v_{e,s}\,\big(r_{e,s} - \text{its own part}\big),\;\; V_F(d)\Big)$$
+
+- $F_e(d)$ and $V_F(d)$ are EC-3's prediction and its nested squared error as of the date, fitted on earlier
+  elections (`pres_fund_blend.py` computes both for any day). They enter as a noisy reading of the national level.
+- The reading is of the shared level, without the states' own parts, so that given the shared draws the states stay
+  independent (23.5). The two differ by the turnout-weighted sum of own errors, under a point, beside a
+  fundamentals error of several.
+- **No fade.** The assembled model multiplies the fundamentals' weight by $d/150$. Here the weight is whatever the
+  scales imply, and it can be larger late. An illustration with made-up scales, not estimates: if the polls'
+  shared miss is 2.5 points and the national walk 0.3 a root-day, the polls fix election day to within
+  $\sqrt{2.5^2 + 0.3^2 \times 7} = 2.6$ points at 7 days and $\sqrt{2.5^2 + 0.3^2 \times 100} = 3.9$ at 100. Against
+  a fundamentals error of, say, 4.5 the fundamentals then carry $2.6^2/(2.6^2 + 4.5^2) = 0.25$ at 7 days and 0.43 at 100.
+  The assembled model gives them 0.014 and 0.50. Section 12's test rejected the fundamentals at 30 days once; J is
+  exposed to that.
+
+**Districts.** For Maine's two and Nebraska's three:
+
+$$r_{e,j} = r_{e,s(j)} + \mathrm{lean}_{e,j} + \sigma_D\,\epsilon_{e,j}$$
+
+- $\mathrm{lean}_{e,j}$ is the district's margin less its state's at the previous election, as in section 15.
+- A district's poll reads its state's path, plus $\mathrm{lean}_{e,j} + \sigma_D\epsilon_{e,j}$, with a state poll's
+  noise.
+
+**Earlier elections teach the scales.** For the forecast of election $e$, every election from 2000 to the one before
+$e$ is in the same fit with its polls and its results. There $r_{e',s}$ and $r_{e',j}$ are data. So in an earlier
+election the polls' miss, the election-day deviations, the walks and the house effects are all pinned down, and
+every scale ($\sigma_T, \sigma_B, \sigma_\beta, \sigma_W, \sigma_w, \sigma_h, \dots$), the slopes and the six
+$\rho$ are learned from them in the same posterior that forecasts $e$.
+
+- 2008 is forecast with 2000 and 2004; 2020 with 2000 to 2016. 2000 has polls for its last 60 days only, so it
+  teaches the miss and little about the walk.
+- No scale is fitted in a separate step and handed over. This is what "jointly" means here.
+
+**The national miss on a longer history (question 3).** Two elections cannot size $\sigma_\beta$. For each election
+$e'$ from 1980 to 1996, the miss of the national daily series (the mean of its last 7 readings before election day,
+less the result) enters as
+
+$$M_{e'} \sim N\!\big(0,\;\; \sigma_\beta^2 + \sigma_\omega^2 + 1\big)$$
+
+- The 1 is a fixed allowance, in squared points, for the series being a plain average with no firms.
+- It adds five readings of one number and nothing else: no states, no walk. The assembled model's national range
+  rests on the same elections (section 22).
+
+**The priors.** Half-normal means the positive half of a normal with that scale; its median is 0.67 of the scale.
+
+| Parameter | What it is | Prior |
+|---|---|---|
+| $\alpha_e$ | national level | $N(0, 20)$ |
+| $b_1,\ b_2$ | slopes on the last two leans | $N(1, 0.5)$, $N(0, 0.5)$ |
+| $\sigma_T$ | a state's election-day deviation | half-normal(8) |
+| $\sigma_B$ | a state's part of the polls' miss | half-normal(4) |
+| $\sigma_\beta$ | the miss all states share | half-normal(4) |
+| $\sigma_\omega$ | national polls' own offset | half-normal(2) |
+| $\sigma_W,\ \sigma_w$ | national and state walk, per root-day | half-normal(0.5) each |
+| $\sigma_h$ | house effects | half-normal(3) |
+| $\sigma_x,\ \sigma_{xN}$ | extra noise, state and national polls | half-normal(3) each |
+| $\sigma_D$ | a district against its state | half-normal(5) |
+| $\rho^T_k, \rho^T_b, \rho^T_w, \rho^B_k, \rho^B_b, \rho^B_w$ | shared sizes | half-normal(1) each |
+| $\pi_g$ | population effects | $N(0, 2)$ each |
+| $\gamma$ | toward the sponsor's party | $N(0, 3)$ |
+| $\nu$ | tails | Gamma(2, 0.1), kept above 2.5 |
+
+- **Where they come from.** Each scale is set at two to four times the size expected from general knowledge of
+  polls and elections: house effects of a point or two, a shared miss of two or three, a state shifting four or five
+  points against the nation between elections. They are chosen by hand, knowing 2008 to 2020. They are not tuned,
+  and none has been tried.
+- **What a wide prior does here.** With few elections behind it, a scale's posterior keeps much of its prior's
+  width, and that width goes into the forecast's range. For 2008 the ranges will be wide for this reason.
+- **Reported with every fit:** each scale's prior and posterior side by side, so the reader can see which ones the
+  data moved.
+- $\nu$'s floor of 2.5 is the assembled model's (`NU_MIN`).
+
+#### 23.2 Inputs: what J takes from the assembled model, and what it does not
+
+**Taken as they stand** (inputs and hygiene, not estimates):
+
+| Input | From | Note |
+|---|---|---|
+| Polls, one row each | `pres_prior.load_polls()` (the loader of `pres_nowcast.load`) | the two-party margin `m` for state and national polls alike; firm keys from the hand-checked lookup; a missing sample size is 600 and a missing population "unknown", as section 19 fixed |
+| Overlapping releases | `pres_nowcast.thin` (`PRIMARIES.md` rule 6, strict) | applied to state, district and national polls, on the polls admitted for the date |
+| Results | `pres_thin_states.load_results`, `pres_sim.district_table` | to 2020 only |
+| Leans at the last two elections | `pres_prior.load_leans` | |
+| Kernel, tilt, white-without-a-degree | `pres_errors.Demo.features`, `pres_errors.kernel` | the year-before vintage, per election |
+| Turnout weights $v$ | `pres_sim.asof_weights` (T1) for 2008 to 2020; the previous election's shares for 2000 and 2004, which have no T1 fit | |
+| Fundamentals $F_e(d)$, $V_F(d)$ | `pres_fund_blend.table()`: the fields `fund` and `Vf` | at day 0 the 7-day row is used: the file has no day 0, and what was known a week out is known on the day |
+| Electoral votes, district leans | `pres_sim.electoral_votes`, `district_presidential.csv` | |
+| The national miss, 1980 to 1996 | `president_national_poll_days.csv`: `margin_2p`, `result_margin_2p` | question 3 |
+
+**Not taken:** the poll averages and every weight inside them (the 60-day half-life, the size and population
+weights, the 4.3-point sponsor shift, the firm rule), the daily national series as an input to any forecast, the
+undecided share, V, the even shift, the states' range, the national range, the fitted tails, the fitted structure
+sizes, the districts' spread. J estimates its own version of each or has no use for it.
+
+**Which polls count for a date.**
+
+- A poll is admitted if it ended before the date: `end < t`, the rule at every stage of the assembled model. For an
+  earlier election the date is election day.
+- A poll is placed on the path at the middle of its field period (`mid`). So no unfinished poll is ever read, and
+  no finished one is left out: the 3-day lag of the daily series, and the review's item B4, do not arise.
+- 2000's polls and 2004's national polls carry one date only, which serves as both.
+- Polls dated more than 308 days before their election are left out (about the first of January).
+- **Inherited limits, declared:** the poll file holds only questions between the eventual nominees, so polls of
+  that pair from before they were presumptive are in, as they are for the assembled model. 2000 has polls for its
+  last 61 days only and no population labels. The sponsor's party is recorded in 2000, 2004 and 2020 only, so
+  $\gamma$ rests on those. District polls exist for 2016 and 2020 only.
+
+**Counts** (polls that ended before the date, before thinning; state / national / district):
+
+| | 100 days | 7 days | day 0 |
+|---|---|---|---|
+| 2008 | 623 / 268 / 0 | 1,414 / 495 / 0 | 1,609 / 523 / 0 |
+| 2012 | 484 / 68 / 0 | 1,095 / 167 / 0 | 1,254 / 183 / 0 |
+| 2016 | 295 / 457 / 2 | 920 / 1,044 / 29 | 1,129 / 1,106 / 29 |
+| 2020 | 685 / 518 / 7 | 2,416 / 1,055 / 31 | 3,010 / 1,119 / 40 |
+
+The largest fit, 2020 on election day with 2000 to 2016 behind it, reads about 12,100 polls before thinning.
+
+#### 23.3 Fitting
+
+- **Sampler.** NumPyro's NUTS on the CPU in double precision: 4 chains, 1,000 warm-up and 2,000 kept draws each
+  (8,000 draws), target acceptance 0.90, tree depth at most 10, a diagonal mass matrix. Seed: election × 1,000 +
+  days.
+- **A fit passes its diagnostics if all of these hold:**
+  - R-hat at most 1.01 for every scale, slope and $\rho$, for $\nu$, and for each of the 56 contests' conditional
+    means (23.5);
+  - bulk and tail effective sample size at least 1,000 for the same quantities, and at least 4,000 for the 51
+    states' conditional means at 7 days (the guardrail needs it: 23.6);
+  - at most 8 divergent transitions in the 8,000 (0.1%);
+  - energy diagnostic (E-BFMI) at least 0.3 in every chain; the tree-depth limit reached in under 1% of draws.
+- **What may be changed to pass them, without asking,** in this order, each change recorded:
+  1. target acceptance 0.95, then 0.99;
+  2. 2,000 warm-up draws; more kept draws;
+  3. a change of parameterization that leaves the posterior unchanged (centred against non-centred blocks, a
+     different but equivalent way of drawing a term);
+  4. a step down the compute ladder (23.4), which does change the model and is declared as such.
+- **What may not be changed:** any prior, any layer, any input, the list of polls.
+- **Diagnostics are read before scores and never the other way round.** The fitting command prints diagnostics
+  and timings only. It prints no forecast, no margin and no probability. The scoring command refuses to start
+  until all 18 fits exist and pass.
+- If a fit cannot pass after the whole list, the run stops and goes to the user with no score read.
+
+#### 23.4 Compute
+
+**The fits.** 2008 at 30, 7 and 0 days; 2012, 2016 and 2020 at 100, 60, 30, 7 and 0 days: 18. Later, outside this
+card: 5 for 2024 at the freeze, and one a day in the 2028 season.
+
+**The budget.** A fit must finish inside 60 minutes on this machine, so the run fits in a day and a daily refit
+in 2028 is practical.
+
+**It is measured before any real fit.** One fit on made-up data of the largest cell's size (six elections, about
+12,000 polls, the registered grid). The time, the effective draws per minute and the diagnostics are reported to
+the user. This is a stop point.
+
+**The ladder, fixed now.** If the full model misses the budget, the first step that meets it is taken, chosen on
+the made-up data alone:
+
+| Step | Change | What it costs |
+|---|---|---|
+| L0 | the model as written | |
+| L1 | knots every 14 days beyond 56 days before the date (before election day, for an earlier election) | early movement is smoother |
+| L2 | the earlier elections are fitted once per forecast election, alone; their posterior for the shared parameters (scales, slopes, $\rho$, $\nu$, $\pi$, $\gamma$) is passed to the forecast's fit as a multivariate normal on the unconstrained scale | no longer one posterior: the forecast election's polls cannot inform the scales |
+| L3 | L1 and L2 | both |
+
+- The size count behind this: L0 has roughly 51 states × 45 knots of own walk an election, about 2,800 parameters
+  an election and 17,000 for 2020's fit. L1 cuts the knots to about 26. L2 cuts the forecast's fit to one election.
+- If L3 misses the budget, the run does not start and the design returns to the user.
+
+#### 23.5 Outputs, and the model's own probability
+
+**The conditional form.** For the forecast's election the sampler does not draw each state's three own parts
+(election day, polls' miss, own walk up to the date). It draws their sum $q_s$, which is what the polls can see,
+and the split is done exactly afterwards. With $a^T_s, a^B_s$ the own shares from the denominator of $U$
+($a^c_s = 1/\sqrt{1 + \rho^c_k + \rho^c_b\tilde\ell_s^2 + \rho^c_w w_s^2}$):
+
+$$\tau_s^2 = \sigma_T^2 (a^T_s)^2 + \sigma_B^2 (a^B_s)^2 + d\,\sigma_w^2, \qquad k_s = \frac{\sigma_T^2 (a^T_s)^2}{\tau_s^2}$$
+
+$$r_s \mid \text{one draw} \;\sim\; N\big(\mu_s,\ \psi_s^2\big), \qquad \mu_s = \alpha + b_1\ell^{(1)}_s + b_2\ell^{(2)}_s + \sigma_T(\text{shared part})_s + k_s\,q_s, \qquad \psi_s^2 = \lambda_s\,k_s\,\big(\tau_s^2 - \sigma_T^2 (a^T_s)^2\big)$$
+
+- $k_s$ is the share of a state's own surprise in the polls that is real movement and not the polls' miss or drift
+  still to come. The rest stays uncertain, with variance $\psi_s^2$.
+- Given one draw of everything else, the 51 states are independent normals. That is what the exact count and the
+  model's own probability need.
+- With made-up scales (own parts of 5 for election day and 2.5 for the miss, own walk 0.25 a root-day): at 7 days
+  $\tau^2 = 25 + 6.25 + 0.44 = 31.7$, $k = 0.79$, $\psi = \sqrt{0.79 \times 6.69} = 2.3$ points. At 100 days
+  $k = 0.67$ and $\psi = 2.9$. On election day $k = 0.80$ and $\psi = 2.2$: the polls' own miss never goes away.
+- A state with no polls has $q_s$ drawn from its prior, so its whole own spread of 5 remains. It still moves with
+  the others through the shared parts.
+
+**The model's own probability** for a state is the conditional probability averaged over the $M = 8{,}000$ draws:
+
+$$P_s = \frac{1}{M}\sum_{r=1}^{M} \Phi\!\left(\frac{\mu_s^{(r)}}{\psi_s^{(r)}}\right)$$
+
+- This is section 21.2's form ("the conditional probability averaged over the shared draws"), the same kind of
+  number as the assembled model's. The fallback $(k + 0.5)/(M + 1)$ is not used.
+- A district's probability integrates its state's remaining error on 64 equal-probability nodes, as
+  `pres_state_odds_guard.probabilities` does for the assembled model.
+
+**The file.** `data/processed/pres_joint_asof.json` for the 14 scored cells and `pres_joint_day0.json` for day 0,
+in the shape of `pres_sim_asof.json`, so `pres_backtest.py run` and `pres_election_day.score` read them as they are.
+
+| Field | How J fills it |
+|---|---|
+| `count_pmf`, the three outcome probabilities, the count's median and 10th and 90th percentiles | exact given each draw: the convolution over independent contests, Maine and Nebraska as blocks on the 64 nodes, averaged over the 8,000 draws |
+| each contest's `centre` | the mean of $\mu_s$ over the draws |
+| each contest's `p_dem`, `q10` to `q90`; `popular_vote`; `gap`; `tipping_point` (the twelve largest) | plain simulation: 5 draws of the remaining errors for each posterior draw, 40,000 in all, as the assembled model's 40,000 |
+| each contest's `p_model` (a new field) | $P_s$ above |
+| `meta` | the sampler's settings and diagnostics, the ladder step, each scale's posterior median and 80% range |
+
+The popular vote in a draw is $\sum_s v_s r_s$ with the same weights $v$.
+
+#### 23.6 The scores and the rule
+
+**What J is.** Under section 21.2, a full model: the primary score is the state win log loss weighted by electoral
+votes, on the four elections, at 7 days.
+
+$$\text{loss}_e = \sum_{c=1}^{56} \frac{EV_c}{538}\,\Big[-\log\big(P_c \text{ if the Democrat won } c,\ \text{else } 1 - P_c\big)\Big], \qquad g_e = \text{loss}_e(\text{assembled}) - \text{loss}_e(J)$$
+
+- $P_c$ is each model's own probability, clipped to $10^{-6}$ and $1 - 10^{-6}$; the function is
+  `pres_state_odds_guard.loss`, unchanged.
+- Every contest at 0.5 scores $\log 2 = 0.693$. A 10-vote state given 0.9 and won adds $10/538 \times 0.105 =
+  0.002$; given 0.9 and lost, $10/538 \times 2.30 = 0.043$. A 20-vote state given certainty and lost adds
+  $20/538 \times 13.8 = 0.51$, more than everything else together. So the score is mostly about not being sure
+  and wrong in a large state.
+- **The baseline** is the assembled model at commit `b8c6407`, its probabilities from
+  `pres_state_odds_guard.probabilities` on the seed's draws. It must first give back the stored 7-day forecasts by
+  value.
+
+**The gates (21.1), as they apply.**
+
+| Gate | Here |
+|---|---|
+| Positive gain | the mean of $g_e$ over the four elections is above zero |
+| Shuffle | not run (question 2): the kernel and the leans are features, but 200 shuffles are 200 × 4 fits. J is judged on the no-shuffle row |
+| Simulation noise | the gain exceeds the baseline's largest difference across its five seeds plus J's own noise: the range of the pooled gain when it is computed from each of J's four chains alone (question 9) |
+| Sign-flip, no shuffle, $N = 4$ | $p \le 2/16$ passes only as flagged to the user. So 4 of 4, or 3 of 4 with the loss the smallest move |
+| Flag: one election carries the gain | as written |
+| Flag: early dates | the stored baseline has no 150-day forecasts, so the flag reads 100 and 60 days on 2012 to 2020: worse at both goes to the user (question 7) |
+
+**The guardrail (21.3, probability): section 7's joint log density at 7 days.** For each model, from its own
+forecast of the 51 states:
+
+$$\mathrm{ld}_e = -\tfrac12\Big[\,50\log 2\pi + \log\det S + \big(Q(r - \hat\mu)\big)'\,S^{-1}\,Q(r - \hat\mu)\Big], \qquad S = Q\,\widehat{\mathrm{Cov}}(r)\,Q'$$
+
+- $Q$ is `pres_errors.contrast_basis(51)`: 50 contrasts with the level all states share taken out, as section 7
+  scores it. $r$ is the results, $\hat\mu$ the model's centres.
+- **For the assembled model** the covariance is the simulation's own (`Model.cov`), exact. **For J** it is the
+  mean over draws of the diagonal matrix of $\psi_s^2$ plus the covariance over draws of the vectors $\mu$.
+- **Why not the number in section 14.** EC-5's score gives every state one spread and fits it. A forecast has a
+  spread for each state. The guardrail compares the two forecasts as they were issued. EC-5's stored figures are
+  reported beside it (question 10).
+- **The size of the tolerance.** Spreads all 10% too wide cost $50\log 1.1 - 25\,(1 - 1/1.21) = 4.77 - 4.34 =
+  0.43$. All 10% too narrow cost 0.59. So 0.50 an election is about a tenth on every spread.
+- **A bias to control.** A 50 by 50 covariance estimated from $n$ effective draws lowers the score by about
+  $50^2/(4n)$: 0.16 at 4,000 draws, 0.08 at 8,000. It works against J, whose covariance is estimated, and not
+  against the assembled model, whose covariance is exact. Before the run the bias is measured on planted normal
+  draws at J's effective sample size. If it is above 0.10, more draws are kept until it is not.
+- **The rule, as 21.3 writes it:** any worsening against the assembled model is flagged; a worsening of more than
+  0.50 an election in the mean, or in 3 or 4 of the 4 elections, fails.
+
+**Reported and never a gate.**
+
+- Wrong calls, raw and weighted by electoral votes; the winner's log loss.
+- Everything section 16 scores, from `pres_backtest.py run` on J's file: the states, the popular vote, the count,
+  the gap, the tipping point, the calibration table, the benchmarks B1 and B2, at every date, by election and
+  pooled, the assembled model's row beside each.
+- **Section 16's six flags, computed on J at 7 days.** A flag that fires says J is plainly wrong on that target.
+  It goes to the user.
+- **Day 0 against B3,** by section 20's criterion, election by election, beside the assembled model's 2 of 4.
+- How states with no polls moved: for each cell, J's centre less the national level plus lean, for contests with
+  no poll, beside the assembled model's.
+- The weight the fundamentals carried at each date, and each scale's prior beside its posterior.
+- Where the two models' centres differ by more than 2 points, by contest and date.
+
+**What the result decides (question 1).** Nothing by itself.
+
+| Result | What goes to the user |
+|---|---|
+| A fit cannot pass its diagnostics, or the budget cannot be met | J as specified cannot be run. No score exists |
+| A flag of section 16 fires for J | J is plainly wrong on a target |
+| J fails a gate or the guardrail | J is not shown to be better than the assembled model on the registered score |
+| J passes every gate and the guardrail | a pass, flagged, because four elections and no shuffle cannot do more |
+
+- In every case the site's use of J is the user's decision: not shown, shown on the model page as a second opinion,
+  or shown beside the assembled model.
+- In every case but the first, J meets 2024 once at the freeze, as section 7 says, unless the user withdraws it.
+- **The comparison is not even-handed, and that is said with the result.** The assembled model reached its present
+  form through many registered rounds on these four elections. J gets one.
+
+#### 23.7 Building it: made-up data, and 2004
+
+Everything before the run is done on data that cannot show a score.
+
+- **Made-up data.** Elections are simulated from J itself, with the planted scales drawn from the priors, and J
+  is fitted to them. The 20 histories are at a reduced size (three elections, a third of the polls) so that each
+  fit takes minutes. One more at full size is the timing fit of 23.4.
+  - Recovery: each planted scale lies inside its 90% posterior range in at least 17 of 20 simulated histories.
+  - Calibration: the planted election-day margins lie inside their 80% ranges 75% to 85% of the time over those
+    histories, and the planted winner's log loss matches its expected value within simulation error.
+  - The conditional form: the model's own probabilities equal the share of 400,000 plain draws within 0.005.
+  - The exact count against plain simulation, on planted inputs, as section 15 checked.
+- **2004,** forecast at 30 and 7 days with 2000 behind it, is the one real election J may be run on before the
+  run. 2004 is scored nowhere in this card.
+  - **What may be read:** sampler diagnostics, timings, and the pass or fail lines of the checks.
+  - **What may not:** any forecast, margin, probability or posterior summary of 2004. The fitting command prints
+    none.
+- **One check on real polls, printing pass or fail only:** in each fitted election, the share of polls inside
+  their own 80% predictive range is between 70% and 90%. This reads polls against the model, never a result.
+
+#### 23.8 Checks before any score is read
+
+Printed as pass or fail only (`pres_joint.py checks`):
+
+- No row after 2020 reaches J: every loader asserts it, and the outputs hold no 2024 cell.
+- **Leak tests on planted rows:** a state poll, a national poll and a district poll ending on or after the date
+  each change nothing in the arrays the model is given. A result of the forecast's election changed by 10 points
+  changes nothing either.
+- The input arrays equal the loader's counts in 23.2; every poll sits between two knots; each election's weights
+  sum to one; each election's electoral votes sum to 538.
+- The kernel, tilt and white-without-a-degree inputs equal `pres_errors`'s for every election.
+- The log density's gradient matches a finite difference at the starting point.
+- Outputs: 56 contests in a cell; the three outcomes sum to one; the count's distribution sums to one; the count's
+  percentiles are whole numbers; twelve tipping points listed.
+- The scorer's own planted checks (section 16) pass on a planted file of J's shape.
+- The baseline gives back the stored 7-day forecasts by value, and `pres_sim_asof.json` and `pres_day0.json` are
+  unchanged after the run.
+- The guardrail's function returns the analytic density on a planted normal, and the bias measurement is done.
+
+#### 23.9 The run, and what is reported
+
+- All 18 fits, then their diagnostics, then, only when all pass, the scoring commands, once.
+- Every score is reported, whichever way it goes, with the commit of the code that produced it.
+- A fault found in J's code after a score has been read is fixed, declared, and the whole run repeated; both sets
+  of results stay in the note.
+- Nothing in `data/final`, in the assembled model's files or in `planning/plan.js` is touched.
+
+#### 23.10 After the run
+
+- **2024.** J's recipe at the freeze is this section's model, fitted with 2000 to 2020 behind it, at 100, 60, 30,
+  7 and 0 days, scored by section 16's recipe and against B3. Its 2024 inputs are wired at EC-9 with the assembled
+  model's. Section 7's rules on rounds apply to J as to the assembled model.
+- **Revisions before the freeze (question 13).** Proposed: at most one round, of at most two changes, each written
+  down before it runs and labelled as made after seeing J's scores on 2008 to 2020. A change that leaves the
+  posterior unchanged is not a revision.
+
+#### 23.11 The scenario tool
+
+Han, Gelman and Vehtari's sequential sampler (their Algorithm 1). Pages 11 to 16 and 22 to 29 of arXiv
+2510.19133v2 were read in full for this: most of their section 3, section 5 and appendix A. Section 4's results
+were not read. It
+takes the draws of a fitted model and moves them along a path of small changes to the model, reweighting at each
+step and refreshing the draws only when the weights degenerate. It answers "what if" without a refit.
+
+**The algorithm, as the paper states it,** with $g(\Theta; u)$ the factor by which the change at step $u$
+multiplies the posterior density:
+
+$$\hat W^{(r)}_\ell = \frac{g(\Theta^{(r)}_{\ell-1};\,u_\ell)}{g(\Theta^{(r)}_{\ell-1};\,u_{\ell-1})}, \qquad W^{(r)}_\ell \propto W^{(r)}_{\ell-1}\,\hat W^{(r)}_\ell, \qquad \text{ESS}_\ell = \frac{1}{\sum_r \big(W^{(r)}_\ell\big)^2}$$
+
+- $R = 1{,}000$ draws from the fitted posterior, equal weights at the start; a fixed mesh of $L = 30$ steps.
+- If the effective sample size falls below $R/2$: resample (multinomial), then move every draw with an MCMC step
+  that leaves the current target unchanged, applied 3 times, and reset the weights to equal.
+- At every step the Pareto shape $\hat k$ of the step's weights is computed; above 0.7 it warns that the mesh is
+  too coarse.
+- With equal weights the effective sample size is 1,000. If one draw in ten carried all the weight it would be 100.
+
+**Choices the paper leaves open, made here.** The MCMC step is Hamiltonian Monte Carlo with the step size and mass
+matrix the baseline fit adapted, a fixed number of leapfrog steps equal to the baseline's median, and no further
+adaptation, so the step is a valid one. The log density and its gradient come from NumPyro's `potential_fn`, as
+`ec10_smoke.py` checks.
+
+**The scenarios built first.**
+
+1. A shared polling miss assumed in advance: the prior mean of $\beta_e$ moved from 0 to $b_0 u$, with $b_0$ up to
+   0.75 of $\sigma_\beta$'s posterior median in the fitted model, either way (the paper's first scenario uses 0.75
+   of a fixed prior spread; here that spread is estimated).
+2. A poll that does not exist: one inserted in a named state, with a firm, a size and a margin, its likelihood
+   raised from power 0 to 1.
+3. Tomorrow's polls: the next day's real polls inserted the same way, which is also the test below.
+4. A prior's strength: the fundamentals' variance $V_F$ scaled between a half and double.
+
+**How it is verified. No score is involved and nothing is adopted.**
+
+- On made-up data, and on 2020 at 7 days after the run, each scenario's end point is compared with a full refit
+  under the changed model.
+- Pass: every contest's centre within 0.10 of its posterior standard deviation of the refit's, every model
+  probability within 0.02, the probability of 270 within 0.02, and no $\hat k$ above 0.7 on the path.
+- Reported: the time against a refit.
+
+**Not in scope (question 11):** a port of The Economist's Stan model. The paper needs it as its baseline. The tool
+here is checked against refits of J.
+
+#### 23.12 Parked items, placed
+
+- **The national input (the review's B3).** J reads the national polls themselves, thinned, with firms. The daily
+  series enters only as five old misses (question 3).
+- **Fresh polls on election day (the user's note in section 20).** Polls are admitted by the day they ended, with
+  no lag, and that is how the as-of fits are scored. Whether polls are really in hand the day after they close is
+  a 2028 question about release dates, which this file does not carry. It is settled before the 2028 season
+  (question 8).
+- **The add-up (stage 5).** J has no even shift. How far national polls pull the states is the conditioning of
+  the model, governed by $\sigma_\omega$ and $\sigma_\beta$. What it does to unpolled states is reported.
+- **Tails (the review's C6).** J's tails are the per-state draw $\lambda$ with $\nu$ estimated. The assembled
+  model's tails are a separate question that this card does not answer (question 6).
+- **The 30-day half-life, the firm rule, the population weights.** J has none of them: a walk in place of a
+  half-life, a house effect in place of a firm rule, the sampling error in place of a size weight.
+
+#### Questions for the user
+
+1. **What the result decides.** Proposed: nothing by itself (the table in 23.6). The site's use of J is your
+   decision in every case, and J meets 2024 at the freeze unless you withdraw it.
+2. **The gate row.** Proposed: no shuffle, so a pass at $N = 4$ is only ever a flagged pass.
+3. **The national miss from 1980 to 1996** as five extra readings of the shared miss's size. Proposed: yes. Without
+   them the 2008 forecast sizes that miss from 2000 and 2004 and its prior.
+4. **Two-party margins throughout,** national polls included, though stage 3 found the raw margin with the
+   undecided share better for the national figure. Proposed: yes. One likelihood needs one scale, and the results
+   are two-party.
+5. **The priors in 23.1** as written, chosen by hand and declared as such.
+6. **Tails.** Proposed: J's own tails only. The review's C6 for the assembled model stays parked, to be registered
+   by itself under the "correlation or tails" row if you still want it.
+7. **Dates.** Proposed: 100, 60, 30, 7 and 0 days; no 150-day fits, so the early-dates flag reads 100 and 60.
+   The alternative is three more fits for J and a 150-day run of the assembled model, which is not stored.
+8. **Polls admitted by end date with no lag,** at every date including day 0, and the release-date question left
+   to the 2028 season.
+9. **J's own noise in the noise gate:** the range across its four chains, added to the baseline's seed range.
+10. **The guardrail's form:** each model's own forecast covariance, with EC-5's figures reported beside it.
+11. **No port of The Economist's model.**
+12. **The compute budget and ladder** (23.4): 60 minutes a fit; the step chosen on made-up data and reported to you
+    before the run.
+13. **Revisions after the run:** one round of at most two changes before the freeze.
+14. **2004 as the one real election for building,** with diagnostics and timings the only things read.
+15. **The scenario tool in this card,** after the run, or as a session of its own.
+
+### EC-10: the user's first answers (2026-11-29, before any fit; questions 5, 8 and 10 still open)
+
+**Confirmed as proposed:** questions 1, 2, 3, 4, 6, 7, 9, 11, 12, 13, 14 and 15.
+
+- The result decides nothing by itself; J is judged on the no-shuffle row; the 1980 to 1996 misses are in;
+  two-party margins throughout; J's own tails only, with the review's C6 left parked; 100, 60, 30, 7 and 0 days
+  with no 150-day fits; J's noise is the range across its four chains; no port of The Economist's model; 60 minutes
+  a fit and the ladder; one round of at most two changes before the freeze; 2004 for building, with diagnostics
+  and timings the only things read; the scenario tool in this card, after the run.
+- **Still open:** question 5 (the priors; the user's question on the tails is below), question 8 (polls admitted
+  by end date with no lag) and question 10 (the guardrail's form). No fit on the project's data starts before
+  they are answered.
+
+#### Added by the user to question 1: what is laid beside the decision
+
+The decision to carry J to the freeze and to show it on the site is the user's. These are reported for it, for J
+and the assembled model side by side. None is a gate and none has a threshold.
+
+| What | How it is read | The assembled model's figure today |
+|---|---|---|
+| **Early dates.** At 100 days and at 60 days, on 2012 to 2020 | the primary score (23.6) pooled and by election, with the number of the three elections J is better in; the winner's log loss; the states' root-mean-square error | winner's log loss 0.780 at 100 days and 0.790 at 60, up from 0.675 and 0.717 before the early fundamentals (section 22) |
+| **Section 16's flags** | how many of the six fire for J at 7 days, and which. The same six computed at 100, 60, 30 and 0 days are reported and counted apart, since they were registered at 7 days | none fires at 7 days |
+| **Election day against B3** | elections won of the four under section 20's criterion (state error and count error, a tie to the model); and J against the assembled model on the same two numbers, by election | 2 of 4 (2016 and 2020) |
+| **The registered verdict** | the gates and the guardrail of 23.6 | |
+| **Whether J can be run** | the ladder step taken, the time a fit takes, what was changed under 23.3 | |
+
+- The reason for the first row: the assembled model became worse on the winner's odds at 100 and 60 days when the
+  early fundamentals were adopted. A second model earns its place most plainly where the first is weakest.
+- These were already in 23.6's list of reports, scattered. They are now one table at the head of the results.
+
+#### Question 5, the tails: a floor of 5 on $\nu$ is proposed, awaiting the user's word
+
+The user's point: the guardrail estimates variances from draws, and the tail draw $\lambda$ has infinite variance
+when $\nu \le 4$.
+
+$$\mathrm{Var}(\lambda) = \frac{2}{\nu - 4} \quad (\nu > 4), \qquad \text{relative error of a state's estimated own variance} \approx \sqrt{\frac{2 + 6/(\nu - 4)}{n}}$$
+
+$\lambda$ is scaled to mean 1, and $n$ is the number of effective draws. The first formula is the spread of the
+tail draw. The second is how well $n$ draws pin down the variance of a state's own part, which the guardrail's
+covariance needs.
+
+- At $\nu = 10$: $\mathrm{Var}(\lambda) = 0.33$, and with 4,000 draws the error is $\sqrt{3/4000} = 2.7\%$. A normal
+  gives 2.2%.
+- At $\nu = 5$: $\mathrm{Var}(\lambda) = 2$, error 4.5%. At $\nu = 4.1$: $\mathrm{Var}(\lambda) = 20$, error 12%.
+  At $\nu \le 4$ the error does not shrink with more draws in the usual way.
+- **What is affected and what is not.** Only the guardrail, which is built from second moments. The model's own
+  probabilities and the count average bounded quantities and are safe at any $\nu$. The effect is largest for
+  states with few polls, whose $\lambda$ keeps its prior.
+
+**Proposed: raise the floor to 5, and keep the tails in the states' own parts.**
+
+- A floor just above 4 would make the variance finite and still leave it too large to estimate: 12% at 4.1. At 5
+  the worst case is 4.5% a state, which costs the guardrail about $50 \times 0.045^2 / 4 = 0.03$ against its
+  tolerance of 0.50.
+- **Why not move the tails into the shared draws.**
+  - It does not remove the problem. One tail draw per election would scale every state's shared part, so it would
+    enter every entry of the covariance, and with a single draw per election the data could not tighten it.
+  - It is the review's C6 (one shared scale draw across states), which question 6 has just left parked.
+  - Section 15 and the Senate model put the tails in each race's own error. J keeps that.
+- **What the floor gives up.** Tails heavier than $\nu = 5$. The Senate and governor fit is $\nu = 3.9$
+  (`poll_settings.py`), so such tails are not implausible in this project's data. The review's reading of the
+  presidential fit is about 10, so the floor is not expected to bind. **Reported:** the share of $\nu$'s posterior
+  within 1 of the floor, in every fit. If it exceeds a quarter in any fit, that goes to the user with the results.
+- The prior stays Gamma(2, 0.1), now kept above 5. The guardrail's bias measurement (23.6) is done on planted
+  draws with tails at the floor, the worst case.
+
+#### The reviewing agent's note on the ladder, and a check added for L2
+
+The reviewing agent's note, passed on by the user: the full model puts about 17,000 parameters into the sampler
+and may miss the 60-minute budget or sample badly; the timing stop will show it; step L1 loses almost nothing;
+step L2 can distort posteriors that are skewed, such as those of $\nu$ and the $\rho$, because it replaces them
+with a normal on the log scale.
+
+Agreed, and registered now:
+
+- **If L2 or L3 is taken, it is first checked against the full model** on five of the reduced made-up histories
+  (23.7), where both can be fitted. It passes if:
+  - every contest's centre is within 0.10 of the full model's posterior standard deviation, and every model
+    probability within 0.02;
+  - for $\nu$ and each of the six $\rho$, the 10th, 50th and 90th percentiles are within a fifth of the full
+    model's 10th-to-90th range.
+- If it fails, L2 is not taken. The timing and the failure go to the user, who chooses between a longer budget
+  on L1 and a different approximation.
+- The same tolerances as the scenario tool's (23.11), for the same reason: both replace a refit with something
+  cheaper.
+
+### EC-10: the pre-registration confirmed, with a diagnostic on early calls (2026-11-29, before any fit)
+
+**Question 5: agreed.** The floor on $\nu$ is 5, with the reports proposed above. The rest of the priors table in
+23.1 stands as written.
+
+**Question 10: agreed.** The guardrail scores each model's own forecast covariance, with EC-5's stored figures
+reported beside it.
+
+**Question 8: yes.** Polls are admitted by the day they ended, with no lag, at every date including day 0. The
+release-date question is left to the 2028 season.
+
+**All fifteen questions are now answered,** twelve in the entry above and three here. No fit has been made.
+
+**The confirmed pre-registration is the draft above with these changes,** and nothing else:
+
+1. $\nu$ is kept above 5, not 2.5 (question 5), and the share of its posterior within 1 of the floor is
+   reported in every fit.
+2. The results open with the table of what is laid beside the decision (question 1), to which the diagnostic
+   below is added.
+3. Ladder steps L2 and L3 must pass the check against the full model before they are taken.
+
+#### Which model had the call first, and how close (asked for by the user; the definitions below are proposed)
+
+The user's question: among contests called correctly, how often did J have the right call at an earlier date than
+the assembled model, or have it at the same date with a better margin? It joins the table of what is laid beside
+the decision. It is a report: no gate, no threshold on the counts.
+
+**Definitions.** For election $e$ the dates run from early to late: 100, 60, 30, 7 and 0 days for 2012 to 2020,
+and 30, 7 and 0 for 2008. For contest $c$, model $M$ (J or the assembled model, A) and date $d$, the call is the
+sign of the centre $\hat\mu_M(c, e, d)$, and it is right if it is the sign of the result $r_{c,e}$.
+
+$$L_M(c, e) = \max\{\, d : \text{the call is right at } d \text{ and at every later date} \,\}$$
+
+$$\Delta(c, e) = \big|\,r_{c,e} - \hat\mu_A(c, e, d^*)\,\big| - \big|\,r_{c,e} - \hat\mu_J(c, e, d^*)\,\big|, \qquad d^* = L_J = L_A$$
+
+- $L_M$ is the **lock-in date**: the number of days out from which the model had the contest right and never lost
+  it again. A model that was right at 30 days, wrong at 7 and right on the day locks in at 0. A model wrong on
+  election day has no lock-in date.
+- $\Delta$ is used only when the two lock in at the same date: how much closer J's centre was than A's at that
+  date, in points. Positive favours J.
+
+**Each contest in each election falls in one class.** Only contests that both models call right on election day
+are classed; the rest are counted apart (they are the wrong calls 23.6 already reports).
+
+| Class | Condition |
+|---|---|
+| J earlier | $L_J > L_A$ |
+| Same date, J closer | $L_J = L_A$ and $\Delta > 1$ |
+| Level | $L_J = L_A$ and $\lvert\Delta\rvert \le 1$ |
+| Same date, A closer | $L_J = L_A$ and $\Delta < -1$ |
+| A earlier | $L_A > L_J$ |
+
+- **J earlier, an example.** The result is +2. The assembled model's centres at 30, 7 and 0 days are −0.8, +0.5
+  and +1.5, so it locks in at 7. J's are +0.6, +1.2 and +1.4, so it locks in at 30. J is earlier, by 23 days.
+- **Same date, J closer.** The result is +4.5 and both have the contest right from 100 days. At 100 days the
+  assembled model's centre is +9 and J's +5: $\Delta = 4.5 - 0.5 = 4$, above 1.
+- **Level.** Most safe states: both right from the first date, centres within a point of each other in error.
+  At a result of +20 with centres +17.4 and +18.0, $\Delta = 2.6 - 2.0 = 0.6$.
+- **The 1 point** is chosen by hand as the smallest difference worth calling better. Typical state errors are
+  about 5 points. It and the 5 points of "close" below are declared, not tuned. The user asked for the diagnostic
+  and has not yet seen these definitions; either figure may be changed at the user's word before the run.
+
+**Reported.** Counts of contests, and their electoral votes, in each class, by election and pooled, for:
+
+| Group | Definition |
+|---|---|
+| All | the 56 contests |
+| Close | the result within 5 points |
+| Lightly polled | at 7 days, not on the first rung of section 16's ladder: fewer than three firms polled it in the 30 days before the date |
+| Hardly polled | at 7 days, on the last rung: fewer than three polls of it in the cycle |
+| Districts | the five |
+
+and, for each group:
+
+- **the mean lead in days:** the mean of $L_J - L_A$ over the classed contests, and over the contests where the
+  two differ. Positive means J was earlier;
+- **the reversals:** for each model, the number of contests whose call changed more than once across the dates.
+
+**How to read it, and what it cannot show.**
+
+- **Earlier is good only if it is not bought with more early mistakes.** A model that leans harder on last
+  time's result will lock in safe-looking states sooner and will also be wrong sooner where the state moved. So
+  the table is read beside the wrong calls at each date, for both models, which 23.6 reports.
+- **The groups are defined after the fact** (a close result) or at one date (the polling at 7 days). They sort the
+  report; they select nothing.
+- **Small numbers.** Few contests in an election finish within 5 points, and at 7 days between 2 and 14 are on
+  the last rung (section 16). The counts are shown by election so that one election cannot pass for a pattern.
+- **2008 has three dates,** so a lock-in there can be no earlier than 30 days.
+- Everything here comes from the two models' stored centres and the results. It needs no new fit.
+
+### EC-10: the timing stop, and a correction to the made-up-data checks (2026-11-29, before any fit on the project's data)
+
+Everything here is from made-up data: the real poll design with every margin and result simulated. No election
+has been fitted, 2004 included. The figures are the build's own report (`pres_joint.py`, commit `1d3806e`).
+
+**The timing.** The full model, L0, on the largest cell's design (9,099 polls after thinning, 14,100 parameters),
+4 chains of 1,000 and 2,000: 33.9 minutes against the budget of 60.
+
+**The user's decision: L0.** No step down the ladder is taken, so the check on L2 does not arise.
+
+**One diagnostic fails on that fit and is not yet resolved.** 25% of draws reached the tree-depth limit, against
+23.3's limit of 1%. It is one chain of the four, which adapted a smaller step (0.0047 against 0.0071 to 0.0079)
+and ran at the limit on every draw. The other three sit one doubling below it (511 steps). Largest R-hat 1.004;
+1 divergent transition in 8,000.
+
+- **Next, in 23.3's order:** 2,000 warm-up draws, on the same made-up fit (item 2).
+- **Then, if any chain still reaches the limit or the others still sit one doubling below it:** item 3, a change
+  of parameterization that leaves the posterior unchanged, for the forecast election's national level. The polls
+  see only the sum $\alpha_e + \beta_e + \sigma_W\sqrt{d}\,z$ and fix it tightly, while each term alone is loose.
+  That is a long narrow direction, and a sampler with one step size per parameter crosses it slowly. The sum is
+  drawn, and the split is made exactly afterwards, as 23.5 does for each state's own parts.
+  - $\alpha_e$ also enters the fundamentals' reading, which the states' own parts do not. So the split is a normal
+    draw of $\alpha_e$ given both the sum and the reading, not a copy of 23.5's.
+  - It must first be shown to leave the posterior unchanged, on a made-up fit drawn both ways.
+- The reviewing agent read the step sizes from the timing log and suggested this order.
+
+#### The correction: two of 23.7's checks could not be passed by a correct model
+
+The fault is in the rule as written here, not in the model. 23.7 asked that each planted scale lie inside its 90%
+range in at least 17 of 20 histories.
+
+$$P(\text{one scale passes}) = P\big(\mathrm{Binomial}(20,\ 0.9) \ge 17\big) = 0.867, \qquad P(\text{all 17 pass}) = 0.867^{17} = 0.09$$
+
+- The check reads 17 quantities. A model that is exactly right clears all of them 9 times in 100.
+- **Seen before this correction:** the result under the old rule. Pooled over the 17 quantities and 20 histories,
+  90.6% are inside; the three lowest quantities reach 16, 16 and 15 of 20.
+- 23.7 also asked that the planted election-day margins lie inside their 80% ranges 75% to 85% of the time. With
+  20 histories the mean's standard error is about 6 points, because every state in a history shares one miss. The
+  band was a third of that wide. The result was 74.5%.
+
+**The rule as amended (the user's decision, 2026-11-29).** It replaces those two lines of 23.7 and nothing else.
+
+| Check | Rule | What a correct model does |
+|---|---|---|
+| Recovery, pooled | the share of all quantity-histories inside their 90% ranges is within two standard errors of 90%: with $17 \times 20 = 340$, $\sqrt{0.9 \times 0.1 / 340} = 1.6\%$, so 86.7% to 93.3% | passes about 95 times in 100, treating the 340 as independent, which they are not quite |
+| Recovery, each quantity | none is inside in fewer than 14 of 20 | $P(\mathrm{Binomial}(20, 0.9) \le 13) = 0.0024$, so about 4 in 100 over the 17 |
+| Coverage of the 80% ranges | the mean over histories is within two of its own standard errors of 80%, the standard error taken across the histories | passes about 95 times in 100 |
+
+- **What the amended coverage check can and cannot show.** With a standard error of 6 points it would pass a
+  model whose 80% ranges cover 70%. Twenty histories cannot do better. The winner's log loss against its expected
+  value, which passed, is the sharper check of the same thing.
+- **A question put to the build before the result is accepted:** two histories drew a shared miss of +26 and −24
+  points. Which term produced it? Under the priors of 23.1 the national walk over 100 days can reach that size
+  (a drawn $\sigma_W$ of 1.0 a root-day gives $1.0 \times \sqrt{100} = 10$ points, and 2.5 of those is 25); the
+  polls' shared miss cannot plausibly. If it is not the walk, the generator is checked for a fault.
+- The checks stay on made-up data and decide nothing about any election.
+
+**A correction of fact in 23.2.** It says 2000 and 2004 have no T1 fit. A T1 fit exists in the code for 2004.
+The input stands as registered: the previous election's shares for 2000 and 2004.
+
+### EC-10: the made-up-data checks pass, and the national level is drawn as one sum (2026-11-29, before any fit on the project's data)
+
+Everything here is from made-up data. No election has been fitted. The figures are the build's own report
+(`pres_joint.py`, commit `c7c4b49`).
+
+**The checks.** `pres_joint.py checks` gives 25 of 25, under the rule as amended in the entry above.
+
+- **The two shared misses asked about.** They are the polls' shared miss itself, not the national walk.
+
+$$\beta = \sigma_\beta\, z, \qquad \sigma_\beta \sim \text{half-normal}(4), \qquad z \sim N(0, 1), \qquad P\big(|\beta| > 24\big) = 0.077\%$$
+
+  - History 13 drew $\sigma_\beta = 9.26$ and $z = +2.85$: $\beta = +26.42$, with $\sigma_T = 0.96$. History 18 drew
+    10.24 and $-2.38$: $\beta = -24.32$, with $\sigma_T = 0.46$. In the other 18 the largest is $+6.19$.
+  - Two such draws among 20 has a chance of about 1 in 9,000. So the generator was checked: over 400,000 other
+    seeds the share beyond 24 points is 0.076%, the mean of $\sigma_\beta$ is 3.191 against 3.192 in theory, and
+    $\sigma_\beta$ and $\sigma_T$ are uncorrelated. It is bad luck in two fixed seeds, found by the reviewing
+    agent and replayed independently.
+  - Those two histories covered 0% and 7.1% of their 80% ranges, which is what a large shared miss beside a tiny
+    state spread does. They account for the 74.5%.
+  - **The seeds stay.** Changing them after the result would be choosing the result.
+
+**The tree-depth diagnostic, in 23.3's order,** on the full-size made-up fit:
+
+| | Time | At the depth limit | Step size | Smallest state effective sample |
+|---|---|---|---|---|
+| As first written, 1,000 warm-up | 33.9 min | 25% of draws (one chain) | 0.0047 to 0.0079 | 4,115 |
+| Item 2: 2,000 warm-up | 35.6 min | none, but every chain one doubling below | | 3,305, short of the 4,000 that 7-day fits need |
+| Item 3: the national level as one sum, 1,000 warm-up | 13.8 min | none; every chain two doublings below | 0.017 to 0.020 | 4,916 |
+
+- **What item 3 is.** For the forecast's election the sampler draws the sum the polls can see,
+  $\alpha_e + \beta_e + \sigma_W\sqrt{d}\,z$, and splits it exactly afterwards, with $\alpha_e$ drawn given both
+  the sum and the fundamentals' reading. The model is the same; only the way its draws are made differs.
+- **Shown to leave the posterior unchanged:** the log density equals the original's up to the exact Jacobian, at
+  7 days and on election day; and one reduced history fitted both ways agrees on 135 posterior means within 2.2
+  Monte Carlo standard errors.
+- With item 3 every diagnostic of 23.3 passes: no divergent transition, largest R-hat 1.002.
+
+**The user's decision (2026-11-29): the sum form is used for the run.** It is a change under 23.3's item 3, so
+nothing in 23.1 changes.
+
+**Next:** 2004 at 30 and 7 days, read for diagnostics and timings only (23.7); the outputs and the scoring module
+on planted files; then the stop before the 18 fits.
+
+**The early-calls thresholds, confirmed by the user (2026-11-29, before any fit of a scored election).** The 1 point
+for "closer" and the 5 points for "close" stand as written in the confirmation entry.
+
+### EC-10: the poll predictive check's ceiling amended to 95% (2026-11-29, before any fit of a scored election)
+
+**What happened.** 2004 was fitted at 30 and 7 days for diagnostics and timings only (23.7): about 2 minutes a fit,
+no divergent transition, largest R-hat 1.003, every diagnostic of 23.3 passing. The poll predictive check (the
+share of an election's polls inside their own 80% predictive range, between 70% and 90%) failed for 2004's polls
+in the 30-day fit. It passed for 2004 at 7 days and for 2000 in both fits. Only pass or fail was read: nobody
+knows the share or which side of the band it fell on.
+
+**Why the ceiling was wrong.** Each poll helps fit the model it is then judged against, so a correct model covers
+more than 80% of them. On made-up data with J exactly right, 2004's share at 30 days was 87% to 90%, one history
+sitting on the ceiling. A cycle with few polls can reach 90% with nothing wrong.
+
+**The user's amendment, made without seeing the share:** the band is 70% to 95%.
+
+- **Above 95%** is a clear sign the ranges are too wide for the polls. **Below 70%** means J misfits the polls.
+  Either way the run does not start: it is another stop, to investigate and return to the user.
+- On a failure the build reports which side it fell on. On a pass it reports pass and nothing more.
+- The check still reads polls against the model and never a result.
