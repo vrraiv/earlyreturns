@@ -5486,21 +5486,44 @@ The model wins an election only if it is no worse than B3 on both numbers.
     North Carolina and ME-2 in 2020.
   - Georgia in 2020 is the model's narrowest miss: a centre of −0.1 against a result of +0.2, at a 49% chance.
 
-#### Why it loses the two it loses
+#### Where the two losses come from (looks after the result; they change no verdict)
 
-- **2008, the count.** The model's 56 centres give 353 electoral votes, the same as B3's 56 margins (off by 12).
-  The criterion reads the median of the model's simulated count, as flag 6 defines it, and that is 349 (off by
-  16). The median sits below the centres' count because a leader's count has more room to fall than to rise. The
-  verdict stands as registered; the criterion is not changed here.
-- **2012, the even shift.** The states' estimates before the shift had a state error of 4.28 over the 51 states.
-  The national forecast sat below their weighted sum, so every state moved 0.88 points toward the Republican, in a
-  year when the polls already understated the Democrat. After the shift the 51 states' error is 4.57.
+- **The count is read two ways, and the registered one is the median.** Flag 6 reads the median of the model's
+  simulated count. The 56 centres also give a count, as B3's 56 margins do.
+
+  | | 2008 | 2012 | 2016 | 2020 |
+  |---|---|---|---|---|
+  | Actual | 365 | 332 | 232 | 306 |
+  | The model's median count (registered) | 349 | 297 | 307 | 335 |
+  | The count its 56 centres give | 353 | 304 | 307 | 335 |
+  | B3's count | 353 | 303 | 323 | 351 |
+
+  - In 2008 the centres' count equals B3's (both off by 12); the median is off by 16, and that is the loss.
+  - In 2012 the centres' count is off by 28 against B3's 29; the median is off by 35.
+  - Reading the count from the centres would be a change to the criterion suggested by these results. It is not
+    made. The verdicts stand as registered.
+- **2012's state error is lost on the five districts.** Over the 51 states the model has the smaller error (4.57
+  against B3's 4.70). Over the five districts its error is 5.18, and it puts NE-2 at +0.5 against a result of
+  −7.3. Over the 56 that makes 4.62 against 4.57.
+- **The even shift cost the model in 2012 and helped it in 2016 and 2020.** Over the 51 states, before and after
+  the shift: 4.28 to 4.57 in 2012 ($D$ = −0.88, toward the Republican in a year the polls understated the
+  Democrat); 7.28 to 6.51 in 2016; 5.03 to 4.47 in 2020; no change in 2008 ($D$ = 0.06).
   - The algebra: a common shift $D$ changes the mean squared error by $D^2 - 2 D \bar e$, where $\bar e$ is the
     mean miss before the shift. It helps only when $D$ has the sign of $\bar e$ and is less than twice its size.
-  - It helped in 2016 (7.28 to 6.51) and 2020 (5.03 to 4.47), where it moved the states the right way, and did
-    nothing in 2008 ($D$ = 0.06).
-  - This is a look after the result. The even shift passed its test in stage 5 on five elections and is not
-    reopened by one election here.
+  - The even shift passed its test in stage 5 on five elections and is not reopened by one election here.
+
+#### One definition made without the user's word, and its size
+
+The rule that the undecided share's polls must have ended before election day was written down before the run
+but not put to the user. It removes eight polls in 2012 and none elsewhere.
+
+- Its effect is bounded from dates and stored numbers alone. The eight carry 8.3% of the weight in 2012's
+  undecided share. If their undecided share differs from the others' by $\Delta$ points, the national forecast
+  moves by $N \cdot 0.083 \Delta / 100 = 0.0016 \Delta$ points ($N$ = 1.89), and every state with it.
+- At $\Delta$ = 10 points that is 0.016 points on every centre. No 2012 centre is that close to zero (the nearest
+  are NE-2 at +0.5 and Florida at −1.1), and the state error would move by less than 0.01 against a margin of
+  0.05. No verdict can depend on it.
+- It was not rerun without the rule. The user accepts or rejects the rule; rejecting it means one declared rerun.
 
 #### Day 0 beside 7 days (all 56 contests)
 
@@ -5528,8 +5551,9 @@ The model wins an election only if it is no worse than B3 on both numbers.
 #### What stands
 
 - Nothing is adopted and nothing changes: no candidate was tested.
-- The result is published whichever way it went, as the user asked on 2026-11-27: on election day the model gave
-  a better idea than the last week's polls in 2016 and 2020, and not in 2008 and 2012.
+- The result is reported here whichever way it went: on election day the model was no worse than the last
+  week's polls on both numbers in 2016 and 2020, and not in 2008 and 2012. The user asked on 2026-11-27 that it
+  be published; where it is published is open.
 - 2024 is not run. The same module runs it once at the design freeze (EC-9), where a loss to B3 opens a round.
 - Files: `pres_day0.json` (the outputs, in the as-of file's shape), `pres_day0_frame.csv`,
   `pres_day0_backtest.json`, `pres_day0_contests.csv`. No existing file changed.
