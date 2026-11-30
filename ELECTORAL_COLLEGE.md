@@ -7996,8 +7996,8 @@ in `data/processed/pres_joint_diag.json`; the draws under `ci_out/ec10/diag/` (n
 
 - **Corrected before this report:** as first run, the readout dropped the upper end of the convention window in a
   grid's last three weeks, so 2000's weeks 49–56 and 56–63 counted as convention weeks though its conventions were
-  82 to 99 days out. The code now bounds the window at $t_j + 21$ days everywhere, as the definition says. No other
-  figure moved: 2000's row, the pooled convention figures and the count of large steps in convention weeks (now 4)
+  82 to 99 days out. The code now bounds the window at $t_j + 21$ days everywhere, as the definition says. Only
+  2000's row, the pooled convention figures and the count of large steps in convention weeks (now 4)
   changed; every verdict below is the same either way.
 - **Marked "added after the readouts":** three figures computed after the first readout to make a row readable
   (row 2's base rate, 2016's remainder, row 5's count). They are labelled where they appear.
