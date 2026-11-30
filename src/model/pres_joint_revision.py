@@ -236,12 +236,13 @@ def plan():
     print(f"22 fits, about {tot / 60:.1f} hours one at a time; the longest about {longest:.0f} min (23.4's budget: "
           f"{J.BUDGET_MIN:.0f} min a fit)")
     py = Path(sys.executable).as_posix()
-    lines = ["#!/bin/sh", "# EC-10's revision round: the 22 fits, one at a time; a finished fit is skipped (resumable).",
+    lines = ["#!/bin/bash", "# EC-10's revision round: the 22 fits, one at a time; a finished fit is skipped (resumable).",
              "# Prepared, not started: it runs only after the user's go-ahead, which sets the gate below.",
-             f"export {GATE}=1", f'P="{py}"']
+             "# It stops at the first fit that exits with an error (pipefail: the filter does not hide the fit's status).",
+             "set -eo pipefail", f"export {GATE}=1", f'P="{py}"']
     for m, y, d, n in rows:
         lines.append(f'echo "=== {m} {y} {d} ($(date +%H:%M:%S))"')
-        lines.append(f'"$P" -u src/model/pres_joint_revision.py fit {m} {y} {d} 2>&1 | grep -v "draws [0-9]*/[0-9]* per chain"')
+        lines.append(f'"$P" -u src/model/pres_joint_revision.py fit {m} {y} {d} 2>&1 | {{ grep -v "draws [0-9]*/[0-9]* per chain" || true; }}')
     lines.append('echo "=== all fits attempted ($(date +%H:%M:%S))"')
     (CI / "run_fits.sh").write_text("\n".join(lines) + "\n")
     print("written: ci_out/ec10/revision/run_fits.sh (not started)")
@@ -387,7 +388,8 @@ def label_second_look(path):
     r = json.loads(path.read_text())
     t = r["decision_table"]
     t["second look, not a verdict"] = t.pop("registered verdict")
-    r = {"label": LABEL_SECOND, **r, "gates_second_look": r.pop("gates"), "guardrail_second_look": r.pop("guardrail")}
+    gates, guard = r.pop("gates"), r.pop("guardrail")          # popped first, so the old keys are not copied below
+    r = {"label": LABEL_SECOND, **r, "gates_second_look": gates, "guardrail_second_look": guard}
     path.write_text(json.dumps(r, indent=1, default=float))
     return r
 
@@ -506,7 +508,7 @@ def checks():
     """The round's scoring and plan on planted values: pass or fail lines only."""
     import pres_backtest as BT
     import pres_state_odds_guard as G
-    ok = []
+    ok, skipped = [], []
 
     def report(name, passed):
         ok.append(bool(passed))
@@ -573,23 +575,29 @@ def checks():
            "all 224 contests competitive", cv["pooled"]["in80"] == 1.0 and cv["pooled"]["in50"] == 0.0
            and abs(cv["pooled"]["width80"] - 4) < 1e-12 and cv["pooled"]["competitive_n"] == 224)
     # 6. the long fits' first draws against the run's: the check stops a fit that differs
-    z = np.load(J.FITS / f"2008_{LONG_DAY}_draws.npz")
-    st = stored(z)
-    long = {k: np.concatenate([st[k], st[k]], axis=1) for k in ("mu", "psi2", "muD")}
-    long["draws"] = {k: np.concatenate([v, v], axis=1) for k, v in st["draws"].items()}
-    long["extra"] = {}
-    chk = prefix_check(2008)
-    try:
-        chk(long); passed_same = True
-    except SystemExit:
-        passed_same = False
-    moved = dict(long); moved["mu"] = long["mu"].copy(); moved["mu"][0, 5, 3] += 1e-6
-    try:
-        chk(moved); stopped = False
-    except SystemExit:
-        stopped = True
-    report("the long fits' check: a fit beginning with the run's stored draws passes; one differing by 1e-6 in one draw "
-           "is stopped before it is stored (the run's draws are compared, nothing is scored)", passed_same and stopped)
+    src = J.FITS / f"2008_{LONG_DAY}_draws.npz"
+    if not src.exists():
+        skipped.append(6)
+        print(f"  skip  the long fits' check against the run's stored draws: ci_out/ec10/fits/{src.name} is missing "
+              f"(git-ignored; written by the run's fits)", flush=True)
+    else:
+        st = stored(np.load(src))
+        long = {k: np.concatenate([st[k], st[k]], axis=1) for k in ("mu", "psi2", "muD")}
+        long["draws"] = {k: np.concatenate([v, v], axis=1) for k, v in st["draws"].items()}
+        long["extra"] = {}
+        chk = prefix_check(2008)
+        try:
+            chk(long); passed_same = True
+        except SystemExit:
+            passed_same = False
+        moved = dict(long); moved["mu"] = long["mu"].copy(); moved["mu"][0, 5, 3] += 1e-6
+        try:
+            chk(moved); stopped = False
+        except SystemExit:
+            stopped = True
+        report("the long fits' check: a fit beginning with the run's stored draws passes; one differing by 1e-6 in one "
+               "draw is stopped before it is stored (the run's draws are compared, nothing is scored)",
+               passed_same and stopped)
     # 7. the plan and the gate
     rows = plan_rows()
     report(f"the plan: 22 fits (J at 7 days in 2008 to 2020 with {LONG_SAMPLES:,} draws a chain; JF's 18 cells, "
@@ -608,7 +616,8 @@ def checks():
     report("the round writes new files only (JF's outputs, J's long 7-day file, the second look, the round's score); "
            "the run's and the assembled model's files are tracked and unchanged",
            not names & {ROOT / p for p in PROTECTED} and protected_unchanged())
-    print(f"{sum(ok)} of {len(ok)} checks of the round's scoring pass")
+    print(f"{sum(ok)} of {len(ok)} checks of the round's scoring pass"
+          + (f"; {len(skipped)} skipped (not passed)" if skipped else ""))
     if not all(ok):
         sys.exit(1)
 
@@ -690,6 +699,7 @@ def dry_run():
          and (res["decision"]["outcome"] == "held for the user") == bool(rep["flags_JF_by_date"]["at 7 days"]["fired"])),
         ("JF against the assembled model is labelled a second look in its file: its gates, guardrail and verdict line",
          second["label"] == LABEL_SECOND and "gates_second_look" in second and "guardrail_second_look" in second
+         and "gates" not in second and "guardrail" not in second
          and "second look, not a verdict" in second["decision_table"] and "registered verdict" not in second["decision_table"]),
         ("coverage at 100, 60, 30, 7 and 0 days for J, JF and the assembled model (day 0 included)",
          sorted(rep["coverage"]) == [0, 7, 30, 60, 100] and all(set(v) == {"J", "JF", "A"} for v in rep["coverage"].values())
