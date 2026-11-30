@@ -8307,3 +8307,5 @@ way it goes. A fault found after a score is read is declared and the round repea
   moved up by the house effects J had learned for the Republican-leaning firms. So the swing belongs to the
   window chosen for the readout, and J's level on the day to the final week's polls as corrected.
 - The review found nothing against the fade alone.
+
+**The revision round's pre-registration confirmed by the user (2026-11-30, before any fit of a changed model).** The four points it made exact stand as written: the noise in the version rule is J's chain-to-chain range plus JF's at each date; J is refitted at 7 days with the longer chains, its registered result standing as reported; JF against the assembled model is reported and is not a verdict; and a flag of section 16 firing for JF at 7 days goes to the user before the version is fixed.
