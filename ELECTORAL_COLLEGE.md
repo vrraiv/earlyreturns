@@ -7504,9 +7504,12 @@ scoring run. The outputs and scores are commit `d342582`. Every number below com
 - **All 18 fits passed 23.3's diagnostics at the registered settings.** Nothing on 23.3's list was used during the
   run: 4 chains of 1,000 + 2,000 draws, target acceptance 0.90, depth at most 10, the seed election × 1,000 + days,
   the national level drawn as one sum (the user's decision before the run).
-- The assembled model's files are unchanged by value: no tracked file changed, so `pres_sim_asof.json`,
-  `pres_day0.json`, `pres_backtest.json` and the rest are byte for byte as on `main`. No key or file name with 2024
-  exists in J's files.
+- The assembled model's files are unchanged by value: `pres_sim_asof.json`, `pres_day0.json`, `pres_backtest.json`,
+  `pres_day0_backtest.json`, `pres_sim.json` and `pres_fund_blend.json` are tracked, and no tracked file changed, so
+  they are byte for byte as on `main`. No key or file name with 2024 exists in J's files, and the contests table
+  holds 2008 to 2020 only.
+- **The comparison is not even-handed** (23.6). The assembled model reached its present form through many registered
+  rounds on these four elections; J had one run.
 
 #### What is laid beside the decision (question 1)
 
@@ -7532,7 +7535,8 @@ None of these is a gate; none has a threshold. A is the assembled model.
   equal at 100 days and lower at 60.
 - At 100 and 60 days a flag needs all three elections; the winner's flag compares the mean winner's log loss over
   them with $\log 2 = 0.693$. Both models are above it at both dates. At day 0 J's mean over the four elections is
-  0.824; A's is 0.508.
+  0.824; A's is 0.508. J's day-0 chance for the actual winner: 2008 0.998, 2012 0.837, 2016 0.051, 2020 0.864. The
+  2016 figure alone contributes $-\log 0.051 / 4 = 0.74$ of the 0.824.
 
 **Election day, J against A and B3, by election** (state error: root-mean-square over the 56 contests; count
 error: the median count's distance from the actual):
@@ -7588,6 +7592,12 @@ covariance is its simulation's; J's is the mean of $\mathrm{diag}(\psi^2)$ plus 
   **not failed** (the mean is an improvement, and one election is fewer than three).
 - 2008's −41.6 is the largest move: on the 50 contrasts, which remove the level all states share, J's forecast of how
   states differ from one another scores much higher in 2008 than A's.
+- **EC-5's stored figures, beside it (question 10).** EC-5 scored the error structure with one fitted spread for every
+  state, not each model's forecast covariance, so its numbers are on a different footing. From
+  `pres_errors_round2.json`: candidate 3 (the similarity structure) −151.22, −138.99, −146.09, −123.06; its
+  spread-matched control −143.82, −140.94, −156.34, −125.01 (2008, 2012, 2016, 2020). A's forecast scores 2008
+  about 31 below EC-5's candidate 3 (−181.93 against −151.22), and J about 11 above it (−140.31). In the other three
+  elections both models lie within 15 of EC-5's figures.
 - **The bias of J's estimated covariance**, measured before the run (23.6): −0.024 at 4,000 effective draws on J's
   structure, tails at the floor. J's smallest state effective sample at 7 days is 5,133 (2008), so the bias is
   under 0.02 in every election and changes no line above.
@@ -7642,8 +7652,15 @@ $0.014$ by $d/150$.
 
 - **2008.** The fundamentals read +22.2 at 7 days and +23.4 at 30, against a result of +7.4. J's popular vote's
   median is +12.0 at 7 days and +12.8 at 30 (A: +5.0 and +5.5). All 56 of J's centres differ from A's by more than
-  2 points, J the more Democratic by 7.4 points on average at 30 and 7 days and 5.6 on election day. This is the exposure 23.1 named ("J is
-  exposed to that").
+  2 points, J the more Democratic by 7.4 points on average at 30 and 7 days and 5.6 on election day.
+  - **A decomposition from stored numbers.** Take as the polls' national level the plain reading section 16's
+    benchmark B2 uses (the latest reading of each firm in the last 30 days, two-party): +7.54 at 7 days, +4.06 at 30.
+    Then polls $+\, w_F\,$(fundamentals $-$ polls) is $7.54 + 0.289 \times (22.15 - 7.54) = 11.76$ at 7 days and
+    $4.06 + 0.429 \times (23.41 - 4.06) = 12.35$ at 30, against J's medians of 11.98 and 12.78.
+  - So the gap between the two models' popular votes (7.0 points at 7 days) is consistent with J sitting about 4.4
+    above the polls through the fundamentals and A about 2.6 below them (A's national forecast scales the polls'
+    margin by the undecided share, and blends in the fundamentals with a weight of 0.014). This is the exposure
+    23.1 named ("J is exposed to that"). It is a reading of stored numbers, not a refit.
 - **Contests more than 2 points apart:** all 56 in 2008 at every date; 12 to 23 in 2012; 14 to 32 in 2016; 9 to 11
   in 2020. Outside 2008 the largest single gaps are Kentucky (−10.0, 2012 at 60 days), Montana (+8.5, 2016 at 60)
   and Wyoming (+7.8, 2020 at 100).
@@ -7700,6 +7717,17 @@ At 7 days, by election:
 | 2020 | J | 4.87 | 4 | 70% | −2.99 | 324, 306 | 0.871 | −0.90 |
 | | A | 4.70 | 4 | 86% | −3.25 | 335, 306 | 0.907 | −0.71 |
 
+- **At 100, 60 and 30 days, by election** (state RMSE, wrong calls, chance for the actual winner; J then A):
+
+| | J | A |
+|---|---|---|
+| 2008 at 30 | 7.61, 4, 0.998 | 5.12, 2, 0.888 |
+| 2012 at 100, 60, 30 | 3.89, 1, 0.720; 4.12, 1, 0.647; 4.13, 1, 0.720 | 4.52, 1, 0.722; 4.60, 1, 0.712; 4.38, 1, 0.786 |
+| 2016 at 100, 60, 30 | 7.44, 7, 0.218; 7.65, 6, 0.229; 7.55, 7, 0.119 | 7.48, 8, 0.222; 7.57, 7, 0.182; 6.80, 6, 0.217 |
+| 2020 at 100, 60, 30 | 2.85, 2, 0.608; 2.90, 2, 0.682; 3.93, 2, 0.820 | 3.58, 3, 0.600; 2.59, 2, 0.722; 3.45, 2, 0.833 |
+
+  Every other score of section 16, by cell and by contest, is in `pres_backtest_pres_joint_asof.json` and its
+  contests table.
 - **Section 16's six flags at 7 days, J:** count outside its 80% range in 1 election (fires at 3); winner's mean log
   loss 0.588 (fires above 0.693); popular vote outside in 0; gap outside in 2, wrong sign in 1; tipping point under
   1 in 56 in 0; a benchmark better on state error in 1 (B1, B2) and on the count in 1 (B1, B2). **None fires.** A:
@@ -7753,6 +7781,8 @@ At 7 days, by election:
 
 #### Each scale's prior beside its posterior (median, and 10th to 90th percentile; the four 7-day fits)
 
+The other 14 fits' figures are in each cell's `meta.scales` in `pres_joint_asof.json` and `pres_joint_day0.json`.
+
 | | Prior | 2008 | 2012 | 2016 | 2020 |
 |---|---|---|---|---|---|
 | $\sigma_T$ | 5.40 (1.01, 13.16) | 7.35 (6.43, 8.39) | 7.21 (6.40, 8.13) | 6.90 (6.19, 7.75) | 7.19 (6.51, 7.95) |
@@ -7792,6 +7822,16 @@ At 7 days, by election:
 
 #### Where this leaves J
 
-The run is done once and reported as it came. The site's use of J, carrying J to the freeze, any revision round
-(question 13) and the card's status are the user's decisions. The scenario tool (23.11) is not built yet; question
-15 placed it in this card, after the run.
+The run is done once and reported as it came.
+
+- **The registered reading** (23.6's table): "J fails a gate or the guardrail" applies, so what goes to the user is
+  that J is not shown to be better than the assembled model on the registered score.
+- **The registered consequence:** in this case, as in every case but a model that cannot be run, J meets 2024 once
+  at the freeze, as section 7 says, unless the user withdraws it.
+- **Goes to the user with the results:** $\nu$'s posterior at its floor in every fit (above the registered quarter);
+  the guardrail's flag (J worse in 2020 by 0.21); J's winner's flag at day 0 (and both models' at 100 and 60 days).
+- The site's use of J, any revision round (question 13) and the card's status are the user's decisions. The
+  scenario tool (23.11) is not built yet; question 15 placed it in this card, after the run.
+- **Defined in this entry, not in section 23:** the fundamentals' weight $w_F$ as J's conditional weight on its
+  reading given the polls' sum, averaged over draws; and the measure for contests with no poll, their centre less
+  (the popular vote's median plus their lean four years earlier).
