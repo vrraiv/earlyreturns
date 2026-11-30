@@ -122,6 +122,7 @@ TIMING_DESIGN = (2020, 0)               # the largest cell
 
 MONITOR_SCALARS = list(SCALE_PRIORS) + ["b1", "b2", "nu", "gamma"]
 MONITOR_VECTORS = {"rho_T": 3, "rho_B": 3, "pi": 3}
+REPORTED = "reported"                   # the status of a line that is reported and decides nothing (never a pass)
 RECOVERY_SCALES = list(SCALE_PRIORS) + ["nu"] + [f"rho_T[{i}]" for i in range(3)] + [f"rho_B[{i}]" for i in range(3)]
 
 
@@ -1145,9 +1146,13 @@ def conditional_check(I, seed=5):
 
 
 def checks():
-    ok = []
+    ok, reported = [], []
 
     def report(name, passed):
+        if passed == REPORTED:          # a reported-only line: printed as such, never counted as a pass
+            reported.append(name)
+            print(f"  reported  {name}", flush=True)
+            return
         ok.append(bool(passed))
         print(f"  {'pass' if passed else 'FAIL'}  {name}", flush=True)
 
@@ -1272,7 +1277,7 @@ def checks():
             report(line, passed)
     else:
         print("  (recovery not run yet: python src/model/pres_joint.py recovery)")
-    print(f"{sum(ok)} of {len(ok)} checks pass")
+    print(f"{sum(ok)} of {len(ok)} checks pass" + (f"; {len(reported)} lines reported only" if reported else ""))
     if not all(ok):
         sys.exit(1)
 
@@ -1334,9 +1339,13 @@ def fade_checks():
       7. read, not run: one reduced made-up history fitted both ways with the fade on (level_compare fade), and
          23.7's recovery with the fade on (recovery fade), each against the amended rule"""
     jax, jnp, *_ = _jax()
-    ok = []
+    ok, reported = [], []
 
     def report(name, passed):
+        if passed == REPORTED:          # a reported-only line: printed as such, never counted as a pass
+            reported.append(name)
+            print(f"  reported  {name}", flush=True)
+            return
         ok.append(bool(passed))
         print(f"  {'pass' if passed else 'FAIL'}  {name}", flush=True)
 
@@ -1449,7 +1458,7 @@ def fade_checks():
             report("with the fade on, " + line, passed)
     else:
         report("recovery fade has not been run (python src/model/pres_joint.py recovery fade)", False)
-    print(f"{sum(ok)} of {len(ok)} checks of JF pass")
+    print(f"{sum(ok)} of {len(ok)} checks of JF pass" + (f"; {len(reported)} lines reported only" if reported else ""))
     if not all(ok):
         sys.exit(1)
 
@@ -1526,15 +1535,16 @@ def recovery_summary(outdir):
                   f"of {n} (counts: {counts}; below: {low})", not low))
     old = {k: v for k, v in counts.items() if k in RECOVERY_SCALES and v < RECOVERY_NEED}
     lines.append((f"recovery under the rule before the correction (reported as seen): at least {RECOVERY_NEED} of {n} "
-                  f"for every scale; short: {old}", True))
+                  f"for every scale; short: {old}; the old rule {'fails' if old else 'holds'}", REPORTED))
     covs = np.array([np.mean(r["inside80"]) for r in rs])
     cov = float(covs.mean())
     cse = float(covs.std(ddof=1) / np.sqrt(n))
     lines.append((f"calibration (amended rule): planted election-day margins inside their 80% ranges {100 * cov:.1f}% "
                   f"of the time on average, standard error across histories {100 * cse:.1f} (within two of 80%)",
                   abs(cov - 0.80) <= 2.0 * cse))
+    old_cov = COVER_LO <= cov <= COVER_HI
     lines.append((f"calibration under the rule before the correction (reported as seen): {100 * cov:.1f}% against "
-                  f"{100 * COVER_LO:.0f}% to {100 * COVER_HI:.0f}%", True))
+                  f"{100 * COVER_LO:.0f}% to {100 * COVER_HI:.0f}%; the old rule {'holds' if old_cov else 'fails'}", REPORTED))
     dl = np.array([r["logloss_realized"] - r["logloss_expected"] for r in rs])
     se = float(dl.std(ddof=1) / np.sqrt(n))
     lines.append((f"calibration: the planted winners' log loss against its expected value, difference {dl.mean():+.4f} "
@@ -1545,7 +1555,10 @@ def recovery_summary(outdir):
     dg = [r["diag"] for r in rs]
     lines.append((f"recovery fits' diagnostics (reported): divergences {sum(x['divergences'] for x in dg)} in "
                   f"{sum(x['draws'] for x in dg)} draws; largest R-hat {max(x['max_rhat'] for x in dg):.3f}; smallest ESS "
-                  f"{min(x['min_ess'] for x in dg):.0f}; median wall {np.median([x['wall_min'] for x in dg]):.1f} min", True))
+                  f"{min(x['min_ess'] for x in dg):.0f}; median wall {np.median([x['wall_min'] for x in dg]):.1f} min; "
+                  f"{sum(not x['passes'] for x in dg)} of {n} short of 23.3's thresholds, by design: a reduced fit keeps "
+                  f"{RECOVERY_SAMPLES:,} draws a chain, against 23.3's smallest effective sample of 1,000 (and 4,000 for "
+                  f"the states at 7 days), as J's own twenty did", REPORTED))
     sm = {"n": n, "counts": counts, "pooled": pooled, "coverage80": cov, "logloss_diff": float(dl.mean()),
           "logloss_se": se, "p_vs_plain": wp, "lines": lines}
     return sm
@@ -1565,11 +1578,12 @@ def recovery():
     print(f"reduced design: elections {I['years']}, {len(I['polls'])} polls, {I['nfirm']} firm-elections, knots {I['K']}")
     for h in range(start, RECOVERY_HISTORIES, step):
         r = recovery_one(I, h, outdir)
-        print(f"history {h}: fitted; diagnostics {'pass' if r['diag']['passes'] else 'FAIL'}", flush=True)
+        print(f"history {h}: fitted; 23.3's diagnostics {'met' if r['diag']['passes'] else 'not met (expected at this size)'}",
+              flush=True)
     sm = recovery_summary(outdir)
     (outdir / "summary.json").write_text(json.dumps(sm, indent=1, default=float))
     for line, passed in sm["lines"]:
-        print(f"  {'pass' if passed else 'FAIL'}  {line}")
+        print(f"  {REPORTED if passed == REPORTED else 'pass' if passed else 'FAIL'}  {line}")
     print(f"written: ci_out/ec10/{outdir.name}/summary.json")
 
 
