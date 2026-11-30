@@ -141,24 +141,34 @@ class Keeper:
         np.savez_compressed(f, **arrs)
 
 
-def parity(y, d, out):
-    """The repeated fit against the run's stored draws: by value, else within Monte Carlo error, else not."""
-    z = np.load(J.FITS / f"{y}_{d}_draws.npz")
-    gap = max(float(np.abs(out[k] - z[k]).max()) for k in ("mu", "psi2", "muD"))
+def parity_draws(out, z, Dstate):
+    """Two fits' draws (mu, psi2, muD shaped (chains, draws, contests)) compared: by value, else within Monte Carlo
+    error (every contest's mean within MC_Z standard errors, each side's error from that contest's own bulk effective
+    sample size, and every model probability within MC_P), else not."""
+    gap = max(float(np.abs(np.asarray(out[k]) - np.asarray(z[k])).max()) for k in ("mu", "psi2", "muD"))
     if gap <= PARITY_TOL:
         return {"result": "by value", "max_abs_gap": gap}
-    I = J.inputs(y, d)
-    worst_z, worst_p = 0.0, 0.0
-    for k_mu, k_ps, D in (("mu", "psi2", None), ("muD", None, I["Dstate"])):
-        a = out[k_mu].reshape(-1, out[k_mu].shape[-1]); b = z[k_mu].reshape(-1, z[k_mu].shape[-1])
-        se = np.sqrt(a.var(0) / J._ess_rhat(out[k_mu][:, :, 0])[1] + b.var(0) / J._ess_rhat(z[k_mu][:, :, 0])[1])
+    worst_z = 0.0
+    for k_mu in ("mu", "muD"):
+        A_, B_ = np.asarray(out[k_mu]), np.asarray(z[k_mu])
+        a = A_.reshape(-1, A_.shape[-1]); b = B_.reshape(-1, B_.shape[-1])
+        ess_a = np.array([J._ess_rhat(A_[:, :, i])[1] for i in range(A_.shape[-1])])
+        ess_b = np.array([J._ess_rhat(B_[:, :, i])[1] for i in range(B_.shape[-1])])
+        se = np.sqrt(a.var(0) / ess_a + b.var(0) / ess_b)
         worst_z = max(worst_z, float(np.max(np.abs(a.mean(0) - b.mean(0)) / se)))
-    pa = J.model_probabilities(out["mu"].reshape(-1, 51), np.sqrt(out["psi2"].reshape(-1, 51)), out["muD"].reshape(-1, 5), I["Dstate"])
-    pb = J.model_probabilities(z["mu"].reshape(-1, 51), np.sqrt(z["psi2"].reshape(-1, 51)), z["muD"].reshape(-1, 5), I["Dstate"])
+    flat = lambda s, k, n: np.asarray(s[k]).reshape(-1, n)
+    pa = J.model_probabilities(flat(out, "mu", 51), np.sqrt(flat(out, "psi2", 51)), flat(out, "muD", 5), Dstate)
+    pb = J.model_probabilities(flat(z, "mu", 51), np.sqrt(flat(z, "psi2", 51)), flat(z, "muD", 5), Dstate)
     worst_p = float(np.abs(pa - pb).max())
     ok = worst_z <= MC_Z and worst_p <= MC_P
     return {"result": "within Monte Carlo error" if ok else "neither", "max_abs_gap": gap, "max_z": worst_z,
             "max_dp": worst_p}
+
+
+def parity(y, d, out):
+    """The repeated fit against the run's stored draws: by value, else within Monte Carlo error, else not."""
+    z = np.load(J.FITS / f"{y}_{d}_draws.npz")
+    return parity_draws(out, z, J.inputs(y, d)["Dstate"])
 
 
 def fit():
