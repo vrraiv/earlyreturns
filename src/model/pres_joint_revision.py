@@ -98,8 +98,11 @@ def peak_memory_gb():
                     ("PeakPagefileUsage", ctypes.c_size_t)]
     c = PMC()
     c.cb = ctypes.sizeof(PMC)
-    h = ctypes.windll.kernel32.GetCurrentProcess()
-    ok = ctypes.windll.psapi.GetProcessMemoryInfo(h, ctypes.byref(c), c.cb)
+    k32 = ctypes.windll.kernel32
+    k32.GetCurrentProcess.restype = ctypes.c_void_p            # a 64-bit pseudo-handle, not a 32-bit int
+    f = k32.K32GetProcessMemoryInfo
+    f.argtypes = [ctypes.c_void_p, ctypes.POINTER(PMC), ctypes.c_ulong]
+    ok = f(k32.GetCurrentProcess(), ctypes.byref(c), c.cb)
     return c.PeakWorkingSetSize / 1e9 if ok else None
 
 
