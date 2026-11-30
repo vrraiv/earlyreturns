@@ -7493,3 +7493,380 @@ sitting on the ceiling. A cycle with few polls can reach 90% with nothing wrong.
   Either way the run does not start: it is another stop, to investigate and return to the user.
 - On a failure the build reports which side it fell on. On a pass it reports pass and nothing more.
 - The check still reads polls against the model and never a result.
+
+### EC-10: results (run once, 2026-11-29). J is not shown to be better than the assembled model: its 7-day gain is −0.0008, better in 2 of 4 elections; the guardrail is flagged, not failed
+
+Run on `ec-10-run` from `main` at commit `c7f9c9b` (the merge of PR #141), after the user's go-ahead. Before the
+first fit, on that commit: `pres_joint.py checks` 25 of 25, `pres_joint_score.py checks` 19 of 19 with none
+skipped, `pres_joint_score.py dry_run` 3 of 3. Then the 18 fits, their diagnostics, the two outputs files, and one
+scoring run. The outputs and scores are commit `d342582`. Every number below comes from that run.
+
+- **All 18 fits passed 23.3's diagnostics at the registered settings.** Nothing on 23.3's list was used during the
+  run: 4 chains of 1,000 + 2,000 draws, target acceptance 0.90, depth at most 10, the seed election × 1,000 + days,
+  the national level drawn as one sum (the user's decision before the run).
+- The assembled model's files are unchanged by value: `pres_sim_asof.json`, `pres_day0.json`, `pres_backtest.json`,
+  `pres_day0_backtest.json`, `pres_sim.json` and `pres_fund_blend.json` are tracked, and no tracked file changed, so
+  they are byte for byte as on `main`. No key or file name with 2024 exists in J's files, and the contests table
+  holds 2008 to 2020 only.
+- **The comparison is not even-handed** (23.6). The assembled model reached its present form through many registered
+  rounds on these four elections; J had one run.
+
+#### What is laid beside the decision (question 1)
+
+None of these is a gate; none has a threshold. A is the assembled model.
+
+| | J | A |
+|---|---|---|
+| **100 days** (2012 to 2020): primary score pooled | 0.218 | 0.239 |
+| elections J is better in, of three | 3 (2012, 2016, 2020) | |
+| winner's log loss | 0.783 | 0.780 |
+| states' root-mean-square error (56 contests) | 5.12 | 5.45 |
+| **60 days**: primary score pooled | 0.203 | 0.233 |
+| elections J is better in, of three | 3 (2012, 2016, 2020) | |
+| winner's log loss | 0.764 | 0.790 |
+| states' root-mean-square error | 5.29 | 5.33 |
+| **Section 16's flags at 7 days** | none of six | none of six |
+| the same six at 100, 60, 30 and 0 days (counted apart) | the winner's flag at 100, 60 and 0 days | the winner's flag at 100 and 60 days |
+| **Election day against B3** (section 20's criterion) | 3 of 4: 2008, 2012, 2020 | 2 of 4: 2016, 2020 |
+| **The registered verdict** (23.6) | fails the positive-gain gate; the guardrail is flagged, not failed | |
+| **Whether J can be run** | L0, the sum form; 158.5 minutes for all 18 fits, 3.7 to 13.8 a fit; nothing changed under 23.3 | |
+
+- The primary score at the early dates is lower for J in all six election-dates. Its winner's log loss is about
+  equal at 100 days and lower at 60.
+- At 100 and 60 days a flag needs all three elections; the winner's flag compares the mean winner's log loss over
+  them with $\log 2 = 0.693$. Both models are above it at both dates. At day 0 J's mean over the four elections is
+  0.824; A's is 0.508. J's day-0 chance for the actual winner: 2008 0.998, 2012 0.837, 2016 0.051, 2020 0.864. The
+  2016 figure alone contributes $-\log 0.051 / 4 = 0.74$ of the 0.824.
+
+**Election day, J against A and B3, by election** (state error: root-mean-square over the 56 contests; count
+error: the median count's distance from the actual):
+
+| | J state error | A | B3 | J count error | A | B3 | J wrong calls | A | B3 | J against B3 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2008 | 5.59 | 5.02 | 5.79 | 12 | 16 | 12 | 3 | 2 | 2 | wins (count tied) |
+| 2012 | 3.97 | 4.62 | 4.57 | 28 | 35 | 29 | 1 | 2 | 1 | wins |
+| 2016 | 7.27 | 6.46 | 7.60 | 108 | 75 | 91 | 8 | 4 | 6 | loses (count) |
+| 2020 | 4.31 | 4.67 | 6.12 | 16 | 29 | 45 | 3 | 4 | 3 | wins |
+
+J is closer than A on the state error in 2012 and 2020 and on the count in 2008, 2012 and 2020.
+
+#### The primary score and the gates
+
+$$\text{loss}_e = \sum_{c=1}^{56} \frac{EV_c}{538}\Big[-\log\big(P_c \text{ if the Democrat won } c,\ \text{else } 1 - P_c\big)\Big], \qquad g_e = \text{loss}_e(A) - \text{loss}_e(J), \qquad \bar g = \tfrac14 \textstyle\sum_e g_e$$
+
+$P_c$ is each model's own probability at 7 days, clipped to $10^{-6}$; a positive $g_e$ favours J.
+
+| | 2008 | 2012 | 2016 | 2020 | pooled |
+|---|---|---|---|---|---|
+| loss, J | 0.1369 | 0.0932 | 0.3854 | 0.1477 | 0.1908 |
+| loss, A | 0.1072 | 0.1320 | 0.3603 | 0.1607 | 0.1900 |
+| gain $g_e$ | −0.0298 | +0.0388 | −0.0252 | +0.0130 | **−0.0008** |
+
+| Gate (21.1, as 23.6 applies it) | Result |
+|---|---|
+| Positive gain | $\bar g = -0.0008$: **fails** |
+| Simulation noise | the threshold is A's seed range 0.0006 plus J's chain range 0.0051 = 0.0057; $\bar g$ is below it: **fails** |
+| Sign-flip, no shuffle, $N = 4$ | $p = 9/16 = 0.56$ (two gains, two losses): **fails** |
+| Flag: one election carries the gain | without 2012 the pooled gain is −0.0140: **fires** |
+| Flag: early dates | J is better at both 100 and 60 days: does not fire |
+
+- **J's own noise is large beside the gain.** Recomputed from each chain alone, J's pooled gain ranges over 0.0051,
+  six times its distance from zero.
+- **Calls at 7 days,** raw and weighted by electoral votes: J 13 wrong (200 votes); A 12 wrong (190 votes). By
+  election: 2008 J 3 (17 votes), A 2 (12); 2012 J 1 (29), A 2 (42); 2016 J 5 (93), A 4 (75); 2020 both 4 (61).
+
+#### The guardrail (21.3, probability)
+
+$$\mathrm{ld}_e = -\tfrac12\Big[50\log 2\pi + \log\det S + \big(Q(r - \hat\mu)\big)' S^{-1} Q(r - \hat\mu)\Big], \qquad S = Q\,\widehat{\mathrm{Cov}}(r)\,Q'$$
+
+$Q$ takes the 50 contrasts with the level all states share removed; $r$ is the results and $\hat\mu$ the centres. A's
+covariance is its simulation's; J's is the mean of $\mathrm{diag}(\psi^2)$ plus the covariance of $\mu$ over draws.
+
+| | 2008 | 2012 | 2016 | 2020 | mean |
+|---|---|---|---|---|---|
+| ld, A | −181.93 | −128.50 | −142.84 | −119.41 | |
+| ld, J | −140.31 | −124.91 | −141.98 | −119.62 | |
+| worsening, A − J (positive: J worse) | −41.63 | −3.59 | −0.86 | **+0.21** | −11.47 |
+
+- J is worse in one election, 2020, by 0.21 against the tolerance of 0.50 an election. **Flagged** (any worsening);
+  **not failed** (the mean is an improvement, and one election is fewer than three).
+- 2008's −41.6 is the largest move: on the 50 contrasts, which remove the level all states share, J's forecast of how
+  states differ from one another scores much higher in 2008 than A's.
+- **EC-5's stored figures, beside it (question 10).** EC-5 scored the error structure with one fitted spread for every
+  state, not each model's forecast covariance, so its numbers are on a different footing. From
+  `pres_errors_round2.json`: candidate 3 (the similarity structure) −151.22, −138.99, −146.09, −123.06; its
+  spread-matched control −143.82, −140.94, −156.34, −125.01 (2008, 2012, 2016, 2020). A's forecast scores 2008
+  about 31 below EC-5's candidate 3 (−181.93 against −151.22), and J about 11 above it (−140.31). In the other three
+  elections both models lie within 15 of EC-5's figures.
+- **The bias of J's estimated covariance**, measured before the run (23.6): −0.024 at 4,000 effective draws on J's
+  structure, tails at the floor. J's smallest state effective sample at 7 days is 5,133 (2008), so the bias is
+  under 0.02 in every election and changes no line above.
+
+#### Which model had the call first (the confirmation entry; thresholds 1 and 5 points, confirmed by the user)
+
+$$L_M(c, e) = \max\{d : \text{the call is right at } d \text{ and every later date}\}, \qquad \Delta = |r - \hat\mu_A(d^*)| - |r - \hat\mu_J(d^*)| \text{ at } d^* = L_J = L_A$$
+
+The dates are 100, 60, 30, 7 and 0 days (30, 7 and 0 for 2008). Counts of contests (electoral votes in brackets),
+pooled over the four elections, for contests both models call right on election day:
+
+| Group | J earlier | Same date, J closer | Level | Same date, A closer | A earlier | not classed |
+|---|---|---|---|---|---|---|
+| All (224) | 2 (19) | 60 (465) | 84 (928) | 56 (483) | 5 (28) | 17 |
+| Close (result within 5) | 2 (19) | 4 (19) | 5 (73) | 5 (83) | 2 (14) | 12 |
+| Lightly polled | 0 | 40 (208) | 30 (219) | 29 (145) | 2 (9) | 2 |
+| Hardly polled | 0 | 13 (48) | 9 (33) | 10 (17) | 0 | 2 |
+| Districts | 0 | 5 (5) | 5 (5) | 6 (6) | 0 | 4 |
+
+| All contests, by election | J earlier | J closer | Level | A closer | A earlier | mean lead (days) | where they differ | reversals, J / A |
+|---|---|---|---|---|---|---|---|---|
+| 2008 | 0 | 15 | 5 | 29 | 4 | −2.0 | −26.5 | 1 / 0 |
+| 2012 | 1 | 15 | 30 | 8 | 0 | +1.9 | +100 | 0 / 3 |
+| 2016 | 1 | 15 | 20 | 12 | 0 | +1.9 | +93 | 4 / 1 |
+| 2020 | 0 | 15 | 29 | 7 | 1 | −0.6 | −30 | 1 / 0 |
+
+- The two models lock in on the same date in 200 of the 207 classed contests. Where they differ, A is earlier in 5
+  and J in 2.
+- At the same date J is closer by more than a point in 60 and A in 56. The 15 in every election is a coincidence: it
+  was recounted from the stored centres by separate code.
+- Reversals (a call that changes more than once across the dates): J 6, A 4.
+- Not classed: 17 contests that one model or both called wrong on election day.
+
+#### Where the two models' centres differ
+
+**The fundamentals' weight.** In J the fundamentals' reading enters the forecast's national level $\alpha$ through
+its conditional given the polls' sum $S$ (`level_split`):
+
+$$E[\alpha \mid S, f] = \frac{S/(B + W) + f/V_F}{P}, \qquad P = \frac{1}{20^2} + \frac{1}{B + W} + \frac{1}{V_F}, \qquad w_F = \frac{1/V_F}{P}$$
+
+$B = \sigma_\beta^2$, $W = \sigma_W^2 d$, $f$ the fundamentals' reading less the leans' part, $V_F$ its error variance.
+At 2008 at 7 days ($\sigma_\beta \approx 3.8$, $\sigma_W \approx 0.76$, $V_F = 47.3$):
+$P = 0.0025 + 1/18.6 + 1/47.3 = 0.077$ and $w_F = 0.021/0.077 = 0.27$. The assembled model fades the same weight to
+$0.014$ by $d/150$.
+
+| $w_F$ (J's mean over draws; A's faded weight) | 100 days | 60 | 30 | 7 | 0 |
+|---|---|---|---|---|---|
+| 2008 | | | 0.43; 0.11 | 0.29; 0.014 | 0.25; 0 |
+| 2012 | 0.55; 0.49 | 0.41; 0.24 | 0.28; 0.08 | 0.20; 0.011 | 0.17; 0 |
+| 2016 | 0.55; 0.49 | 0.44; 0.24 | 0.31; 0.09 | 0.20; 0.011 | 0.16; 0 |
+| 2020 | 0.58; 0.50 | 0.44; 0.24 | 0.30; 0.08 | 0.21; 0.011 | 0.17; 0 |
+
+- **2008.** The fundamentals read +22.2 at 7 days and +23.4 at 30, against a result of +7.4. J's popular vote's
+  median is +12.0 at 7 days and +12.8 at 30 (A: +5.0 and +5.5). All 56 of J's centres differ from A's by more than
+  2 points, J the more Democratic by 7.4 points on average at 30 and 7 days and 5.6 on election day.
+  - **A decomposition from stored numbers.** Take as the polls' national level the plain reading section 16's
+    benchmark B2 uses (the latest reading of each firm in the last 30 days, two-party): +7.54 at 7 days, +4.06 at 30.
+    Then polls $+\, w_F\,$(fundamentals $-$ polls) is $7.54 + 0.289 \times (22.15 - 7.54) = 11.76$ at 7 days and
+    $4.06 + 0.429 \times (23.41 - 4.06) = 12.35$ at 30, against J's medians of 11.98 and 12.78.
+  - So the gap between the two models' popular votes (7.0 points at 7 days) is consistent with J sitting about 4.4
+    above the polls through the fundamentals and A about 2.6 below them (A's national forecast scales the polls'
+    margin by the undecided share, and blends in the fundamentals with a weight of 0.014). This is the exposure
+    23.1 named ("J is exposed to that"). It is a reading of stored numbers, not a refit.
+- **Contests more than 2 points apart:** all 56 in 2008 at every date; 12 to 23 in 2012; 14 to 32 in 2016; 9 to 11
+  in 2020. Outside 2008 the largest single gaps are Kentucky (−10.0, 2012 at 60 days), Montana (+8.5, 2016 at 60)
+  and Wyoming (+7.8, 2020 at 100).
+- **Contests with no poll.** Their centre less (the popular vote's median plus the contest's lean four years
+  earlier), averaged over the unpolled states:
+
+| | 2012 at 100, 60, 30, 7, 0 | 2016 at 100, 60, 30, 7 |
+|---|---|---|
+| unpolled states | 11, 11, 7, 5, 5 | 10, 7, 4, 2 |
+| J | −0.50, −0.46, −0.67, −1.10, −0.77 | −0.19, +0.87, −0.78, +0.28 |
+| A | −1.02, −1.10, −1.36, −1.83, −1.81 | −0.36, −1.25, −2.08, −0.84 |
+
+(Every state had a poll in 2008 and 2020 at these dates, and in 2016 on election day.)
+
+#### Section 16's scores, beside the assembled model's
+
+States (all 56 contests; error is result less centre, so a negative signed error means the forecast leaned
+Democratic):
+
+| | Model | RMSE | MAE | Signed | Log loss | 80% cover | 50% cover | Wrong |
+|---|---|---|---|---|---|---|---|---|
+| 100 days (3) | J | 5.12 | 3.75 | −1.09 | 0.161 | 90.5% | 66.7% | 10 |
+| | A | 5.45 | 4.17 | −1.08 | 0.185 | 93.5% | 72.6% | 12 |
+| 60 days (3) | J | 5.29 | 3.92 | −1.12 | 0.149 | 88.7% | 64.3% | 9 |
+| | A | 5.33 | 3.91 | −1.63 | 0.167 | 91.1% | 72.0% | 10 |
+| 30 days (4) | J | 6.07 | 4.81 | −3.33 | 0.166 | 77.2% | 46.4% | 14 |
+| | A | 5.09 | 3.91 | −1.08 | 0.143 | 89.7% | 62.5% | 11 |
+| 7 days (4) | J | 5.61 | 4.44 | −2.94 | 0.147 | 71.4% | 42.9% | 13 |
+| | A | 5.29 | 4.19 | −0.90 | 0.142 | 83.9% | 50.4% | 12 |
+
+The rest, pooled:
+
+| | Model | Popular vote MAE (signed) | Count MAE, in 80% | Winner's log loss, favoured | Gap MAE, in 80%, sign right | Tipping point listed |
+|---|---|---|---|---|---|---|
+| 100 days | J | 1.12 (−0.10) | 45.7, 2 of 3 | 0.783, 2 | 1.73, 2, 3 | 3 of 3 |
+| | A | 1.16 (−0.17) | 46.0, 3 of 3 | 0.780, 2 | 1.70, 2, 3 | 3 of 3 |
+| 60 days | J | 1.41 (+0.05) | 44.7, 2 of 3 | 0.764, 2 | 1.81, 2, 2 | 3 of 3 |
+| | A | 1.38 (−0.77) | 41.7, 2 of 3 | 0.790, 2 | 1.81, 2, 2 | 3 of 3 |
+| 30 days | J | 3.27 (−2.57) | 44.8, 3 of 4 | 0.665, 3 | 1.49, 3, 4 | 4 of 4 |
+| | A | 1.66 (−0.35) | 32.8, 3 of 4 | 0.518, 3 | 1.49, 3, 4 | 4 of 4 |
+| 7 days | J | 2.72 (−2.11) | 37.5, 3 of 4 | 0.588, 3 | 1.64, 2, 3 | 4 of 4 |
+| | A | 2.36 (−0.17) | 39.3, 3 of 4 | 0.513, 3 | 1.24, 3, 4 | 4 of 4 |
+
+At 7 days, by election:
+
+| | Model | State RMSE | Wrong | 80% cover | Popular vote error | Count: median, actual | Winner's chance | Gap error |
+|---|---|---|---|---|---|---|---|---|
+| 2008 | J | 6.78 | 3 | 61% | −4.60 | 387, 365 | 0.999 | +1.80 (outside 80%, wrong sign) |
+| | A | 5.06 | 2 | 84% | +2.40 | 349, 365 | 0.914 | +1.16 |
+| 2012 | J | 3.87 | 1 | 93% | +1.22 | 304, 332 | 0.801 | +1.14 |
+| | A | 4.45 | 2 | 96% | +1.99 | 296, 332 | 0.717 | +1.51 |
+| 2016 | J | 6.41 | 5 | 62% | −2.06 | 314, 232 (outside 80%) | 0.136 | −2.72 (outside 80%) |
+| | A | 6.67 | 4 | 70% | −1.81 | 308, 232 (outside 80%) | 0.216 | −1.58 (outside 80%) |
+| 2020 | J | 4.87 | 4 | 70% | −2.99 | 324, 306 | 0.871 | −0.90 |
+| | A | 4.70 | 4 | 86% | −3.25 | 335, 306 | 0.907 | −0.71 |
+
+- **At 100, 60 and 30 days, by election** (state RMSE, wrong calls, chance for the actual winner; J then A):
+
+| | J | A |
+|---|---|---|
+| 2008 at 30 | 7.61, 4, 0.998 | 5.12, 2, 0.888 |
+| 2012 at 100, 60, 30 | 3.89, 1, 0.720; 4.12, 1, 0.647; 4.13, 1, 0.720 | 4.52, 1, 0.722; 4.60, 1, 0.712; 4.38, 1, 0.786 |
+| 2016 at 100, 60, 30 | 7.44, 7, 0.218; 7.65, 6, 0.229; 7.55, 7, 0.119 | 7.48, 8, 0.222; 7.57, 7, 0.182; 6.80, 6, 0.217 |
+| 2020 at 100, 60, 30 | 2.85, 2, 0.608; 2.90, 2, 0.682; 3.93, 2, 0.820 | 3.58, 3, 0.600; 2.59, 2, 0.722; 3.45, 2, 0.833 |
+
+  Every other score of section 16, by cell and by contest, is in `pres_backtest_pres_joint_asof.json` and its
+  contests table.
+- **Section 16's six flags at 7 days, J:** count outside its 80% range in 1 election (fires at 3); winner's mean log
+  loss 0.588 (fires above 0.693); popular vote outside in 0; gap outside in 2, wrong sign in 1; tipping point under
+  1 in 56 in 0; a benchmark better on state error in 1 (B1, B2) and on the count in 1 (B1, B2). **None fires.** A:
+  1; 0.513; 0; 1 and 0; 0; 0 and 1. None fires.
+- **The benchmarks** (the same for both models): at 7 days B1's state RMSE is 8.68 and B2's 6.91, with 26 and 15
+  wrong calls.
+- **Calibration at 7 days** (share won among contests in each band of the model's own simulated probability):
+
+| Band | J: n, mean p, share won | A: n, mean p, share won |
+|---|---|---|
+| 0.00 to 0.05 | 76, 0.004, 0.00 | 85, 0.009, 0.00 |
+| 0.05 to 0.25 | 16, 0.12, 0.00 | 14, 0.14, 0.07 |
+| 0.25 to 0.75 | 24, 0.48, 0.29 | 25, 0.52, 0.52 |
+| 0.75 to 0.95 | 19, 0.88, 0.89 | 24, 0.88, 0.92 |
+| 0.95 to 1.00 | 89, 0.995, 0.98 | 76, 0.994, 0.99 |
+
+- J's ranges are narrower than A's: its 80% ranges hold 71% of results at 7 days (A 84%) and 77% at 30 (A 90%).
+  It puts more contests in the outer bands (165 against 161) and fewer in the middle.
+
+#### The fits: diagnostics and timings
+
+| Cell | Wall (warm-up), min | Divergences | E-BFMI min | Largest R-hat | Smallest ESS (at) | Smallest state ESS | $\nu$ within 1 of floor |
+|---|---|---|---|---|---|---|---|
+| 2008/30 | 3.7 (1.2) | 0 | 0.80 | 1.003 | 1,535 ($\sigma_h$) | 5,652 | 0.61 |
+| 2008/7 | 3.8 (1.2) | 0 | 0.81 | 1.002 | 1,442 ($\sigma_h$) | 5,133 | 0.54 |
+| 2008/0 | 3.8 (1.2) | 0 | 0.87 | 1.003 | 1,971 ($\sigma_h$) | 5,471 | 0.57 |
+| 2012/100 | 4.4 (1.3) | 0 | 0.87 | 1.002 | 1,957 ($\sigma_h$) | 5,828 | 0.83 |
+| 2012/60 | 4.5 (1.4) | 0 | 0.85 | 1.002 | 1,630 ($\sigma_h$) | 5,206 | 0.84 |
+| 2012/30 | 6.2 (2.8) | 0 | 0.81 | 1.002 | 1,850 ($\sigma_h$) | 5,391 | 0.86 |
+| 2012/7 | 6.9 (2.7) | 0 | 0.86 | 1.002 | 2,091 ($\sigma_w$) | 5,263 | 0.89 |
+| 2012/0 | 6.2 (2.4) | 0 | 0.84 | 1.004 | 1,490 ($\rho^B_k$) | 5,401 | 0.90 |
+| 2016/100 | 9.3 (4.2) | 0 | 0.93 | 1.004 | 1,920 ($\sigma_h$) | 4,985 | 0.96 |
+| 2016/60 | 9.4 (4.6) | 0 | 0.81 | 1.004 | 1,835 ($\rho^B_k$) | 5,172 | 0.96 |
+| 2016/30 | 10.9 (4.6) | 0 | 0.86 | 1.002 | 2,498 ($\sigma_w$) | 5,029 | 0.96 |
+| 2016/7 | 10.7 (5.3) | 0 | 0.85 | 1.002 | 2,714 ($\sigma_h$) | 5,309 | 0.97 |
+| 2016/0 | 12.7 (5.6) | 0 | 0.87 | 1.002 | 2,391 ($\sigma_w$) | 5,288 | 0.97 |
+| 2020/100 | 12.5 (6.0) | 0 | 0.86 | 1.001 | 2,488 ($\sigma_w$) | 5,300 | 0.98 |
+| 2020/60 | 13.8 (6.3) | 0 | 0.88 | 1.003 | 2,477 ($\sigma_w$) | 5,235 | 0.98 |
+| 2020/30 | 13.7 (6.3) | 0 | 0.82 | 1.001 | 2,448 ($\sigma_h$) | 4,242 | 0.99 |
+| 2020/7 | 13.0 (5.7) | 0 | 0.83 | 1.004 | 2,065 ($\sigma_h$) | 5,677 | 0.99 |
+| 2020/0 | 13.0 (6.1) | 0 | 0.84 | 1.003 | 2,300 ($\sigma_w$) | 5,301 | 0.99 |
+
+- No draw reached the depth limit; trajectories took 127 or 255 leapfrog steps. Every poll predictive check passed
+  (each fitted election, 70% to 95%).
+- **What was changed under 23.3: nothing, in the run.** Before it, the national level was drawn as one sum (item 3,
+  the user's decision of 2026-11-29); it leaves the posterior unchanged.
+- **The share of $\nu$'s posterior within 1 of its floor exceeds a quarter in every fit** (0.54 to 0.99), so it
+  goes to the user, as the confirmation entry registered. $\nu$'s posterior median is 5.1 to 5.9 at 7 days, against
+  a prior median of 18.3: the data want tails at least as heavy as the floor allows, and more so as elections are
+  added.
+
+#### Each scale's prior beside its posterior (median, and 10th to 90th percentile; the four 7-day fits)
+
+The other 14 fits' figures are in each cell's `meta.scales` in `pres_joint_asof.json` and `pres_joint_day0.json`.
+
+| | Prior | 2008 | 2012 | 2016 | 2020 |
+|---|---|---|---|---|---|
+| $\sigma_T$ | 5.40 (1.01, 13.16) | 7.35 (6.43, 8.39) | 7.21 (6.40, 8.13) | 6.90 (6.19, 7.75) | 7.19 (6.51, 7.95) |
+| $\sigma_B$ | 2.70 (0.50, 6.58) | 2.78 (2.22, 3.43) | 2.83 (2.39, 3.37) | 2.77 (2.37, 3.25) | 3.07 (2.69, 3.50) |
+| $\sigma_\beta$ | 2.70 (0.50, 6.58) | 3.81 (2.66, 5.64) | 3.51 (2.49, 5.00) | 3.35 (2.42, 4.71) | 3.45 (2.52, 4.82) |
+| $\sigma_\omega$ | 1.35 (0.25, 3.29) | 0.43 (0.08, 1.36) | 0.49 (0.11, 1.25) | 0.43 (0.10, 1.05) | 0.62 (0.34, 1.11) |
+| $\sigma_W$ | 0.34 (0.06, 0.82) | 0.76 (0.66, 0.88) | 0.69 (0.61, 0.78) | 0.73 (0.66, 0.81) | 0.66 (0.60, 0.73) |
+| $\sigma_w$ | 0.34 (0.06, 0.82) | 0.35 (0.31, 0.40) | 0.31 (0.28, 0.35) | 0.31 (0.28, 0.34) | 0.29 (0.27, 0.32) |
+| $\sigma_h$ | 2.02 (0.38, 4.93) | 2.15 (1.88, 2.45) | 2.45 (2.22, 2.68) | 2.65 (2.46, 2.84) | 2.72 (2.56, 2.88) |
+| $\sigma_x$ | 2.02 (0.38, 4.93) | 2.28 (2.12, 2.45) | 1.87 (1.72, 2.02) | 1.85 (1.72, 1.98) | 1.83 (1.73, 1.93) |
+| $\sigma_{xN}$ | 2.02 (0.38, 4.93) | 1.94 (1.75, 2.13) | 1.87 (1.70, 2.03) | 1.93 (1.79, 2.07) | 1.62 (1.53, 1.73) |
+| $\sigma_D$ | 3.37 (0.63, 8.22) | 3.37 (2.56, 4.63) | 3.58 (2.89, 4.60) | 3.25 (2.70, 4.01) | 4.47 (3.75, 5.40) |
+| $\nu$ | 18.3 (7.7, 40.1) | 5.87 (5.12, 8.65) | 5.30 (5.05, 6.04) | 5.19 (5.03, 5.66) | 5.14 (5.02, 5.51) |
+| $b_1$ | 1.00 (0.36, 1.64) | 0.94 (0.83, 1.05) | 0.91 (0.82, 1.00) | 0.89 (0.81, 0.96) | 0.88 (0.81, 0.95) |
+| $b_2$ | 0.00 (−0.64, 0.64) | 0.06 (−0.04, 0.16) | 0.10 (0.01, 0.18) | 0.11 (0.04, 0.18) | 0.10 (0.03, 0.16) |
+| $\gamma$ | 0.00 (−3.84, 3.84) | 2.27 (0.93, 3.53) | 2.26 (0.92, 3.54) | 2.23 (0.85, 3.59) | 1.43 (0.93, 1.91) |
+| $\rho^T_k$ | 0.67 (0.13, 1.64) | 1.60 (0.98, 2.41) | 1.31 (0.79, 2.00) | 1.22 (0.74, 1.86) | 1.68 (1.12, 2.36) |
+| $\rho^T_b$ | 0.67 (0.13, 1.64) | 0.05 (0.01, 0.11) | 0.03 (0.01, 0.08) | 0.02 (0.01, 0.05) | 0.02 (0.01, 0.04) |
+| $\rho^T_w$ | 0.67 (0.13, 1.64) | 0.13 (0.02, 0.45) | 0.11 (0.02, 0.34) | 0.13 (0.03, 0.36) | 0.16 (0.05, 0.36) |
+| $\rho^B_k$ | 0.67 (0.13, 1.64) | 1.35 (0.59, 2.30) | 1.07 (0.42, 1.93) | 0.84 (0.28, 1.61) | 1.19 (0.55, 2.02) |
+| $\rho^B_b$ | 0.67 (0.13, 1.64) | 0.39 (0.12, 0.96) | 0.35 (0.13, 0.83) | 0.51 (0.22, 1.02) | 0.35 (0.16, 0.69) |
+| $\rho^B_w$ | 0.67 (0.13, 1.64) | 0.41 (0.07, 1.20) | 0.32 (0.07, 0.93) | 0.32 (0.08, 0.86) | 0.50 (0.17, 1.04) |
+| $\pi_{rv}$ | 0.00 (−2.56, 2.56) | 0.28 (−0.11, 0.67) | 0.35 (0.03, 0.66) | 0.21 (−0.06, 0.48) | 0.49 (0.28, 0.71) |
+| $\pi_{a}$ | 0.00 (−2.56, 2.56) | −0.22 (−1.27, 0.83) | −0.24 (−1.17, 0.70) | −0.01 (−0.85, 0.82) | 0.76 (0.11, 1.37) |
+| $\pi_{u}$ | 0.00 (−2.56, 2.56) | −0.21 (−0.73, 0.36) | −0.16 (−0.62, 0.33) | −0.18 (−0.65, 0.30) | −0.07 (−0.55, 0.43) |
+
+- **The data moved most scales far from their priors** and held them steady as elections were added: a state's
+  election-day deviation $\sigma_T$ near 7 points, the polls' state miss $\sigma_B$ near 3, the shared miss
+  $\sigma_\beta$ near 3.5, the house effects $\sigma_h$ near 2.5.
+- **The national walk is large:** $\sigma_W \approx 0.7$ a root-day, so the national path moves
+  $0.7 \sqrt{100} = 7$ points between 100 days and election day, and $0.7\sqrt{7} = 1.9$ points in the final week.
+  The prior's median was 0.34.
+- **How states move together:** in both layers the similarity kernel carries most of the shared part ($\rho^T_k$ 1.2
+  to 1.7, $\rho^B_k$ 0.8 to 1.4). The lean tilt carries almost none of the election-day deviation
+  ($\rho^T_b \le 0.05$) and somewhat more of the polls' miss ($\rho^B_b$ 0.35 to 0.51).
+- Pulled below their priors: $\sigma_\omega$ (the national polls' own offset), $\rho^T_b$ and $\rho^T_w$.
+
+#### Where this leaves J
+
+The run is done once and reported as it came.
+
+- **The registered reading** (23.6's table): "J fails a gate or the guardrail" applies, so what goes to the user is
+  that J is not shown to be better than the assembled model on the registered score.
+- **The registered consequence:** in this case, as in every case but a model that cannot be run, J meets 2024 once
+  at the freeze, as section 7 says, unless the user withdraws it.
+- **Goes to the user with the results:** $\nu$'s posterior at its floor in every fit (above the registered quarter);
+  the guardrail's flag (J worse in 2020 by 0.21); J's winner's flag at day 0 (and both models' at 100 and 60 days).
+- The site's use of J, any revision round (question 13) and the card's status are the user's decisions. The
+  scenario tool (23.11) is not built yet; question 15 placed it in this card, after the run.
+- **Defined in this entry, not in section 23:** the fundamentals' weight $w_F$ as J's conditional weight on its
+  reading given the polls' sum, averaged over draws; and the measure for contests with no poll, their centre less
+  (the popular vote's median plus their lean four years earlier).
+
+### EC-10: after the review of the results (2026-11-29)
+
+**An omission, found by the reviewing agent.** The results give the states' coverage at 100, 60, 30 and 7 days and
+not on election day. From the stored outputs, over the 56 contests of the four elections:
+
+| | J, day 0 | A, day 0 | J, 7 days | A, 7 days |
+|---|---|---|---|---|
+| Results inside the 80% range | 75.4% | 81.7% | 71.4% | 83.9% |
+| The same, competitive contests (section 16's 5% to 95%) | 72.5% (51 contests) | 81.0% (58) | 66.1% (59) | 81.0% (63) |
+| Results inside the 50% range | 42.9% | 46.4% | 42.9% | 50.4% |
+| Mean width of the 80% range, points | 11.7 | 13.3 | 12.5 | 14.3 |
+| Inside the 80% range by election, 2008 to 2020 | 77%, 91%, 50%, 84% | 80%, 96%, 71%, 79% | 61%, 93%, 63%, 70% | 84%, 96%, 70%, 86% |
+
+- J's ranges are about an eighth narrower than A's at both dates and hold fewer results. On election day in 2016
+  half of J's 80% ranges held the result.
+- The reviewing agent's figures for the competitive contests were 79.1% and 86.6%; the row above uses section 16's
+  definition (the forecast's own simulated probability between 5% and 95% on that date) and differs.
+- The reviewing agent reran the scorer on J's file with no difference, recounted the early calls with the same
+  result in every class, and confirmed the sign and size of the 2008 fundamentals reading (+22.15 at 7 days) against
+  `pres_fundamentals.py`.
+
+**The user's decision (2026-11-29): J goes to the 2024 holdout at the freeze.** Whether the one round of revisions
+(23.10) is used first, and on what, is not yet decided.
+
+**Agreed with the user the same day, before any revision is written down.**
+
+- **Which version meets 2024 is fixed before a revised J is run.** Only one does. The revised version replaces the
+  one scored above only if, on 2008 to 2020, it is not worse beyond noise on the primary score at 7 days and not
+  worse at 100 and at 60 days. Otherwise the version scored above goes. The exact reading (the noise, "not worse")
+  is written into the revision's own pre-registration.
+- **One diagnostic comes first,** and its design is still open: the run kept each state's conditional mean and
+  variance and nothing else, so the tail draws, the walks and the house effects cannot be read. A diagnostic may
+  explain what the run did. It may not score a changed model: that would be running a revision before it is
+  written down.

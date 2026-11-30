@@ -1,0 +1,1218 @@
+{
+ "decision_table": {
+  "100 days": {
+   "primary_pooled": {
+    "J": 0.21809727936580714,
+    "A": 0.23908551363631148
+   },
+   "primary_by_election": {
+    "2012": {
+     "J": 0.1180670378241298,
+     "A": 0.14380244549675122
+    },
+    "2016": {
+     "J": 0.34771213647572613,
+     "A": 0.3755689255921245
+    },
+    "2020": {
+     "J": 0.18851266379756546,
+     "A": 0.19788516982005863
+    }
+   },
+   "elections_J_better_of_three": 3,
+   "winner_logloss": {
+    "J": 0.7832231935099981,
+    "A": 0.779671296945843
+   },
+   "state_rmse": {
+    "J": 5.117416018517612,
+    "A": 5.454038776988298
+   }
+  },
+  "60 days": {
+   "primary_pooled": {
+    "J": 0.2028600766703189,
+    "A": 0.23313752664251886
+   },
+   "primary_by_election": {
+    "2012": {
+     "J": 0.1364700937887527,
+     "A": 0.15351390970997844
+    },
+    "2016": {
+     "J": 0.31527157789250976,
+     "A": 0.37227022662623177
+    },
+    "2020": {
+     "J": 0.1568385583296943,
+     "A": 0.17362844359134627
+    }
+   },
+   "elections_J_better_of_three": 3,
+   "winner_logloss": {
+    "J": 0.7636578229942895,
+    "A": 0.7900248067537682
+   },
+   "state_rmse": {
+    "J": 5.289363714138785,
+    "A": 5.329190630060158
+   }
+  },
+  "section 16 flags": {
+   "at 7 days": {
+    "fired": 0,
+    "which": [],
+    "elections": 4,
+    "detail": {
+     "1_count": {
+      "fires": false,
+      "outside80": 1
+     },
+     "2_winner": {
+      "fires": false,
+      "mean_logloss": 0.5883251507418498
+     },
+     "3_popular_vote": {
+      "fires": false,
+      "outside80": 0
+     },
+     "4_gap": {
+      "fires": false,
+      "outside80": 2,
+      "wrong_sign": 1
+     },
+     "5_tipping_point": {
+      "fires": false,
+      "under_1_in_56": 0,
+      "undetermined": 0
+     },
+     "6_benchmarks": {
+      "fires": false,
+      "B1": {
+       "smaller_state_rmse": 1,
+       "smaller_count_error": 1
+      },
+      "B2": {
+       "smaller_state_rmse": 1,
+       "smaller_count_error": 1
+      }
+     },
+     "elections": 4
+    }
+   },
+   "elsewhere (counted apart)": {
+    "100": {
+     "fired": 1,
+     "which": [
+      "2_winner"
+     ],
+     "elections": 3,
+     "detail": {
+      "1_count": {
+       "fires": false,
+       "outside80": 1
+      },
+      "2_winner": {
+       "fires": true,
+       "mean_logloss": 0.7832231935099981
+      },
+      "3_popular_vote": {
+       "fires": false,
+       "outside80": 0
+      },
+      "4_gap": {
+       "fires": false,
+       "outside80": 1,
+       "wrong_sign": 0
+      },
+      "5_tipping_point": {
+       "fires": false,
+       "under_1_in_56": 0,
+       "undetermined": 0
+      },
+      "6_benchmarks": {
+       "fires": false,
+       "B1": {
+        "smaller_state_rmse": 0,
+        "smaller_count_error": 1
+       },
+       "B2": {
+        "smaller_state_rmse": 0,
+        "smaller_count_error": 1
+       }
+      },
+      "elections": 3
+     }
+    },
+    "60": {
+     "fired": 1,
+     "which": [
+      "2_winner"
+     ],
+     "elections": 3,
+     "detail": {
+      "1_count": {
+       "fires": false,
+       "outside80": 1
+      },
+      "2_winner": {
+       "fires": true,
+       "mean_logloss": 0.7636578229942895
+      },
+      "3_popular_vote": {
+       "fires": false,
+       "outside80": 0
+      },
+      "4_gap": {
+       "fires": false,
+       "outside80": 1,
+       "wrong_sign": 1
+      },
+      "5_tipping_point": {
+       "fires": false,
+       "under_1_in_56": 0,
+       "undetermined": 0
+      },
+      "6_benchmarks": {
+       "fires": false,
+       "B1": {
+        "smaller_state_rmse": 0,
+        "smaller_count_error": 1
+       },
+       "B2": {
+        "smaller_state_rmse": 0,
+        "smaller_count_error": 1
+       }
+      },
+      "elections": 3
+     }
+    },
+    "30": {
+     "fired": 0,
+     "which": [],
+     "elections": 4,
+     "detail": {
+      "1_count": {
+       "fires": false,
+       "outside80": 1
+      },
+      "2_winner": {
+       "fires": false,
+       "mean_logloss": 0.6649980727105391
+      },
+      "3_popular_vote": {
+       "fires": false,
+       "outside80": 0
+      },
+      "4_gap": {
+       "fires": false,
+       "outside80": 1,
+       "wrong_sign": 0
+      },
+      "5_tipping_point": {
+       "fires": false,
+       "under_1_in_56": 0,
+       "undetermined": 0
+      },
+      "6_benchmarks": {
+       "fires": false,
+       "B1": {
+        "smaller_state_rmse": 0,
+        "smaller_count_error": 1
+       },
+       "B2": {
+        "smaller_state_rmse": 1,
+        "smaller_count_error": 2
+       }
+      },
+      "elections": 4
+     }
+    },
+    "0": {
+     "fired": 1,
+     "which": [
+      "2_winner"
+     ],
+     "elections": 4,
+     "detail": {
+      "1_count": {
+       "fires": false,
+       "outside80": 1
+      },
+      "2_winner": {
+       "fires": true,
+       "mean_logloss": 0.8235617407270659
+      },
+      "3_popular_vote": {
+       "fires": false,
+       "outside80": 0
+      },
+      "4_gap": {
+       "fires": false,
+       "outside80": 2,
+       "wrong_sign": 0
+      },
+      "5_tipping_point": {
+       "fires": false,
+       "under_1_in_56": 0,
+       "undetermined": 0
+      },
+      "6_benchmarks": {
+       "fires": false,
+       "B1": {
+        "smaller_state_rmse": 0,
+        "smaller_count_error": 2
+       },
+       "B2": {
+        "smaller_state_rmse": 1,
+        "smaller_count_error": 1
+       }
+      },
+      "elections": 4
+     }
+    }
+   }
+  },
+  "election day against B3": {
+   "J_elections_won": 3,
+   "A_elections_won": 2,
+   "J_against_A": {
+    "2008": {
+     "state_error": [
+      5.586591530501046,
+      5.0240681717077855
+     ],
+     "count_error": [
+      12,
+      16
+     ]
+    },
+    "2012": {
+     "state_error": [
+      3.970210297573932,
+      4.623462544350197
+     ],
+     "count_error": [
+      28,
+      35
+     ]
+    },
+    "2016": {
+     "state_error": [
+      7.2671365962635885,
+      6.464180072176647
+     ],
+     "count_error": [
+      108,
+      75
+     ]
+    },
+    "2020": {
+     "state_error": [
+      4.314156020418015,
+      4.665268767569674
+     ],
+     "count_error": [
+      16,
+      29
+     ]
+    }
+   }
+  },
+  "registered verdict": {
+   "gates": {
+    "gain": -0.000800326742566717,
+    "by_election": {
+     "2008": -0.02979302947801539,
+     "2012": 0.03878588141961986,
+     "2016": -0.025182611008499278,
+     "2020": 0.01298845209662794
+    },
+    "positive_gain": false,
+    "noise": {
+     "baseline_seed_range": 0.0005985716864955748,
+     "j_chain_range": 0.0050683630521005385,
+     "threshold": 0.005666934738596113,
+     "passes": false
+    },
+    "signflip": {
+     "p": 0.5625,
+     "passes_flagged": false
+    },
+    "flag_one_election": {
+     "without_best": -0.013995729463295576,
+     "fires": true
+    },
+    "flag_early_dates": {
+     "fires": false
+    },
+    "passes_all": false
+   },
+   "guardrail": {
+    "worsening_by_election": {
+     "2008": -41.626738156878446,
+     "2012": -3.594677661417066,
+     "2016": -0.8611157054149601,
+     "2020": 0.2143597695598629
+    },
+    "mean_worsening": -11.467042938537652,
+    "elections_worse": 1,
+    "flag": true,
+    "fails": false
+   },
+   "reading": "not shown to be better on the registered score"
+  },
+  "whether J can be run": {
+   "ladder": "L0",
+   "parameterization": {
+    "house": "noncentred",
+    "tails": "standardized",
+    "centre_min": null,
+    "level": "sum"
+   },
+   "minutes_per_fit": {
+    "2008/30": 3.737127943833669,
+    "2008/7": 3.7862089037895204,
+    "2008/0": 3.836886270840963,
+    "2012/100": 4.375282033284505,
+    "2012/60": 4.466789038976033,
+    "2012/30": 6.236738248666128,
+    "2012/7": 6.859804292519887,
+    "2012/0": 6.1553534984588625,
+    "2016/100": 9.271195928255716,
+    "2016/60": 9.439492241541545,
+    "2016/30": 10.863309741020203,
+    "2016/7": 10.657393205165864,
+    "2016/0": 12.699303861459097,
+    "2020/100": 12.488744564851125,
+    "2020/60": 13.781661013762156,
+    "2020/30": 13.738366941610971,
+    "2020/7": 13.042716487248738,
+    "2020/0": 13.032645579179128
+   }
+  }
+ },
+ "primary_7d": {
+  "gains": {
+   "2008": -0.02979302947801539,
+   "2012": 0.03878588141961986,
+   "2016": -0.025182611008499278,
+   "2020": 0.01298845209662794
+  },
+  "losses_J": {
+   "2008": 0.13694946263908025,
+   "2012": 0.09320208772853636,
+   "2016": 0.38543308191169784,
+   "2020": 0.14771698442049297
+  },
+  "losses_A": {
+   "2008": 0.10715643316106487,
+   "2012": 0.13198796914815622,
+   "2016": 0.36025047090319856,
+   "2020": 0.1607054365171209
+  }
+ },
+ "gates": {
+  "gain": -0.000800326742566717,
+  "by_election": {
+   "2008": -0.02979302947801539,
+   "2012": 0.03878588141961986,
+   "2016": -0.025182611008499278,
+   "2020": 0.01298845209662794
+  },
+  "positive_gain": false,
+  "noise": {
+   "baseline_seed_range": 0.0005985716864955748,
+   "j_chain_range": 0.0050683630521005385,
+   "threshold": 0.005666934738596113,
+   "passes": false
+  },
+  "signflip": {
+   "p": 0.5625,
+   "passes_flagged": false
+  },
+  "flag_one_election": {
+   "without_best": -0.013995729463295576,
+   "fires": true
+  },
+  "flag_early_dates": {
+   "fires": false
+  },
+  "passes_all": false
+ },
+ "guardrail": {
+  "ld_A": {
+   "2008": -181.93243062032042,
+   "2012": -128.5014521103389,
+   "2016": -142.83800705457645,
+   "2020": -119.40635852758493
+  },
+  "ld_J": {
+   "2008": -140.30569246344197,
+   "2012": -124.90677444892184,
+   "2016": -141.9768913491615,
+   "2020": -119.62071829714479
+  },
+  "worsening_by_election": {
+   "2008": -41.626738156878446,
+   "2012": -3.594677661417066,
+   "2016": -0.8611157054149601,
+   "2020": 0.2143597695598629
+  },
+  "mean_worsening": -11.467042938537652,
+  "elections_worse": 1,
+  "flag": true,
+  "fails": false
+ },
+ "day0_against_B3": {
+  "J": {
+   "2008": {
+    "model_state_error": 5.586591530501046,
+    "B3_state_error": 5.789623699489461,
+    "model_count_error": 12,
+    "B3_count_error": 12,
+    "model_wrong_calls": 3,
+    "B3_wrong_calls": 2,
+    "model_count_median": 377,
+    "B3_count": 353,
+    "actual_count": 365,
+    "wins_state_error": true,
+    "wins_count": true,
+    "model_wins": true
+   },
+   "2012": {
+    "model_state_error": 3.970210297573932,
+    "B3_state_error": 4.573752828522525,
+    "model_count_error": 28,
+    "B3_count_error": 29,
+    "model_wrong_calls": 1,
+    "B3_wrong_calls": 1,
+    "model_count_median": 304,
+    "B3_count": 303,
+    "actual_count": 332,
+    "wins_state_error": true,
+    "wins_count": true,
+    "model_wins": true
+   },
+   "2016": {
+    "model_state_error": 7.2671365962635885,
+    "B3_state_error": 7.599014899730592,
+    "model_count_error": 108,
+    "B3_count_error": 91,
+    "model_wrong_calls": 8,
+    "B3_wrong_calls": 6,
+    "model_count_median": 340,
+    "B3_count": 323,
+    "actual_count": 232,
+    "wins_state_error": true,
+    "wins_count": false,
+    "model_wins": false
+   },
+   "2020": {
+    "model_state_error": 4.314156020418015,
+    "B3_state_error": 6.122254062960568,
+    "model_count_error": 16,
+    "B3_count_error": 45,
+    "model_wrong_calls": 3,
+    "B3_wrong_calls": 3,
+    "model_count_median": 322,
+    "B3_count": 351,
+    "actual_count": 306,
+    "wins_state_error": true,
+    "wins_count": true,
+    "model_wins": true
+   }
+  },
+  "A": {
+   "2008": {
+    "model_state_error": 5.0240681717077855,
+    "B3_state_error": 5.789623699489461,
+    "model_count_error": 16,
+    "B3_count_error": 12,
+    "model_wrong_calls": 2,
+    "B3_wrong_calls": 2,
+    "model_count_median": 349,
+    "B3_count": 353,
+    "actual_count": 365,
+    "wins_state_error": true,
+    "wins_count": false,
+    "model_wins": false
+   },
+   "2012": {
+    "model_state_error": 4.623462544350197,
+    "B3_state_error": 4.573752828522525,
+    "model_count_error": 35,
+    "B3_count_error": 29,
+    "model_wrong_calls": 2,
+    "B3_wrong_calls": 1,
+    "model_count_median": 297,
+    "B3_count": 303,
+    "actual_count": 332,
+    "wins_state_error": false,
+    "wins_count": false,
+    "model_wins": false
+   },
+   "2016": {
+    "model_state_error": 6.464180072176647,
+    "B3_state_error": 7.599014899730592,
+    "model_count_error": 75,
+    "B3_count_error": 91,
+    "model_wrong_calls": 4,
+    "B3_wrong_calls": 6,
+    "model_count_median": 307,
+    "B3_count": 323,
+    "actual_count": 232,
+    "wins_state_error": true,
+    "wins_count": true,
+    "model_wins": true
+   },
+   "2020": {
+    "model_state_error": 4.665268767569674,
+    "B3_state_error": 6.122254062960568,
+    "model_count_error": 29,
+    "B3_count_error": 45,
+    "model_wrong_calls": 4,
+    "B3_wrong_calls": 3,
+    "model_count_median": 335,
+    "B3_count": 351,
+    "actual_count": 306,
+    "wins_state_error": true,
+    "wins_count": true,
+    "model_wins": true
+   }
+  }
+ },
+ "early_calls": {
+  "all": {
+   "by_election": {
+    "2008": {
+     "counts": {
+      "J earlier": 0,
+      "same date, J closer": 15,
+      "level": 5,
+      "same date, A closer": 29,
+      "A earlier": 4
+     },
+     "electoral_votes": {
+      "J earlier": 0,
+      "same date, J closer": 161,
+      "level": 71,
+      "same date, A closer": 266,
+      "A earlier": 17
+     },
+     "not_classed": 3,
+     "mean_lead_days": -2.0,
+     "mean_lead_days_where_differ": -26.5,
+     "reversals_more_than_once": {
+      "J": 1,
+      "A": 0
+     }
+    },
+    "2012": {
+     "counts": {
+      "J earlier": 1,
+      "same date, J closer": 15,
+      "level": 30,
+      "same date, A closer": 8,
+      "A earlier": 0
+     },
+     "electoral_votes": {
+      "J earlier": 13,
+      "same date, J closer": 100,
+      "level": 324,
+      "same date, A closer": 71,
+      "A earlier": 0
+     },
+     "not_classed": 2,
+     "mean_lead_days": 1.8518518518518519,
+     "mean_lead_days_where_differ": 100.0,
+     "reversals_more_than_once": {
+      "J": 0,
+      "A": 3
+     }
+    },
+    "2016": {
+     "counts": {
+      "J earlier": 1,
+      "same date, J closer": 15,
+      "level": 20,
+      "same date, A closer": 12,
+      "A earlier": 0
+     },
+     "electoral_votes": {
+      "J earlier": 6,
+      "same date, J closer": 133,
+      "level": 228,
+      "same date, A closer": 56,
+      "A earlier": 0
+     },
+     "not_classed": 8,
+     "mean_lead_days": 1.9375,
+     "mean_lead_days_where_differ": 93.0,
+     "reversals_more_than_once": {
+      "J": 4,
+      "A": 1
+     }
+    },
+    "2020": {
+     "counts": {
+      "J earlier": 0,
+      "same date, J closer": 15,
+      "level": 29,
+      "same date, A closer": 7,
+      "A earlier": 1
+     },
+     "electoral_votes": {
+      "J earlier": 0,
+      "same date, J closer": 71,
+      "level": 305,
+      "same date, A closer": 90,
+      "A earlier": 11
+     },
+     "not_classed": 4,
+     "mean_lead_days": -0.5769230769230769,
+     "mean_lead_days_where_differ": -30.0,
+     "reversals_more_than_once": {
+      "J": 1,
+      "A": 0
+     }
+    }
+   },
+   "pooled": {
+    "counts": {
+     "J earlier": 2,
+     "same date, J closer": 60,
+     "level": 84,
+     "same date, A closer": 56,
+     "A earlier": 5
+    },
+    "electoral_votes": {
+     "J earlier": 19,
+     "same date, J closer": 465,
+     "level": 928,
+     "same date, A closer": 483,
+     "A earlier": 28
+    },
+    "not_classed": 17,
+    "reversals_more_than_once": {
+     "J": 6,
+     "A": 4
+    }
+   }
+  },
+  "close": {
+   "by_election": {
+    "2008": {
+     "counts": {
+      "J earlier": 0,
+      "same date, J closer": 0,
+      "level": 0,
+      "same date, A closer": 3,
+      "A earlier": 1
+     },
+     "electoral_votes": {
+      "J earlier": 0,
+      "same date, J closer": 0,
+      "level": 0,
+      "same date, A closer": 62,
+      "A earlier": 3
+     },
+     "not_classed": 3,
+     "mean_lead_days": -7.5,
+     "mean_lead_days_where_differ": -30.0,
+     "reversals_more_than_once": {
+      "J": 0,
+      "A": 0
+     }
+    },
+    "2012": {
+     "counts": {
+      "J earlier": 1,
+      "same date, J closer": 0,
+      "level": 2,
+      "same date, A closer": 0,
+      "A earlier": 0
+     },
+     "electoral_votes": {
+      "J earlier": 13,
+      "same date, J closer": 0,
+      "level": 33,
+      "same date, A closer": 0,
+      "A earlier": 0
+     },
+     "not_classed": 1,
+     "mean_lead_days": 33.333333333333336,
+     "mean_lead_days_where_differ": 100.0,
+     "reversals_more_than_once": {
+      "J": 0,
+      "A": 2
+     }
+    },
+    "2016": {
+     "counts": {
+      "J earlier": 1,
+      "same date, J closer": 3,
+      "level": 1,
+      "same date, A closer": 1,
+      "A earlier": 0
+     },
+     "electoral_votes": {
+      "J earlier": 6,
+      "same date, J closer": 13,
+      "level": 4,
+      "same date, A closer": 11,
+      "A earlier": 0
+     },
+     "not_classed": 5,
+     "mean_lead_days": 15.5,
+     "mean_lead_days_where_differ": 93.0,
+     "reversals_more_than_once": {
+      "J": 2,
+      "A": 1
+     }
+    },
+    "2020": {
+     "counts": {
+      "J earlier": 0,
+      "same date, J closer": 1,
+      "level": 2,
+      "same date, A closer": 1,
+      "A earlier": 1
+     },
+     "electoral_votes": {
+      "J earlier": 0,
+      "same date, J closer": 6,
+      "level": 36,
+      "same date, A closer": 10,
+      "A earlier": 11
+     },
+     "not_classed": 3,
+     "mean_lead_days": -6.0,
+     "mean_lead_days_where_differ": -30.0,
+     "reversals_more_than_once": {
+      "J": 0,
+      "A": 0
+     }
+    }
+   },
+   "pooled": {
+    "counts": {
+     "J earlier": 2,
+     "same date, J closer": 4,
+     "level": 5,
+     "same date, A closer": 5,
+     "A earlier": 2
+    },
+    "electoral_votes": {
+     "J earlier": 19,
+     "same date, J closer": 19,
+     "level": 73,
+     "same date, A closer": 83,
+     "A earlier": 14
+    },
+    "not_classed": 12,
+    "reversals_more_than_once": {
+     "J": 2,
+     "A": 3
+    }
+   }
+  },
+  "lightly polled": {
+   "by_election": {
+    "2008": {
+     "counts": {
+      "J earlier": 0,
+      "same date, J closer": 8,
+      "level": 0,
+      "same date, A closer": 15,
+      "A earlier": 2
+     },
+     "electoral_votes": {
+      "J earlier": 0,
+      "same date, J closer": 33,
+      "level": 0,
+      "same date, A closer": 72,
+      "A earlier": 9
+     },
+     "not_classed": 1,
+     "mean_lead_days": -2.12,
+     "mean_lead_days_where_differ": -26.5,
+     "reversals_more_than_once": {
+      "J": 1,
+      "A": 0
+     }
+    },
+    "2012": {
+     "counts": {
+      "J earlier": 0,
+      "same date, J closer": 14,
+      "level": 14,
+      "same date, A closer": 2,
+      "A earlier": 0
+     },
+     "electoral_votes": {
+      "J earlier": 0,
+      "same date, J closer": 84,
+      "level": 98,
+      "same date, A closer": 14,
+      "A earlier": 0
+     },
+     "not_classed": 1,
+     "mean_lead_days": 0.0,
+     "mean_lead_days_where_differ": null,
+     "reversals_more_than_once": {
+      "J": 0,
+      "A": 1
+     }
+    },
+    "2016": {
+     "counts": {
+      "J earlier": 0,
+      "same date, J closer": 10,
+      "level": 6,
+      "same date, A closer": 9,
+      "A earlier": 0
+     },
+     "electoral_votes": {
+      "J earlier": 0,
+      "same date, J closer": 65,
+      "level": 59,
+      "same date, A closer": 35,
+      "A earlier": 0
+     },
+     "not_classed": 0,
+     "mean_lead_days": 0.0,
+     "mean_lead_days_where_differ": null,
+     "reversals_more_than_once": {
+      "J": 0,
+      "A": 0
+     }
+    },
+    "2020": {
+     "counts": {
+      "J earlier": 0,
+      "same date, J closer": 8,
+      "level": 10,
+      "same date, A closer": 3,
+      "A earlier": 0
+     },
+     "electoral_votes": {
+      "J earlier": 0,
+      "same date, J closer": 26,
+      "level": 62,
+      "same date, A closer": 24,
+      "A earlier": 0
+     },
+     "not_classed": 0,
+     "mean_lead_days": 0.0,
+     "mean_lead_days_where_differ": null,
+     "reversals_more_than_once": {
+      "J": 0,
+      "A": 0
+     }
+    }
+   },
+   "pooled": {
+    "counts": {
+     "J earlier": 0,
+     "same date, J closer": 40,
+     "level": 30,
+     "same date, A closer": 29,
+     "A earlier": 2
+    },
+    "electoral_votes": {
+     "J earlier": 0,
+     "same date, J closer": 208,
+     "level": 219,
+     "same date, A closer": 145,
+     "A earlier": 9
+    },
+    "not_classed": 2,
+    "reversals_more_than_once": {
+     "J": 1,
+     "A": 1
+    }
+   }
+  },
+  "hardly polled": {
+   "by_election": {
+    "2008": {
+     "counts": {
+      "J earlier": 0,
+      "same date, J closer": 2,
+      "level": 0,
+      "same date, A closer": 3,
+      "A earlier": 0
+     },
+     "electoral_votes": {
+      "J earlier": 0,
+      "same date, J closer": 4,
+      "level": 0,
+      "same date, A closer": 3,
+      "A earlier": 0
+     },
+     "not_classed": 1,
+     "mean_lead_days": 0.0,
+     "mean_lead_days_where_differ": null,
+     "reversals_more_than_once": {
+      "J": 0,
+      "A": 0
+     }
+    },
+    "2012": {
+     "counts": {
+      "J earlier": 0,
+      "same date, J closer": 6,
+      "level": 7,
+      "same date, A closer": 0,
+      "A earlier": 0
+     },
+     "electoral_votes": {
+      "J earlier": 0,
+      "same date, J closer": 28,
+      "level": 21,
+      "same date, A closer": 0,
+      "A earlier": 0
+     },
+     "not_classed": 1,
+     "mean_lead_days": 0.0,
+     "mean_lead_days_where_differ": null,
+     "reversals_more_than_once": {
+      "J": 0,
+      "A": 1
+     }
+    },
+    "2016": {
+     "counts": {
+      "J earlier": 0,
+      "same date, J closer": 4,
+      "level": 2,
+      "same date, A closer": 6,
+      "A earlier": 0
+     },
+     "electoral_votes": {
+      "J earlier": 0,
+      "same date, J closer": 15,
+      "level": 12,
+      "same date, A closer": 13,
+      "A earlier": 0
+     },
+     "not_classed": 0,
+     "mean_lead_days": 0.0,
+     "mean_lead_days_where_differ": null,
+     "reversals_more_than_once": {
+      "J": 0,
+      "A": 0
+     }
+    },
+    "2020": {
+     "counts": {
+      "J earlier": 0,
+      "same date, J closer": 1,
+      "level": 0,
+      "same date, A closer": 1,
+      "A earlier": 0
+     },
+     "electoral_votes": {
+      "J earlier": 0,
+      "same date, J closer": 1,
+      "level": 0,
+      "same date, A closer": 1,
+      "A earlier": 0
+     },
+     "not_classed": 0,
+     "mean_lead_days": 0.0,
+     "mean_lead_days_where_differ": null,
+     "reversals_more_than_once": {
+      "J": 0,
+      "A": 0
+     }
+    }
+   },
+   "pooled": {
+    "counts": {
+     "J earlier": 0,
+     "same date, J closer": 13,
+     "level": 9,
+     "same date, A closer": 10,
+     "A earlier": 0
+    },
+    "electoral_votes": {
+     "J earlier": 0,
+     "same date, J closer": 48,
+     "level": 33,
+     "same date, A closer": 17,
+     "A earlier": 0
+    },
+    "not_classed": 2,
+    "reversals_more_than_once": {
+     "J": 0,
+     "A": 1
+    }
+   }
+  },
+  "districts": {
+   "by_election": {
+    "2008": {
+     "counts": {
+      "J earlier": 0,
+      "same date, J closer": 1,
+      "level": 0,
+      "same date, A closer": 3,
+      "A earlier": 0
+     },
+     "electoral_votes": {
+      "J earlier": 0,
+      "same date, J closer": 1,
+      "level": 0,
+      "same date, A closer": 3,
+      "A earlier": 0
+     },
+     "not_classed": 1,
+     "mean_lead_days": 0.0,
+     "mean_lead_days_where_differ": null,
+     "reversals_more_than_once": {
+      "J": 0,
+      "A": 0
+     }
+    },
+    "2012": {
+     "counts": {
+      "J earlier": 0,
+      "same date, J closer": 1,
+      "level": 3,
+      "same date, A closer": 0,
+      "A earlier": 0
+     },
+     "electoral_votes": {
+      "J earlier": 0,
+      "same date, J closer": 1,
+      "level": 3,
+      "same date, A closer": 0,
+      "A earlier": 0
+     },
+     "not_classed": 1,
+     "mean_lead_days": 0.0,
+     "mean_lead_days_where_differ": null,
+     "reversals_more_than_once": {
+      "J": 0,
+      "A": 1
+     }
+    },
+    "2016": {
+     "counts": {
+      "J earlier": 0,
+      "same date, J closer": 2,
+      "level": 0,
+      "same date, A closer": 2,
+      "A earlier": 0
+     },
+     "electoral_votes": {
+      "J earlier": 0,
+      "same date, J closer": 2,
+      "level": 0,
+      "same date, A closer": 2,
+      "A earlier": 0
+     },
+     "not_classed": 1,
+     "mean_lead_days": 0.0,
+     "mean_lead_days_where_differ": null,
+     "reversals_more_than_once": {
+      "J": 1,
+      "A": 0
+     }
+    },
+    "2020": {
+     "counts": {
+      "J earlier": 0,
+      "same date, J closer": 1,
+      "level": 2,
+      "same date, A closer": 1,
+      "A earlier": 0
+     },
+     "electoral_votes": {
+      "J earlier": 0,
+      "same date, J closer": 1,
+      "level": 2,
+      "same date, A closer": 1,
+      "A earlier": 0
+     },
+     "not_classed": 1,
+     "mean_lead_days": 0.0,
+     "mean_lead_days_where_differ": null,
+     "reversals_more_than_once": {
+      "J": 1,
+      "A": 0
+     }
+    }
+   },
+   "pooled": {
+    "counts": {
+     "J earlier": 0,
+     "same date, J closer": 5,
+     "level": 5,
+     "same date, A closer": 6,
+     "A earlier": 0
+    },
+    "electoral_votes": {
+     "J earlier": 0,
+     "same date, J closer": 5,
+     "level": 5,
+     "same date, A closer": 6,
+     "A earlier": 0
+    },
+    "not_classed": 4,
+    "reversals_more_than_once": {
+     "J": 2,
+     "A": 1
+    }
+   }
+  }
+ },
+ "calls_7d": {
+  "2008": {
+   "J": [
+    3,
+    17
+   ],
+   "A": [
+    2,
+    12
+   ]
+  },
+  "2012": {
+   "J": [
+    1,
+    29
+   ],
+   "A": [
+    2,
+    42
+   ]
+  },
+  "2016": {
+   "J": [
+    5,
+    93
+   ],
+   "A": [
+    4,
+    75
+   ]
+  },
+  "2020": {
+   "J": [
+    4,
+    61
+   ],
+   "A": [
+    4,
+    61
+   ]
+  }
+ },
+ "early_thresholds": {
+  "level": 1.0,
+  "close": 5.0
+ }
+}
