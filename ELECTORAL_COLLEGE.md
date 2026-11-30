@@ -8193,3 +8193,117 @@ Rank correlation across states of the tail draw's posterior mean with:
   of under a point; the tails are driven by the walk steps by count, and the election-day deviations they also
   scale are heavy-tailed across states.
 - The choice of the second change, if any, stays the user's.
+
+### EC-10: the revision round, pre-registration (written 2026-11-30, after J's results and the diagnostic, before any fit of a changed model)
+
+**What this is.** The one round of revisions that 23.10 allows before the freeze, with one change: the fundamentals
+fade as the election nears. The revised model is called JF. The model scored above stays J. The user's decision
+(2026-11-30), after the diagnostic met none of its conditions for a second change and the reviewing agent's review
+agreed: the round is the fade alone. The second place lapses.
+
+**How blind this is: not at all.**
+
+- The change is chosen after seeing J's scores on 2008 to 2020. J lost 2008 at 7 days, and the diagnostic put 4.31
+  of its 4.60-point excess there on the fundamentals.
+- It rests on more than 2008. Section 12's test rejected late fundamentals on eleven elections; the assembled
+  model fades them for that reason; and 23.1 named J's exposure before the run.
+- **What is expected, written before the fits:** 2008 improves at 30, 7 and 0 days. 2012 and 2020 may worsen a
+  little late, because there the fundamentals pulled J toward the result (they read +4.5 and +0.1; the polls +1.9
+  and +7.9; the results +3.9 and +4.5). The early dates should change least.
+- Nothing fitted here can be called out of sample. The only test nobody has seen is 2024.
+
+#### The change
+
+$$F_e(d) \sim N\!\Big(\text{the shared level},\;\; V_F(d) \cdot \frac{150}{\min(d,\ 150)}\Big) \quad (d \ge 1), \qquad \text{no reading at } d = 0$$
+
+$F_e(d)$ and $V_F(d)$ are the fundamentals' reading and its error variance as in 23.1. The factor widens that error
+as the election nears, so the reading counts for less. On election day it is left out.
+
+With $V_P \approx \sigma_\beta^2 + d\,\sigma_W^2$ for how uncertain the polls leave election day, the weight on the
+fundamentals is about $V_P / (V_P + V_F \cdot 150/\min(d, 150))$. At 2016's fitted scales ($\sigma_\beta = 3.35$,
+$\sigma_W = 0.73$, $V_F \approx 62$):
+
+| | 100 days | 60 | 30 | 7 | 0 |
+|---|---|---|---|---|---|
+| J, as run | 0.55 | 0.44 | 0.31 | 0.20 | 0.16 |
+| JF, about | $64/(64 + 93) = 0.41$ | $43/(43 + 156) = 0.22$ | $27/(27 + 311) = 0.08$ | $15/(15 + 1335) = 0.01$ | 0 |
+| The assembled model | 0.49 | 0.24 | 0.09 | 0.011 | 0 |
+
+- The form is the assembled model's fade ($d/150$, section 22), applied to the variance, which is where a joint
+  model can take it. It adds no parameter.
+- **Nothing else changes:** the layers, the priors, the inputs, the polls, the seeds, the sum form of the national
+  level.
+- For a day that is not one of the five, the same formula holds for any $d \ge 1$.
+
+#### What is fitted
+
+- **JF:** the 18 cells of the run.
+- **J again, at 7 days only,** with more draws, for the comparison below. The model and seeds are J's, so each
+  chain's first 2,000 draws are the run's own.
+- **Draws.** At 7 days both models keep 8,000 draws a chain where the run kept 2,000 (four times, with the same
+  1,000 warm-up). J's chain-to-chain range on the primary score was 0.0051, six times its distance from zero;
+  four times the draws should halve it. Every other cell uses the registered settings.
+- **J's registered result does not change.** The run's scores stand as reported. J's longer 7-day fits give a more
+  precise reading of the same posterior and are reported beside them.
+- 23.3's diagnostics apply to every fit, with its list of remedies. About five and a half hours in all.
+
+#### Which version meets 2024 (the rule agreed on 2026-11-29, made exact)
+
+With $\text{loss}$ the primary score of 23.6 (the state win log loss weighted by electoral votes, each model's own
+probability), pooled over the elections at a date:
+
+$$\bar g_d = \overline{\text{loss}}_d(J) - \overline{\text{loss}}_d(JF), \qquad \text{noise}_d = \text{range}_d(J) + \text{range}_d(JF)$$
+
+$\bar g_d$ is positive when JF is better. $\text{range}_d(M)$ is the spread, across model $M$'s four chains, of its
+pooled loss at date $d$ computed from each chain alone.
+
+**JF meets 2024 if all three hold; otherwise J does.**
+
+| Date | Elections | Condition |
+|---|---|---|
+| 7 days | 2008 to 2020 | $\bar g_7 \ge -\text{noise}_7$ |
+| 100 days | 2012 to 2020 | $\bar g_{100} \ge -\text{noise}_{100}$ |
+| 60 days | 2012 to 2020 | $\bar g_{60} \ge -\text{noise}_{60}$ |
+
+- "Not worse beyond noise", at each date, with the noise measured there and not set by hand.
+- If J's range at 7 days halves to about 0.0026 and JF's is the same, $\text{noise}_7 \approx 0.005$. Then a JF
+  that is 0.015 better at 7 days and 0.002 worse at 60, with $\text{noise}_{60}$ of 0.006, passes. A JF that is
+  0.010 worse at 100 days fails, and J goes.
+- At 7 days J's loss is taken from its longer fits, so both sides have the same draws. At 100 and 60 days J's is
+  the run's.
+- **One flag.** If any of section 16's six flags fires for JF at 7 days, that goes to the user before the version
+  is fixed. None fired for J.
+
+#### Reported, deciding nothing
+
+Everything the run reported for J, for JF beside it and beside the assembled model: the table of what is laid
+beside the decision, the early calls, section 21's gates and the guardrail against the assembled model, section
+16's scores and flags at every date, election day against B3, coverage at every date including day 0, the
+fundamentals' weight by cell, each scale's prior beside its posterior, the share of $\nu$ within 1 of its floor.
+
+- **JF against the assembled model is a second look at the same four elections** and is labelled so. Its gates
+  and guardrail are reported and are not a verdict.
+
+#### Checks before any fit of a scored election
+
+- **The switch changes only the fade.** With it off, one cell refitted equals the run's stored draws by value.
+- On election day the model's density equals that of the model with no fundamentals term. At other dates the
+  exact-split checks of the national level (the Jacobian, the gradient, one made-up history fitted both ways) pass
+  with the widened variance.
+- The made-up-data checks of 23.7, as amended, pass with the fade on. Both check suites and the dry run pass.
+- No 2024 row; no file of the run or of the assembled model changes.
+
+#### The run
+
+All fits, then their diagnostics, then, only when all pass, the scoring, once. Every number is reported whichever
+way it goes. A fault found after a score is read is declared and the round repeated, with both results kept.
+
+#### From the review of the diagnostic (2026-11-30)
+
+- **The reviewing agent's reading of 2016, not rechecked here.** The diagnostic's "remainder" moved +2.73 between
+  7 days and election day because the plain level was a 14-day mean, and those 14 days straddled the Comey letter:
+  national polls averaged about +6.2 before it, +2.4 in the trough and +3.7 in the final week. J's weekly path
+  followed that shape (+6.0 two weeks out, +3.8 at 7 days, +5.7 on the day), and the final week's polls were
+  moved up by the house effects J had learned for the Republican-leaning firms. So the swing belongs to the
+  window chosen for the readout, and J's level on the day to the final week's polls as corrected.
+- The review found nothing against the fade alone.
