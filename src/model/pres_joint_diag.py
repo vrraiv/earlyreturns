@@ -228,7 +228,9 @@ def walk_readout(I, z, e, conv):
         w = nat[nat.week == j]
         prec = w.prec_nat.sum()
         firm_prec = w.groupby("firm_name").prec_nat.sum()
-        is_conv = any(tk[j] < dd <= tk[min(j + 3, K - 1)] for dd in cdays) if j + 3 < K else any(tk[j] < dd for dd in cdays)
+        # its week or the two weeks before it: (t_j, t_j + 21] days before election day (t_{j+3} on the 7-day grid;
+        # bounded the same way where the grid ends, as the docstring defines it)
+        is_conv = any(tk[j] < dd <= tk[j] + 3 * J.KNOT for dd in cdays)
         rec = {"j": j, "days": [float(tk[j]), float(tk[j + 1])], "path_at_end": float(path[j]), "path_at_start": float(path[j + 1]),
                "step": float(path[j] - path[j + 1]), "per_root_day": float((path[j] - path[j + 1]) / np.sqrt(g)),
                "n_polls": int(len(w)), "plain_mean": float(w.y.mean()) if len(w) else None,

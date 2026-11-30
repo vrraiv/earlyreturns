@@ -182,7 +182,7 @@
      "big_share": 0.29878868040348505,
      "largest_firm_share": 0.29878868040348505,
      "house_mean": 0.09253145125364284,
-     "convention": true,
+     "convention": false,
      "final_four": false
     },
     {
@@ -200,7 +200,7 @@
      "big_share": 0.0,
      "largest_firm_share": 0.15275552138931459,
      "house_mean": -0.1347238099909319,
-     "convention": true,
+     "convention": false,
      "final_four": false
     }
    ],
@@ -314,7 +314,7 @@
      ],
      "step": -1.0659693282620188,
      "per_root_day": -0.40289853540055387,
-     "convention": true,
+     "convention": false,
      "polls_this_and_prior_week": 11,
      "firms": [
       "ABC News/Washington Post",
@@ -374,13 +374,13 @@
     }
    ],
    "rms_per_root_day": {
-    "convention": 0.31157244059896516,
-    "other": 0.4415904294904111,
+    "convention": null,
+    "other": 0.41622236623712344,
     "final_four": 0.39178168357092924,
     "all": 0.41622236623712344
    },
-   "convention_share_of_squared": 0.1245244782989833,
-   "convention_share_of_weeks": 0.2222222222222222,
+   "convention_share_of_squared": 0.0,
+   "convention_share_of_weeks": 0.0,
    "excess_kurtosis_path_steps": -0.6329604667406401,
    "excess_kurtosis_zW_mean_over_draws": -0.6610771464900342
   },
@@ -5166,15 +5166,15 @@
  },
  "walk_pooled": {
   "excess_kurtosis_path_steps": 1.8511687658819271,
-  "convention_share_of_squared": 0.2782767879948965,
-  "convention_share_of_weeks": 0.13215859030837004,
+  "convention_share_of_squared": 0.2750840862823866,
+  "convention_share_of_weeks": 0.12334801762114538,
   "rms_per_root_day": {
-   "convention": 0.7510567005362041,
-   "other": 0.47200552799145123
+   "convention": 0.7729449770457765,
+   "other": 0.47066525572834506
   },
   "top_steps_with_large_poll": 6,
   "top_steps_with_firm_change": 5,
-  "top_steps_in_convention_weeks": 5,
+  "top_steps_in_convention_weeks": 4,
   "top_steps": 30
  },
  "walk_own_7day_fits": {
