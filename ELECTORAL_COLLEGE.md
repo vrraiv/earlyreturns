@@ -7870,3 +7870,118 @@ not on election day. From the stored outputs, over the 56 contests of the four e
   variance and nothing else, so the tail draws, the walks and the house effects cannot be read. A diagnostic may
   explain what the run did. It may not score a changed model: that would be running a revision before it is
   written down.
+
+### EC-10: a diagnostic before the revision round (declared 2026-11-29, after the results and before its refits; asked for by the user)
+
+**What it is for.** The user will take J to the 2024 holdout and may first use the one round of revisions (23.10,
+at most two changes). The first change is expected to be a fade of the fundamentals. This diagnostic is to choose
+the second, or to show there is none worth making. It explains what the run did.
+
+**The rule it works under.** No changed model is fitted and none is scored. Computing what a revision would score
+before the revision is written down would be running it. Everything here is read from the registered model's own
+posterior.
+
+**How blind it is: not at all.** Every score of the run is known. Whatever this suggests is declared as suggested
+by results, and a change built on it is made after seeing 2008 to 2020.
+
+#### Part 1, from the stored draws (run 2026-11-29 before it was written down; no fit)
+
+The run kept, for every fit, each state's conditional mean $\mu_s$ and remaining variance $\psi_s^2$ by draw (23.5).
+
+$$\mathrm{Var}(r_s) = E\big[\psi_s^2\big] + \mathrm{Var}(\mu_s)$$
+
+The first term is the state's remaining own variance, the only part the tail draw $\lambda$ scales. The second is
+everything else: the shared miss, the kernel, the level, and what the polls leave uncertain.
+
+| | J: state spread | own share of the variance | 80% width against a normal's | A: state spread | Error with the level removed, J / A | J's standardised error, mean |
+|---|---|---|---|---|---|---|
+| 2008 at 7 days | 5.01 | 0.12 | 0.985 | 5.14 | 4.30 / 4.65 | −1.05 |
+| 2012 | 4.87 | 0.10 | 0.990 | 6.34 | 3.81 / 4.09 | +0.21 |
+| 2016 | 4.81 | 0.11 | 0.991 | 5.47 | 4.86 / 5.42 | −0.84 |
+| 2020 | 4.64 | 0.11 | 0.990 | 5.24 | 3.27 / 2.83 | −0.70 |
+| 2008 on the day | 4.79 | 0.10 | 0.987 | 4.76 | 4.45 / 4.59 | −0.72 |
+| 2012 | 4.68 | 0.09 | 0.985 | 6.14 | 3.87 / 4.16 | +0.16 |
+| 2016 | 4.34 | 0.10 | 0.988 | 4.90 | 4.69 / 5.29 | −1.25 |
+| 2020 | 4.39 | 0.10 | 0.983 | 4.99 | 2.92 / 2.62 | −0.65 |
+
+Spreads and errors are in points, averaged over the 51 states. "Against a normal's" is the 80% range's width over
+$2.563$ spreads. The standardised error is (result less centre) over the spread; negative means the forecast
+leaned Democratic.
+
+- **The tails do not explain J's narrow ranges.** The own part is a tenth of a state's variance, so tails at the
+  floor make the 80% range 1% to 1.5% narrower than a normal's with the same spread. J's ranges are an eighth
+  narrower than A's.
+- **Much of the low coverage is the level.** With the level all states share removed, J's errors are 3.3 to 4.9
+  points against spreads of 4.6 to 5.0, and smaller than A's in three elections of four. J's forecasts lean
+  Democratic by about one spread in 2008 at 7 days and in 2016 on the day.
+- **The rest is scale.** J's state spread is about a tenth below A's in 2012 to 2020.
+- **So for the second change:** taking the tail draw off the state walk would make $\nu$ mean what it says and
+  would hardly move a forecast. The national level and the national walk are where the diagnostic looks hardest.
+
+#### Part 2: six fits repeated to read what the run did not keep
+
+- **The fits:** 2008, 2012, 2016 and 2020 at 7 days, and 2008 and 2016 on election day, with the merged code, the
+  registered settings and the same seeds. About 50 minutes.
+- **Parity first.** Each repeated fit's $\mu$, $\psi^2$ and district draws must equal the run's by value. If they
+  agree only within Monte Carlo error (every centre within 3 Monte Carlo standard errors, every model probability
+  within 0.01), the repeat is used as a second sample of the same posterior and the report says so. If neither,
+  the diagnostic stops.
+- **Kept this time:** every draw of the scales, the tail draws, the levels $\alpha_e$, the shared miss $\beta_e$,
+  the national offset $\omega_e$ and the national walk; posterior means and spreads of the house effects and the
+  states' walks.
+- No score is recomputed and no file of the run changes.
+
+**The readouts, fixed now.** The 2020 fit holds the paths of 2000 to 2016 as earlier elections, with their results
+known; each 7-day fit holds its own election's path.
+
+1. **The national walk.**
+   - J's national path by week (the turnout-weighted sum of the states' paths, posterior mean) beside the plain
+     weekly mean of the national polls it was given.
+   - The five largest weekly steps of each election, each with: the week; the national polls in it and the week
+     before, their firms and the largest sample; whether a convention fell in it or in the two weeks before.
+   - The steps' size inside and outside those convention weeks and in the final four weeks, in points a root-day;
+     the share of the squared steps that the convention weeks hold beside their share of the weeks; the steps'
+     excess kurtosis, by election and pooled.
+   - For each week, the share of the national polls' precision, $1/(\mathrm{se}_i^2 + \sigma_{xN}^2)$, held by polls
+     above 5,000 respondents, and by the single largest firm.
+   - For the five largest steps: how much of the step in the plain weekly mean is a change in which firms polled
+     (the precision-weighted mean of their house effects, this week against last).
+2. **The level in 2008 and 2016, at 7 days and on election day.** J's median popular vote written as a sum:
+   - the plain level: the precision-weighted mean of the national polls of the final 14 days before the date;
+   - the correction for house, population and sponsor effects on those polls, with the ten firms carrying the most
+     precision listed (their house effect, its spread, their polls), SurveyMonkey among them in 2016;
+   - the national offset $\omega_e$;
+   - the fundamentals' pull, $w_F$ times the fundamentals' lead over the polls, as the results entry defines it;
+   - the remainder: what the state polls and the priors add.
+
+   And the change in each term between 7 days and election day.
+3. **The tails.**
+   - For each state and election, the tail draw's posterior mean, and its rank correlation across states with: the
+     state's number of polls; the roughness of its path (the mean squared standardised own step); the size of its
+     election-day surprise and of its polls' own miss (earlier elections).
+   - The excess kurtosis across states of each standardised own component in the earlier elections.
+   - How many terms inform $\nu$ from each source.
+
+**What each outcome would mean for the second change,** written before the refits. The lines are guides chosen by
+hand; the choice stays the user's.
+
+| If the diagnostic shows | Then the second change is |
+|---|---|
+| The largest national steps sit in convention weeks (those weeks hold over half the squared steps in under a fifth of the weeks), the steps are heavy-tailed (pooled excess kurtosis above 2) and ordinary weeks are quiet | Student-t steps for the national walk, so a convention can jump without raising the walk's size in ordinary weeks and the final week. Suggested by the reviewing agent |
+| The largest steps come with very large samples (polls above 5,000 hold over a third of the precision in those weeks) | a cap on the sample size, as the assembled model caps at 3,000. A poll of 70,000 has $\sqrt{0.38^2 + 1.9^2} = 1.94$ points of noise in J; capped it has $\sqrt{1.83^2 + 1.9^2} = 2.64$, which cuts its weight by 46% |
+| The largest steps follow which firms polled, with no very large sample | none that is simple: a cap would not touch it. Recorded as a risk for a live forecast |
+| The excess in 2016 on election day is mostly the correction for house effects | none: the model working as designed. Recorded as a known risk |
+| The tail draw follows path roughness and the election-day surprises look near normal | taking the tail draw off the state walk, only if the second place is otherwise free (Part 1) |
+| Nothing clear | the round is the fade alone |
+
+- The two mechanisms in the second and third rows are kept apart when read: a jump caused by one very large poll
+  and a jump caused by who was in the field that week look alike in the path and call for different things.
+- A Student-t national walk would need its own floor on the degrees of freedom, as $\nu$ has. That belongs to the
+  revision's pre-registration.
+
+**Carried to the revision's pre-registration,** agreed with the user and sharpened by the reviewing agent: the
+version rule of the entry above reads "not worse beyond noise" at all three dates (7, 100 and 60 days), the noise
+being the measured one at each date; and the 7-day fits keep four times the draws, which halves J's chain-to-chain
+noise and changes nothing in the model.
+
+**Reported:** every readout above, whichever way it reads, with the parity result.
