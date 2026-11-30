@@ -183,5 +183,198 @@ def fit():
             print("parity fails: the diagnostic stops here"); sys.exit(1)
 
 
+# ------------------------------------------------------------------------------------------------ the readouts
+def _conventions():
+    c = pd.read_csv(CONVENTIONS, parse_dates=["start", "end", "election_date"])
+    c = c[(c.cycle <= J.LAST)].dropna(subset=["start", "end"])        # no row after 2020 (2028's dates are not set)
+    out = {}
+    for y, g in c.groupby("cycle"):
+        days = set()
+        for _, r in g.iterrows():
+            for dd in pd.date_range(r.start, r.end):
+                days.add(int((r.election_date - dd).days))
+        out[int(y)] = days
+    return out
+
+
+def _poll_frame(I, z):
+    """The fit's polls with firm names, precision (sigma_xN at its posterior median) and house effects."""
+    q = J._sources()["q"].set_index("poll_id")
+    P = I["polls"].copy()
+    P["se"] = I["obs"]["se"]
+    P["firm_name"] = q.loc[P.poll_id, "pkey"].values
+    sxn = float(np.median(z["draw_sigma_xN"]))
+    P["prec_nat"] = 1.0 / (P.se ** 2 + sxn ** 2)
+    P["h"] = z["mean_h"][P.firm.values]
+    P["h_sd"] = z["sd_h"][P.firm.values]
+    return P, sxn
+
+
+def walk_readout(I, z, e, conv):
+    """Readout 1 for election e of a fit."""
+    y = I["years"][e]
+    tk = I["tk"][e]
+    K = len(tk)
+    nb = int(I["nbase"][e])
+    path = z["npath"][:, :, nb:nb + K].reshape(-1, K).mean(0)
+    P, _ = _poll_frame(I, z)
+    nat = P[(P.e == e) & (P.kind == 1)]
+    wk = np.searchsorted(tk, nat.day.values, side="right") - 1
+    nat = nat.assign(week=np.clip(wk, 0, K - 2))
+    cdays = conv.get(y, set())
+    weeks, steps = [], []
+    for j in range(K - 1):
+        g = tk[j + 1] - tk[j]
+        w = nat[nat.week == j]
+        prec = w.prec_nat.sum()
+        firm_prec = w.groupby("firm_name").prec_nat.sum()
+        is_conv = any(tk[j] < dd <= tk[min(j + 3, K - 1)] for dd in cdays) if j + 3 < K else any(tk[j] < dd for dd in cdays)
+        rec = {"j": j, "days": [float(tk[j]), float(tk[j + 1])], "path_at_end": float(path[j]), "path_at_start": float(path[j + 1]),
+               "step": float(path[j] - path[j + 1]), "per_root_day": float((path[j] - path[j + 1]) / np.sqrt(g)),
+               "n_polls": int(len(w)), "plain_mean": float(w.y.mean()) if len(w) else None,
+               "big_share": float(w[w.n > BIG_N].prec_nat.sum() / prec) if len(w) else None,
+               "largest_firm_share": float(firm_prec.max() / prec) if len(w) else None,
+               "house_mean": float((w.prec_nat * w.h).sum() / prec) if len(w) else None,
+               "convention": bool(is_conv), "final_four": bool(tk[j + 1] <= FINAL_WEEKS_DAYS)}
+        weeks.append(rec)
+    s = np.array([w["per_root_day"] for w in weeks])
+    conv_mask = np.array([w["convention"] for w in weeks])
+    fin_mask = np.array([w["final_four"] for w in weeks])
+    order = np.argsort(-np.abs(s))[:TOP_STEPS]
+    top = []
+    for j in order:
+        w, wb = weeks[j], (weeks[j + 1] if j + 1 < len(weeks) else None)
+        polls = nat[nat.week.isin([j, j + 1])]
+        dplain = (w["plain_mean"] - wb["plain_mean"]) if (wb and w["plain_mean"] is not None and wb["plain_mean"] is not None) else None
+        dhouse = (w["house_mean"] - wb["house_mean"]) if (wb and w["house_mean"] is not None and wb["house_mean"] is not None) else None
+        big = max([x for x in (w["big_share"], wb["big_share"] if wb else None) if x is not None], default=None)
+        top.append({"week_days": w["days"], "step": w["step"], "per_root_day": w["per_root_day"], "convention": w["convention"],
+                    "polls_this_and_prior_week": int(len(polls)), "firms": sorted(set(polls.firm_name)),
+                    "largest_sample": float(polls.n.max()) if len(polls) else None,
+                    "big_share_this_week": w["big_share"], "big_share_prior_week": wb["big_share"] if wb else None,
+                    "plain_step": dplain, "house_change": dhouse,
+                    "large_poll": bool(big is not None and big > 1 / 3),
+                    "firm_change": bool(dplain is not None and dhouse is not None and np.sign(dhouse) == np.sign(dplain)
+                                        and abs(dhouse) >= 0.5 * abs(dplain))})
+    rms = lambda m: float(np.sqrt(np.mean(s[m] ** 2))) if m.any() else None
+    zW = z["zW"][:, :, int(I["off"][e]):int(I["off"][e + 1])].reshape(-1, K - 1)
+    out = {"election": y, "weeks": weeks, "top_steps": top,
+           "rms_per_root_day": {"convention": rms(conv_mask), "other": rms(~conv_mask), "final_four": rms(fin_mask),
+                                "all": rms(np.ones_like(conv_mask))},
+           "convention_share_of_squared": float((s[conv_mask] ** 2).sum() / (s ** 2).sum()) if (s ** 2).sum() > 0 else None,
+           "convention_share_of_weeks": float(conv_mask.mean()),
+           "excess_kurtosis_path_steps": float(kurtosis(s)) if len(s) > 3 else None,
+           "excess_kurtosis_zW_mean_over_draws": float(np.mean(kurtosis(zW, axis=1))) if zW.shape[1] > 3 else None,
+           "_s": s.tolist(), "_conv": conv_mask.tolist()}
+    return out
+
+
+def level_readout(y, d):
+    """Readout 2 for one fit: J's popular vote median as a five-term sum."""
+    I = J.inputs(y, d)
+    z = np.load(DIAG / f"{y}_{d}.npz")
+    P, sxn = _poll_frame(I, z)
+    e = I["E"] - 1
+    w = P[(P.e == e) & (P.kind == 1) & (P.day > d) & (P.day <= d + LEVEL_DAYS)].copy()
+    pi0 = np.concatenate([[0.0], z["draw_pi"].reshape(-1, 3).mean(0)])
+    gam = float(z["draw_gamma"].mean())
+    w["effect"] = w.h + pi0[w["pop"].values] + gam * w.sg
+    pr = w.prec_nat
+    Pl = float((pr * w.y).sum() / pr.sum())
+    C = -float((pr * w.effect).sum() / pr.sum())
+    O = -float(z["omega"][:, :, e].mean())
+    L = Pl + C + O
+    fb = FB.table()[str(y)][str(max(d, 7))]
+    sb, sW = z["draw_sigma_beta"].ravel(), z["draw_sigma_W"].ravel()
+    wF = float(((1 / fb["Vf"]) / (1 / J.PRIOR_ALPHA ** 2 + 1 / (sb ** 2 + sW ** 2 * d) + 1 / fb["Vf"])).mean())
+    F = wF * (fb["fund"] - L)
+    src = J.OUT_DAY0 if d == 0 else J.OUT_ASOF
+    pv = json.loads(src.read_text())[f"{y}/{d}"]["popular_vote"]["median"]
+    firms = (w.groupby("firm_name").agg(prec=("prec_nat", "sum"), polls=("y", "size"), h=("h", "first"), h_sd=("h_sd", "first"))
+             .sort_values("prec", ascending=False))
+    firms["prec_share"] = firms.prec / firms.prec.sum()
+    top = firms.head(TOP_FIRMS)
+    sm = firms[firms.index.str.contains("surveymonkey", case=False)]
+    rows = lambda t: [{"firm": k, "precision_share": float(r.prec_share), "polls": int(r.polls), "house": float(r.h),
+                       "house_sd": float(r.h_sd)} for k, r in t.iterrows()]
+    return {"cell": f"{y}/{d}", "national_polls_final_14_days": int(len(w)), "sigma_xN_median": sxn,
+            "plain_level": Pl, "correction": C, "offset": O, "corrected_level": L, "w_F": wF, "fund": float(fb["fund"]),
+            "fundamentals_pull": F, "popular_vote_median": float(pv), "remainder": float(pv - L - F),
+            "top_firms": rows(top), "surveymonkey": rows(sm)}
+
+
+def tails_readout():
+    """Readout 3 from the 2020 fit (2000 to 2016 earlier, 2020 the forecast at 7 days)."""
+    I = J.inputs(2020, 7)
+    z = np.load(DIAG / "2020_7.npz")
+    P = I["polls"]
+    E = I["E"]
+    cnt = np.zeros((E, 51), int)
+    sp = P[P.kind == 0]
+    np.add.at(cnt, (sp.e.values, sp.s.values), 1)
+    lam, rough = z["mean_lam"], z["mean_rough"]
+    auT, aom = z["mean_abs_uT"], z["mean_abs_om"]
+    rho = lambda a, b: float(spearmanr(a, b).correlation)
+    by = {}
+    for e in range(E):
+        r = {"poll_count": rho(lam[e], cnt[e]), "roughness": rho(lam[e], rough[e])}
+        if e < E - 1:
+            r.update(surprise=rho(lam[e], auT[e]), own_miss=rho(lam[e], aom[e]))
+        by[I["years"][e]] = r
+    pooled = {"poll_count": rho(lam.ravel(), cnt.ravel()), "roughness": rho(lam.ravel(), rough.ravel()),
+              "surprise": rho(lam[:-1].ravel(), auT.ravel()), "own_miss": rho(lam[:-1].ravel(), aom.ravel())}
+    steps_early = z["mean_own_step"][:, :int(I["off"][E - 1])].ravel()
+    kurt = {"election_day_deviation": float(kurtosis(z["mean_uT"].ravel())),
+            "own_miss": float(kurtosis(z["mean_om"].ravel())),
+            "own_walk_step": float(kurtosis(steps_early))}
+    Ktot = int(I["off"][-1])
+    terms = {"tail_draws": int(E * 51), "election_day_results": int(51 * (E - 1)), "own_misses": int(51 * (E - 1)),
+             "forecast_own_sums": 51, "own_walk_steps": int(51 * Ktot)}
+    return {"rank_correlations_by_election": by, "rank_correlations_pooled": pooled, "excess_kurtosis_across_states": kurt,
+            "terms_informing_nu": terms,
+            "lambda_mean_range": [float(lam.min()), float(lam.max())],
+            "lambda_by_state_election": {str(I["years"][e]): dict(zip(I["states"], map(float, lam[e]))) for e in range(E)}}
+
+
+def readouts():
+    conv = _conventions()
+    res = {"parity": {f"{y}/{d}": json.loads((DIAG / f"{y}_{d}_parity.json").read_text()) for (y, d) in CELLS}}
+    assert all(v["result"] != "neither" for v in res["parity"].values()), "parity failed"
+    I20 = J.inputs(2020, 7)
+    z20 = np.load(DIAG / "2020_7.npz")
+    walk = {str(I20["years"][e]): walk_readout(I20, z20, e, conv) for e in range(I20["E"])}
+    s_all = np.concatenate([np.array(w["_s"]) for w in walk.values()])
+    c_all = np.concatenate([np.array(w["_conv"], bool) for w in walk.values()])
+    pooled = {"excess_kurtosis_path_steps": float(kurtosis(s_all)),
+              "convention_share_of_squared": float((s_all[c_all] ** 2).sum() / (s_all ** 2).sum()),
+              "convention_share_of_weeks": float(c_all.mean()),
+              "rms_per_root_day": {"convention": float(np.sqrt(np.mean(s_all[c_all] ** 2))),
+                                   "other": float(np.sqrt(np.mean(s_all[~c_all] ** 2)))},
+              "top_steps_with_large_poll": int(sum(t["large_poll"] for w in walk.values() for t in w["top_steps"])),
+              "top_steps_with_firm_change": int(sum(t["firm_change"] for w in walk.values() for t in w["top_steps"])),
+              "top_steps_in_convention_weeks": int(sum(t["convention"] for w in walk.values() for t in w["top_steps"])),
+              "top_steps": int(sum(len(w["top_steps"]) for w in walk.values()))}
+    own = {}
+    for (y, d) in [(2008, 7), (2012, 7), (2016, 7)]:
+        I = J.inputs(y, d); z = np.load(DIAG / f"{y}_{d}.npz")
+        own[str(y)] = walk_readout(I, z, I["E"] - 1, conv)
+    for w in list(walk.values()) + list(own.values()):
+        w.pop("_s"); w.pop("_conv")
+    level = {f"{y}/{d}": level_readout(y, d) for (y, d) in [(2008, 7), (2008, 0), (2016, 7), (2016, 0)]}
+    for y in (2008, 2016):
+        a, b = level[f"{y}/7"], level[f"{y}/0"]
+        level[f"{y} change, 7 days to election day"] = {k: b[k] - a[k] for k in
+            ("plain_level", "correction", "offset", "corrected_level", "fundamentals_pull", "remainder", "popular_vote_median")}
+    res.update(walk_2020_fit=walk, walk_pooled=pooled, walk_own_7day_fits=own, level=level, tails=tails_readout())
+    OUT.write_text(json.dumps(res, indent=1, default=float))
+    print(json.dumps({"parity": res["parity"], "walk_pooled": pooled,
+                      "walk_by_election": {k: {kk: v[kk] for kk in ("rms_per_root_day", "convention_share_of_squared",
+                                                                    "convention_share_of_weeks", "excess_kurtosis_path_steps",
+                                                                    "excess_kurtosis_zW_mean_over_draws")} for k, v in walk.items()},
+                      "level": {k: {kk: v[kk] for kk in v if kk not in ("top_firms", "surveymonkey")} for k, v in level.items()},
+                      "tails": {k: v for k, v in res["tails"].items() if k != "lambda_by_state_election"}}, indent=1, default=float))
+    print(f"written: {OUT.name}")
+
+
 if __name__ == "__main__":
-    {"fit": fit}[sys.argv[1] if len(sys.argv) > 1 else "fit"]()
+    {"fit": fit, "readouts": readouts}[sys.argv[1] if len(sys.argv) > 1 else "fit"]()
