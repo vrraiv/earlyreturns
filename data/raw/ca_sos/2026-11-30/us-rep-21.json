@@ -1,0 +1,21 @@
+{
+  "raceTitle": "U.S. House of Representatives District 21 - Districtwide Results",
+  "Reporting": "100% (323 of 323) precincts reporting",
+  "ReportingTime": "November 30, 2026, 3:23 p.m.",
+  "candidates": [
+    {
+      "Name": "Jim Costa",
+      "Party": "Dem",
+      "Votes": "111,191",
+      "Percent": "65.1",
+      "incumbent": false
+    },
+    {
+      "Name": "Kyle Kirkland",
+      "Party": "Rep",
+      "Votes": "59,546",
+      "Percent": "34.9",
+      "incumbent": false
+    }
+  ]
+}
