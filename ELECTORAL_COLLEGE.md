@@ -7835,3 +7835,27 @@ The run is done once and reported as it came.
 - **Defined in this entry, not in section 23:** the fundamentals' weight $w_F$ as J's conditional weight on its
   reading given the polls' sum, averaged over draws; and the measure for contests with no poll, their centre less
   (the popular vote's median plus their lean four years earlier).
+
+### EC-10: after the review of the results (2026-11-29)
+
+**An omission, found by the reviewing agent.** The results give the states' coverage at 100, 60, 30 and 7 days and
+not on election day. From the stored outputs, over the 56 contests of the four elections:
+
+| | J, day 0 | A, day 0 | J, 7 days | A, 7 days |
+|---|---|---|---|---|
+| Results inside the 80% range | 75.4% | 81.7% | 71.4% | 83.9% |
+| The same, competitive contests (section 16's 5% to 95%) | 72.5% (51 contests) | 81.0% (58) | 66.1% (59) | 81.0% (63) |
+| Results inside the 50% range | 42.9% | 46.4% | 42.9% | 50.4% |
+| Mean width of the 80% range, points | 11.7 | 13.3 | 12.5 | 14.3 |
+| Inside the 80% range by election, 2008 to 2020 | 77%, 91%, 50%, 84% | 80%, 96%, 71%, 79% | 61%, 93%, 63%, 70% | 84%, 96%, 70%, 86% |
+
+- J's ranges are about an eighth narrower than A's at both dates and hold fewer results. On election day in 2016
+  half of J's 80% ranges held the result.
+- The reviewing agent's figures for the competitive contests were 79.1% and 86.6%; the row above uses section 16's
+  definition (the forecast's own simulated probability between 5% and 95% on that date) and differs.
+- The reviewing agent reran the scorer on J's file with no difference, recounted the early calls with the same
+  result in every class, and confirmed the sign and size of the 2008 fundamentals reading (+22.15 at 7 days) against
+  `pres_fundamentals.py`.
+
+**The user's decision (2026-11-29): J goes to the 2024 holdout at the freeze.** Whether the one round of revisions
+(23.10) is used first, and on what, is not yet decided.
