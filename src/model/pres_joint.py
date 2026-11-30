@@ -698,7 +698,7 @@ def _ess_rhat(x):
 
 
 def fit(I, obs=None, seed=0, warmup=WARMUP, samples=SAMPLES, chains=CHAINS, chunk=250, log=None, cfg=None,
-        target_accept=TARGET_ACCEPT, keep_full=False, pit=False):
+        target_accept=TARGET_ACCEPT, keep_full=False, pit=False, on_chunk=None):
     """One fit. Returns the monitored draws (scales, slopes, rho, nu, pi, gamma), the forecast's mu, psi^2 and
     districts' mu, and the diagnostics. Prints timings and diagnostics only."""
     jax, jnp, numpyro, dist, constraints = _jax()
@@ -743,6 +743,8 @@ def fit(I, obs=None, seed=0, warmup=WARMUP, samples=SAMPLES, chains=CHAINS, chun
         sm = mcmc.get_samples(group_by_chain=True)
         flat = {k: np.asarray(v).reshape((-1,) + v.shape[2:]) for k, v in sm.items()}
         mu, psi2, muD = forecast_draws(flat, st, data)
+        if on_chunk is not None:          # EC-10's diagnostic: a caller reads each chunk's samples; the fit is unchanged
+            on_chunk(flat, st, data)
         if pit:
             a_, b_ = poll_pit(flat, st, data)
             pit_sum[0] += a_; pit_sum[1] += b_
