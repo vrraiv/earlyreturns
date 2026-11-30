@@ -7985,3 +7985,197 @@ being the measured one at each date; and the 7-day fits keep four times the draw
 noise and changes nothing in the model.
 
 **Reported:** every readout above, whichever way it reads, with the parity result.
+
+### EC-10: the diagnostic's results (2026-11-29)
+
+Run on `ec-10-diagnostic` (from `main` at `f723340`, the entry above at `faf7f9a`) with `pres_joint_diag.py`
+(commits `90ae33f`, `33fb48f`). Before the fits: the model's code identical to the run's commit `c7f9c9b`
+(`git diff c7f9c9b -- src/` empty), `pres_joint.py checks` 25 of 25 and `pres_joint_score.py checks` 19 of 19.
+No changed model was fitted or scored; no score of J was recomputed; no file of the run changed. The readouts are
+in `data/processed/pres_joint_diag.json`; the draws under `ci_out/ec10/diag/` (not committed).
+
+- **One change to `pres_joint.py`,** to keep what the run did not: `fit()` takes an optional `on_chunk` callable,
+  called with each chunk's samples; left at its default it does nothing, and the fit and its outputs are unchanged
+  (the parity below shows it).
+- **Definitions the entry left open,** fixed in the module's docstring before any readout was taken:
+  - a week is a knot interval; the step $\Delta_j = \bar p(t_j) - \bar p(t_{j+1})$ runs forward in time, with
+    $\bar p$ J's national path (the turnout-weighted sum of the states' paths, posterior mean) and $t_j$ the knots in
+    days before election day; a poll belongs to the week whose interval $[t_j, t_{j+1})$ holds its middle day;
+  - a convention step: a day of either party's convention falls in its week or the two weeks before it;
+  - the final four weeks: steps with $t_{j+1} \le 28$;
+  - a national poll's precision is $1/(\mathrm{se}_i^2 + \sigma_{xN}^2)$ at $\sigma_{xN}$'s posterior median; a
+    firm's precision in a week sums its polls'; the plain weekly mean is the unweighted mean of the week's margins;
+  - a step's size is $|\Delta_j|/\sqrt{7}$ in points a root-day; a large-poll step: polls above 5,000 respondents
+    hold more than a third of the precision in its week or the week before; a firm-change step: the change in the
+    precision-weighted mean house effect has the sign of the plain mean's step and at least half its size;
+  - a standardised own component divides by its scale, not by $\lambda$ (below).
+
+#### Parity
+
+All six repeated fits equal the run's by value: the largest absolute difference between their $\mu$, $\psi^2$ and
+district draws and the run's stored draws is 0 in every cell (2008, 2012, 2016, 2020 at 7 days; 2008, 2016 on
+election day). The readouts below are therefore the run's own posterior, not a second sample. Every diagnostic of
+23.3 passed again.
+
+#### Readout 1: the national walk
+
+The 2020 fit holds the paths of 2000 to 2016 (earlier elections, results known) and its own 2020 path from 7 days
+out. Pooled over the six elections, 227 weekly steps:
+
+$$s_j = \frac{\Delta_j}{\sqrt{7}}, \qquad \text{excess kurtosis} = \frac{\overline{(s - \bar s)^4}}{\big(\overline{(s - \bar s)^2}\big)^2} - 3$$
+
+| | Convention steps, rms | Other steps, rms | Final four weeks, rms | Convention share of squared steps | Convention share of weeks | Excess kurtosis (path) | Excess kurtosis ($z_W$ by draw) |
+|---|---|---|---|---|---|---|---|
+| 2000 | 0.31 | 0.44 | 0.39 | 0.12 | 0.22 | −0.63 | −0.66 |
+| 2004 | 0.49 | 0.45 | 0.22 | 0.21 | 0.19 | −0.43 | +0.11 |
+| 2008 | 1.16 | 0.61 | 0.29 | 0.32 | 0.11 | +0.93 | +0.49 |
+| 2012 | 0.45 | 0.36 | 0.18 | 0.17 | 0.11 | +0.79 | −0.03 |
+| 2016 | 1.17 | 0.51 | 0.59 | 0.40 | 0.11 | +1.22 | +0.51 |
+| 2020 | 0.22 | 0.38 | 0.39 | 0.04 | 0.12 | −0.01 | −0.06 |
+| **Pooled** | **0.75** | **0.47** | | **0.28** | **0.13** | **+1.85** | |
+
+Sizes are in points a root-day. The second kurtosis is the mean over draws of the excess kurtosis of the national
+walk's own standardised steps $z_W$, reported beside the posterior-mean path's.
+
+- **Conventions move the path in 2008 and 2016, not in the other four.** In 2008 and 2016 the convention steps are
+  about twice the size of the others and hold a third to two-fifths of the squared steps in a ninth of the weeks.
+  In 2000 and 2020 they are smaller than the others; in 2004 and 2012 a little larger (0.49 against 0.45; 0.45
+  against 0.36).
+- **The heavy tail is moderate:** pooled excess kurtosis 1.85, largest in 2016 (1.22) and 2008 (0.93).
+- **The posterior-mean path is smoother than the walk's scale:** its steps' rms is 0.37 to 0.70 a root-day, against
+  a posterior $\sigma_W$ of about 0.7 (the results entry). In the final four weeks it moves 0.18 to 0.59 a root-day.
+- **Very large polls:** polls above 5,000 respondents hold on average 46% of a week's national precision in 2020
+  (more than a third in 34 of its 43 weeks) and 20% in 2016 (8 of 44 weeks); in 2000 to 2012, 2% to 5% (one week in
+  2008 and one in 2012 above a third). The single largest firm holds on average 20% to 36% of a week's precision.
+
+**The five largest steps of each election** (days before election day; the step in points; the largest sample in
+the week and the week before; the share of precision held by polls above 5,000 in the week; the plain mean's step
+and the change in the precision-weighted house effect behind it):
+
+| | Week (days) | Step | Convention | Largest sample | Above-5,000 share | Plain step | House change | Mechanism |
+|---|---|---|---|---|---|---|---|---|
+| 2000 | 28–35 | −1.91 | | 1,200 | 0 | −3.86 | −0.84 | |
+| | 21–28 | −1.80 | | 1,770 | 0 | −2.53 | +0.34 | |
+| | 42–49 | −1.22 | | 45,000 | 0 (0.30 the week before) | −4.67 | −0.88 | |
+| | 56–63 | −1.07 | yes | 2,017 | 0 | | | |
+| | 14–21 | +0.81 | | 3,750 | 0 | +1.66 | +0.17 | |
+| 2004 | 28–35 | +2.79 | | 3,000 | 0 | +2.56 | −0.21 | |
+| | 273–280, 238–245, 287–294, 280–287 | +2.37, −2.28, +2.26, +2.25 | | no national poll | | | | |
+| 2008 | 56–63 | −5.38 | yes | 3,000 | 0 | −5.80 | −0.10 | |
+| | 273–280 | +4.63 | | 1,600 | 0 | +9.83 | +1.39 | |
+| | 280–287 | +3.56 | | 1,200 | 0 | −7.54 | −1.71 | |
+| | 147–154 | +3.34 | | 4,408 | 0 | +2.77 | −0.17 | |
+| | 154–161 | +3.08 | | 4,460 | 0 | +4.34 | −0.21 | |
+| 2012 | 35–42 | −2.66 | | 3,050 | 0 | +0.24 | +0.97 | firm change |
+| | 28–35 | −2.26 | | 1,912 | 0 | −5.93 | −0.34 | |
+| | 84–91 | −2.22 | | 3,050 | 0 | −1.38 | −0.01 | |
+| | 259–266 | +2.13 | | no national poll | | | | |
+| | 56–63 | +2.11 | yes | 3,050 | 0 | −1.53 | −1.72 | firm change |
+| 2016 | 98–105 | +5.60 | yes | 12,931 | 0.14 | +7.39 | +0.49 | |
+| | 112–119 | −3.08 | yes | 9,436 | 0.21 | −2.06 | −1.09 | firm change |
+| | 252–259 | +2.88 | | 1,555 | 0 | −0.82 | −3.56 | firm change |
+| | 42–49 | +2.52 | | 20,864 | 0.28 | −1.13 | −1.27 | firm change |
+| | 182–189 | −2.43 | | 12,462 | 0.55 | −3.63 | −0.61 | large poll |
+| 2020 | 252–259 | +2.36 | | 10,000 | 0.55 | +2.53 | +0.71 | large poll |
+| | 147–154 | +2.34 | | 12,000 | 0.61 | +3.79 | +0.54 | large poll |
+| | 154–161 | +2.18 | | 18,132 | 0.36 (0.55 the week before) | +0.51 | −0.53 | large poll |
+| | 14–21 | −1.75 | | 38,710 | 0.39 | −1.84 | +0.05 | large poll |
+| | 182–189 | −1.43 | | 30,560 | 0 (0.55 the week before) | −0.93 | −0.37 | large poll |
+
+- **Of the 30 largest steps:** 5 in convention weeks; 6 with a very large poll (all five of 2020's, one of 2016's);
+  5 with a change in which firms polled and no very large poll (two in 2012, three in 2016); the rest neither.
+- **The two mechanisms stay apart in the data.** No large step has both. Large polls appear only in 2016 and 2020;
+  the firm-change steps are in 2012 and 2016 (the plainest: 252–259 days in 2016, six polls, a house change of
+  −3.56 against a plain step of −0.82).
+- **Steps where no national poll was taken:** four of 2004's five largest steps and one of 2012's lie in weeks 238 to
+  294 days out with no national poll. There the national path is the turnout-weighted sum of the state paths alone.
+- **Each 7-day fit's own path** (2008, 2012, 2016 from their own fits) gives the same five weeks with steps within
+  0.35 points of the 2020 fit's: 2008's largest is −5.50 at 56–63 days, 2016's +5.93 at 98–105.
+
+#### Readout 2: the level in 2008 and 2016
+
+J's popular vote median written as a five-term sum, with $P$ the precision-weighted mean of the national polls of
+the final 14 days before the date, $C$ minus their precision-weighted mean of $h_f + \pi_g + \gamma a_i$ (posterior
+means), $O = -E[\omega_e]$, $L = P + C + O$ the polls' corrected level, $F = E[w_F]\,(\text{fund} - L)$ the
+fundamentals' pull ($w_F$ as the results entry defines it), and $R$ what the state polls and the priors add:
+
+$$\text{median popular vote} = \underbrace{P + C + O}_{L} + F + R$$
+
+| | National polls | $P$ | $C$ | $O$ | $L$ | $w_F$ | fund | $F$ | $R$ | Median | Result |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2008 at 7 days | 44 | 7.45 | −0.13 | −0.09 | 7.24 | 0.289 | 22.15 | +4.31 | +0.44 | 11.98 | 7.38 |
+| 2008 on the day | 46 | 7.60 | −0.18 | −0.14 | 7.27 | 0.251 | 22.15 | +3.73 | −0.88 | 10.12 | 7.38 |
+| change | | +0.14 | −0.05 | −0.06 | +0.04 | | | −0.58 | −1.32 | −1.86 | |
+| 2016 at 7 days | 42 | 4.92 | +0.97 | +0.23 | 6.12 | 0.199 | 6.66 | +0.11 | −1.95 | 4.28 | 2.23 |
+| 2016 on the day | 45 | 3.56 | +0.85 | +0.24 | 4.65 | 0.161 | 6.66 | +0.32 | +0.78 | 5.75 | 2.23 |
+| change | | −1.36 | −0.12 | +0.01 | −1.48 | | | +0.22 | +2.73 | +1.47 | |
+
+- **Plugged in, 2008 at 7 days:** $7.45 - 0.13 - 0.09 = 7.24$; $0.289 \times (22.15 - 7.24) = 4.31$;
+  $7.24 + 4.31 + 0.44 = 11.98$. The polls' corrected level is within 0.14 of the result; the fundamentals' pull is
+  4.31 of the 4.60-point excess.
+- **2016 on the day:** $3.56 + 0.85 + 0.24 = 4.65$; $0.161 \times (6.66 - 4.65) = 0.32$; $4.65 + 0.32 + 0.78 = 5.75$.
+  The excess over the result is 3.52 points: the national polls' own plain level is 1.33 of it, the house,
+  population and sponsor correction 0.85, the national offset 0.24, the fundamentals 0.32, and the remainder 0.78.
+- **Between 7 days and the day in 2016** the national polls fell 1.36 points while J's median rose 1.47: the
+  remainder (the state polls and the priors) moved +2.73.
+- **The firms carrying the most precision in 2016's final 14 days** (share, polls, house effect and its spread), at 7
+  days: Lucid 0.14, 5, +2.17 ± 0.61; SurveyMonkey 0.11, 2, −0.80 ± 0.51; Google Consumer Surveys 0.10, 2,
+  −1.43 ± 0.66; Gravis 0.09, 3, −3.02 ± 0.56; Morning Consult 0.07, 3, −1.64 ± 0.55; USC Dornsife 0.06, 2,
+  −7.42 ± 0.73; Rasmussen 0.06, 3, −4.04 ± 0.62; Ipsos 0.06, 3, +2.59 ± 0.56; ABC News/Washington Post 0.05, 3,
+  −0.37 ± 1.01; CVoter 0.04, 2, −3.34 ± 0.87. On the day the same firms lead, with YouGov in place of CVoter;
+  SurveyMonkey holds 0.10 at −0.59 ± 0.49.
+  - A house effect is the firm's lean against J's path, so a negative one (leaning Republican) raises the corrected
+    level. The correction $C = +0.85$ to $+0.97$ says the combined house, population and sponsor effects of 2016's
+    final-fortnight polls leaned Republican against the path on balance, weighted by precision.
+- **2008's ten** are led by Gallup (0.17, house −0.34) and Rasmussen (0.15, −1.47); its correction is −0.13.
+
+#### Readout 3: the tails
+
+From the 2020 fit (2000 to 2016 earlier, 2020 the forecast). A standardised own component divides by its scale and
+not by $\lambda$: the election-day deviation $(r - \text{level})/(\sigma_T a^T)$, the polls' own miss
+$\sqrt{\lambda}\,\epsilon_B$, an own walk step $\sqrt{\lambda}\,z_w$; roughness is the mean square of a state's
+standardised own steps.
+
+Rank correlation across states of the tail draw's posterior mean with:
+
+| | Poll count | Path roughness | Election-day surprise | Own miss |
+|---|---|---|---|---|
+| 2000 | −0.55 | +0.99 | +0.79 | +0.81 |
+| 2004 | −0.47 | +1.00 | +0.77 | +0.68 |
+| 2008 | −0.36 | +1.00 | +0.74 | +0.89 |
+| 2012 | −0.63 | +1.00 | +0.56 | +0.84 |
+| 2016 | −0.58 | +1.00 | +0.66 | +0.88 |
+| 2020 | −0.77 | +1.00 | | |
+| pooled | −0.48 | +1.00 | +0.70 | +0.82 |
+
+- **The roughness column is largely mechanical, and that was not seen when the definition was fixed.** Roughness
+  as defined is $\lambda$ times the mean square of $z_w$. In a state with few polls $z_w$ stays near its prior, so
+  roughness is close to $\lambda$ itself and the correlation near one tells nothing. The own-miss column shares
+  this in part ($\sqrt\lambda\,\epsilon_B$). The surprise column has no such link: the election-day deviation is
+  divided by its scale alone.
+- **$\lambda$ is high where polls are few** (pooled −0.48) and where the election-day surprise was large (+0.70).
+  Its posterior mean ranges from 0.48 to 17.7 across states and elections.
+- **Excess kurtosis across states of the standardised components** (posterior means, the five earlier elections
+  pooled): election-day deviation 6.8; polls' own miss 5.6; own walk step 52.5. The first is read directly from
+  results against levels; the walk step's figure carries the same mechanical link as roughness, and the shrinkage
+  of unpolled steps toward zero beside a few large ones.
+- **Terms informing $\nu$:** 306 tail draws (51 states × 6 elections), each scaling one election-day deviation in
+  the five earlier elections (255 observed), one own miss (255) or the forecast's own sum (51), and its state's own
+  walk steps (11,577 in all). By count the walk steps outnumber the rest 20 to 1.
+
+#### Against the entry's table
+
+| If the diagnostic shows | What it shows | Condition met? |
+|---|---|---|
+| Convention weeks hold over half the squared steps in under a fifth of the weeks; pooled excess kurtosis above 2; ordinary weeks quiet | 28% of the squared steps in 13% of the weeks; excess kurtosis 1.85; other steps 0.47 a root-day against 0.75 for convention steps. In 2008 and 2016 alone: 32% and 40% in 11% | **No** (2008 and 2016 lean that way; the pooled lines are not reached) |
+| The largest steps come with very large samples (polls above 5,000 over a third of the precision in those weeks) | 6 of the 30 largest steps: all five of 2020's, one of 2016's, none before 2016 | **In 2020 only** |
+| The largest steps follow which firms polled, with no very large sample | 5 of the 30: two in 2012, three in 2016 | **In part** |
+| The excess in 2016 on election day is mostly the correction for house effects | the correction is 0.85 of a 3.52-point excess; the national polls' plain level is 1.33 of it | **No** |
+| The tail draw follows path roughness and the election-day surprises look near normal | $\lambda$ follows roughness (largely by construction) and the surprises (+0.70); the election-day deviations' excess kurtosis across states is 6.8 | **No** (the surprises are far from normal) |
+| Nothing clear | rows 2 and 3 each hold in part of the period; no row holds across the four scored elections | see the rows above |
+
+- **Reported beside the table, as a reading and not a recommendation:** 2008's excess is the fundamentals' pull
+  (4.31 of 4.60 points at 7 days); 2016's on the day is mostly the national polls themselves plus a house correction
+  of under a point; the tails are driven by the walk steps by count, and the election-day deviations they also
+  scale are heavy-tailed across states.
+- The choice of the second change, if any, stays the user's.
