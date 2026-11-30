@@ -7859,3 +7859,14 @@ not on election day. From the stored outputs, over the 56 contests of the four e
 
 **The user's decision (2026-11-29): J goes to the 2024 holdout at the freeze.** Whether the one round of revisions
 (23.10) is used first, and on what, is not yet decided.
+
+**Agreed with the user the same day, before any revision is written down.**
+
+- **Which version meets 2024 is fixed before a revised J is run.** Only one does. The revised version replaces the
+  one scored above only if, on 2008 to 2020, it is not worse beyond noise on the primary score at 7 days and not
+  worse at 100 and at 60 days. Otherwise the version scored above goes. The exact reading (the noise, "not worse")
+  is written into the revision's own pre-registration.
+- **One diagnostic comes first,** and its design is still open: the run kept each state's conditional mean and
+  variance and nothing else, so the tail draws, the walks and the house effects cannot be read. A diagnostic may
+  explain what the run did. It may not score a changed model: that would be running a revision before it is
+  written down.
