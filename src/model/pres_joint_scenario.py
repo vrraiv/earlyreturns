@@ -56,7 +56,7 @@ ESS_MIN = 500
 REFRESHES = 3
 KHAT_WARN = 0.7
 P_MIN = 0.001
-P270_SD_FLOOR = 0.001                    # the P(270) guard (amended 2026-12-01)
+P270_SD_FLOOR = 0.001                    # the P(270) guard (amended 2026-11-30)
 P270_ABS = 0.001
 EIG_FLOOR = 1e-8
 PROB_BAND = (0.01, 0.99)
@@ -210,7 +210,7 @@ class Scenario:
         if self.kind == "beta":
             beta = p["z_beta"][-1] * p["sigma_beta"]
             return (beta * self.b0 * u - 0.5 * (self.b0 * u) ** 2) / p["sigma_beta"] ** 2
-        if self.kind == "beta_sd":                      # scenario 1 as amended (2026-12-01): z_beta ~ N(m u, 1)
+        if self.kind == "beta_sd":                      # scenario 1 as amended (2026-11-30): z_beta ~ N(m u, 1)
             z = p["z_beta"][-1]
             return self.b0 * u * z - 0.5 * (self.b0 * u) ** 2
         if self.kind == "vf":
@@ -459,7 +459,7 @@ def check(run1, run2, ref, khats, khats_cum=()):
     t = (mean_t - t_ref) / math.sqrt(cen["noise"] * V) if V > 0 else float("inf") * np.sign(mean_t - t_ref)
     out["p270"] = {"t": t, "nu": cen["nu"], "p": float(2 * stats.t.sf(abs(t), cen["nu"])), "V": V,
                    "sd_per_draw": math.sqrt(V), "tool": mean_t, "refit": t_ref}
-    # the guard (amended 2026-12-01): with the refit's per-draw SD of P(270) below P270_SD_FLOOR the t-test is
+    # the guard (amended 2026-11-30): with the refit's per-draw SD of P(270) below P270_SD_FLOOR the t-test is
     # reported only, and this part passes if |mean - refit| <= P270_ABS
     guarded = math.sqrt(V) < P270_SD_FLOOR
     out["p270"]["guarded"] = bool(guarded)
@@ -601,7 +601,7 @@ def path_run(tag, T, base_file, which, seed):
 
 
 def end_check(tag, refit_tag, run_tags, I2):
-    """The amended check (2026-12-01) at one end point, from the stored refit and runs."""
+    """The amended check (2026-11-30) at one end point, from the stored refit and runs."""
     f = OUT / f"{tag}.json"
     if f.exists():
         r = json.loads(f.read_text())
@@ -841,7 +841,7 @@ def real_inputs(base):
 def real_case(name):
     """The entry's four scenarios: (base, scenario, I2, refit cfg, note)."""
     q = J._sources()["q"]
-    if name in ("s1_plus", "s1_minus"):          # as amended (2026-12-01): z_beta ~ N(+-0.75 u, 1)
+    if name in ("s1_plus", "s1_minus"):          # as amended (2026-11-30): z_beta ~ N(+-0.75 u, 1)
         base = "base_2020_7"
         I = real_inputs(base)
         m = (1 if name == "s1_plus" else -1) * BETA_SHIFT
@@ -949,7 +949,7 @@ def _check_case(c, made_up=False, name=None):
 
 
 def gate_made_up():
-    """Every made-up end point under the amended rules (2026-12-01); mk_beta, scenario 1 as first defined, is kept
+    """Every made-up end point under the amended rules (2026-11-30); mk_beta, scenario 1 as first defined, is kept
     in the record (failed on k-hat) and is not part of the gate."""
     res = {c: json.loads((OUT / f"{c}_check2.json").read_text())["passes"] for c in MK_CASES_AMENDED}
     log(f"made-up gate (amended rules): {sum(res.values())} of {len(res)} made-up end points pass: {res}")
