@@ -554,6 +554,8 @@ def make_model(I, cfg=None):
             A_, B_, W_ = PRIOR_ALPHA ** 2, p["sigma_beta"] ** 2, p["sigma_W"] ** 2 * st["d"]
             c_ = jnp.sum(st["v"][-1] * (p["b1"] * st["lean1"][-1] + p["b2"] * st["lean2"][-1]))
             b0_ = cfg.get("beta_mean")          # the scenario tool's refit only: the forecast's beta ~ N(b0, B)
+            if cfg.get("beta_mean_sd") is not None:      # ... or N(m sigma_beta, B): scenario 1 as amended (option d)
+                b0_ = cfg["beta_mean_sd"] * p["sigma_beta"]
             if b0_ is None:
                 S_ = numpyro.sample("S_level", dist.Normal(0.0, jnp.sqrt(A_ + B_ + W_)))
                 if st["Vf"] is not None:    # JF at d = 0 has no reading (fund_variance, level_split)

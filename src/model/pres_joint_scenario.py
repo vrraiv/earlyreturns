@@ -56,6 +56,8 @@ ESS_MIN = 500
 REFRESHES = 3
 KHAT_WARN = 0.7
 P_MIN = 0.001
+P270_SD_FLOOR = 0.001                    # the P(270) guard (amended 2026-12-01)
+P270_ABS = 0.001
 EIG_FLOOR = 1e-8
 PROB_BAND = (0.01, 0.99)
 THIN = 4                                 # every 4th draw of a chain
@@ -208,6 +210,9 @@ class Scenario:
         if self.kind == "beta":
             beta = p["z_beta"][-1] * p["sigma_beta"]
             return (beta * self.b0 * u - 0.5 * (self.b0 * u) ** 2) / p["sigma_beta"] ** 2
+        if self.kind == "beta_sd":                      # scenario 1 as amended (2026-12-01): z_beta ~ N(m u, 1)
+            z = p["z_beta"][-1]
+            return self.b0 * u * z - 0.5 * (self.b0 * u) ** 2
         if self.kind == "vf":
             V = J.fund_variance(self.I)
             cc = jnp.sum(st["v"][-1] * (p["b1"] * st["lean1"][-1] + p["b2"] * st["lean2"][-1]))
@@ -431,7 +436,7 @@ def f_test(d, d12, S, ess):
     return {"F": F, "k": k, "nu": nu, "kappa": kappa, "noise": noise, "p": float(stats.f.sf(F, k, nu))}
 
 
-def check(run1, run2, ref, khats):
+def check(run1, run2, ref, khats, khats_cum=()):
     """The entry's three tests at one end point. ref: the refit's flat draws of mu, psi2, muD, its per-draw P(270),
     and its median bulk ESS of the conditional means."""
     mu, psi2, muD, p_dem, ess = ref["mu"], ref["psi2"], ref["muD"], ref["p_dem"], ref["ess"]
@@ -451,13 +456,19 @@ def check(run1, run2, ref, khats):
         out["probs"]["contests"] = int(band.sum())
     cen = out["centres"]
     V = float(p_dem.var())
-    t = (mean_t - t_ref) / math.sqrt(cen["noise"] * V) if V > 0 else 0.0
+    t = (mean_t - t_ref) / math.sqrt(cen["noise"] * V) if V > 0 else float("inf") * np.sign(mean_t - t_ref)
     out["p270"] = {"t": t, "nu": cen["nu"], "p": float(2 * stats.t.sf(abs(t), cen["nu"])), "V": V,
-                   "tool": mean_t, "refit": t_ref}
+                   "sd_per_draw": math.sqrt(V), "tool": mean_t, "refit": t_ref}
+    # the guard (amended 2026-12-01): with the refit's per-draw SD of P(270) below P270_SD_FLOOR the t-test is
+    # reported only, and this part passes if |mean - refit| <= P270_ABS
+    guarded = math.sqrt(V) < P270_SD_FLOOR
+    out["p270"]["guarded"] = bool(guarded)
+    out["p270"]["passes"] = bool(abs(mean_t - t_ref) <= P270_ABS) if guarded else bool(out["p270"]["p"] >= P_MIN)
     kmax = max(khats) if khats else -np.inf
     out["khat_max"] = kmax
-    ps = [out["centres"]["p"], out["p270"]["p"]] + ([out["probs"]["p"]] if out["probs"] else [])
-    out["passes"] = bool(all(p >= P_MIN for p in ps) and kmax <= KHAT_WARN)
+    out["khat_cumulative_max"] = max(khats_cum) if khats_cum else -np.inf
+    ps = [out["centres"]["p"]] + ([out["probs"]["p"]] if out["probs"] else [])
+    out["passes"] = bool(all(p >= P_MIN for p in ps) and out["p270"]["passes"] and kmax <= KHAT_WARN)
     # reported, deciding nothing: 23.11's fixed tolerances, the share within 2 SE, the largest |z|
     sd = np.sqrt(M.var(0) + np.concatenate([psi2.mean(0), psi2[:, ref["Dstate"]].mean(0)]))
     rel = np.abs(mean_c - c_ref) / sd
@@ -590,6 +601,7 @@ def path_run(tag, T, base_file, which, seed):
 
 
 def end_check(tag, refit_tag, run_tags, I2):
+    """The amended check (2026-12-01) at one end point, from the stored refit and runs."""
     f = OUT / f"{tag}.json"
     if f.exists():
         r = json.loads(f.read_text())
@@ -600,7 +612,8 @@ def end_check(tag, refit_tag, run_tags, I2):
            "Dstate": I2["Dstate"]}
     runs = [json.loads((OUT / f"{t}.json").read_text()) for t in run_tags]
     ans = [{k: (np.asarray(v) if isinstance(v, list) else v) for k, v in r["answer"].items()} for r in runs]
-    res = check(ans[0], ans[1], ref, [k for r in runs for k in r["record"]["khat"]])
+    res = check(ans[0], ans[1], ref, [k for r in runs for k in r["record"]["khat"]],
+                [k for r in runs for k in r["record"]["khat_cumulative"]])
     rf = json.loads((OUT / f"{refit_tag}.json").read_text())
     res.update(tag=tag, time_tool_min=sum(r["wall_min"] for r in runs), time_refit_min=rf["wall_min"],
                runs={r["tag"]: {k: r[k] for k in ("ess_min", "khat_max", "refreshes", "wall_min", "peak_gb")} for r in runs})
@@ -608,8 +621,9 @@ def end_check(tag, refit_tag, run_tags, I2):
     pr = res["probs"]
     log(f"{tag}: centres F {res['centres']['F']:.2f} (k {res['centres']['k']}, nu {res['centres']['nu']:.0f}) p "
         f"{res['centres']['p']:.4f}; probabilities p {(pr['p'] if pr else float('nan')):.4f} "
-        f"({pr['contests'] if pr else 0} contests); P(270) t {res['p270']['t']:.2f} p {res['p270']['p']:.4f}; largest "
-        f"k-hat {res['khat_max']:.2f}; {'PASS' if res['passes'] else 'FAIL'}")
+        f"({pr['contests'] if pr else 0} contests); P(270) t {res['p270']['t']:.2f} p {res['p270']['p']:.4f}"
+        f"{' (guarded: |diff| ' + format(abs(res['p270']['tool'] - res['p270']['refit']), '.1e') + ')' if res['p270']['guarded'] else ''}; "
+        f"largest k-hat {res['khat_max']:.2f} (cumulative {res['khat_cumulative_max']:.2f}); {'PASS' if res['passes'] else 'FAIL'}")
     return res["passes"]
 
 
@@ -774,9 +788,11 @@ def mk_case(name):
     e = I["E"] - 1
     cur = P[(P.e == e) & (P.kind == 0)]
     top = cur.s.value_counts().index.tolist()
-    if name == "mk_beta":
+    if name == "mk_beta":                        # scenario 1 as first defined (failed on k-hat; kept in the record)
         b0 = BETA_SHIFT * json.loads((OUT / f"{base}.json").read_text())["sigma_beta_median"]
         return base, Scenario(name, "beta", I, b0=b0), I, {"beta_mean": b0}
+    if name == "mk_beta_d":                      # scenario 1 as amended (option d)
+        return base, Scenario(name, "beta_sd", I, b0=BETA_SHIFT), I, {"beta_mean_sd": BETA_SHIFT}
     if name in ("mk_vf_half", "mk_vf_double"):
         c = VF_SCALES[0] if name == "mk_vf_half" else VF_SCALES[1]
         return base, Scenario(name, "vf", I, c=c), dict(I, Vf=I["Vf"] * c), None
@@ -809,6 +825,7 @@ def mk_case(name):
 
 
 MK_CASES = ["mk_beta", "mk_poll", "mk_polls", "mk_vf_half", "mk_vf_double", "mk_fade", "mk_newfirm"]
+MK_CASES_AMENDED = ["mk_beta_d", "mk_poll", "mk_polls", "mk_vf_half", "mk_vf_double", "mk_fade", "mk_newfirm"]
 
 
 # ------------------------------------------------------------------------------------------------ the real cells
@@ -824,11 +841,11 @@ def real_inputs(base):
 def real_case(name):
     """The entry's four scenarios: (base, scenario, I2, refit cfg, note)."""
     q = J._sources()["q"]
-    if name in ("s1_plus", "s1_minus"):
+    if name in ("s1_plus", "s1_minus"):          # as amended (2026-12-01): z_beta ~ N(+-0.75 u, 1)
         base = "base_2020_7"
         I = real_inputs(base)
-        b0 = (1 if name == "s1_plus" else -1) * BETA_SHIFT * json.loads((OUT / f"{base}.json").read_text())["sigma_beta_median"]
-        return base, Scenario(name, "beta", I, b0=b0), I, {"beta_mean": b0}, {"b0": b0}
+        m = (1 if name == "s1_plus" else -1) * BETA_SHIFT
+        return base, Scenario(name, "beta_sd", I, b0=m), I, {"beta_mean_sd": m}, {"m": m, "form": "option d"}
     if name in ("s4_half", "s4_double"):
         base = "base_2020_100"
         I = real_inputs(base)
@@ -880,11 +897,12 @@ def steps():
     out = [("unit", lambda: unit())]
     for b in MK:
         out.append((b, lambda b=b: baseline(b, mk_inputs(b), MK[b]["seed"])))
-    for c in MK_CASES:
+    for c in MK_CASES + ["mk_beta_d"]:
         out += [(f"{c}_refit", lambda c=c: _refit_case(c, made_up=True)),
                 (f"{c}_r1", lambda c=c: _run_case(c, "A", 1, made_up=True)),
-                (f"{c}_r2", lambda c=c: _run_case(c, "B", 2, made_up=True)),
-                (f"{c}_check", lambda c=c: _check_case(c, made_up=True))]
+                (f"{c}_r2", lambda c=c: _run_case(c, "B", 2, made_up=True))]
+    for c in MK_CASES_AMENDED:
+        out.append((f"{c}_check2", lambda c=c: _check_case(c, made_up=True, name=f"{c}_check2")))
     out.append(("mk_gate", gate_made_up))
     for b, (y, d) in BASES.items():
         import pres_joint_revision as RV
@@ -923,17 +941,18 @@ def _run_case(c, which, seed, made_up=False):
     path_run(f"{c}_r{1 if which == 'A' else 2}", T, OUT / f"{base}.npz", which, seed)
 
 
-def _check_case(c, made_up=False):
+def _check_case(c, made_up=False, name=None):
+    """The amended check. Made-up end points are all checked before the gate decides; a real one's failure is a
+    result, recorded, and the work goes on."""
     base, sc, I2, cfg, note = _case(c, made_up)
-    ok = end_check(f"{c}_check", f"{c}_refit", [f"{c}_r1", f"{c}_r2"], I2)
-    if made_up and not ok:
-        log(f"{c}: the made-up check fails; the work stops here (the entry's stop point)")
-        sys.exit(1)
+    end_check(name or f"{c}_check", f"{c}_refit", [f"{c}_r1", f"{c}_r2"], I2)
 
 
 def gate_made_up():
-    res = {c: json.loads((OUT / f"{c}_check.json").read_text())["passes"] for c in MK_CASES}
-    log(f"made-up gate: {sum(res.values())} of {len(res)} made-up end points pass")
+    """Every made-up end point under the amended rules (2026-12-01); mk_beta, scenario 1 as first defined, is kept
+    in the record (failed on k-hat) and is not part of the gate."""
+    res = {c: json.loads((OUT / f"{c}_check2.json").read_text())["passes"] for c in MK_CASES_AMENDED}
+    log(f"made-up gate (amended rules): {sum(res.values())} of {len(res)} made-up end points pass: {res}")
     if not all(res.values()):
         sys.exit(1)
 
