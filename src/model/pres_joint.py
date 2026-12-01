@@ -553,14 +553,28 @@ def make_model(I, cfg=None):
             zb_e = std("z_beta_early", (E - 1,))
             A_, B_, W_ = PRIOR_ALPHA ** 2, p["sigma_beta"] ** 2, p["sigma_W"] ** 2 * st["d"]
             c_ = jnp.sum(st["v"][-1] * (p["b1"] * st["lean1"][-1] + p["b2"] * st["lean2"][-1]))
-            S_ = numpyro.sample("S_level", dist.Normal(0.0, jnp.sqrt(A_ + B_ + W_)))
-            if st["Vf"] is not None:    # JF at d = 0 has no reading (fund_variance, level_split)
-                numpyro.sample("F", dist.Normal(c_ + A_ / (A_ + B_ + W_) * S_, jnp.sqrt(A_ + st["Vf"] - A_ ** 2 / (A_ + B_ + W_))),
-                               obs=data["F"])
-            z_a = numpyro.sample("z_alpha_f", dist.Normal(0.0, 1.0))
-            z_s = numpyro.sample("z_split_f", dist.Normal(0.0, 1.0)) if st["d"] > 0 else None
-            a_f, b_f, w_f = level_split(S_, z_a, z_s, data["F"] - c_ if st["Vf"] is not None else None, A_, B_, W_,
-                                        st["Vf"], jnp)
+            b0_ = cfg.get("beta_mean")          # the scenario tool's refit only: the forecast's beta ~ N(b0, B)
+            if b0_ is None:
+                S_ = numpyro.sample("S_level", dist.Normal(0.0, jnp.sqrt(A_ + B_ + W_)))
+                if st["Vf"] is not None:    # JF at d = 0 has no reading (fund_variance, level_split)
+                    numpyro.sample("F", dist.Normal(c_ + A_ / (A_ + B_ + W_) * S_, jnp.sqrt(A_ + st["Vf"] - A_ ** 2 / (A_ + B_ + W_))),
+                                   obs=data["F"])
+                z_a = numpyro.sample("z_alpha_f", dist.Normal(0.0, 1.0))
+                z_s = numpyro.sample("z_split_f", dist.Normal(0.0, 1.0)) if st["d"] > 0 else None
+                a_f, b_f, w_f = level_split(S_, z_a, z_s, data["F"] - c_ if st["Vf"] is not None else None, A_, B_, W_,
+                                            st["Vf"], jnp)
+            else:
+                # beta's prior mean b0: S ~ N(b0, A + B + W), and the split of S - b0 is level_split's, with b0 added
+                # back to beta (a shift, so the Jacobian is unchanged)
+                S_ = numpyro.sample("S_level", dist.Normal(b0_, jnp.sqrt(A_ + B_ + W_)))
+                if st["Vf"] is not None:
+                    numpyro.sample("F", dist.Normal(c_ + A_ / (A_ + B_ + W_) * (S_ - b0_),
+                                                    jnp.sqrt(A_ + st["Vf"] - A_ ** 2 / (A_ + B_ + W_))), obs=data["F"])
+                z_a = numpyro.sample("z_alpha_f", dist.Normal(0.0, 1.0))
+                z_s = numpyro.sample("z_split_f", dist.Normal(0.0, 1.0)) if st["d"] > 0 else None
+                a_f, b_f, w_f = level_split(S_ - b0_, z_a, z_s, data["F"] - c_ if st["Vf"] is not None else None, A_, B_,
+                                            W_, st["Vf"], jnp)
+                b_f = b_f + b0_
             p["alpha"] = numpyro.deterministic("alpha", jnp.concatenate([alpha_e, a_f[None]]))
             p["z_beta"] = numpyro.deterministic("z_beta", jnp.concatenate([zb_e, (b_f / p["sigma_beta"])[None]]))
             p["zW0"] = numpyro.deterministic(
@@ -824,6 +838,10 @@ def fit(I, obs=None, seed=0, warmup=WARMUP, samples=SAMPLES, chains=CHAINS, chun
            "draws": draws, "extra": {f_: np.concatenate(v, axis=1) for f_, v in ex.items()},
            "wall_min": wall / 60, "warmup_min": t_warm / 60, "full": full,
            "step_size": np.asarray(ws.adapt_state.step_size).tolist()}
+    # each chain's adapted diagonal inverse mass matrix, keyed by its block of sites (the scenario tool reuses it)
+    imm = ws.adapt_state.inverse_mass_matrix
+    out["inverse_mass_matrix"] = ({",".join(k): np.asarray(v) for k, v in imm.items()} if isinstance(imm, dict)
+                                  else {"": np.asarray(imm)})
     if pit:
         nd = out["mu"].shape[0] * out["mu"].shape[1]
         out["pit"] = (np.asarray(pit_sum[0]) / nd, np.asarray(pit_sum[1]) / nd)
