@@ -25,7 +25,8 @@ Run:  python src/model/pres_joint_score.py checks   (planted files; the baseline
                                                      guardrail's planted density and its bias; pass or fail lines)
       python src/model/pres_joint_score.py run      (refuses until all 18 fits pass and both outputs files exist)
       python src/model/pres_joint_score.py dry_run  (the whole scoring path on a planted world of made-up draws;
-                                                     writes only under ci_out/ec10/dryrun)
+                                                     writes only under ci_out/ec10/dryrun; then the revision round's
+                                                     scoring, pres_joint_revision.dry_run, under dryrun_revision)
 """
 import json
 import math
@@ -660,11 +661,12 @@ def run(w=REAL):
            "gates": gt, "guardrail": {"ld_A": ldA, "ld_J": ldJ, **gr}, "day0_against_B3": b3, "early_calls": calls,
            "calls_7d": {y: {"J": G.loss(pJ[DAY][y], T[y])[1:], "A": G.loss(pA[DAY][y], T[y])[1:]} for y in SCORED},
            "early_thresholds": {"level": EARLY_LEVEL, "close": EARLY_CLOSE}}
-    (w["out"] / "pres_joint_score.json").write_text(json.dumps(res, indent=1, default=float))
+    name = w.get("name", "pres_joint_score.json")     # the revision round names its own file (JF's second look)
+    (w["out"] / name).write_text(json.dumps(res, indent=1, default=float))
     if w["dry"]:
         return res
     print(json.dumps({"decision_table": table}, indent=1, default=float))
-    print("written: pres_joint_score.json")
+    print(f"written: {name}")
 
 
 DRY = J.CI / "dryrun"
@@ -712,6 +714,11 @@ def dry_run():
     for line, ok_ in lines:
         print(f"  {'pass' if ok_ else 'FAIL'}  {line}")
     print("written: ci_out/ec10/dryrun/ (planted; no figure read)")
+    # extended for the revision round (section 23): its scoring on a planted world of J, J's long fits and JF
+    import pres_joint_revision as RV
+    print("the revision round's scoring:")
+    lines += RV.dry_run()
+    print(f"{sum(ok_ for _, ok_ in lines)} of {len(lines)} dry-run lines pass")
     if not all(ok_ for _, ok_ in lines):
         sys.exit(1)
 

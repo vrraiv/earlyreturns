@@ -15,6 +15,8 @@ election day, i a poll. Margins are Democratic minus Republican, two-party, in p
                  a^c_s = 1 / sqrt(1 + rho_k + rho_b ltil_s^2 + rho_w w_s^2)
   tails          lam_es = (nu - 2) / nu * InvGamma(nu / 2, nu / 2), nu > NU_FLOOR = 5
   fundamentals   F_y(d) ~ N(sum_s v_ys (r_ys - its own part), V_F(d))           (the forecast's election only)
+                 JF, the revision round (inputs(..., fade=True)): the variance is V_F(d) 150 / min(d, 150) for
+                 d >= 1, and at d = 0 there is no reading at all (fund_variance; section 23, the revision round)
   districts      r_ej = r_e,s(j) + lean_ej + sigma_D eps_ej
   1980 to 1996   M_e ~ N(0, sigma_beta^2 + sigma_omega^2 + 1)                    (question 3)
   se_i           100 sqrt((1 - (y_i / 100)^2) / n_i)
@@ -37,6 +39,10 @@ Run:  python src/model/pres_joint.py checks       (inputs, leak tests, counts, t
       python src/model/pres_joint.py recovery     (23.7: 20 made-up histories at the reduced size, resumable;
                                                   writes ci_out/ec10/recovery/, prints pass or fail lines and counts)
       python src/model/pres_joint.py level_compare  (one reduced made-up history fitted with the level split and as a sum)
+      python src/model/pres_joint.py checks_fade    (the revision round: JF's checks on made-up data; reads the two
+                                                  below; J's own checks are unchanged)
+      python src/model/pres_joint.py recovery fade  (23.7's recovery with the fade on; writes ci_out/ec10/recovery_fade/)
+      python src/model/pres_joint.py level_compare fade   (the same comparison with the fade on)
       python src/model/pres_joint.py timing [L0|L1] (23.4: one made-up fit at the largest cell's size; prints the
                                                   wall time, effective draws per minute and the diagnostics)
 """
@@ -83,6 +89,7 @@ NAT_HISTORY_YEARS = (1980, 1984, 1988, 1992, 1996)
 NAT_HISTORY_READINGS = 7                # the mean of the last 7 readings before election day
 NAT_HISTORY_ALLOWANCE = 1.0             # squared points for the series being a plain average
 NU_FLOOR = 5.0                          # question 5, confirmed 2026-11-29
+FADE_DAYS = 150                         # JF (the revision round): the fundamentals' variance times 150 / min(d, 150)
 # the priors (23.1); half-normal scales
 PRIOR_ALPHA = 20.0
 PRIOR_B1 = (1.0, 0.5)
@@ -115,6 +122,7 @@ TIMING_DESIGN = (2020, 0)               # the largest cell
 
 MONITOR_SCALARS = list(SCALE_PRIORS) + ["b1", "b2", "nu", "gamma"]
 MONITOR_VECTORS = {"rho_T": 3, "rho_B": 3, "pi": 3}
+REPORTED = "reported"                   # the status of a line that is reported and decides nothing (never a pass)
 RECOVERY_SCALES = list(SCALE_PRIORS) + ["nu"] + [f"rho_T[{i}]" for i in range(3)] + [f"rho_B[{i}]" for i in range(3)]
 
 
@@ -188,10 +196,13 @@ def poll_pool(q, e, t):
     return x
 
 
-def inputs(y, d, polls=None, results=None, districts=None, first=FIRST, ladder="L0", frac=None, frac_seed=0):
+def inputs(y, d, polls=None, results=None, districts=None, first=FIRST, ladder="L0", frac=None, frac_seed=0,
+           fade=False):
     """The arrays J is given for the forecast of election y at d days out, with the elections from `first` to y - 4
     stacked in. `polls` and `results` replace the loaders' frames (the leak tests plant rows this way). `frac` keeps
-    a fixed random share of each election's admitted polls (the reduced size of 23.7)."""
+    a fixed random share of each election's admitted polls (the reduced size of 23.7). `fade` = True gives JF, the
+    revision round's model: the same arrays, with the fundamentals' variance widened as fund_variance says (off by
+    default, which is J)."""
     assert y <= LAST and 2024 not in (y,), "2024 is held out"
     c = _sources()
     q = c["q"] if polls is None else polls
@@ -279,9 +290,26 @@ def inputs(y, d, polls=None, results=None, districts=None, first=FIRST, ladder="
         "obs": {"y": P.y.values.astype(float), "se": se, "r": r, "rD": rD, "F": float(fb["fund"]),
                 "M": _national_history()},
         "Vf": float(fb["Vf"]),
+        "fade": bool(fade),
         "ev": S.electoral_votes(y),
     }
     return I
+
+
+def fund_variance(I):
+    """The variance of the fundamentals' reading the model uses, or None for no reading.
+
+    J (I["fade"] False): V_F(d) as the table gives it, I["Vf"] itself (the same float, so J's code path is unchanged).
+    JF (I["fade"] True; section 23, the revision round):
+        V_F(d) * FADE_DAYS / min(d, FADE_DAYS)   for d >= 1
+        None                                     for d = 0: no reading, the limit of an infinite variance
+    The table's V_F is read at max(d, 7) days (inputs), so below 7 days the widening starts from the 7-day value.
+    At FADE_DAYS = 150: 100 days x1.5, 60 x2.5, 30 x5, 7 x21.4."""
+    if not I.get("fade", False):
+        return I["Vf"]
+    d = float(I["d"])
+    assert d == 0 or d >= 1, "the fade is defined at d = 0 and at d >= 1"
+    return None if d == 0 else I["Vf"] * FADE_DAYS / min(d, FADE_DAYS)
 
 
 # ------------------------------------------------------------------------------------------------ Phase 2: the model
@@ -303,7 +331,7 @@ def _static(I, cfg=None):
         "E": I["E"], "d": I["d"], "K": I["K"], "off": I["off"], "nfirm": I["nfirm"],
         "lean1": I["lean1"], "lean2": I["lean2"], "v": I["v"], "ltil": I["ltil"], "w": I["w"], "Ksqrt": I["Ksqrt"],
         "leanD": I["leanD"], "Dstate": I["Dstate"], "sqrtgap": np.sqrt(I["gaps"]), "step_e": I["step_e"],
-        "Vf": I["Vf"],
+        "Vf": fund_variance(I),                                  # J: I["Vf"] itself; JF: widened, or None at d = 0
         # state and district polls
         "s_i0": I["i0"][sm], "s_f": I["f"][sm], "s_firm": P.firm.values[sm], "s_pop": P["pop"].values[sm],
         "s_sg": P.sg.values[sm].astype(float), "s_dk": I["dk"][sm],
@@ -462,9 +490,28 @@ def level_split(S, z_a, z_s, f, A, B, W, Vf, jnp):
 
     The sampler draws S (centred: the polls fix it), z_a and z_s ~ N(0, 1), and alpha = m + z_a / sqrt(P),
     beta = R B / (B + W) + z_s sqrt(B W / (B + W)). The Jacobians of the two conditional draws cancel their
-    densities, so the posterior of every quantity is unchanged. At d = 0, W = 0: beta = R and w0 = 0."""
-    P = 1.0 / A + 1.0 / (B + W) + 1.0 / Vf
-    alpha = (S / (B + W) + f / Vf) / P + z_a / jnp.sqrt(P)
+    densities, so the posterior of every quantity is unchanged. At d = 0, W = 0: beta = R and w0 = 0.
+
+    JF (the revision round) changes only V_F: at d >= 1 it is V_F(d) 150 / min(d, 150) and the lines above hold as
+    written with that V_F. At d = 0 there is no reading (Vf is None, f is None): the model has no F site, and
+
+      S ~ N(0, A + B + W)
+      alpha | S ~ N(m, 1 / P),  P = 1/A + 1/(B + W),  m = (S / (B + W)) / P = A S / (A + B + W),
+                                1 / P = A (B + W) / (A + B + W)
+      beta, w0 as above (at d = 0, W = 0: alpha | S ~ N(A S / (A + B), A B / (A + B)), beta = S - alpha, w0 = 0)
+
+    This is the limit V_F -> infinity of the form with a reading, taken in the algebra and not by a large number:
+    1/V_F -> 0 and f/V_F -> 0 in P and m, and the reading's log density, -1/2 log 2 pi (A + V_F - A^2/(A + B + W))
+    - (f - A S/(A + B + W))^2 / (2 (A + V_F - A^2/(A + B + W))), tends to -1/2 log 2 pi V_F, a constant: its
+    dependence on S, sigma_beta and sigma_W vanishes, so dropping the site leaves the limiting posterior. The same
+    holds in the split form, whose F site is simply left out. At 2016's day 0 (sigma_beta = 3.35, so B = 11.2;
+    A = 400): with no reading m = 0.973 S; with J's V_F = 62, alpha's weight on the reading was 0.016 / 0.108 = 0.15."""
+    if Vf is None:                      # JF at d = 0: no reading (see above); J never takes this branch
+        P = 1.0 / A + 1.0 / (B + W)
+        alpha = (S / (B + W)) / P + z_a / jnp.sqrt(P)
+    else:
+        P = 1.0 / A + 1.0 / (B + W) + 1.0 / Vf
+        alpha = (S / (B + W) + f / Vf) / P + z_a / jnp.sqrt(P)
     R = S - alpha
     if z_s is None:                     # d = 0: no walk to the date, so beta = R (and no sqrt(0), whose gradient is NaN)
         return alpha, R, 0.0 * R
@@ -507,11 +554,13 @@ def make_model(I, cfg=None):
             A_, B_, W_ = PRIOR_ALPHA ** 2, p["sigma_beta"] ** 2, p["sigma_W"] ** 2 * st["d"]
             c_ = jnp.sum(st["v"][-1] * (p["b1"] * st["lean1"][-1] + p["b2"] * st["lean2"][-1]))
             S_ = numpyro.sample("S_level", dist.Normal(0.0, jnp.sqrt(A_ + B_ + W_)))
-            numpyro.sample("F", dist.Normal(c_ + A_ / (A_ + B_ + W_) * S_, jnp.sqrt(A_ + st["Vf"] - A_ ** 2 / (A_ + B_ + W_))),
-                           obs=data["F"])
+            if st["Vf"] is not None:    # JF at d = 0 has no reading (fund_variance, level_split)
+                numpyro.sample("F", dist.Normal(c_ + A_ / (A_ + B_ + W_) * S_, jnp.sqrt(A_ + st["Vf"] - A_ ** 2 / (A_ + B_ + W_))),
+                               obs=data["F"])
             z_a = numpyro.sample("z_alpha_f", dist.Normal(0.0, 1.0))
             z_s = numpyro.sample("z_split_f", dist.Normal(0.0, 1.0)) if st["d"] > 0 else None
-            a_f, b_f, w_f = level_split(S_, z_a, z_s, data["F"] - c_, A_, B_, W_, st["Vf"], jnp)
+            a_f, b_f, w_f = level_split(S_, z_a, z_s, data["F"] - c_ if st["Vf"] is not None else None, A_, B_, W_,
+                                        st["Vf"], jnp)
             p["alpha"] = numpyro.deterministic("alpha", jnp.concatenate([alpha_e, a_f[None]]))
             p["z_beta"] = numpyro.deterministic("z_beta", jnp.concatenate([zb_e, (b_f / p["sigma_beta"])[None]]))
             p["zW0"] = numpyro.deterministic(
@@ -590,7 +639,7 @@ def make_model(I, cfg=None):
         numpyro.sample("ys", dist.Normal(mu_s, sd_s).to_event(1), obs=data["ys"])
         numpyro.sample("yn", dist.Normal(mu_n, sd_n).to_event(1), obs=data["yn"])
         # fundamentals: a reading of the forecast's shared level
-        if cfg["level"] == "split":     # (with level=sum the reading entered above, through S)
+        if cfg["level"] == "split" and st["Vf"] is not None:     # (with level=sum the reading entered above, through S)
             numpyro.sample("F", dist.Normal(jnp.sum(st["v"][-1] * C["level"][-1]), np.sqrt(st["Vf"])), obs=data["F"])
         if NAT_HISTORY:
             sdM = jnp.sqrt(p["sigma_beta"] ** 2 + p["sigma_omega"] ** 2 + NAT_HISTORY_ALLOWANCE)
@@ -682,7 +731,8 @@ def simulate(I, rng, g=None):
     extra = np.where(P.kind.values == 1, g["sigma_xN"], g["sigma_x"])
     y = mean + np.sqrt(se ** 2 + extra ** 2) * rng.normal(size=len(P))
     Fbar = g["alpha"][-1] + I["v"][-1] @ (g["b1"] * I["lean1"][-1] + g["b2"] * I["lean2"][-1])
-    F = Fbar + np.sqrt(I["Vf"]) * rng.normal()
+    Vf_m = fund_variance(I)             # J: I["Vf"]; JF: widened; JF at d = 0: no reading, F drawn as J's and unused
+    F = Fbar + np.sqrt(I["Vf"] if Vf_m is None else Vf_m) * rng.normal()
     M = np.sqrt(g["sigma_beta"] ** 2 + g["sigma_omega"] ** 2 + NAT_HISTORY_ALLOWANCE) * rng.normal(size=len(NAT_HISTORY_YEARS))
     obs = {"y": y, "se": se, "r": r_all[:-1], "rD": rD[:-1], "F": float(F), "M": M}
     truth = {"r": r_all[-1], "rD": rD[-1], "params": g}
@@ -854,13 +904,22 @@ def fit_cell():
     build = (y, d) in BUILD_CELLS
     assert build or ((y, d) in CELLS and os.environ.get("EC10_RUN") == "1"), \
         f"{y}/{d}: not open (2004 at 30 and 7 days only, before the run)"
-    FITS.mkdir(parents=True, exist_ok=True)
+    fit_and_store(y, d, FITS, build, kw)
+
+
+def fit_and_store(y, d, fits, build, kw, fade=False, after_fit=None):
+    """One cell fitted on the project's data and stored under `fits` (fit_cell's body; the revision round calls it
+    with its own directory and `fade`). `after_fit(out)` may check the fit before anything is written (the revision
+    round's long fits of J check their first draws against the run's) and raise to stop."""
+    fits.mkdir(parents=True, exist_ok=True)
     tag = f"{y}_{d}"
-    if (FITS / f"{tag}_diag.json").exists():
+    if (fits / f"{tag}_diag.json").exists():
         print(f"{tag}: already fitted"); return
-    I = inputs(y, d)
+    I = inputs(y, d, fade=fade)
     t0 = time.time()
-    out = fit(I, seed=y * 1000 + d, log=FITS / f"{tag}.log", pit=True, **kw)
+    out = fit(I, seed=y * 1000 + d, log=fits / f"{tag}.log", pit=True, **kw)
+    if after_fit is not None:
+        after_fit(out)
     dg = dict(out["diag"])
     dg["sampler"] = out["sampler"]                              # the fit's actual settings, for the outputs' meta
     P = I["polls"]
@@ -881,11 +940,12 @@ def fit_cell():
     else:
         for e, s, p in checks_:
             dg["poll_check"][str(e)]["share"] = s
-        np.savez_compressed(FITS / f"{tag}_draws.npz", mu=out["mu"], psi2=out["psi2"], muD=out["muD"],
+        np.savez_compressed(fits / f"{tag}_draws.npz", mu=out["mu"], psi2=out["psi2"], muD=out["muD"],
                             **{f"draw_{k}": v for k, v in out["draws"].items()})
     dg["seconds_total"] = time.time() - t0
     dg["parameterization"] = dict(PARAM)
-    (FITS / f"{tag}_diag.json").write_text(json.dumps(dg, indent=1, default=float))
+    dg["fade"] = bool(I["fade"])                                # J: False; JF: True
+    (fits / f"{tag}_diag.json").write_text(json.dumps(dg, indent=1, default=float))
     print_diag(dg | {"nu_near_floor": out["diag"]["nu_near_floor"]}, tag, show_nu=not build)
     print(f"per chain: step size {np.round(dg['chains']['step_size'], 4).tolist()}; median leapfrog "
           f"{dg['chains']['median_leapfrog']}; at the depth limit {np.round(dg['chains']['depth_limit_share'], 3).tolist()}")
@@ -893,7 +953,7 @@ def fit_cell():
         where = "" if p else f" ({side(s)} {100 * (PIT_HI if s > PIT_HI else PIT_LO):.0f}%)"
         print(f"  {'pass' if p else 'FAIL'}  poll predictive check, {e}: the share of polls inside their 80% range is "
               f"between {100 * PIT_LO:.0f}% and {100 * PIT_HI:.0f}%{where}")
-    print(f"written: ci_out/ec10/fits/{tag}_diag.json" + ("" if build else f", {tag}_draws.npz"))
+    print(f"written: {fits.relative_to(ROOT).as_posix()}/{tag}_diag.json" + ("" if build else f", {tag}_draws.npz"))
 
 
 
@@ -917,7 +977,8 @@ def _same_inputs(A, B):
     if not all(np.array_equal(a, b) for a, b in zip(A["tk"], B["tk"])):
         return False
     oa, ob = A["obs"], B["obs"]
-    return all(np.array_equal(np.asarray(oa[k]), np.asarray(ob[k])) for k in oa) and A["Vf"] == B["Vf"]
+    return (all(np.array_equal(np.asarray(oa[k]), np.asarray(ob[k])) for k in oa) and A["Vf"] == B["Vf"]
+            and A.get("fade", False) == B.get("fade", False))
 
 
 def _planted_poll(q, y, d, geo, end_shift):
@@ -1015,12 +1076,14 @@ def level_density_check(I, obs):
     info = initialize_model(jax.random.PRNGKey(2), mA, model_args=(data,))
     tr = trace(substitute(seed_h(mA, 0), data=info.postprocess_fn(info.param_info.z))).get_trace(data)
     c = {k: np.asarray(v["value"]) for k, v in tr.items() if v["type"] == "sample" and not v["is_observed"]}
-    d, Vf = I["d"], I["Vf"]
+    d, Vf = I["d"], fund_variance(I)    # JF: the widened variance, or None (no reading) at d = 0
     sb, sW = float(c["sigma_beta"]), float(c["sigma_W"])
     A, B, W = PRIOR_ALPHA ** 2, sb ** 2, sW ** 2 * d
     a_f, b_f, w_f = float(c["alpha"][-1]), sb * float(c["z_beta"][-1]), sW * np.sqrt(d) * float(c["zW0"])
     cc = float(I["v"][-1] @ (c["b1"] * I["lean1"][-1] + c["b2"] * I["lean2"][-1]))
     f = float(obs["F"]) - cc
+    if Vf is None:                      # written out apart from level_split: P and the reading's term without 1/V_F
+        Vf, f = np.inf, 0.0
     P = 1 / A + 1 / (B + W) + 1 / Vf
     S = a_f + b_f + w_f
     R = b_f + w_f
@@ -1083,9 +1146,13 @@ def conditional_check(I, seed=5):
 
 
 def checks():
-    ok = []
+    ok, reported = [], []
 
     def report(name, passed):
+        if passed == REPORTED:          # a reported-only line: printed as such, never counted as a pass
+            reported.append(name)
+            print(f"  reported  {name}", flush=True)
+            return
         ok.append(bool(passed))
         print(f"  {'pass' if passed else 'FAIL'}  {name}", flush=True)
 
@@ -1210,15 +1277,197 @@ def checks():
             report(line, passed)
     else:
         print("  (recovery not run yet: python src/model/pres_joint.py recovery)")
-    print(f"{sum(ok)} of {len(ok)} checks pass")
+    print(f"{sum(ok)} of {len(ok)} checks pass" + (f"; {len(reported)} lines reported only" if reported else ""))
+    if not all(ok):
+        sys.exit(1)
+
+
+# ------------------------------------------------------------------------------------------------ JF's checks (the revision round)
+RUN_COMMIT = "c7f9c9b"                  # the code the run's 18 fits were made with (section 23, the results)
+
+
+def _point(model, data, key):
+    """A point of the model's latent space (NumPyro's starting point drawn with `key`), as constrained values, and
+    the trace there."""
+    jax, jnp, *_ = _jax()
+    from numpyro.infer.util import initialize_model
+    from numpyro.handlers import seed as seed_h, trace, substitute
+    info = initialize_model(jax.random.PRNGKey(key), model, model_args=(data,))
+    tr = trace(substitute(seed_h(model, 0), data=info.postprocess_fn(info.param_info.z))).get_trace(data)
+    return {k: v["value"] for k, v in tr.items() if v["type"] == "sample" and not v["is_observed"]}, tr
+
+
+def _logp(model, data, p):
+    from numpyro.infer.util import log_density
+    return float(log_density(model, (data,), {}, p)[0])
+
+
+def _grad(model, data, p):
+    jax, jnp, *_ = _jax()
+    from numpyro.infer.util import log_density
+    g = jax.grad(lambda q: log_density(model, (data,), {}, q)[0])(p)
+    return {k: np.asarray(v) for k, v in g.items()}
+
+
+def _run_module():
+    """pres_joint.py as the run's 18 fits were made (commit RUN_COMMIT), loaded beside this one."""
+    import importlib.util
+    import subprocess
+    src = subprocess.run(["git", "show", f"{RUN_COMMIT}:src/model/pres_joint.py"], cwd=ROOT, capture_output=True,
+                         text=True, check=True).stdout
+    d_ = CI / "revision"
+    d_.mkdir(parents=True, exist_ok=True)
+    f = d_ / f"pres_joint_{RUN_COMMIT}.py"
+    f.write_text(src, encoding="utf-8")
+    spec = importlib.util.spec_from_file_location(f"pres_joint_{RUN_COMMIT}", f)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def fade_checks():
+    """The revision round's checks of JF before any fit of a scored election (section 23, the revision round), on
+    made-up data at 23.7's reduced size. J's own checks stay in checks() and are unchanged. Pass or fail lines only.
+
+      1. the formula of fund_variance at plugged days, and J (the switch off) given I["Vf"] itself
+      2. with the switch off, J's log density and gradient equal those of the run's code (commit RUN_COMMIT)
+      3. d >= 1: JF's log density equals J's on inputs whose V_F is widened by hand (both forms of the level)
+      4. d = 0: JF has no reading; its split form's density is J's less the reading's log density written out by
+         hand, and moving the reading changes neither form's density nor gradient
+      5. the level as a sum against the split form (the Jacobian), and the gradient, with the fade on, at 7 and 0 days
+      6. the conditional form with the fade on (it does not read V_F; run as 23.7 runs it)
+      7. read, not run: one reduced made-up history fitted both ways with the fade on (level_compare fade), and
+         23.7's recovery with the fade on (recovery fade), each against the amended rule"""
+    jax, jnp, *_ = _jax()
+    ok, reported = [], []
+
+    def report(name, passed):
+        if passed == REPORTED:          # a reported-only line: printed as such, never counted as a pass
+            reported.append(name)
+            print(f"  reported  {name}", flush=True)
+            return
+        ok.append(bool(passed))
+        print(f"  {'pass' if passed else 'FAIL'}  {name}", flush=True)
+
+    # 1. the formula
+    vf = 47.3
+    want = {0: None, 1: vf * 150, 7: vf * 150 / 7, 30: vf * 5, 60: vf * 2.5, 100: vf * 1.5, 150: vf, 200: vf}
+    got = {d: fund_variance({"Vf": vf, "fade": True, "d": float(d)}) for d in want}
+    form_ok = all((got[d] is None) if want[d] is None else abs(got[d] - want[d]) < 1e-9 for d in want)
+    I7 = recovery_design(fade=True)
+    I0 = recovery_design(fade=True, d=0)
+    J0 = recovery_design(d=0)
+    off_ok = all(_static(I_)["Vf"] is I_["Vf"] for I_ in (recovery_design(), J0)) and fund_variance(J0) is J0["Vf"]
+    report(f"the fade's variance: x{got[100] / vf:.2f} at 100 days, x{got[60] / vf:.2f} at 60, x{got[30] / vf:.2f} at 30, "
+           f"x{got[7] / vf:.2f} at 7, x{got[1] / vf:.0f} at 1, x1 from 150 days on, no reading at 0; with the switch off "
+           f"the model is given V_F itself", form_ok and off_ok)
+    # 2. the switch off is the run's model
+    old = _run_module()
+    worst_l, worst_g, same_in = 0.0, 0.0, True
+    for d in (7, 0):
+        In = recovery_design(d=d)
+        Io = old.inputs(RECOVERY_DESIGN[0], d, first=YEARS[-RECOVERY_ELECTIONS], frac=RECOVERY_FRAC, frac_seed=2028)
+        same_in &= _same_inputs(In, Io)
+        obs, _ = simulate(In, np.random.default_rng(11))
+        obs_o, _ = old.simulate(Io, np.random.default_rng(11))
+        same_in &= all(np.array_equal(np.asarray(obs[k]), np.asarray(obs_o[k])) for k in obs)
+        for form in ("sum", "split"):
+            mn, _ = make_model(In, {"level": form})
+            mo, _ = old.make_model(Io, {"level": form})
+            dn = {k: jnp.asarray(v) for k, v in data_arrays(In, obs).items()}
+            for key in (3, 4):
+                p, _ = _point(mn, dn, key)
+                worst_l = max(worst_l, abs(_logp(mn, dn, p) - _logp(mo, dn, p)))
+                gn, go = _grad(mn, dn, p), _grad(mo, dn, p)
+                worst_g = max(worst_g, max(float(np.abs(gn[k] - go[k]).max()) for k in gn))
+    report(f"with the switch off J is the run's model: inputs and made-up data equal those of the run's code (commit "
+           f"{RUN_COMMIT}), and the log density and its gradient equal the run's at two points, both forms, at 7 and 0 "
+           f"days (largest gaps {worst_l:.1e} and {worst_g:.1e})", same_in and worst_l == 0.0 and worst_g == 0.0)
+    # 3. d >= 1: JF is J with V_F widened by hand
+    worst = 0.0
+    for d in (7, 100):
+        If = recovery_design(fade=True, d=d)
+        Ih = dict(recovery_design(d=d))
+        Ih["Vf"] = Ih["Vf"] * 150.0 / min(d, 150)
+        obs, _ = simulate(If, np.random.default_rng(12))
+        data = {k: jnp.asarray(v) for k, v in data_arrays(If, obs).items()}
+        for form in ("sum", "split"):
+            mf, _ = make_model(If, {"level": form})
+            mh, _ = make_model(Ih, {"level": form})
+            for key in (5, 6):
+                p, _ = _point(mf, data, key)
+                lf = _logp(mf, data, p)
+                worst = max(worst, abs(lf - _logp(mh, data, p)) / max(1.0, abs(lf)))
+    report(f"at 7 and 100 days JF's log density equals J's on inputs whose V_F is widened by hand (x{150 / 7:.2f}, "
+           f"x1.5), both forms, two points each (largest relative gap {worst:.1e})", worst < 1e-12)
+    # 4. d = 0: no reading
+    obs0, _ = simulate(I0, np.random.default_rng(11))
+    data0 = {k: jnp.asarray(v) for k, v in data_arrays(I0, obs0).items()}
+    moved = dict(data0, F=data0["F"] + 10.0)
+    ms, _ = make_model(I0, {"level": "split"})
+    mj, _ = make_model(J0, {"level": "split"})
+    gap_f, no_site, still = 0.0, True, 0.0
+    for key in (7, 8):
+        p, tr = _point(ms, data0, key)
+        no_site &= "F" not in tr
+        cc = float(I0["v"][-1] @ (float(p["b1"]) * I0["lean1"][-1] + float(p["b2"]) * I0["lean2"][-1]))
+        f_term = float(norm.logpdf(float(obs0["F"]), float(p["alpha"][-1]) + cc, np.sqrt(J0["Vf"])))
+        gap_f = max(gap_f, abs(_logp(mj, data0, p) - _logp(ms, data0, p) - f_term))
+    for form in ("sum", "split"):
+        m_, _ = make_model(I0, {"level": form})
+        p, tr = _point(m_, data0, 9)
+        no_site &= "F" not in tr
+        still = max(still, abs(_logp(m_, data0, p) - _logp(m_, moved, p)))
+        ga, gb = _grad(m_, data0, p), _grad(m_, moved, p)
+        still = max(still, max(float(np.abs(ga[k] - gb[k]).max()) for k in ga))
+    _, trj = _point(make_model(J0, {"level": "sum"})[0], data0, 9)
+    report(f"on election day JF is the model with no fundamentals term: no reading in either form (J has one: "
+           f"{'F' in trj}); the split form's log density equals J's less the reading's log density written out by hand "
+           f"(largest gap {gap_f:.1e}); moving the reading by 10 points moves neither form's density nor gradient "
+           f"({still:.1e})", no_site and "F" in trj and gap_f < 1e-9 and still == 0.0)
+    # 5. the exact split with the widened variance
+    obs7, _ = simulate(I7, np.random.default_rng(11))
+    p1, g1, b1 = level_density_check(I7, obs7)
+    p2, g2, b2 = level_density_check(I0, obs0)
+    report(f"with the fade on, the level drawn as a sum leaves the log density unchanged up to its Jacobian at 7 days "
+           f"(relative gap {g1:.1e}; alpha, beta and the walk to the date recovered to {b1:.1e}) and on election day "
+           f"with no reading ({g2:.1e}; {b2:.1e})", p1 and p2)
+    grads = []
+    for I_, o_ in ((I7, obs7), (I0, obs0)):
+        for form in ("sum", "split"):
+            grads.append(gradient_check(I_, o_, cfg={"level": form}))
+    report(f"with the fade on, the gradient matches a central finite difference, both forms, at 7 days and on election "
+           f"day (largest relative gap {max(w for _, w in grads):.1e})", all(p for p, _ in grads))
+    # 6. the conditional form
+    wp, wk, wv = conditional_check(inputs(2020, 7, fade=True))
+    report(f"the conditional form at 7 days with the fade on (it does not read V_F): largest gap {wp:.4f} (at most "
+           f"{CONDITIONAL_TOL}); k within {wk:.4f}; psi^2 within {100 * wv:.2f}%",
+           wp <= CONDITIONAL_TOL and wk <= 0.01 and wv <= 0.02)
+    # 7. read, not run
+    f = CI / "level_compare_fade.json"
+    if f.exists():
+        lc = json.loads(f.read_text())
+        report(f"with the fade on, the level as a sum against the split form, fitted on one reduced made-up history: "
+               f"largest difference {lc['max_abs_z']:.2f} Monte Carlo standard errors over {lc['n']} posterior means (at "
+               f"most {LEVEL_COMPARE_Z}); largest gap in a model probability {lc['max_abs_dP']:.4f}", lc["passed"])
+    else:
+        report("level_compare fade has not been run (python src/model/pres_joint.py level_compare fade)", False)
+    f = CI / "recovery_fade" / "summary.json"
+    if f.exists():
+        for line, passed in json.loads(f.read_text())["lines"]:
+            report("with the fade on, " + line, passed)
+    else:
+        report("recovery fade has not been run (python src/model/pres_joint.py recovery fade)", False)
+    print(f"{sum(ok)} of {len(ok)} checks of JF pass" + (f"; {len(reported)} lines reported only" if reported else ""))
     if not all(ok):
         sys.exit(1)
 
 
 # ------------------------------------------------------------------------------------------------ recovery (23.7)
-def recovery_design():
-    y, d = RECOVERY_DESIGN
-    return inputs(y, d, first=YEARS[-RECOVERY_ELECTIONS], frac=RECOVERY_FRAC, frac_seed=2028)
+def recovery_design(fade=False, d=None):
+    y, d0 = RECOVERY_DESIGN
+    return inputs(y, d0 if d is None else d, first=YEARS[-RECOVERY_ELECTIONS], frac=RECOVERY_FRAC, frac_seed=2028,
+                  fade=fade)
 
 
 def _flat_param(g, name):
@@ -1286,15 +1535,16 @@ def recovery_summary(outdir):
                   f"of {n} (counts: {counts}; below: {low})", not low))
     old = {k: v for k, v in counts.items() if k in RECOVERY_SCALES and v < RECOVERY_NEED}
     lines.append((f"recovery under the rule before the correction (reported as seen): at least {RECOVERY_NEED} of {n} "
-                  f"for every scale; short: {old}", True))
+                  f"for every scale; short: {old}; the old rule {'fails' if old else 'holds'}", REPORTED))
     covs = np.array([np.mean(r["inside80"]) for r in rs])
     cov = float(covs.mean())
     cse = float(covs.std(ddof=1) / np.sqrt(n))
     lines.append((f"calibration (amended rule): planted election-day margins inside their 80% ranges {100 * cov:.1f}% "
                   f"of the time on average, standard error across histories {100 * cse:.1f} (within two of 80%)",
                   abs(cov - 0.80) <= 2.0 * cse))
+    old_cov = COVER_LO <= cov <= COVER_HI
     lines.append((f"calibration under the rule before the correction (reported as seen): {100 * cov:.1f}% against "
-                  f"{100 * COVER_LO:.0f}% to {100 * COVER_HI:.0f}%", True))
+                  f"{100 * COVER_LO:.0f}% to {100 * COVER_HI:.0f}%; the old rule {'holds' if old_cov else 'fails'}", REPORTED))
     dl = np.array([r["logloss_realized"] - r["logloss_expected"] for r in rs])
     se = float(dl.std(ddof=1) / np.sqrt(n))
     lines.append((f"calibration: the planted winners' log loss against its expected value, difference {dl.mean():+.4f} "
@@ -1305,7 +1555,10 @@ def recovery_summary(outdir):
     dg = [r["diag"] for r in rs]
     lines.append((f"recovery fits' diagnostics (reported): divergences {sum(x['divergences'] for x in dg)} in "
                   f"{sum(x['draws'] for x in dg)} draws; largest R-hat {max(x['max_rhat'] for x in dg):.3f}; smallest ESS "
-                  f"{min(x['min_ess'] for x in dg):.0f}; median wall {np.median([x['wall_min'] for x in dg]):.1f} min", True))
+                  f"{min(x['min_ess'] for x in dg):.0f}; median wall {np.median([x['wall_min'] for x in dg]):.1f} min; "
+                  f"{sum(not x['passes'] for x in dg)} of {n} short of 23.3's thresholds, by design: a reduced fit keeps "
+                  f"{RECOVERY_SAMPLES:,} draws a chain, against 23.3's smallest effective sample of 1,000 (and 4,000 for "
+                  f"the states at 7 days), as J's own twenty did", REPORTED))
     sm = {"n": n, "counts": counts, "pooled": pooled, "coverage80": cov, "logloss_diff": float(dl.mean()),
           "logloss_se": se, "p_vs_plain": wp, "lines": lines}
     return sm
@@ -1314,20 +1567,24 @@ def recovery_summary(outdir):
 def recovery():
     """23.7: 20 made-up histories at the reduced size. Resumable; `recovery <start> <step>` fits h = start, start +
     step, ... so that several processes can share the work. Prints pass or fail lines and counts only."""
-    start = int(sys.argv[2]) if len(sys.argv) > 2 else 0
-    step = int(sys.argv[3]) if len(sys.argv) > 3 else 1
-    outdir = CI / "recovery"
+    args = sys.argv[2:]
+    fade = "fade" in args                # `recovery fade [start step]`: JF's recovery, written apart (recovery_fade/)
+    args = [a for a in args if a != "fade"]
+    start = int(args[0]) if len(args) > 0 else 0
+    step = int(args[1]) if len(args) > 1 else 1
+    outdir = CI / ("recovery_fade" if fade else "recovery")
     outdir.mkdir(parents=True, exist_ok=True)
-    I = recovery_design()
+    I = recovery_design(fade=fade)
     print(f"reduced design: elections {I['years']}, {len(I['polls'])} polls, {I['nfirm']} firm-elections, knots {I['K']}")
     for h in range(start, RECOVERY_HISTORIES, step):
         r = recovery_one(I, h, outdir)
-        print(f"history {h}: fitted; diagnostics {'pass' if r['diag']['passes'] else 'FAIL'}", flush=True)
+        print(f"history {h}: fitted; 23.3's diagnostics {'met' if r['diag']['passes'] else 'not met (expected at this size)'}",
+              flush=True)
     sm = recovery_summary(outdir)
     (outdir / "summary.json").write_text(json.dumps(sm, indent=1, default=float))
     for line, passed in sm["lines"]:
-        print(f"  {'pass' if passed else 'FAIL'}  {line}")
-    print("written: ci_out/ec10/recovery/summary.json")
+        print(f"  {REPORTED if passed == REPORTED else 'pass' if passed else 'FAIL'}  {line}")
+    print(f"written: ci_out/ec10/{outdir.name}/summary.json")
 
 
 # ------------------------------------------------------------------------------------------------ level=sum against split
@@ -1338,14 +1595,17 @@ LEVEL_COMPARE_Z = 3.5                   # every difference of posterior means wi
 def level_compare():
     """One reduced made-up history fitted with the forecast's national level split (as written) and as a sum (item 3):
     the monitored scales, nu, rho, slopes, pi, gamma, the 56 conditional means and the 56 model probabilities agree
-    within Monte Carlo error. Prints pass or fail lines and the largest standardized differences only."""
-    I = recovery_design()
+    within Monte Carlo error. Prints pass or fail lines and the largest standardized differences only.
+    `level_compare fade`: the same with JF (the revision round), written apart (level_compare_fade.json)."""
+    fade = "fade" in sys.argv[2:]
+    sfx = "_fade" if fade else ""
+    I = recovery_design(fade=fade)
     h = LEVEL_COMPARE_HISTORY
     obs, _ = simulate(I, np.random.default_rng(10_000 + h))
     res = {}
     for form in ("split", "sum"):
         out = fit(I, obs, seed=h, warmup=RECOVERY_WARMUP, samples=RECOVERY_SAMPLES, cfg={"level": form},
-                  log=CI / f"level_compare_{form}.log")
+                  log=CI / f"level_compare{sfx}_{form}.log")
         mu = np.concatenate([out["mu"].reshape(-1, 51), out["muD"].reshape(-1, 5)], axis=1)
         psi = np.sqrt(out["psi2"].reshape(-1, 51))
         psi = np.concatenate([psi, psi[:, I["Dstate"]]], axis=1)
@@ -1374,7 +1634,7 @@ def level_compare():
     sm = {"passed": passed, "max_abs_z": float(np.abs(zs).max()), "worst": {k: z[k] for k in worst},
           "sd_of_z": float(zs.std()), "n": len(zs), "max_abs_dP": dP,
           "diag": {f: res[f]["diag"] for f in res}}
-    (CI / "level_compare.json").write_text(json.dumps(sm, indent=1, default=float))
+    (CI / f"level_compare{sfx}.json").write_text(json.dumps(sm, indent=1, default=float))
     line = (f"the forecast's level drawn as a sum agrees with the split form on one reduced made-up history: {len(zs)} "
             f"posterior means (scales, nu, rho, slopes, pi, gamma, 56 conditional means, 56 model probabilities), largest "
             f"difference {np.abs(zs).max():.2f} Monte Carlo standard errors (at most {LEVEL_COMPARE_Z}), spread of the "
@@ -1384,7 +1644,7 @@ def level_compare():
         dg = res[f]["diag"]
         print(f"  level={f}: wall {dg['wall_min']:.1f} min; divergences {dg['divergences']}; median leapfrog "
               f"{dg['median_leapfrog']:.0f}; step sizes {np.round(dg['chains']['step_size'], 4).tolist()}")
-    print("written: ci_out/ec10/level_compare.json")
+    print(f"written: ci_out/ec10/level_compare{sfx}.json")
 
 
 # ------------------------------------------------------------------------------------------------ timing (23.4)
@@ -1571,19 +1831,22 @@ def _commit():
         return None
 
 
-def write_outputs():
+def write_outputs(fits=FITS, cells=None, out_asof=OUT_ASOF, out_day0=OUT_DAY0):
     """After the run: every cell's draws to the two outputs files. Refuses unless all 18 fits exist and pass their
-    diagnostics. Prints nothing about any forecast."""
-    cells = SCORED_ASOF + SCORED_DAY0
+    diagnostics. Prints nothing about any forecast. The revision round passes its own fits directory, cells and
+    output files (out_day0 None when it has no day-0 cell); it may not write the run's two files."""
+    cells = SCORED_ASOF + SCORED_DAY0 if cells is None else cells
+    if fits != FITS:
+        assert out_asof not in (OUT_ASOF, OUT_DAY0) and out_day0 not in (OUT_ASOF, OUT_DAY0), "the run's files stay as they are"
     diags = {}
     for (y, d) in cells:
-        f = FITS / f"{y}_{d}_diag.json"
+        f = fits / f"{y}_{d}_diag.json"
         assert f.exists(), f"{y}/{d} not fitted"
         diags[(y, d)] = json.loads(f.read_text())
         assert diags[(y, d)]["passes"], f"{y}/{d} does not pass its diagnostics"
     asof, day0 = {}, {}
     for (y, d) in cells:
-        z = np.load(FITS / f"{y}_{d}_draws.npz")
+        z = np.load(fits / f"{y}_{d}_draws.npz")
         I = inputs(y, d)
         mu, psi2, muD = (z[k].reshape(-1, z[k].shape[-1]) for k in ("mu", "psi2", "muD"))
         draws = {k[5:]: z[k] for k in z.files if k.startswith("draw_")}
@@ -1596,9 +1859,11 @@ def write_outputs():
         assert all(outputs_checks(cell).values())
         (day0 if d == 0 else asof)[f"{y}/{d}"] = cell
     assert not any(k.startswith("2024") for k in list(asof) + list(day0))
-    OUT_ASOF.write_text(json.dumps(asof, indent=0, default=float))
-    OUT_DAY0.write_text(json.dumps(day0, indent=0, default=float))
-    print(f"written: {OUT_ASOF.name} ({len(asof)} cells), {OUT_DAY0.name} ({len(day0)} cells)")
+    assert out_day0 is not None or not day0
+    out_asof.write_text(json.dumps(asof, indent=0, default=float))
+    if out_day0 is not None:
+        out_day0.write_text(json.dumps(day0, indent=0, default=float))
+    print(f"written: {out_asof.name} ({len(asof)} cells)" + (f", {out_day0.name} ({len(day0)} cells)" if out_day0 else ""))
 
 
 def outputs_test():
@@ -1689,7 +1954,7 @@ def poll_check_madeup():
 
 
 if __name__ == "__main__":
-    {"checks": checks, "recovery": recovery, "timing": timing, "level_compare": level_compare, "fit_cell": fit_cell,
+    {"checks": checks, "checks_fade": fade_checks, "recovery": recovery, "timing": timing, "level_compare": level_compare, "fit_cell": fit_cell,
      "outputs_test": outputs_test, "outputs": write_outputs,
      "poll_check_madeup": poll_check_madeup}[
         sys.argv[1] if len(sys.argv) > 1 else "checks"]()
