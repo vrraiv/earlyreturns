@@ -8920,7 +8920,7 @@ $$t_{270} = \frac{\Delta_{270}}{\sqrt{(\tfrac12\hat\kappa + 1/\text{ESS}_{\text{
   - $\nu = 56\,(1 + 2/24.99)^2 = 56 \times 1.166 = 65.3$.
   - For P(270): $\Delta = 0.8039 - 0.8215 = -0.0176$ and $V = 0.340^2$, so
     $t = -0.0176/\sqrt{8.58\times10^{-4}\times0.1156} = -1.77$.
-- **The tool's half dominates the noise factor.** At the six end points $\tfrac12\hat\kappa$ runs from 0.00062 to
+- **The tool's half dominates the noise factor.** At the six end points $\tfrac12\hat\kappa$ runs from 0.00064 to
   0.00110, against $1/\text{ESS}_{\text{refit}}$ of 0.000053 to 0.000084. The refits' median bulk ESS of the
   conditional means was 11,844 to 18,899 from 8,000 draws, not the 5,000 the entry assumed. So the noise factor came
   out at 0.00069 to 0.00117, near the entry's 0.001.
