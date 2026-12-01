@@ -8309,3 +8309,300 @@ way it goes. A fault found after a score is read is declared and the round repea
 - The review found nothing against the fade alone.
 
 **The revision round's pre-registration confirmed by the user (2026-11-30, before any fit of a changed model).** The four points it made exact stand as written: the noise in the version rule is J's chain-to-chain range plus JF's at each date; J is refitted at 7 days with the longer chains, its registered result standing as reported; JF against the assembled model is reported and is not a verdict; and a flag of section 16 firing for JF at 7 days goes to the user before the version is fixed.
+
+### EC-10: the revision round's results (run once, 2026-11-30). By the rule, JF meets 2024: it is not worse beyond noise at 7, 100 or 60 days, and no flag of section 16 fires for it at 7 days
+
+Run on `ec-10-revision` at commit `91d9587` (pushed before the first fit, at the user's go-ahead). The 22 fits ran
+one at a time; then the outputs (commit `1ee2347`) and one scoring run (commit `1fc7d74`). Every number below comes
+from that run.
+
+**Before the fits, on that commit:**
+
+| Check | Result |
+|---|---|
+| `pres_joint.py checks` (J) | 22 of 22, and 3 lines reported only |
+| `pres_joint.py checks_fade` (JF) | 13 of 13, and 3 lines reported only |
+| `pres_joint_score.py checks` | 19 of 19 |
+| The dry run, extended to the round's scoring | 12 of 12 lines |
+| The round's own checks (`pres_joint_revision.py checks`) | 12 of 12 |
+| J with the switch off refitted at 2008/7, against the run's stored draws | equal by value (largest gap 0), twice: before and after the machine's fault |
+| A fit of 8,000 draws a chain against one of 2,000 (made-up data) | its first 2,000 draws equal by value |
+
+- **The made-up-data checks of 23.7 with the fade on** pass under the amended rule. Of the 340
+  quantity-histories, 90.6% lie inside their 90% ranges, and no quantity falls below 14 of 20. Calibration:
+  73.8% of planted margins lie inside their 80% ranges, standard error 6.9. The log loss is +0.049 from its
+  expected value, standard error 0.034. The largest gap in a model probability is 0.0013.
+- **Lines reported only, not passed:**
+  - Under the rule before the correction, the old rule fails: σ_W at 16 of 20, ρ^T_w at 15 and ρ^B_b at 16, and
+    coverage of 73.8% against a band of 75% to 85%.
+  - J's own recovery also fails the old rule (coverage 74.5%).
+  - These lines printed "pass" until commit `91d9587`; they now print "reported".
+
+#### The rule (registered and confirmed before any fit)
+
+$$\bar g_d = \overline{\text{loss}}_d(J) - \overline{\text{loss}}_d(JF), \qquad \text{noise}_d = \text{range}_d(J) + \text{range}_d(JF), \qquad \text{JF meets 2024 if } \bar g_d \ge -\text{noise}_d \text{ at } d = 7, 100, 60$$
+
+- $\overline{\text{loss}}_d(M)$ is the primary score of 23.6, the electoral-vote-weighted state win log loss with M's
+  own probabilities, averaged over the date's elections.
+- $\text{range}_d(M)$ is the spread across M's four chains of that average, each chain's computed from that chain
+  alone.
+- $\bar g_d$ is positive when JF is better.
+- At 7 days J's loss and range come from its longer fits (8,000 draws a chain); at 100 and 60 days, from the run.
+
+| Date | Elections | loss, J | loss, JF | $\bar g_d$ | range J | range JF | noise | $\bar g_d \ge -\text{noise}_d$ |
+|---|---|---|---|---|---|---|---|---|
+| 7 days | 2008 to 2020 | 0.1912 | 0.1822 | **+0.0090** | 0.0040 | 0.0018 | 0.0058 | **met** |
+| 100 days | 2012 to 2020 | 0.2181 | 0.2157 | **+0.0024** | 0.0030 | 0.0015 | 0.0045 | **met** |
+| 60 days | 2012 to 2020 | 0.2029 | 0.2062 | **−0.0034** | 0.0012 | 0.0032 | 0.0044 | **met** |
+
+- **The flag:** none of section 16's six fires for JF at 7 days. The six read:
+  - count outside its 80% range in 1 election (it fires at 3);
+  - winner's mean log loss 0.495 (it fires above 0.693);
+  - popular vote outside in 0;
+  - gap outside in 2, wrong sign in 1;
+  - tipping point under 1 in 56 in 0;
+  - B1 better on state error and on the count in 1 each, B2 in 0.
+- **Outcome by the rule: JF meets 2024.**
+  - At 7 days JF is better by 0.0090, against noise of 0.0058.
+  - At 100 days JF is better by 0.0024.
+  - At 60 days JF is worse by 0.0034, inside that date's noise of 0.0044.
+- **J's longer fits beside the run's, at 7 days:**
+  - The pooled loss is 0.1912 against the run's 0.1908.
+  - The chain range is 0.0040 against the run's 0.0051. Four times the draws narrowed it by a fifth, not the half
+    the pre-registration expected.
+  - The run's registered result stands as reported.
+
+#### What was expected beforehand, against what happened
+
+The primary score (lower is better), J then JF, by election and date. J at 7 days is from the run here; its longer
+fits give 0.1369, 0.0938, 0.3864 and 0.1477. Day 0 is computed the same way from the day-0 files; the run did not
+report a day-0 primary score.
+
+| | 100 days | 60 | 30 | 7 | 0 |
+|---|---|---|---|---|---|
+| 2008 | | | 0.1615 → 0.1186 | 0.1369 → 0.1101 | 0.1081 → 0.1196 |
+| 2012 | 0.1181 → 0.1270 | 0.1365 → 0.1618 | 0.1125 → 0.1323 | 0.0932 → 0.1102 | 0.0855 → 0.1003 |
+| 2016 | 0.3477 → 0.3342 | 0.3153 → 0.2910 | 0.4249 → 0.4135 | 0.3854 → 0.3189 | 0.5245 → 0.4475 |
+| 2020 | 0.1885 → 0.1858 | 0.1568 → 0.1659 | 0.1610 → 0.2022 | 0.1477 → 0.1897 | 0.1459 → 0.1763 |
+
+The popular vote's median, J then JF, against the result:
+
+| | 100 days | 60 | 30 | 7 | 0 | Result |
+|---|---|---|---|---|---|---|
+| 2008 | | | +12.78, +7.19 | +11.98, +8.28 | +10.12, +6.45 | +7.38 |
+| 2012 | +2.77, +2.68 | +1.74, +1.09 | +2.53, +1.97 | +2.71, +2.30 | +2.74, +2.39 | +3.93 |
+| 2016 | +4.04, +4.08 | +3.42, +3.15 | +5.68, +6.11 | +4.28, +3.59 | +5.75, +5.43 | +2.23 |
+| 2020 | +4.16, +4.83 | +5.38, +6.98 | +7.36, +9.59 | +7.53, +9.44 | +7.03, +8.52 | +4.54 |
+
+- **"2008 improves at 30, 7 and 0 days."**
+  - It does at 30 and 7 days on every score: the primary loss, the state RMSE (7.61 to 4.68 and 6.78 to 4.50), and
+    the popular vote, now within 0.2 and 0.9 points of the result.
+  - On election day the state RMSE improves (5.59 to 4.45) and the popular vote is nearer (+6.45 against +7.38).
+    The primary loss is worse, 0.1081 to 0.1196, and JF's chance of a Democratic majority falls from 0.998 to 0.935.
+- **"2012 and 2020 may worsen a little late."** Both worsen, and by more than a little.
+  - 2012 is worse at every date: by 0.017 at 7 days, 0.025 at 60, and 0.009 even at 100.
+  - 2020 is worse by 0.041 at 30 days, 0.042 at 7 and 0.030 on the day. JF's popular vote stands at +9.4 at
+    7 days against a result of +4.5. There the fundamentals had pulled J toward the result (they read +0.1).
+- **2016, not named beforehand, improves at every date:** by 0.067 at 7 days and 0.077 on the day.
+- **"The early dates should change least."** Pooled, they do: $|\bar g|$ is 0.0024 at 100 days and 0.0034 at 60,
+  against 0.0090 at 7. By election, 2012 at 60 days moves by 0.025 and 2016 by 0.024, close to 2008's 0.027 at
+  7 days.
+
+#### Reported, deciding nothing: JF beside J and beside the assembled model (A)
+
+**The fundamentals' weight** $w_F = (1/V_F)/P$, $P = 1/20^2 + 1/(\sigma_\beta^2 + \sigma_W^2 d) + 1/V_F$,
+averaged over draws. JF's $V_F$ is the widened one. At 2008/7 ($\sigma_\beta \approx 3.8$, $\sigma_W \approx 0.76$):
+J's $V_F = 47.3$ gives 0.289; JF's $47.3 \times 150/7 = 1{,}014$ gives 0.019.
+
+| $w_F$: J; JF; A | 100 days | 60 | 30 | 7 | 0 |
+|---|---|---|---|---|---|
+| 2008 | | | 0.43; 0.13; 0.11 | 0.29; 0.019; 0.014 | 0.25; 0; 0 |
+| 2012 | 0.55; 0.45; 0.49 | 0.41; 0.22; 0.24 | 0.28; 0.07; 0.08 | 0.20; 0.012; 0.011 | 0.17; 0; 0 |
+| 2016 | 0.55; 0.45; 0.49 | 0.44; 0.24; 0.24 | 0.31; 0.09; 0.09 | 0.20; 0.012; 0.011 | 0.16; 0; 0 |
+| 2020 | 0.58; 0.48; 0.50 | 0.44; 0.24; 0.24 | 0.30; 0.08; 0.08 | 0.21; 0.012; 0.011 | 0.17; 0; 0 |
+
+JF's weight now sits within 0.05 of the assembled model's at every cell, as the pre-registration's table expected.
+
+**Section 16's scores, pooled** (states over the 56 contests; signed error is the result less the centre):
+
+| | Model | RMSE | MAE | Signed | Log loss | 80% cover | 50% cover | Wrong | Popular vote MAE (signed) | Count MAE, in 80% | Winner's log loss |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 100 days (3) | JF | 5.12 | 3.76 | −1.29 | 0.160 | 91.7% | 70.8% | 11 | 1.13 (−0.30) | 42.0, 3 | 0.738 |
+| | J | 5.12 | 3.75 | −1.09 | 0.161 | 90.5% | 66.7% | 10 | 1.12 (−0.10) | 45.7, 2 | 0.783 |
+| | A | 5.45 | 4.17 | −1.08 | 0.185 | 93.5% | 72.6% | 12 | 1.15 (−0.17) | 46.0, 3 | 0.780 |
+| 60 days (3) | JF | 5.47 | 4.21 | −1.33 | 0.152 | 91.7% | 59.5% | 9 | 2.07 (−0.18) | 45.0, 3 | 0.700 |
+| | J | 5.29 | 3.92 | −1.12 | 0.149 | 88.7% | 64.3% | 9 | 1.41 (+0.05) | 44.7, 2 | 0.764 |
+| | A | 5.33 | 3.91 | −1.63 | 0.167 | 91.1% | 72.0% | 10 | 1.38 (−0.77) | 41.7, 2 | 0.790 |
+| 30 days (4) | JF | 5.79 | 4.69 | −2.45 | 0.159 | 80.8% | 51.8% | 15 | 2.77 (−1.70) | 48.5, 3 | 0.657 |
+| | J | 6.07 | 4.81 | −3.33 | 0.166 | 77.2% | 46.4% | 14 | 3.27 (−2.57) | 44.8, 3 | 0.665 |
+| | A | 5.09 | 3.91 | −1.08 | 0.143 | 89.7% | 62.5% | 11 | 1.66 (−0.35) | 32.8, 3 | 0.518 |
+| 7 days (4) | JF | 5.32 | 4.19 | −2.17 | 0.135 | 76.3% | 51.3% | 12 | 2.20 (−1.38) | 37.5, 3 | 0.495 |
+| | J | 5.61 | 4.44 | −2.94 | 0.147 | 71.4% | 42.9% | 13 | 2.72 (−2.11) | 37.5, 3 | 0.588 |
+| | A | 5.29 | 4.19 | −0.90 | 0.142 | 83.9% | 50.4% | 12 | 2.36 (−0.17) | 39.2, 3 | 0.513 |
+
+At 7 days by election (state RMSE, wrong calls, 80% cover, popular vote error, the chance for the actual winner),
+JF / J / A:
+
+| | JF | J | A |
+|---|---|---|---|
+| 2008 | 4.50, 3, 88%, −0.90, 0.962 | 6.78, 3, 61%, −4.60, 0.999 | 5.06, 2, 84%, +2.40, 0.914 |
+| 2012 | 4.00, 1, 93%, +1.63, 0.740 | 3.87, 1, 93%, +1.22, 0.801 | 4.45, 2, 96%, +1.99, 0.717 |
+| 2016 | 5.99, 4, 71%, −1.36, 0.208 | 6.41, 5, 62%, −2.06, 0.136 | 6.67, 4, 70%, −1.81, 0.216 |
+| 2020 | 6.40, 4, 54%, −4.90, 0.933 | 4.87, 4, 70%, −2.99, 0.871 | 4.70, 4, 86%, −3.25, 0.907 |
+
+Every other score, by cell and by contest, is in `pres_backtest_pres_joint_fade_asof.json` and its contests
+table.
+
+**Section 16's six flags for JF at the other dates** (counted apart, deciding nothing):
+- the winner's flag at 100 days (0.738), 60 days (0.700) and on election day (0.715);
+- the benchmarks' flag at 30 days: B2's count error is smaller than JF's in 3 of 4 elections, and B1's in 2.
+
+J had the winner's flag at 100, 60 and 0 days and nothing at 30.
+
+**Election day against B3** (section 20's criterion): JF wins 2 of 4, 2012 and 2020. It loses 2008 and 2016 on the
+count, though its state error beats B3's in all four. J won 3 of 4 and A 2 of 4.
+
+| | JF state error | B3 | JF count error | B3 | JF wrong calls | B3 |
+|---|---|---|---|---|---|---|
+| 2008 | 4.45 | 5.79 | 16 | 12 | 4 | 2 |
+| 2012 | 4.06 | 4.57 | 28 | 29 | 1 | 1 |
+| 2016 | 7.02 | 7.60 | 100 | 91 | 8 | 6 |
+| 2020 | 5.50 | 6.12 | 43 | 45 | 3 | 3 |
+
+JF's day-0 chance for the actual winner: 2008 0.935, 2012 0.781, 2016 0.089, 2020 0.920. J's were 0.998, 0.837,
+0.051 and 0.864.
+
+**Coverage at every date** (the 56 contests of each election, pooled). The competitive contests are those where the
+forecast's own simulated probability lies between 5% and 95%.
+
+| | Model | Inside 80% | Competitive inside 80% (n) | Inside 50% | 80% width | Inside 80% by election |
+|---|---|---|---|---|---|---|
+| 100 days | JF | 91.7% | 89.7% (58) | 70.8% | 17.3 | 96, 79, 100 |
+| | J | 90.5% | 89.1% (55) | 66.7% | 16.2 | 96, 75, 100 |
+| | A | 93.5% | 91.5% (71) | 72.6% | 20.2 | 100, 80, 100 |
+| 60 days | JF | 91.7% | 89.3% (56) | 59.5% | 17.2 | 96, 79, 100 |
+| | J | 88.7% | 88.2% (51) | 64.3% | 15.5 | 96, 71, 98 |
+| | A | 91.1% | 89.2% (65) | 72.0% | 18.4 | 100, 73, 100 |
+| 30 days | JF | 80.8% | 80.3% (76) | 51.8% | 15.9 | 91, 93, 61, 79 |
+| | J | 77.2% | 74.6% (63) | 46.4% | 14.3 | 62, 91, 59, 96 |
+| | A | 89.7% | 88.3% (77) | 62.5% | 15.8 | 86, 100, 73, 100 |
+| 7 days | JF | 76.3% | 75.4% (61) | 51.3% | 13.4 | 88, 93, 71, 54 |
+| | J | 71.4% | 66.1% (59) | 42.9% | 12.5 | 61, 93, 62, 70 |
+| | A | 83.9% | 81.0% (63) | 50.4% | 14.3 | 84, 96, 70, 86 |
+| Election day | JF | 74.6% | 80.4% (51) | 46.9% | 12.4 | 89, 93, 61, 55 |
+| | J | 75.4% | 72.5% (51) | 42.9% | 11.7 | 77, 91, 50, 84 |
+| | A | 81.7% | 81.0% (58) | 46.4% | 13.3 | 80, 96, 71, 79 |
+
+#### JF against the assembled model: a second look, not a verdict
+
+These are the same four elections, after J was scored on them. The file `pres_joint_fade_score.json` labels itself
+so, and its verdict line is named "second look, not a verdict".
+
+| | 2008 | 2012 | 2016 | 2020 | pooled |
+|---|---|---|---|---|---|
+| loss at 7 days, JF | 0.1101 | 0.1102 | 0.3189 | 0.1897 | 0.1822 |
+| loss, A | 0.1072 | 0.1320 | 0.3603 | 0.1607 | 0.1900 |
+| gain, A − JF | −0.0030 | +0.0218 | +0.0413 | −0.0290 | **+0.0078** |
+
+- **The gates as 23.6 applies them:**
+  - Positive gain: met.
+  - Noise: the threshold is 0.0006 + 0.0018 = 0.0024, and the gain exceeds it: met.
+  - Sign-flip: $p = 6/16 = 0.375$ (two gains, two losses): not met.
+  - One election carries the gain: without 2016 it is −0.0034, so the flag fires.
+  - Early dates: JF is better than A at 100 days (0.2157 against 0.2391, all three elections) and at 60 days
+    (0.2062 against 0.2331, two of three), so the flag does not fire.
+- **The guardrail** (joint log density on the 50 contrasts):
+
+  | | 2008 | 2012 | 2016 | 2020 |
+  |---|---|---|---|---|
+  | JF | −139.52 | −124.48 | −141.98 | −120.09 |
+  | A | −181.93 | −128.50 | −142.84 | −119.41 |
+  | worsening (positive: JF worse) | −42.41 | −4.02 | −0.86 | +0.68 |
+
+  The mean is −11.65. JF is worse in 2020 only, by 0.68, more than the 0.50 tolerance in that one election.
+  Flagged; not failed by the registered rule (mean above 0.50, or worse in 3 of 4).
+- **Calls at 7 days:** JF 12 wrong (178 electoral votes), A 12 (190), J 13 (200).
+- **Which model had the call first:** contests both call right on election day, pooled over the four elections,
+  with electoral votes in brackets.
+
+  | Against | JF earlier | Same date, JF closer | Level | Same date, other closer | Other earlier | Not classed |
+  |---|---|---|---|---|---|---|
+  | A | 2 (19) | 72 (544) | 92 (1,015) | 39 (324) | 1 (6) | 18 |
+  | J | 5 (28) | 36 (340) | 157 (1,422) | 8 (113) | 1 (6) | 17 |
+
+  - Against A: reversals JF 6, A 4. For comparison, J against A was 2, 60, 84, 56 and 5.
+  - Against J, nearly every difference is 2008 (JF earlier in 4 contests, closer in 36, level in 4, J closer in 8).
+    2012 and 2016 are level in every contest; 2020 has one contest each way.
+
+**The fits** (all at the registered settings: 4 chains, 1,000 warm-up, target acceptance 0.90, depth at most 10,
+seed y × 1,000 + d, the national level as one sum; 8,000 draws a chain at 7 days, 2,000 elsewhere):
+
+| Fit | Wall (warm-up), min | Draws | Divergences | E-BFMI min | Largest R-hat | Smallest ESS (at) | Smallest state ESS | Depth limit | Median leapfrog | $\nu$ within 1 of floor |
+|---|---|---|---|---|---|---|---|---|---|---|
+| J 2008/7 | 10.7 (1.1) | 32,000 | 0 | 0.87 | 1.000 | 5,511 ($\sigma_h$) | 22,955 | 0 | 127 | 0.54 |
+| J 2012/7 | 16.1 (2.5) | 32,000 | 0 | 0.88 | 1.001 | 8,486 ($\sigma_h$) | 21,853 | 0 | 255 | 0.89 |
+| J 2016/7 | 23.4 (4.7) | 32,000 | 0 | 0.88 | 1.001 | 10,931 ($\sigma_h$) | 22,071 | 0 | 255 | 0.97 |
+| J 2020/7 | 31.1 (6.1) | 32,000 | 0 | 0.86 | 1.001 | 9,244 ($\sigma_h$) | 22,869 | 0 | 255 | 0.99 |
+| JF 2008/30 | 3.5 (1.1) | 8,000 | 0 | 0.79 | 1.002 | 1,927 ($\sigma_h$) | 5,050 | 0 | 255 | 0.60 |
+| JF 2008/7 | 10.6 (1.1) | 32,000 | 0 | 0.87 | 1.001 | 5,476 ($\sigma_h$) | 23,257 | 0 | 127 | 0.54 |
+| JF 2008/0 | 3.5 (1.1) | 8,000 | 0 | 0.85 | 1.001 | 1,906 ($\sigma_h$) | 5,569 | 0 | 191 | 0.56 |
+| JF 2012/100 | 4.0 (1.2) | 8,000 | 0 | 0.79 | 1.002 | 1,968 ($\sigma_h$) | 5,368 | 0 | 191 | 0.83 |
+| JF 2012/60 | 4.1 (1.2) | 8,000 | 0 | 0.85 | 1.002 | 1,497 ($\sigma_h$) | 5,454 | 0 | 127 | 0.83 |
+| JF 2012/30 | 5.3 (2.2) | 8,000 | 0 | 0.82 | 1.003 | 1,786 ($\sigma_h$) | 5,152 | 0 | 127 | 0.85 |
+| JF 2012/7 | 15.1 (2.2) | 32,000 | 0 | 0.88 | 1.000 | 10,091 ($\sigma_h$) | 22,338 | 0 | 255 | 0.89 |
+| JF 2012/0 | 5.7 (2.4) | 8,000 | 0 | 0.85 | 1.003 | 1,205 ($\rho^B_k$) | 5,163 | 0 | 191 | 0.90 |
+| JF 2016/100 | 8.6 (3.7) | 8,000 | 0 | 0.93 | 1.003 | 2,254 ($\sigma_h$) | 5,027 | 0 | 255 | 0.96 |
+| JF 2016/60 | 8.3 (4.0) | 8,000 | 0 | 0.82 | 1.002 | 2,566 ($\sigma_w$) | 5,241 | 0 | 255 | 0.97 |
+| JF 2016/30 | 9.9 (4.6) | 8,000 | 0 | 0.84 | 1.002 | 2,250 ($\sigma_w$) | 5,477 | 0 | 255 | 0.96 |
+| JF 2016/7 | 22.6 (4.5) | 32,000 | 0 | 0.87 | 1.001 | 9,529 ($\sigma_h$) | 22,758 | 0 | 255 | 0.97 |
+| JF 2016/0 | 10.3 (4.7) | 8,000 | 0 | 0.89 | 1.002 | 1,855 ($\sigma_\omega$) | 5,214 | 0 | 255 | 0.97 |
+| JF 2020/100 | 11.1 (4.8) | 8,000 | 0 | 0.88 | 1.002 | 1,803 ($\sigma_\omega$) | 5,628 | 0 | 255 | 0.98 |
+| JF 2020/60 | 11.8 (5.4) | 8,000 | 0 | 0.87 | 1.002 | 2,459 ($\sigma_w$) | 5,385 | 0 | 255 | 0.98 |
+| JF 2020/30 | 12.0 (5.5) | 8,000 | 0 | 0.81 | 1.001 | 2,479 ($\sigma_h$) | 4,877 | 0 | 255 | 0.99 |
+| JF 2020/7 | 32.1 (6.2) | 32,000 | 0 | 0.87 | 1.000 | 9,922 ($\sigma_h$) | 21,006 | 0 | 255 | 0.99 |
+| JF 2020/0 | 13.9 (6.1) | 8,000 | 0 | 0.84 | 1.002 | 2,360 ($\sigma_w$) | 5,089 | 0 | 255 | 0.99 |
+
+- **All 22 fits passed 23.3's diagnostics at the registered settings;** nothing on 23.3's list was used. Every
+  poll predictive check passed (70% to 95% in each fitted election).
+- The fits took 274 minutes in all, one at a time (15:43 to 20:20). The longest, 32.1 minutes, is inside 23.4's
+  budget of 60.
+- **J's long fits began with the run's draws.** Each one's first 2,000 draws a chain equal the run's stored draws
+  by value; the fitting code would have stopped and stored nothing otherwise.
+- **$\nu$'s posterior within 1 of its floor:** 0.54 to 0.99 in every JF fit, above a quarter as for J. This goes to
+  the user, as before.
+- **JF's scales sit close to J's.**
+  - At 7 days the medians differ by at most 0.06, $\sigma_\beta$ in 2008 (3.75 against 3.81). In 2020, for example,
+    $\sigma_T$ is 7.20 against 7.19 and $\sigma_\beta$ 3.42 against 3.45.
+  - Over all 18 cells the largest gap is 0.20, $\sigma_\beta$ at 2008/30.
+  - The figures are in each cell's `meta.scales` in `pres_joint_fade_asof.json` and `pres_joint_fade_day0.json`.
+
+#### Declared
+
+- **A CPU fault restarted the machine** at about 08:12 during the made-up recovery with the fade on. The user
+  updated the BIOS.
+  - J's switch-off parity refit equalled the run's draws by value before the fault and again after it.
+  - The 14 finished histories were kept; the other 6 were fitted after the update.
+- **Made-up history h09: JF's sampler failed on it.**
+  - One chain stuck with $\sigma_x$ near zero (0.004 against 0.32 to 0.36 in the other chains): 772 divergences,
+    largest R-hat 1.322, smallest ESS 10. A refit on the new BIOS reproduced it exactly.
+  - J's h09 sampled cleanly. h09's planted $\sigma_x$ (0.54) and $\sigma_\beta$ (0.52) were each the smallest of
+    the 20.
+  - At target acceptance 0.95 (23.3's first remedy) the same history gives 0 divergences, largest R-hat 1.010 and
+    smallest ESS 763, with $\sigma_x$ by chain 0.30 to 0.34. But 14.8% of draws reached the depth limit, against
+    23.3's 1%.
+  - h09.json was not replaced, and the recovery verdict stands as computed over all 20.
+- **Threads are not bounded.** The flags `--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads=1`, kept
+  beside `--xla_force_host_platform_device_count=4` in `XLA_FLAGS`, left the parity by value and the time unchanged
+  (3.5 minutes). But the process still showed 219 threads, so they were not used. Every fit ran with the module's
+  own `XLA_FLAGS` (the device count only), one process at a time.
+- **Fixes made before the fits, from the review and from use:**
+  - the second-look file no longer kept the old gates and guardrail keys beside the labelled ones;
+  - the round's check against the run's draws prints a skip, not a pass, when those draws are missing;
+  - `run_fits.sh` stops at the first failing fit;
+  - the reported-only lines print "reported";
+  - the peak-memory probe passes a 64-bit handle (it had returned nothing, which stopped the made-up cost run at
+    its last print). That run's fit took 10.9 minutes with 8,000 draws a chain on 2008's 7-day design, beside 10.7
+    for the real fit.
+- **Files unchanged:** the run's files and the assembled model's are tracked and equal to the committed ones (the
+  round checks this before and after scoring). No key in the round's files is a 2024 one; the only key containing
+  "2024" is the rule's own field name, `meets_2024`. The contests table holds 2008 to 2020 only.
