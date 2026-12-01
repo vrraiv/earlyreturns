@@ -9123,7 +9123,8 @@ The mean over the 56 centres of the tool less the refit, in points of margin:
   - Within one end point the test allows for the offset, since $d_{12}$ measures it between the two sets.
   - P(270)'s tool-below-refit at five of six end points follows the same signs.
 - **Not proven, and not fully explained:**
-  - Comparing the sets at $u = 0$ with the run's other draws was not done.
+  - Comparing the sets at $u = 0$ with the run's other draws was not done. (It was done at the review, after the
+    results: next section.)
   - Among the 2020/7 end points the correlations are mixed: 0.32, 0.05 and $-0.19$.
   - Scenario 3 correlates $-0.71$ and $-0.55$ with the two 2020/100 end points. Those are other baselines with
     independent refits, and a shared start does not predict it.
@@ -9131,6 +9132,44 @@ The mean over the 56 centres of the tool less the refit, in points of margin:
   - At 2020/100 the baseline and the kind of scenario coincide (both are $V_F$ scenarios), so sign-following cannot
     separate a start offset from an effect of the kind.
 - **No test fails.** Beyond the pattern shown, the lean is unexplained. It is left for the user's reading.
+
+#### The starting sets at $u = 0$ (read at the review of PR #148, after the results; deciding nothing)
+
+The review of PR #148 compared each starting set with the full stored JF posterior of its cell. The numbers below
+were recomputed from `ci_out/ec10/fits_jf/` and match the review's. For each set, the reading is the mean over the
+56 contests of
+
+$$\bar\mu_s(\text{set}) - \bar\mu_s(\text{full})$$
+
+in points of margin. "Full" is all of the stored run's draws: 4 × 8,000 at 7 days, and 4 × 2,000 at 2020/100. At
+2020/100 the sets are themselves every 4th of those same draws, so there the reading is the thinning's offset alone.
+
+| Baseline | Set A | Set B | Mean of A and B | Share of contests negative | Tool less refit at its end points |
+|---|---|---|---|---|---|
+| 2020/7 | $-0.183$ | $-0.112$ | $-0.147$ | 1.00 | $-0.20$, $-0.09$, $-0.18$ |
+| 2016/7 | $-0.011$ | $+0.054$ | $+0.021$ | 0.36 | $-0.08$ |
+| 2020/100 | $+0.182$ | $+0.139$ | $+0.161$ | 0.00 | $+0.04$, $+0.19$ |
+
+- **What it explains.**
+  - At 2020/7 and 2020/100, both sets start on the same side of the full posterior. They start by about as much as
+    the end points lean, before the tool moves.
+  - The offset is in the shared level: every contest has the same sign.
+  - So the leans at those two baselines are the starting sets' sampling offset, carried through each end point, not
+    something the path adds.
+  - This fits scenario 3's pattern:
+    - A shift of every contest's centre the same way lowers $\Phi(\mu_s/\psi_s)$ in most contests of the band.
+    - In the centres' test it lies along the shared direction, where $\Sigma^{+}$ gives it little weight. Hence
+      probabilities $p = 0.0039$ against centres $p = 0.575$.
+  - The test allows for such an offset in expectation, since $d_{12}$ measures the sets' spread. Two sets that
+    happen to fall on the same side make the mean's offset larger than $d_{12}$ suggests.
+- **What it does not explain.**
+  - At 2016/7 the sets start near zero ($+0.021$), but the end point leans $-0.08$; run 1 moved from $-0.011$ to
+    $-0.18$.
+  - At `s4_half` the end point leans $+0.04$ against a start of $+0.161$.
+  - Scenario 3's correlations of $-0.71$ and $-0.55$ with the two 2020/100 end points are between different
+    baselines with independent refits. A shared start does not predict them.
+- **For live use:** at $R = 1{,}000$ the starting set alone can sit about 0.15 to 0.18 points off the full
+  posterior's shared level. Starting from more draws would shrink this. Nothing is changed here.
 
 #### Corrections to the entry settled before the build
 
@@ -9163,3 +9202,6 @@ The mean over the 56 centres of the tool less the refit, in points of margin:
     user.
   - Nothing here tunes the sampler.
 - **Not decided here:** the site's what-if explorer, and the parked flipping of states on stored draws.
+- **Parked for live use (from the review of PR #148):** the tool accepts at most one firm new to the fit per batch.
+  It asserts this and stops otherwise. For several new firms, the log weight would sum the integrated likelihood
+  over each new firm's polls. Nothing is changed in code that has been run once.
