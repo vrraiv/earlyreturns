@@ -8626,8 +8626,9 @@ user's decision. Nothing is built or fitted yet.
 | 2016, 7 days | 2 | the user's choice of a Michigan 2016 poll |
 | 2020, 100 days | 4 | at 7 days JF hardly weighs the fundamentals, so scaling them tests nothing (below) |
 
-- Each baseline keeps every parameter of the model on its unconstrained scale for 1,000 draws (every 8th of the
-  4 × 2,000), and each chain's adapted step size and diagonal inverse mass matrix.
+- Each baseline keeps every parameter of the model on its unconstrained scale for two independent sets of 1,000
+  draws (every 4th draw of chains 0 and 1; every 4th of chains 2 and 3), and each chain's adapted step size and
+  diagonal inverse mass matrix. Each scenario path is run once from each set (the check, below).
 - **A free check:** each baseline uses the run's model and seed, so its draws must equal the first 2,000 of the
   run's stored draws for that cell, by value. A baseline that fails stops the work.
 
@@ -8647,15 +8648,16 @@ user's decision. Nothing is built or fitted yet.
 
 $$w \approx \frac{V_P}{V_P + c\, V_F \cdot 150/\min(d, 150)}$$
 
-with $c$ the scenario's scale. At 2016's fitted scales ($V_P \approx 15$ at 7 days, 64 at 100; $V_F \approx 62$):
+with $c$ the scenario's scale. At 2016's fitted scales ($V_P \approx 15$ at 7 days, 64 at 100) and 2016's table
+values of $V_F(d)$ (62.3 at 7 days, 41.8 at 100; the review's correction of a constant 62):
 
 | | $c = 0.5$ | $c = 1$ | $c = 2$ |
 |---|---|---|---|
 | 7 days | 0.022 | 0.011 | 0.006 |
-| 100 days | 0.58 | 0.41 | 0.26 |
+| 100 days | 0.67 | 0.51 | 0.34 |
 
 At 7 days, with 2020's gap of about 8 points between the fundamentals and the polls, the whole range moves the
-level about 0.13 points: a check that passes without testing the tool. At 100 days it moves the weight by 0.32.
+level about 0.13 points: a check that passes without testing the tool. At 100 days it moves the weight by 0.33.
 
 #### Where tomorrow's polls sit (no misdating)
 
@@ -8693,9 +8695,12 @@ check. And the real cells test no new firm.
 - **Two made-up cases test what the real cells do not,** on made-up data, each against its own refit:
   - **fading a poll out:** one release in the pool superseded by a new release of the same firm and place, with
 
-$$g(\Theta; u) = \prod_{i \in \text{added}} L_i(\Theta)^{u} \prod_{j \in \text{dropped}} L_j(\Theta)^{1-u}$$
+$$g(\Theta; u) = \prod_{i \in \text{added}} L_i(\Theta)^{u} \prod_{j \in \text{dropped}} L_j(\Theta)^{-u}$$
 
-    Fading out divides by a likelihood, which can give heavy weights; the steps of the path and $\hat k$ are there
+    The baseline's posterior already holds each dropped poll's $L_j$, so the target
+    $p(\Theta \mid y_{\text{old}})\, g(\Theta; u)$ carries $L_j^{1-u}$: whole at $u = 0$, gone at $u = 1$. (The
+    draft had $L_j^{1-u}$ in $g$ itself, which counts the poll twice at the start and keeps it at the end; the
+    review's catch.) Fading out divides by a likelihood, which can give heavy weights; the steps of the path and $\hat k$ are there
     for that. Live use will need it, since tracking firms supersede a release nearly every day;
   - **a firm new to the fit:** two polls from it, with its house effect integrated out (below).
 - **The churn itself is a finding about the inputs, not about this tool.** `PN.thin` feeds the assembled model too,
@@ -8734,12 +8739,14 @@ The added and dropped polls are scored with the model's own `poll_moments`, so a
 
 #### The sampler (23.11, made exact)
 
-- $R = 1{,}000$ draws, $L = 30$ equal steps of $u$, multinomial resampling when the ESS falls below 500.
+- $R = 1{,}000$ draws, $L = 30$ equal steps of $u$, systematic resampling when the ESS falls below 500 (the
+  review's; lower variance than multinomial).
 - **The refresh:** Hamiltonian Monte Carlo on the baseline's unconstrained parameter space, with the baseline's
   `potential_fn` plus the tempered terms of $g(\Theta; u)$ (a new firm's integrated likelihood among them); the
   baseline's mean diagonal inverse mass matrix over its four chains and the smallest of its
-  four step sizes; a fixed number of leapfrog steps equal to the baseline's median; 3 applications; no
-  adaptation. Vectorized over the draws, in batches if the peak memory, measured first on made-up data, needs it.
+  four step sizes; 3 applications, each with its number of leapfrog steps drawn uniformly between half the
+  baseline's median and the median (the review's: a fixed length risks periodic orbits, and a length drawn apart
+  from the state leaves the target unchanged); no adaptation. Vectorized over the draws, in batches if the peak memory, measured first on made-up data, needs it.
 - Pareto $\hat k$ of each step's weights; a warning above 0.7.
 - Reported for each refresh: its acceptance rate and the number of distinct draws after it. A refresh that
   rejects every move leaves the ESS looking healthy over copies of a few draws.
@@ -8769,28 +8776,50 @@ $$\text{SE} \approx \sqrt{1/\text{ESS}_{\text{tool}} + 1/\text{ESS}_{\text{refit
   together and count as a handful. The share sits near 100% most of the time and collapses when the shared noise
   is large: weak as a test and fragile as a gate.
 
-**Proposed instead, at each end point.** Let $d$ be the 56 differences of the centres (tool minus refit),
-$\Sigma$ the refit's 56 × 56 posterior covariance of the contests' margins, and $\kappa$ the combined noise
-factor:
+**Proposed instead, at each end point** (as amended after the review, which found two faults in the draft:
+runs from the same draws, and a $\chi^2$ reference for a ratio with an estimated denominator).
 
-$$D^2 = \frac{d^\top \Sigma^{-1} d}{\kappa}, \qquad \kappa = \kappa_{\text{tool}} + \frac{1}{\text{ESS}_{\text{refit}}}$$
+- **Two independent runs.** Run 1 starts from the first set of 1,000 baseline draws (chains 0 and 1), run 2 from
+  the second (chains 2 and 3), with different seeds. From the same draws, a mild path that never resamples gives
+  two identical runs, and their difference would miss the baseline draws' own noise.
+- **The tool's answer is the mean of the two runs,** $\bar\mu = \tfrac12(\hat\mu_1 + \hat\mu_2)$. For two
+  independent estimates of equal variance, $\bar\mu$ and $d_{12} = \hat\mu_1 - \hat\mu_2$ are uncorrelated, so the
+  noise is measured apart from the difference being tested, and averaging halves the tool's noise.
+- **The centres, tested jointly.** With $d = \bar\mu - \hat\mu_{\text{refit}}$ over the 56 contests and
+  $\Sigma_\mu$ the refit's posterior covariance of the contests' conditional means ($\mu_s$ and the districts'
+  $\mu_D$; a centre is the mean of those, so its Monte Carlo noise scales with their covariance, not with that of
+  simulated margins):
 
-- For an exact tool, $D^2 \sim \chi^2_{56}$ (mean 56, SD 10.6). $\Sigma^{-1}$ accounts for the shared level, so
-  correlated contests count once.
-- **$\kappa_{\text{tool}}$ is measured, not taken from the ESS formula,** since resampling and refreshes make that
-  formula rough. Each path is run twice with different seeds; with $d_{12}$ the difference of the two runs'
-  centres, $\kappa_{\text{tool}} = d_{12}^\top \Sigma^{-1} d_{12} / (2 \times 56)$. $\text{ESS}_{\text{refit}}$
-  is the median bulk ESS of the refit's contest margins. The check uses the first run.
-- **The same test on the model probabilities,** over the contests whose probability lies between 0.01 and 0.99,
-  with their covariance across the refit's draws in place of $\Sigma$.
-- **The probability of 270:** $z = \Delta / \sqrt{\kappa_{\text{tool}} V + V/\text{ESS}_{\text{refit}}}$, with
-  $V$ the variance across the refit's draws of each draw's probability of 270.
-- **Pass:** each of the three tests at $p \ge 0.001$ (for $D^2$ with 56 contests, at most about 94.5; for $z$, at
-  most 3.29), and no $\hat k$ above 0.7 on the path. An exact tool passes all 18 tests at the six end points
-  with probability about 0.98.
-- **What it can and cannot see,** at $\kappa \approx 0.0016$: a bias of 0.10 SD in every contest in unrelated
-  directions adds about $56 \times 0.01/0.0016 \approx 340$ to $D^2$ and fails clearly; the same bias in one
-  contest, or along the shared level alone, adds about 6 and passes. Those are below what 1,000 draws resolve.
+$$F = \frac{d^\top \Sigma_\mu^{-1} d \,/\, k}{\tfrac12 \hat\kappa_{\text{tool}} + 1/\text{ESS}_{\text{refit}}}, \qquad \hat\kappa_{\text{tool}} = \frac{d_{12}^\top \Sigma_\mu^{-1} d_{12}}{2k}$$
+
+  - $k = 56$; $\text{ESS}_{\text{refit}}$ is the median bulk ESS of the refit's conditional means.
+  - $\hat\kappa_{\text{tool}}$ is itself an estimate (a scaled $\chi^2_k / k$), so $F$ is compared with an $F$
+    distribution, not a $\chi^2$: $F_{k,\nu}$ with
+    $\nu = k\,\big(1 + 2/(\hat\kappa_{\text{tool}}\,\text{ESS}_{\text{refit}})\big)^2$ (Satterthwaite), which is
+    at least $k$. At $k = 56$, $F_{56,56}$'s 0.999 point is 2.32 (129.9 on the scale of $d^\top\Sigma_\mu^{-1}d$
+    over the noise factor), against $\chi^2_{56}/56$'s 1.69 (94.5): the draft's reference would have failed an
+    exact tool about one time in 38 per test (2.6%), not one in 1,000.
+  - $\Sigma_\mu$ is inverted through its eigenvalues; directions with eigenvalues below $10^{-8}$ of the largest
+    are dropped and $k$ is reduced to match (each district's mean sits close to its state's). The $k$ used is
+    reported.
+- **The model probabilities:** the same test over the contests whose probability lies between 0.01 and 0.99,
+  with the covariance across the refit's draws of each draw's $\Phi(\mu_s/\psi_s)$ in place of $\Sigma_\mu$. At
+  $k = 20$, $F_{20,20}$'s 0.999 point is 4.29, against 2.27 for $\chi^2_{20}/20$.
+- **The probability of 270:**
+  $t = \Delta / \sqrt{(\tfrac12\hat\kappa_{\text{tool}} + 1/\text{ESS}_{\text{refit}})\,V}$, with $\Delta$ the mean
+  of the two runs less the refit and $V$ the variance across the refit's draws of each draw's exact probability of
+  270 (already integrated over the own parts), compared with Student's $t$ on $\nu$ degrees of freedom (0.999
+  two-sided point about 3.47 at $\nu = 56$).
+- **Pass:** each of the three tests at $p \ge 0.001$ against its reference, and no $\hat k$ above 0.7 on either
+  run's path. An exact tool passes all 18 tests at the six end points with probability about 0.98.
+- **What it can and cannot see,** with the noise factor $\tfrac12\kappa_{\text{tool}} + 1/\text{ESS}_{\text{refit}}
+  \approx 0.001$: a bias of 0.10 SD in every contest in unrelated directions adds about
+  $56 \times 0.01 / 0.001 = 560$ to $d^\top\Sigma_\mu^{-1}d$ over the noise factor (against about 56 by chance)
+  and fails clearly; the same bias in one contest, or along the shared level alone, adds about 10 and passes.
+  Those are below what two runs of 1,000 draws resolve.
+- **The approximation underneath:** that each estimate's Monte Carlo covariance is proportional to $\Sigma_\mu$.
+  Weighting and refreshes can make the noise larger in some directions than others; the share of contests within
+  2 SE and the largest single $|z|$ are reported to show it.
 
 **Reported, deciding nothing:** 23.11's fixed tolerances at each end point, as usefulness readings, with the $R$
 that would meet them; the share of contests within 2 SE; the final ESS and the smallest on the path; the number of
