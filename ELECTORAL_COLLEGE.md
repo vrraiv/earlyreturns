@@ -8844,7 +8844,7 @@ Such a page should show the ESS with each answer and set a floor; the floor is t
   checks. About 4 hours of fitting, after 2 to 3 hours of building.
 - One process at a time, PBO off (the reproduction check at 2008, 7 days, matched by value on 2026-11-30).
 
-#### Amended after the made-up stop point (2026-12-01, the user)
+#### Amended after the made-up stop point (2026-11-30, the user)
 
 Written before any fit of a real cell. The tool was built and its unit checks passed 8 of 8 (commit `15c82c7`).
 Seven made-up end points were then run on the reduced made-up design, each against its own refit:
@@ -8881,7 +8881,7 @@ $$\beta \sim N(\pm 0.75\,u\,\sigma_\beta,\ \sigma_\beta^2), \qquad\text{that is}
 - That part then passes if $|\Delta P(270)| \le 0.001$, with $\Delta$ the mean of the two runs less the refit.
 - Elsewhere the $t$-test decides as before.
 
-**$\hat k$ on each step's incremental weights: the user's decision (2026-12-01).** "Yes, we evaluate k on each step's
+**$\hat k$ on each step's incremental weights: the user's decision (2026-11-30).** "Yes, we evaluate k on each step's
 incremental weights." That figure decides, as it has so far. The cumulative weights' $\hat k$ is reported only,
 beside it. On the cumulative reading the one-poll case (1.06 and
 1.19) and the eight-poll case (0.81 and 0.93) also exceed 0.7 while passing everything else.
