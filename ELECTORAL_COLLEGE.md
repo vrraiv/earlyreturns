@@ -8843,3 +8843,51 @@ Such a page should show the ESS with each answer and set a floor; the floor is t
 - Three baselines (about 33 minutes), six refits (about 70), six paths run twice (about 2 hours), and the made-up
   checks. About 4 hours of fitting, after 2 to 3 hours of building.
 - One process at a time, PBO off (the reproduction check at 2008, 7 days, matched by value on 2026-11-30).
+
+#### Amended after the made-up stop point (2026-12-01, the user)
+
+Written before any fit of a real cell. The tool was built and its unit checks passed 8 of 8 (commit `15c82c7`).
+Seven made-up end points were then run on the reduced made-up design, each against its own refit:
+
+- **Five passed:** one poll from a known firm; eight polls; $V_F \times 2$ at 100 days; a release faded out with
+  $L_j^{-u}$ and a new one added; two polls from a new firm.
+- **Two failed, and both stay in the record:**
+  - `mk_beta`, scenario 1 as first defined, failed on $\hat k$. Its three tests passed (centres $p = 0.36$,
+    probabilities $p = 0.35$, P(270) $p = 0.20$). The largest $\hat k$ was 3.24 in one run and 0.99 in the other,
+    with the ESS above 460 throughout.
+  - `mk_vf_half` ($V_F \times 0.5$ at 100 days) failed on the P(270) $t$-test alone, at $t = -32$. The tool and the
+    refit both gave P(270) = 1 to ten decimals, a difference of $1.1 \times 10^{-10}$; the refit's variance of
+    P(270) across draws was about $10^{-20}$.
+
+**Scenario 1, redefined (option d).** The shared miss is shifted in units of each draw's own spread:
+
+$$\beta \sim N(\pm 0.75\,u\,\sigma_\beta,\ \sigma_\beta^2), \qquad\text{that is}\qquad z_\beta = \beta/\sigma_\beta \sim N(\pm 0.75\,u,\ 1)$$
+
+- Each step's log weight is then $0.75\,z\,\Delta u - 0.75^2\,\Delta(u^2)/2$, with no $\sigma_\beta$ in the
+  denominator.
+- **Why.** In the first form the log weight carried $X = b_0 z\,\Delta u/\sigma_\beta$.
+  - On the made-up baseline $X$ has a power-law tail: the Pareto $\hat k$ of $|X - \text{median}(X)|$ is 1.22, and
+    its largest robust $z$-scores are 71, 20 and 16, against about 3.5 for 1,000 normal draws.
+  - $\sigma_\beta$'s draws reached 0.056, and the step's log weight correlated 0.96 to 0.80 with $X$.
+  - For small steps $e^X \approx 1 + X$, so the weights' tail has $X$'s shape, and $\hat k$ exceeds 0.7 however fine
+    the mesh.
+- **The question changes.** It was "a miss of 0.75 of $\sigma_\beta$'s posterior median"; it is now "a miss of 0.75
+  of each draw's own spread".
+- **The refit** draws the forecast's $\beta$ from $N(\pm 0.75\,\sigma_\beta, \sigma_\beta^2)$ in the sum form: $S$
+  and the split are shifted by $0.75\,\sigma_\beta$, a shift that leaves the Jacobian unchanged.
+
+**The P(270) guard.**
+- When the refit's per-draw standard deviation of P(270) is below 0.001, the $t$-test is reported only.
+- That part then passes if $|\Delta P(270)| \le 0.001$, with $\Delta$ the mean of the two runs less the refit.
+- Elsewhere the $t$-test decides as before.
+
+**$\hat k$, read as it has been.** $\hat k$ is computed on each step's incremental weights, and that figure decides.
+The cumulative weights' $\hat k$ is reported beside it. On the cumulative reading the one-poll case (1.06 and
+1.19) and the eight-poll case (0.81 and 0.93) also exceed 0.7 while passing everything else.
+
+**Next, in order.**
+1. Scenario 1 in its new form on the made-up 7-day baseline (`mk_beta_d`), with its own refit and two runs.
+2. `mk_vf_half` re-read under the guard from its stored outputs, with no refit.
+3. The gate, over every made-up end point under the amended rules. It stops the work if `mk_beta_d` fails any
+   rule.
+4. Then the real work as this entry sets it out, with scenario 1 at 2020/7 in its new form.
