@@ -8606,3 +8606,211 @@ seed y × 1,000 + d, the national level as one sum; 8,000 draws a chain at 7 day
 - **Files unchanged:** the run's files and the assembled model's are tracked and equal to the committed ones (the
   round checks this before and after scoring). No key in the round's files is a 2024 one; the only key containing
   "2024" is the rule's own field name, `meets_2024`. The contests table holds 2008 to 2020 only.
+
+### EC-10: the scenario tool, settled before it is built (written 2026-11-30, after the revision round, before any scenario fit)
+
+**What this is.** 23.11 was written before the revision round. This entry fixes what it left open and what the
+round changed. Drafted with the user after the reviewing agent's review; the points marked **open** await the
+user's decision. Nothing is built or fitted yet.
+**No score is involved and nothing is adopted**; the tool is checked against refits only.
+
+#### The base model and the baselines
+
+- **The base is JF,** the version that meets 2024. 23.11 said J; the tool is a build with no score, so it sits on
+  the model that goes forward.
+- **Three baselines,** each JF at the registered settings, refitted with the run's seed:
+
+| Baseline | Scenarios | Why this cell |
+|---|---|---|
+| 2020, 7 days | 1 and 3 | 23.11's cell |
+| 2016, 7 days | 2 | the user's choice of a Michigan 2016 poll |
+| 2020, 100 days | 4 | at 7 days JF hardly weighs the fundamentals, so scaling them tests nothing (below) |
+
+- Each baseline keeps every parameter of the model on its unconstrained scale for 1,000 draws (every 8th of the
+  4 × 2,000), and each chain's adapted step size and diagonal inverse mass matrix.
+- **A free check:** each baseline uses the run's model and seed, so its draws must equal the first 2,000 of the
+  run's stored draws for that cell, by value. A baseline that fails stops the work.
+
+#### The scenarios
+
+1. **A shared polling miss assumed in advance** (2020, 7 days): the prior mean of $\beta_e$ moved from 0 to
+   $\pm 0.75$ of $\sigma_\beta$'s posterior median in the baseline. Two end points.
+2. **A poll that does not exist** (2016, 7 days): Michigan, from the 2016 firm with the most state polls in the
+   baseline's pool, 1,000 respondents, likely voters, no sponsor, three days in the field ending the day before
+   the as-of date (its middle date 9 days out), margin $-0.24$ (Michigan's 2016 two-party result,
+   `state_presidential.csv`). One end point.
+3. **Tomorrow's polls** (2020, 7 days): the 90 real 2020 polls that end on the as-of date itself, so are admitted
+   at 6 days and not at 7, added to the baseline's pool as it is (below). One end point.
+4. **The fundamentals' strength** (2020, 100 days): $V_F$ scaled by 0.5 and by 2. Two end points.
+
+**Why scenario 4 moved.** JF's weight on the fundamentals is about
+
+$$w \approx \frac{V_P}{V_P + c\, V_F \cdot 150/\min(d, 150)}$$
+
+with $c$ the scenario's scale. At 2016's fitted scales ($V_P \approx 15$ at 7 days, 64 at 100; $V_F \approx 62$):
+
+| | $c = 0.5$ | $c = 1$ | $c = 2$ |
+|---|---|---|---|
+| 7 days | 0.022 | 0.011 | 0.006 |
+| 100 days | 0.58 | 0.41 | 0.26 |
+
+At 7 days, with 2020's gap of about 8 points between the fundamentals and the polls, the whole range moves the
+level about 0.13 points: a check that passes without testing the tool. At 100 days it moves the weight by 0.32.
+
+#### Where tomorrow's polls sit (no misdating)
+
+A poll is admitted at date $t$ when it ended before $t$, and its day is the election date less its middle date
+(`poll_pool`). Tomorrow's polls end on $t$ itself, so their middle dates are on or before $t$ and their days are
+at least 7, usually 8 to 11. They sit inside the 7-day model's grid at their real dates, between its first knot
+(7) and its second (14).
+
+- So scenario 3 adds likelihood terms and changes nothing else: $d$, the knots, the collapsed term
+  $\sigma_W\sqrt{d}$ and JF's fade all stay at 7 days.
+- **Its check is a refit of the 7-day model with the changed pool, not a refit at 6 days.** A refit at 6 days
+  moves every knot of 2020 and every term in $d$: a different parameter space, which no reweighting reaches.
+- The tool answers "what if" at a fixed forecast date. Moving the date forward still needs a refit.
+
+#### The poll pool: the old pool kept fixed (the user, 2026-11-30)
+
+**What the data show (counted 2026-11-30, no fit).** Moving 2020's as-of date from 7 to 6 days:
+
+- 90 polls end on the as-of date itself, none from a firm new to 2020;
+- after `PN.thin`, the pool **gains 162 polls and loses 137**; 2016 at 7 days is alike (49 ending on the date,
+  179 gained, 139 lost);
+- the cause is the backward chain. `PN.thin` keeps, for each firm and place, the latest release, then the latest
+  that ended before that one started, and so on. One new release changes which earlier releases are kept down the
+  whole chain, so tracking firms and the 50-state surveymonkey releases swap much of their history. Re-admitted
+  releases reach back to 146 days.
+
+So rerunning the pipeline would fade about 300 likelihood terms in and out in one scenario: a stress test, not a
+check. And the real cells test no new firm.
+
+**Decided:**
+
+- **A scenario's pool is the baseline's pool, kept as it is, plus the inserted polls** (thinned among themselves
+  only). The refit uses the same pool, so the check is like for like. This is the reviewing agent's guardrail.
+- **Scenario 3 adds the 90 polls ending on the as-of date.**
+- **Two made-up cases test what the real cells do not,** on made-up data, each against its own refit:
+  - **fading a poll out:** one release in the pool superseded by a new release of the same firm and place, with
+
+$$g(\Theta; u) = \prod_{i \in \text{added}} L_i(\Theta)^{u} \prod_{j \in \text{dropped}} L_j(\Theta)^{1-u}$$
+
+    Fading out divides by a likelihood, which can give heavy weights; the steps of the path and $\hat k$ are there
+    for that. Live use will need it, since tracking firms supersede a release nearly every day;
+  - **a firm new to the fit:** two polls from it, with its house effect integrated out (below).
+- **The churn itself is a finding about the inputs, not about this tool.** `PN.thin` feeds the assembled model too,
+  so its daily inputs swap in the same way. It goes to the input-hygiene items parked earlier and is not changed
+  here.
+
+#### A firm new to the fit: its house effect integrated out
+
+House effects are one per firm and election, $h_f = \sigma_h z_f$ with $z_f \sim N(0, 1)$. A poll from a firm not
+in the baseline brings a parameter the draws do not have. Because $h_{f^*}$ appears only in that firm's $m$ new
+polls, it is integrated out. With $e_i = y_i - \mu_i(\Theta)$ each poll's residual without the house effect,
+$v_i$ its variance, $p_i = 1/v_i$, $P = \sum_i p_i$ and $S = \sum_i p_i e_i$:
+
+$$\log L_{f^*}(\Theta) = -\tfrac{1}{2}\Big[\sum_i \log(2\pi v_i) + \log\!\big(1 + \sigma_h^2 P\big) + \sum_i p_i e_i^2 - \frac{\sigma_h^2 S^2}{1 + \sigma_h^2 P}\Big]$$
+
+- This is the joint normal of the $m$ polls with covariance $\mathrm{diag}(v) + \sigma_h^2 \mathbf{1}\mathbf{1}^\top$,
+  by the matrix determinant lemma and Sherman-Morrison. For one poll it is a normal with variance
+  $v_1 + \sigma_h^2$.
+- The posterior over $\Theta$ is the same as with $z_{f^*}$ sampled, which is what the refit does, so the check
+  is exact. The weights vary less than if $z_{f^*}$ were drawn at random for each draw, and the parameter space
+  and mass matrix do not change.
+- For a display of the new firm's effect at the end of the path: $h_{f^*} \mid \Theta, y \sim
+  N\big(\sigma_h^2 S / (1 + \sigma_h^2 P),\; \sigma_h^2 / (1 + \sigma_h^2 P)\big)$. Not needed for the check.
+- An example with an illustrative $\sigma_h = 2$: a 1,000-person poll near even has $se^2 = 10$; from a known firm
+  its error variance for the state's level is about $10 + \sigma_x^2$, from a new one $14 + \sigma_x^2$, so it
+  counts roughly a third less.
+
+#### The likelihood of a changed poll
+
+The added and dropped polls are scored with the model's own `poll_moments`, so all three kinds follow the model:
+
+- state polls read the state's path, with $\sigma_x$;
+- national polls read the turnout-weighted path plus $\omega_e$, with $\sigma_{xN}$;
+- district polls read the state's path plus the district's offset ($\text{lean}_j + \sigma_D \varepsilon_j$ for
+  the forecast).
+
+#### The sampler (23.11, made exact)
+
+- $R = 1{,}000$ draws, $L = 30$ equal steps of $u$, multinomial resampling when the ESS falls below 500.
+- **The refresh:** Hamiltonian Monte Carlo on the baseline's unconstrained parameter space, with the baseline's
+  `potential_fn` plus the tempered terms of $g(\Theta; u)$ (a new firm's integrated likelihood among them); the
+  baseline's mean diagonal inverse mass matrix over its four chains and the smallest of its
+  four step sizes; a fixed number of leapfrog steps equal to the baseline's median; 3 applications; no
+  adaptation. Vectorized over the draws, in batches if the peak memory, measured first on made-up data, needs it.
+- Pareto $\hat k$ of each step's weights; a warning above 0.7.
+- Reported for each refresh: its acceptance rate and the number of distinct draws after it. A refresh that
+  rejects every move leaves the ESS looking healthy over copies of a few draws.
+- **The refits of the check** admit the changed pool at the baseline's date. `poll_pool` admits polls ending
+  before $t$, so the polls ending on $t$ are passed in explicitly. Each refit asserts that its knots, its $d$ and
+  its fade equal the baseline's.
+
+#### The check (open: 23.11's tolerances replaced by tests against Monte Carlo noise)
+
+**Why 23.11's fixed tolerances cannot be the pass rule at $R = 1{,}000$.** A centre's difference between the tool
+and its refit carries the Monte Carlo noise of both. In units of the contest's posterior standard deviation:
+
+$$\text{SE} \approx \sqrt{1/\text{ESS}_{\text{tool}} + 1/\text{ESS}_{\text{refit}}}$$
+
+- At $\text{ESS}_{\text{tool}} \approx 700$ and $\text{ESS}_{\text{refit}} \approx 5{,}000$ this is about 0.04. The
+  largest of 56 such differences is then around $2.9 \times 0.04 \approx 0.12$, above the 0.10 tolerance for a
+  tool with no error at all.
+- A toss-up state's probability has $\text{SE} \approx \sqrt{0.15/700} \approx 0.015$, so 0.02 is about 1.3 SE.
+- So an exact tool would probably fail 23.11's check: the same miscalibration as the recovery check's, amended
+  on 2026-11-29.
+
+**Why "95% of contests within 2 SE" does not fix it** (the user's point, 2026-11-30):
+
+- For an exact tool $P(|z| \le 2) = 0.954$, so 95% is the expectation, not a bound. With 56 independent contests
+  the count outside 2 SE is about Poisson(2.6), and "at most 2 outside" holds only about half the time.
+- The contests are not independent. Much of the tool's noise is in the shared level, so the 56 differences move
+  together and count as a handful. The share sits near 100% most of the time and collapses when the shared noise
+  is large: weak as a test and fragile as a gate.
+
+**Proposed instead, at each end point.** Let $d$ be the 56 differences of the centres (tool minus refit),
+$\Sigma$ the refit's 56 × 56 posterior covariance of the contests' margins, and $\kappa$ the combined noise
+factor:
+
+$$D^2 = \frac{d^\top \Sigma^{-1} d}{\kappa}, \qquad \kappa = \kappa_{\text{tool}} + \frac{1}{\text{ESS}_{\text{refit}}}$$
+
+- For an exact tool, $D^2 \sim \chi^2_{56}$ (mean 56, SD 10.6). $\Sigma^{-1}$ accounts for the shared level, so
+  correlated contests count once.
+- **$\kappa_{\text{tool}}$ is measured, not taken from the ESS formula,** since resampling and refreshes make that
+  formula rough. Each path is run twice with different seeds; with $d_{12}$ the difference of the two runs'
+  centres, $\kappa_{\text{tool}} = d_{12}^\top \Sigma^{-1} d_{12} / (2 \times 56)$. $\text{ESS}_{\text{refit}}$
+  is the median bulk ESS of the refit's contest margins. The check uses the first run.
+- **The same test on the model probabilities,** over the contests whose probability lies between 0.01 and 0.99,
+  with their covariance across the refit's draws in place of $\Sigma$.
+- **The probability of 270:** $z = \Delta / \sqrt{\kappa_{\text{tool}} V + V/\text{ESS}_{\text{refit}}}$, with
+  $V$ the variance across the refit's draws of each draw's probability of 270.
+- **Pass:** each of the three tests at $p \ge 0.001$ (for $D^2$ with 56 contests, at most about 94.5; for $z$, at
+  most 3.29), and no $\hat k$ above 0.7 on the path. An exact tool passes all 18 tests at the six end points
+  with probability about 0.98.
+- **What it can and cannot see,** at $\kappa \approx 0.0016$: a bias of 0.10 SD in every contest in unrelated
+  directions adds about $56 \times 0.01/0.0016 \approx 340$ to $D^2$ and fails clearly; the same bias in one
+  contest, or along the shared level alone, adds about 6 and passes. Those are below what 1,000 draws resolve.
+
+**Reported, deciding nothing:** 23.11's fixed tolerances at each end point, as usefulness readings, with the $R$
+that would meet them; the share of contests within 2 SE; the final ESS and the smallest on the path; the number of
+refreshes, their acceptance rates and the distinct draws after each; the polls added and dropped; the time against
+the refit; and the peak memory.
+
+#### Parked for the site: flipping states on stored draws
+
+Not part of this build. A browser cannot run the refresh, so a what-if explorer that conditions on outcomes must
+reweight stored draws. Given one draw the contests are independent (Maine and Nebraska as blocks), so the exact
+weight for conditions such as "D wins $s$" is
+
+$$w_r = \prod_{\text{conditions}} \Phi\big(\pm \mu_s^{(r)} / \psi_s^{(r)}\big), \qquad \text{ESS} = \frac{(\sum_r w_r)^2}{\sum_r w_r^2}$$
+
+The own part is about a tenth of a state's variance, so each weight is close to a 0/1 indicator and
+ESS $\approx R \cdot P(\text{condition})$: about 400 of 8,000 draws at $P = 0.05$, 80 at 0.01, 8 at 0.001.
+Such a page should show the ESS with each answer and set a floor; the floor is the user's call, with that card.
+
+#### Cost and machine
+
+- Three baselines (about 33 minutes), six refits (about 70), six paths run twice (about 2 hours), and the made-up
+  checks. About 4 hours of fitting, after 2 to 3 hours of building.
+- One process at a time, PBO off (the reproduction check at 2008, 7 days, matched by value on 2026-11-30).
