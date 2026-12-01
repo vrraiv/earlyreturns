@@ -8881,8 +8881,9 @@ $$\beta \sim N(\pm 0.75\,u\,\sigma_\beta,\ \sigma_\beta^2), \qquad\text{that is}
 - That part then passes if $|\Delta P(270)| \le 0.001$, with $\Delta$ the mean of the two runs less the refit.
 - Elsewhere the $t$-test decides as before.
 
-**$\hat k$, read as it has been.** $\hat k$ is computed on each step's incremental weights, and that figure decides.
-The cumulative weights' $\hat k$ is reported beside it. On the cumulative reading the one-poll case (1.06 and
+**$\hat k$ on each step's incremental weights: the user's decision (2026-12-01).** "Yes, we evaluate k on each step's
+incremental weights." That figure decides, as it has so far. The cumulative weights' $\hat k$ is reported only,
+beside it. On the cumulative reading the one-poll case (1.06 and
 1.19) and the eight-poll case (0.81 and 0.93) also exceed 0.7 while passing everything else.
 
 **Next, in order.**
