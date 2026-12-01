@@ -8843,3 +8843,365 @@ Such a page should show the ESS with each answer and set a floor; the floor is t
 - Three baselines (about 33 minutes), six refits (about 70), six paths run twice (about 2 hours), and the made-up
   checks. About 4 hours of fitting, after 2 to 3 hours of building.
 - One process at a time, PBO off (the reproduction check at 2008, 7 days, matched by value on 2026-11-30).
+
+#### Amended after the made-up stop point (2026-11-30, the user)
+
+Written before any fit of a real cell. The tool was built and its unit checks passed 8 of 8 (commit `15c82c7`).
+Seven made-up end points were then run on the reduced made-up design, each against its own refit:
+
+- **Five passed:** one poll from a known firm; eight polls; $V_F \times 2$ at 100 days; a release faded out with
+  $L_j^{-u}$ and a new one added; two polls from a new firm.
+- **Two failed, and both stay in the record:**
+  - `mk_beta`, scenario 1 as first defined, failed on $\hat k$. Its three tests passed (centres $p = 0.36$,
+    probabilities $p = 0.35$, P(270) $p = 0.20$). The largest $\hat k$ was 3.24 in one run and 0.99 in the other,
+    with the ESS above 460 throughout.
+  - `mk_vf_half` ($V_F \times 0.5$ at 100 days) failed on the P(270) $t$-test alone, at $t = -32$. The tool and the
+    refit both gave P(270) = 1 to ten decimals, a difference of $1.1 \times 10^{-10}$; the refit's variance of
+    P(270) across draws was about $10^{-20}$.
+
+**Scenario 1, redefined (option d).** The shared miss is shifted in units of each draw's own spread:
+
+$$\beta \sim N(\pm 0.75\,u\,\sigma_\beta,\ \sigma_\beta^2), \qquad\text{that is}\qquad z_\beta = \beta/\sigma_\beta \sim N(\pm 0.75\,u,\ 1)$$
+
+- Each step's log weight is then $0.75\,z\,\Delta u - 0.75^2\,\Delta(u^2)/2$, with no $\sigma_\beta$ in the
+  denominator.
+- **Why.** In the first form the log weight carried $X = b_0 z\,\Delta u/\sigma_\beta$.
+  - On the made-up baseline $X$ has a power-law tail: the Pareto $\hat k$ of $|X - \text{median}(X)|$ is 1.22, and
+    its largest robust $z$-scores are 71, 20 and 16, against about 3.5 for 1,000 normal draws.
+  - $\sigma_\beta$'s draws reached 0.056, and the step's log weight correlated 0.96 to 0.80 with $X$.
+  - For small steps $e^X \approx 1 + X$, so the weights' tail has $X$'s shape, and $\hat k$ exceeds 0.7 however fine
+    the mesh.
+- **The question changes.** It was "a miss of 0.75 of $\sigma_\beta$'s posterior median"; it is now "a miss of 0.75
+  of each draw's own spread".
+- **The refit** draws the forecast's $\beta$ from $N(\pm 0.75\,\sigma_\beta, \sigma_\beta^2)$ in the sum form: $S$
+  and the split are shifted by $0.75\,\sigma_\beta$, a shift that leaves the Jacobian unchanged.
+
+**The P(270) guard.**
+- When the refit's per-draw standard deviation of P(270) is below 0.001, the $t$-test is reported only.
+- That part then passes if $|\Delta P(270)| \le 0.001$, with $\Delta$ the mean of the two runs less the refit.
+- Elsewhere the $t$-test decides as before.
+
+**$\hat k$ on each step's incremental weights: the user's decision (2026-11-30).** "Yes, we evaluate k on each step's
+incremental weights." That figure decides, as it has so far. The cumulative weights' $\hat k$ is reported only,
+beside it. On the cumulative reading the one-poll case (1.06 and
+1.19) and the eight-poll case (0.81 and 0.93) also exceed 0.7 while passing everything else.
+
+**Next, in order.**
+1. Scenario 1 in its new form on the made-up 7-day baseline (`mk_beta_d`), with its own refit and two runs.
+2. `mk_vf_half` re-read under the guard from its stored outputs, with no refit.
+3. The gate, over every made-up end point under the amended rules. It stops the work if `mk_beta_d` fails any
+   rule.
+4. Then the real work as this entry sets it out, with scenario 1 at 2020/7 in its new form.
+
+### EC-10: the scenario tool's results (run once, 2026-11-30 to 2026-12-01). All six real end points pass; scenario 3 is the weakest, and its two runs took longer than its refit
+
+**What was run.** The made-up stage ran on 2026-11-30. The real stage ran unattended from 2026-11-30 23:54 to
+2026-12-01 03:18 (3 h 25 min), on the code at `f78e0f9`, one process at a time. That stage had three baselines,
+six refits, twelve path runs and six checks, each run once. No remedy of 23.3 was needed: every fit's diagnostics
+passed at the registered settings. **No score is involved and nothing is adopted.** No 2024 row was read, and
+`data/final`, `planning/plan.js` and the model page were not touched. The rule is the one settled before the build,
+as amended on 2026-11-30 (option (d), the P(270) guard, and $\hat k$ read on each step's incremental weights).
+
+#### The rule, as applied
+
+At each end point, with $d$ the mean of the two runs less the refit, $d_{12}$ run 1 less run 2, $\Sigma$ the
+refit's covariance across its 8,000 draws, $\Sigma^{+}$ its inverse through the eigenvalues above $10^{-8}$ of the
+largest, and $k$ the number kept:
+
+$$F = \frac{d^\top \Sigma^{+} d / k}{\tfrac12\hat\kappa + 1/\text{ESS}_{\text{refit}}}, \qquad \hat\kappa = \frac{d_{12}^\top \Sigma^{+} d_{12}}{2k}, \qquad \nu = k\Big(1 + \frac{2}{\hat\kappa\,\text{ESS}_{\text{refit}}}\Big)^2, \qquad p = P(F_{k,\nu} > F)$$
+
+$$t_{270} = \frac{\Delta_{270}}{\sqrt{(\tfrac12\hat\kappa + 1/\text{ESS}_{\text{refit}})\,V_{270}}} \sim t_\nu$$
+
+- **The noise factor** in the denominator is the tool's Monte Carlo variance, as read from the gap between its own two
+  runs, plus the refit's. Both are in units of the posterior's own spread.
+- **Plugged in at `s1_plus`:**
+  - $\hat\kappa = 1.59\times10^{-3}$ and $\text{ESS}_{\text{refit}} = 15{,}718$.
+  - The noise factor is $0.000795 + 0.000064 = 8.58\times10^{-4}$.
+  - $\nu = 56\,(1 + 2/24.99)^2 = 56 \times 1.166 = 65.3$.
+  - For P(270): $\Delta = 0.8039 - 0.8215 = -0.0176$ and $V = 0.340^2$, so
+    $t = -0.0176/\sqrt{8.58\times10^{-4}\times0.1156} = -1.77$.
+- **The tool's half dominates the noise factor.** At the six end points $\tfrac12\hat\kappa$ runs from 0.00064 to
+  0.00110, against $1/\text{ESS}_{\text{refit}}$ of 0.000053 to 0.000084. The refits' median bulk ESS of the
+  conditional means was 11,844 to 18,899 from 8,000 draws, not the 5,000 the entry assumed. So the noise factor came
+  out at 0.00069 to 0.00117, near the entry's 0.001.
+- **$k = 56$ at every end point:** no eigenvalue of $\Sigma$ fell below the floor.
+- **The guard did not apply at any real end point.** The refit's per-draw SD of P(270) was 0.11 to 0.43, all far
+  above 0.001, so the $t$-test decided everywhere.
+
+#### The baselines (parity by value)
+
+| Baseline | Seed | Parameters | Wall (warm-up) | Step size per chain | Parity gap | Round trip | Peak |
+|---|---|---|---|---|---|---|---|
+| 2020, 7 days | 2020007 | 14,040 | 11.5 min (4.9) | 0.0214, 0.0232, 0.0211, 0.0229 | 0 | $2.0\times10^{-16}$ | 3.10 GB |
+| 2016, 7 days | 2016007 | 11,332 | 9.0 min (4.3) | 0.0248, 0.0249, 0.0254, 0.0226 | 0 | $1.2\times10^{-16}$ | 2.85 GB |
+| 2020, 100 days | 2020100 | 13,290 | 10.3 min (4.3) | 0.0233, 0.0257, 0.0232, 0.0206 | 0 | $2.3\times10^{-16}$ | 3.05 GB |
+
+- Each baseline's draws equal the first 2,000 of the run's stored JF draws for that cell, exactly.
+- Diagnostics passed at all three. Each kept 500 draws per chain and had a median of 255 leapfrog steps.
+- The posterior median of $\sigma_\beta$ was 3.42 (2020/7), 3.38 (2016/7) and 3.41 (2020/100).
+- **The refresh used** the smallest step size (0.0211, 0.0226 and 0.0206) and the mean of the four chains' diagonal
+  inverse mass matrices.
+
+#### The end points: the three tests and $\hat k$ (deciding)
+
+| End point | Baseline | Centres: $F$ ($k$, $\nu$), $p$ | Probabilities: $F$ ($k$, $\nu$), $p$ | P(270), tool / refit; $t$, $p$ | Largest $\hat k$ (cumulative) | |
+|---|---|---|---|---|---|---|
+| 1, $+0.75$ (`s1_plus`) | 2020/7 | 1.16 (56, 65.3), 0.277 | 0.98 (20, 21.9), 0.516 | 0.8039 / 0.8215; $-1.77$, 0.082 | $-0.17$ (0.11) | pass |
+| 1, $-0.75$ (`s1_minus`) | 2020/7 | 0.42 (56, 62.7), 0.9994 | 0.55 (20, 22.9), 0.908 | 0.9799 / 0.9804; $-0.14$, 0.889 | 0.03 (0.37) | pass |
+| 2, Michigan 2016 poll (`s2_mi2016`) | 2016/7 | 0.59 (56, 65.5), 0.979 | 1.01 (20, 25.5), 0.487 | 0.7585 / 0.7740; $-1.27$, 0.210 | 0.08 (0.50) | pass |
+| 3, tomorrow's polls (`s3_tomorrow`) | 2020/7 | 0.95 (56, 66.9), 0.575 | **2.66 (24, 36.3), 0.0039** | 0.9174 / 0.9251; $-1.24$, 0.218 | 0.14 (0.50) | pass |
+| 4, $V_F \times 0.5$ (`s4_half`) | 2020/100 | 0.82 (56, 66.3), 0.780 | 1.12 (20, 25.7), 0.389 | 0.5758 / 0.5770; $-0.11$, 0.912 | 0.09 (0.56) | pass |
+| 4, $V_F \times 2$ (`s4_double`) | 2020/100 | 0.77 (56, 65.7), 0.843 | 1.34 (26, 31.4), 0.216 | 0.7058 / 0.6957; $+0.93$, 0.358 | $-1.54$ ($-1.54$) | pass |
+
+- **All 18 tests have $p \ge 0.001$**, and no incremental $\hat k$ exceeds 0.7, so the tool passes at all six end points.
+- No cumulative $\hat k$ exceeded 0.7 either. The largest was 0.56 (`s4_half`, run 2).
+- **The smallest $p$ is scenario 3's probabilities, 0.0039.**
+  - If the 18 tests were independent, the smallest of them would be this low with probability
+    $1 - (1 - 0.0039)^{18} = 0.068$. They are not independent (below).
+  - The tool's probabilities sit below the refit's in 21 of the 24 contests in the band (88%), and by 0.007 on
+    average.
+  - The largest gaps are in Florida (refit 0.679, runs 0.642 and 0.652), Arizona (0.722; 0.689, 0.703), Nevada
+    (0.877; 0.852, 0.859) and North Carolina (0.718; 0.689, 0.704).
+- **Scenario 1's two directions:**
+  - The shift moves P(270) from the refits' 0.8215 at $+0.75$ to 0.9804 at $-0.75$.
+  - The tool's two runs agree with the refits within the noise at both ends.
+- **$\hat k$ is one reading per run where nothing resampled.**
+  - With $L = 30$ equal steps, each step's incremental log weight is the same function of the draw at every step.
+    For scenario 1 it is $0.75\,z\,\Delta u$ plus a constant; for the polls it is $\Delta u\sum\log L$.
+  - So in scenario 1's runs $\hat k$ is the same at all 30 steps to 14 digits.
+  - Scenario 4's weight is not linear in $u$:
+    - at `s4_double` $\hat k$ agrees to about 6 digits across the steps;
+    - at `s4_half` it drifts in the third decimal ($-0.1200$, $-0.1197$, $-0.1195$, $-0.1192$ over the first four
+      steps).
+  - The values of $-1.54$ and $-1.65$ at `s4_double` are reported as computed.
+
+#### The paths (reported)
+
+| Run | Set, seed | Smallest ESS | Final ESS | Refresh events | Largest $\hat k$ (cumulative) | Wall | Peak |
+|---|---|---|---|---|---|---|---|
+| `s1_plus` 1 / 2 | A, 1 / B, 2 | 566 / 583 | 566 / 583 | 0 / 0 | $-0.17$ (0.11) / $-0.20$ (0.03) | 1.1 s / 1.1 s | 0.96 / 0.98 GB |
+| `s1_minus` 1 / 2 | A, 1 / B, 2 | 585 / 618 | 585 / 618 | 0 / 0 | 0.03 (0.37) / $-0.04$ (0.23) | 1.1 s / 1.1 s | 0.97 / 0.97 GB |
+| `s2_mi2016` 1 / 2 | A, 1 / B, 2 | 633 / 627 | 633 / 627 | 0 / 0 | $-0.09$ (0.41) / 0.08 (0.50) | 1.5 s / 1.5 s | 0.96 / 0.95 GB |
+| `s3_tomorrow` 1 / 2 | A, 1 / B, 2 | 410 / 396 | 930 / 1,000 | 5 / 5 | 0.07 (0.35) / 0.14 (0.51) | 53.1 / 42.4 min | 3.11 / 3.13 GB |
+| `s4_half` 1 / 2 | A, 1 / B, 2 | 901 / 908 | 901 / 908 | 0 / 0 | $-0.11$ (0.33) / 0.09 (0.56) | 1.3 s / 1.3 s | 1.02 / 0.99 GB |
+| `s4_double` 1 / 2 | A, 1 / B, 2 | 898 / 896 | 898 / 896 | 0 / 0 | $-1.54$ ($-1.54$) / $-1.65$ ($-1.65$) | 1.2 s / 1.2 s | 1.03 / 1.00 GB |
+
+- **Each run's timer** covers loading the baseline's draws, compiling, the path and the answer. Starting the
+  process and building the scenario's inputs (about 18 s a run, from the log's timestamps) fall outside it.
+- **Scenario 3's final ESS:**
+  - Run 1's 930 is two steps after its last refresh, at step 28.
+  - Run 2 fell to 439 at step 30 and resampled there, so its final set is 1,000 equally weighted draws after three
+    moves.
+- **Scenario 3's refreshes** (the only real ones):
+  - Each refresh event had three moves:
+
+    | | Run 1 | Run 2 |
+    |---|---|---|
+    | Steps | 5, 10, 16, 22, 28 | 5, 11, 17, 23, 30 |
+    | ESS before | 410 to 499 | 396 to 494 |
+    | Distinct draws after resampling | 613 to 674 | 605 to 657 |
+
+  - Acceptance per move was 0.891 to 0.927.
+  - Leapfrog steps per move were 129 to 249, drawn from $[128, 255]$.
+  - Distinct draws were 988 to 998 after the first move and 998 to 1,000 after the second and third. No move left
+    copies standing.
+- **The polls of scenario 3:**
+  - 90 polls end on the as-of date; 88 remain after thinning among themselves.
+  - They are 76 state, 10 national and 2 district polls, none from a firm new to 2020. Nothing was dropped.
+- **Scenario 2's poll:** Public Policy Polling, the firm with the most state polls in 2016's pool at 7 days (65). The
+  poll is at day 9, with margin $-0.24$.
+- **Scenario 4's scale** applies to $V_F = 37.19$ at 2020/100.
+
+#### 23.11's fixed tolerances and the other readings (reported only)
+
+| End point | Largest centre gap / posterior SD (0.10) | Largest probability gap (0.02) | P(270) gap (0.02) | Share within 2 SE | Largest $\lvert z\rvert$ |
+|---|---|---|---|---|---|
+| `s1_plus` | 0.062 | **0.027** | 0.018 | 0.964 | 2.22 |
+| `s1_minus` | 0.035 | 0.013 | 0.0005 | 1.000 | 1.10 |
+| `s2_mi2016` | 0.042 | 0.017 | 0.015 | 1.000 | 1.32 |
+| `s3_tomorrow` | 0.060 | **0.032** | 0.008 | 0.839 | 2.35 |
+| `s4_half` | 0.039 | 0.008 | 0.001 | 1.000 | 1.68 |
+| `s4_double` | 0.043 | 0.016 | 0.010 | 1.000 | 1.77 |
+
+- **The centres' tolerance is met at all six** at $R = 1{,}000$.
+- **The probabilities' tolerance is missed at two.** If the gap were all the tool's noise, shrinking as
+  $1/\sqrt{R}$, meeting it would take $R \approx 1000\,(0.027/0.02)^2 \approx 1{,}800$ at `s1_plus` and
+  $1000\,(0.032/0.02)^2 \approx 2{,}600$ at `s3_tomorrow`. These figures were computed after the run, with the same
+  scaling as the centres'.
+
+#### The refits
+
+| Refit | Wall (warm-up) | Median bulk ESS of the conditional means | Remedies | Peak |
+|---|---|---|---|---|
+| `s1_plus` | 13.7 min (5.7) | 15,718 | 0 | 1.98 GB |
+| `s1_minus` | 13.6 min (6.0) | 15,646 | 0 | 1.98 GB |
+| `s2_mi2016` | 9.7 min (4.7) | 11,844 | 0 | 1.91 GB |
+| `s3_tomorrow` | 13.4 min (6.2) | 16,086 | 0 | 1.94 GB |
+| `s4_half` | 11.4 min (4.9) | 17,862 | 0 | 1.96 GB |
+| `s4_double` | 11.5 min (5.2) | 18,899 | 0 | 1.96 GB |
+
+- Each refit ran 4 chains of 1,000 warm-up and 2,000 draws, and 23.3's diagnostics passed at the first attempt.
+- Each refit asserted that its knots, its $d$ and its fade equal its baseline's.
+
+#### Time: the tool against the refit
+
+- **Five end points:** both runs together took 2 to 3 s plus about 36 s of start-up, against refits of 9.7 to
+  13.7 min.
+- **Scenario 3:** the two runs took 95.5 min against a refit of 13.4 min. **Each run alone cost 3.2 to 4.0 times the
+  refit, so at 88 polls the tool as specified loses to refitting.**
+  - The cost is in the refreshes. Run 1's 15 moves took 3,115 leapfrog steps per draw over 1,000 draws, about
+    $3.1\times10^{6}$ gradient evaluations; run 2's took 2,504, about $2.5\times10^{6}$.
+  - The refit's $4 \times 3{,}000$ iterations come to about $3.1\times10^{6}$ (an estimate), about the same work.
+    The estimate takes the baselines' median of 255 leapfrog steps; the refit's own count was not recorded.
+  - A likely reason the tool is slower for the same work, not measured: the refit spreads it over four devices in
+    parallel, while the tool works through batches of 250 draws.
+- **The made-up eight-poll case** showed the same, on the reduced design: 19.2 min for two runs with two refreshes
+  each, against a refit of 4.3.
+- **Against the entry's estimate:**
+
+  | | Estimate | Actual |
+  |---|---|---|
+  | Baselines | about 33 min | 30.8 min |
+  | Refits | about 70 min | 73.3 min |
+  | Paths | about 2 hours | 95.7 min, nearly all of it scenario 3's |
+
+#### The made-up end points (run 2026-11-30, before the real stage)
+
+Each was run on the reduced made-up design against its own refit:
+
+| End point | Centres $p$ | Probabilities $p$ ($k$) | P(270) | Largest $\hat k$ (cumulative) | Amended rules | First rules |
+|---|---|---|---|---|---|---|
+| `mk_beta_d` (scenario 1 as amended) | 0.299 | 0.242 (10) | $t = -0.68$, $p = 0.498$ | $-0.02$ (0.32) | pass | not run |
+| `mk_poll` (one poll, known firm) | 0.815 | 0.670 (13) | $t = 1.29$, $p = 0.200$ | 0.22 (1.19) | pass | pass |
+| `mk_polls` (eight polls) | 0.882 | 0.193 (14) | $t = -0.47$, $p = 0.641$ | 0.21 (0.93) | pass | pass |
+| `mk_vf_half` ($V_F \times 0.5$, 100 days) | 0.916 | 0.833 (11) | guarded: SD $1.2\times10^{-10}$, gap $\approx 10^{-10}$ ($t = -32$ reported) | 0.14 (0.42) | pass | **fail** ($t$) |
+| `mk_vf_double` ($V_F \times 2$, 100 days) | 0.699 | 0.019 (16) | guarded: SD $7.4\times10^{-4}$, gap $1.5\times10^{-5}$ ($t = 0.76$, $p = 0.45$) | $-1.50$ ($-1.50$) | pass | pass |
+| `mk_fade` (a release faded out, one added) | 0.234 | 0.431 (13) | $t = -0.90$, $p = 0.372$ | 0.19 (0.49) | pass | pass |
+| `mk_newfirm` (two polls, new firm) | 0.730 | 0.479 (13) | $t = -0.03$, $p = 0.979$ | 0.09 (0.47) | pass | pass |
+| `mk_beta` (scenario 1 as first defined) | 0.362 | 0.348 (11) | $t = -1.28$, $p = 0.204$ | **3.24** (inf) | not in the gate | **fail** ($\hat k$) |
+
+- **The gate passed 7 of 7 under the amended rules.**
+- **`mk_vf_double` also fell under the guard**, since its refit's SD of P(270) was below 0.001. It passes either
+  way.
+- **Without refreshes,** `mk_beta_d`'s ESS stayed at 582 and 588. Under the first rules `mk_beta` refreshed once in
+  each run, with the ESS above 460.
+- **The weight diagnostic** behind option (d) is in the amendment above and in `mk_beta_weight_diagnostic.json`.
+- The only non-finite numbers in any output are `mk_beta`'s run-1 cumulative $\hat k$ at steps 21 to 24, already in
+  the record.
+- **23.11's tolerances, reported only:** `mk_beta_d` missed both the centres' (0.110, so $R \approx 1{,}210$) and the
+  probabilities' (0.023). `mk_fade` missed the probabilities' (0.023).
+
+#### A lean shared by end points with the same baseline (read after the results; deciding nothing)
+
+The mean over the 56 centres of the tool less the refit, in points of margin:
+
+| End point | Baseline | Mean | Run 1 (set A) | Run 2 (set B) | Share negative |
+|---|---|---|---|---|---|
+| `s1_plus` | 2020/7 | $-0.20$ | $-0.23$ | $-0.16$ | 1.00 |
+| `s1_minus` | 2020/7 | $-0.09$ | $-0.06$ | $-0.12$ | 1.00 |
+| `s3_tomorrow` | 2020/7 | $-0.18$ | $-0.22$ | $-0.13$ | 1.00 |
+| `s2_mi2016` | 2016/7 | $-0.08$ | $-0.18$ | $+0.01$ | 0.91 |
+| `s4_half` | 2020/100 | $+0.04$ | $+0.02$ | $+0.07$ | 0.25 |
+| `s4_double` | 2020/100 | $+0.19$ | $+0.23$ | $+0.15$ | 0.00 |
+
+- **The sign follows the baseline.** All three 2020/7 end points lean the same way, and both 2020/100 end points the
+  other way.
+- **Correlations of the 56 differences** (tool mean less refit) between end points:
+
+  | | `s1_minus` | `s3_tomorrow` | `s2_mi2016` | `s4_half` | `s4_double` |
+  |---|---|---|---|---|---|
+  | `s1_plus` | 0.32 | 0.05 | 0.11 | $-0.15$ | $-0.10$ |
+  | `s1_minus` | | $-0.19$ | 0.21 | 0.04 | $-0.01$ |
+  | `s3_tomorrow` | | | 0.16 | $-0.71$ | $-0.55$ |
+  | `s2_mi2016` | | | | $-0.19$ | $-0.11$ |
+  | `s4_half` | | | | | 0.84 |
+- **The reading:**
+  - Run 1 starts from set A at every end point of a baseline, and run 2 from set B. A set's own offset from its
+    posterior therefore carries into every end point built on it.
+  - So the end points sharing a baseline are not independent tests, and the lean amounts to about three draws, not
+    six.
+  - Within one end point the test allows for the offset, since $d_{12}$ measures it between the two sets.
+  - P(270)'s tool-below-refit at five of six end points follows the same signs.
+- **Not proven, and not fully explained:**
+  - Comparing the sets at $u = 0$ with the run's other draws was not done. (It was done at the review, after the
+    results: next section.)
+  - Among the 2020/7 end points the correlations are mixed: 0.32, 0.05 and $-0.19$.
+  - Scenario 3 correlates $-0.71$ and $-0.55$ with the two 2020/100 end points. Those are other baselines with
+    independent refits, and a shared start does not predict it.
+  - Scenario 3's 15 moves did not remove its lean.
+  - At 2020/100 the baseline and the kind of scenario coincide (both are $V_F$ scenarios), so sign-following cannot
+    separate a start offset from an effect of the kind.
+- **No test fails.** Beyond the pattern shown, the lean is unexplained. It is left for the user's reading.
+
+#### The starting sets at $u = 0$ (read at the review of PR #148, after the results; deciding nothing)
+
+The review of PR #148 compared each starting set with the full stored JF posterior of its cell. The numbers below
+were recomputed from `ci_out/ec10/fits_jf/` and match the review's. For each set, the reading is the mean over the
+56 contests of
+
+$$\bar\mu_s(\text{set}) - \bar\mu_s(\text{full})$$
+
+in points of margin. "Full" is all of the stored run's draws: 4 × 8,000 at 7 days, and 4 × 2,000 at 2020/100. At
+2020/100 the sets are themselves every 4th of those same draws, so there the reading is the thinning's offset alone.
+
+| Baseline | Set A | Set B | Mean of A and B | Share of contests negative | Tool less refit at its end points |
+|---|---|---|---|---|---|
+| 2020/7 | $-0.183$ | $-0.112$ | $-0.147$ | 1.00 | $-0.20$, $-0.09$, $-0.18$ |
+| 2016/7 | $-0.011$ | $+0.054$ | $+0.021$ | 0.36 | $-0.08$ |
+| 2020/100 | $+0.182$ | $+0.139$ | $+0.161$ | 0.00 | $+0.04$, $+0.19$ |
+
+- **What it explains.**
+  - At 2020/7 and 2020/100, both sets start on the same side of the full posterior. They start by about as much as
+    the end points lean, before the tool moves.
+  - The offset is in the shared level: every contest has the same sign.
+  - So the leans at those two baselines are the starting sets' sampling offset, carried through each end point, not
+    something the path adds.
+  - This fits scenario 3's pattern:
+    - A shift of every contest's centre the same way lowers $\Phi(\mu_s/\psi_s)$ in most contests of the band.
+    - In the centres' test it lies along the shared direction, where $\Sigma^{+}$ gives it little weight. Hence
+      probabilities $p = 0.0039$ against centres $p = 0.575$.
+  - The test allows for such an offset in expectation, since $d_{12}$ measures the sets' spread. Two sets that
+    happen to fall on the same side make the mean's offset larger than $d_{12}$ suggests.
+- **What it does not explain.**
+  - At 2016/7 the sets start near zero ($+0.021$), but the end point leans $-0.08$; run 1 moved from $-0.011$ to
+    $-0.18$.
+  - At `s4_half` the end point leans $+0.04$ against a start of $+0.161$.
+  - Scenario 3's correlations of $-0.71$ and $-0.55$ with the two 2020/100 end points are between different
+    baselines with independent refits. A shared start does not predict them.
+- **For live use:** at $R = 1{,}000$ the starting set alone can sit about 0.15 to 0.18 points off the full
+  posterior's shared level. Starting from more draws would shrink this. Nothing is changed here.
+
+#### Corrections to the entry settled before the build
+
+1. **Where tomorrow's polls sit.** The entry said their days are "usually 8 to 11", between the knots at 7 and 14.
+   That holds for 32 of the 88.
+   - The days are 8 (11 polls), 9 (15), 10 (4), 13 (1), 14 (1) and **21 (56)**.
+   - The 56 at day 21 are 51 SurveyMonkey state releases and 5 CES/YouGov releases, checked by counting the thinned
+     rows by pollster and start date.
+     - Their field periods of about four weeks began on 2020-09-29 or 2020-09-30, so their middle dates sit on the
+       21-day knot.
+     - SurveyMonkey's 52nd release began on 2020-10-25 and sits at day 8.
+   - They still sit inside the 7-day grid at their real dates, so the point stands that $d$, the knots and the fade
+     do not change.
+2. **The refit's ESS** was 11,844 to 18,899, not about 5,000 (above). The noise factor still came out near 0.001.
+
+#### Where this leaves the tool
+
+- **By the rule, the tool reproduces the refits at all six real end points,** as it did at the seven made-up ones:
+  - scenario 1 as amended, in both directions, at 2020/7;
+  - one invented poll at 2016/7;
+  - 88 added polls at 2020/7;
+  - the fundamentals' variance halved and doubled at 2020/100.
+- **The weakest result is scenario 3:**
+  - probabilities $p = 0.0039$, with 21 of 24 contests below the refit;
+  - the probabilities' tolerance missed (0.032);
+  - 84% of contests within 2 SE.
+- **Scenario 3's cost is a finding for live use.** For a batch of polls this size the refresh does as much work as a
+  refit and takes longer. A small change (one poll, the fundamentals' scale, the shared miss) costs seconds.
+  - Where the line between the two falls, and whether the refresh should change for large batches, is open for the
+    user.
+  - Nothing here tunes the sampler.
+- **Not decided here:** the site's what-if explorer, and the parked flipping of states on stored draws.
+- **Parked for live use (from the review of PR #148):** the tool accepts at most one firm new to the fit per batch.
+  It asserts this and stops otherwise. For several new firms, the log weight would sum the integrated likelihood
+  over each new firm's polls. Nothing is changed in code that has been run once.
