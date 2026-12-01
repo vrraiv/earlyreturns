@@ -8968,8 +8968,11 @@ $$t_{270} = \frac{\Delta_{270}}{\sqrt{(\tfrac12\hat\kappa + 1/\text{ESS}_{\text{
 - **$\hat k$ is one reading per run where nothing resampled.**
   - With $L = 30$ equal steps, each step's incremental log weight is the same function of the draw at every step.
     For scenario 1 it is $0.75\,z\,\Delta u$ plus a constant; for the polls it is $\Delta u\sum\log L$.
-  - So $\hat k$ is the same at all 30 steps: to 14 digits in scenario 1's runs, and to about 6 in scenario 4's,
-    whose weight is not linear in $u$.
+  - So in scenario 1's runs $\hat k$ is the same at all 30 steps to 14 digits.
+  - Scenario 4's weight is not linear in $u$:
+    - at `s4_double` $\hat k$ agrees to about 6 digits across the steps;
+    - at `s4_half` it drifts in the third decimal ($-0.1200$, $-0.1197$, $-0.1195$, $-0.1192$ over the first four
+      steps).
   - The values of $-1.54$ and $-1.65$ at `s4_double` are reported as computed.
 
 #### The paths (reported)
@@ -9048,9 +9051,10 @@ $$t_{270} = \frac{\Delta_{270}}{\sqrt{(\tfrac12\hat\kappa + 1/\text{ESS}_{\text{
   refit, so at 88 polls the tool as specified loses to refitting.**
   - The cost is in the refreshes. Run 1's 15 moves took 3,115 leapfrog steps per draw over 1,000 draws, about
     $3.1\times10^{6}$ gradient evaluations; run 2's took 2,504, about $2.5\times10^{6}$.
-  - The refit's $4 \times 3{,}000$ iterations at a median of about 255 leapfrog steps are about $3.1\times10^{6}$:
-    the same work.
-  - The refit spreads that work over four devices in parallel, and the tool's batches of 250 draws do not beat it.
+  - The refit's $4 \times 3{,}000$ iterations come to about $3.1\times10^{6}$ (an estimate), about the same work.
+    The estimate takes the baselines' median of 255 leapfrog steps; the refit's own count was not recorded.
+  - A likely reason the tool is slower for the same work, not measured: the refit spreads it over four devices in
+    parallel, while the tool works through batches of 250 draws.
 - **The made-up eight-poll case** showed the same, on the reduced design: 19.2 min for two runs with two refreshes
   each, against a refit of 4.3.
 - **Against the entry's estimate:**
@@ -9101,7 +9105,16 @@ The mean over the 56 centres of the tool less the refit, in points of margin:
 | `s4_double` | 2020/100 | $+0.19$ | $+0.23$ | $+0.15$ | 0.00 |
 
 - **The sign follows the baseline.** All three 2020/7 end points lean the same way, and both 2020/100 end points the
-  other. The 56 differences correlate 0.84 between the two 2020/100 end points.
+  other way.
+- **Correlations of the 56 differences** (tool mean less refit) between end points:
+
+  | | `s1_minus` | `s3_tomorrow` | `s2_mi2016` | `s4_half` | `s4_double` |
+  |---|---|---|---|---|---|
+  | `s1_plus` | 0.32 | 0.05 | 0.11 | $-0.15$ | $-0.10$ |
+  | `s1_minus` | | $-0.19$ | 0.21 | 0.04 | $-0.01$ |
+  | `s3_tomorrow` | | | 0.16 | $-0.71$ | $-0.55$ |
+  | `s2_mi2016` | | | | $-0.19$ | $-0.11$ |
+  | `s4_half` | | | | | 0.84 |
 - **The reading:**
   - Run 1 starts from set A at every end point of a baseline, and run 2 from set B. A set's own offset from its
     posterior therefore carries into every end point built on it.
@@ -9109,19 +9122,26 @@ The mean over the 56 centres of the tool less the refit, in points of margin:
     six.
   - Within one end point the test allows for the offset, since $d_{12}$ measures it between the two sets.
   - P(270)'s tool-below-refit at five of six end points follows the same signs.
-- **Not proven:**
+- **Not proven, and not fully explained:**
   - Comparing the sets at $u = 0$ with the run's other draws was not done.
-  - Among the 2020/7 end points the correlations of the 56 differences are mixed: 0.32, 0.05 and $-0.19$.
+  - Among the 2020/7 end points the correlations are mixed: 0.32, 0.05 and $-0.19$.
+  - Scenario 3 correlates $-0.71$ and $-0.55$ with the two 2020/100 end points. Those are other baselines with
+    independent refits, and a shared start does not predict it.
   - Scenario 3's 15 moves did not remove its lean.
-- **No code fault is indicated.** The tests pass, and a fault in the tool would not change sign with the baseline.
+  - At 2020/100 the baseline and the kind of scenario coincide (both are $V_F$ scenarios), so sign-following cannot
+    separate a start offset from an effect of the kind.
+- **No test fails.** Beyond the pattern shown, the lean is unexplained. It is left for the user's reading.
 
 #### Corrections to the entry settled before the build
 
 1. **Where tomorrow's polls sit.** The entry said their days are "usually 8 to 11", between the knots at 7 and 14.
    That holds for 32 of the 88.
    - The days are 8 (11 polls), 9 (15), 10 (4), 13 (1), 14 (1) and **21 (56)**.
-   - The 56 at day 21 are 51 SurveyMonkey state releases and 5 CES/YouGov releases. Their four-week field periods
-     began on 2020-09-29, so their middle dates sit on the 21-day knot.
+   - The 56 at day 21 are 51 SurveyMonkey state releases and 5 CES/YouGov releases, checked by counting the thinned
+     rows by pollster and start date.
+     - Their field periods of about four weeks began on 2020-09-29 or 2020-09-30, so their middle dates sit on the
+       21-day knot.
+     - SurveyMonkey's 52nd release began on 2020-10-25 and sits at day 8.
    - They still sit inside the 7-day grid at their real dates, so the point stands that $d$, the knots and the fade
      do not change.
 2. **The refit's ESS** was 11,844 to 18,899, not about 5,000 (above). The noise factor still came out near 0.001.
