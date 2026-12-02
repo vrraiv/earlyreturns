@@ -1,0 +1,60 @@
+# Weekly redistricting watch (OP-6; SPECIALS.md, section 6). Reads Wikipedia's two redistricting pages and All About
+# Redistricting's list of states, updates data/interim/redistricting_watch.csv, and opens a pull request only when
+# what it saw for a state changed. A source that fails to load or parse fails the run (GitHub emails a failed
+# scheduled run). The job never sets a status: whoever merges the pull request reads each change and sets `status`
+# in the watch file first. Merge to keep the new readings; close to discard.
+name: Redistricting watch
+
+on:
+  schedule:
+    - cron: "43 12 * * 1"   # Mondays, 7:43 am Toronto (EST); off the hour, when GitHub delays or drops scheduled runs
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: redistricting-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Install the locked environment
+        run: uv sync --locked --managed-python --python 3.14.3
+
+      - name: Check the sources
+        run: uv run python src/collect/redistricting_watch.py
+
+      - name: Open a pull request if a state changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cat ci_out/redistricting_watch.md >> "$GITHUB_STEP_SUMMARY"
+          if git diff --quiet -- data/interim/redistricting_watch.csv; then
+            echo "No state changed; no PR." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          day=$(TZ=America/Toronto date +%F)
+          branch="redistricting-watch/$day-run${{ github.run_number }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add data/interim/redistricting_watch.csv data/raw/redistricting_watch
+          git commit -q -m "Redistricting watch $day (Actions run ${{ github.run_number }})"
+          git push -q origin "$branch"
+          {
+            echo "Automated redistricting watch (OP-6). Read each change and set status in data/interim/redistricting_watch.csv on this branch before merging (SPECIALS.md, section 6). Close to discard."
+            echo
+            cat ci_out/redistricting_watch.md
+            echo
+            echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          } > ci_out/pr_body.md
+          gh pr create --base main --head "$branch" --title "Redistricting watch $day" --body-file ci_out/pr_body.md
