@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>President · The models · Early Returns</title>
+<title>President Stepwise · The models · Early Returns</title>
 <meta name="description" content="Who wins the presidency. Both the popular vote and the electoral college are forecast: each state, added up to electoral votes, and the nation as a whole. National polls set the popular vote, with the fundamentals counting early on; each state is placed against the nation, and the simulation decides how often the states fall together.">
 <meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131519" media="(prefers-color-scheme: dark)">
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="Early Returns">
 <link rel="stylesheet" href="../../assets/site.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);try{if(!sessionStorage.getItem("intro")&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.setAttribute("data-intro","")}catch(e){}})();</script>
-<meta property="og:title" content="President · The models · Early Returns">
+<meta property="og:title" content="President Stepwise · The models · Early Returns">
 <meta property="og:description" content="Who wins the presidency. Both the popular vote and the electoral college are forecast: each state, added up to electoral votes, and the nation as a whole. National polls set the popular vote, with the fundamentals counting early on; each state is placed against the nation, and the simulation decides how often the states fall together.">
 <meta property="og:image" content="https://earlyreturns.vikramrai.com/og-home.png">
 <meta property="og:url" content="https://earlyreturns.vikramrai.com/model/president/">
@@ -29,6 +29,7 @@
 <main class="wrap">
 <section class="mdl" id="president">
 <h2>President <a class="tag kind" href="../#kinds" title="Built in steps, each tested on its own">Stepwise</a> <span class="tag st-design">In design</span></h2>
+<p class="twins"><span>Two models</span><b aria-current="page">Stepwise</b><a href="../president/joint/">Joint</a></p>
 <p class="lede">Who wins the presidency. Both the popular vote and the electoral college are forecast: each state, added up to electoral votes, and the nation as a whole. National polls set the popular vote, with the fundamentals counting early on; each state is placed against the nation, and the simulation decides how often the states fall together.</p>
 <nav class="onpage" aria-label="On this page"><span>On this page</span><ul><li><a href="#flow">From inputs to forecast</a></li><li><a href="#timeline">Through the campaign</a></li><li><a href="#explorer">A past election, as the model saw it</a></li><li><a href="#tested">How it was tested</a></li><li><a href="#stands">Where it stands</a></li></ul></nav>
 <h3 id="flow">From inputs to forecast</h3>
@@ -57,8 +58,8 @@
 <h3 id="tested">How it was tested</h3>
 <p>The elections of 2008 to 2020 were forecast again at 100, 60, 30 and 7 days out, with every number fitted on earlier elections only. The figures are a week out. The test checks for a plainly wrong model; it tested no change.</p><div class="stats"><div class="stat"><div class="v">5.3 pts</div><div class="l">Typical miss on a state&#x27;s margin (8.7 repeating the last election, 6.9 from recent polls alone)</div></div><div class="stat"><div class="v">84%</div><div class="l">Of results inside the forecast&#x27;s 80% range</div></div><div class="stat"><div class="v">3 of 4</div><div class="l">Elections with the electoral vote count inside its 80% range; 2016 fell outside</div></div><div class="stat"><div class="v">3 of 4</div><div class="l">Elections where the winner was the favourite; the 2016 winner was given 1 in 5</div></div></div><ul class="list small muted"><li>Four elections cannot show the model is right, only that it is not plainly wrong.</li><li>2024 is held out. It is scored once, at the design freeze, and that score is published as the only out-of-sample number.</li><li>The gap between the deciding state and the popular vote was forecast too close to zero: outside its 80% range in one election of four.</li><li>On election day itself the model was set against a plain average of the last week&#x27;s polls. It did at least as well on both the state margins and the electoral vote count in 2016 and 2020, and not in 2008 and 2012. Each called 12 of the 224 contests wrong.</li></ul>
 <h3 id="stands">Where it stands</h3>
-<p>In design, with the freeze due by May 2028. A second model of a different kind is to be built before then, and both meet 2024 at the same time. There is no 2028 forecast until both parties have a presumptive nominee.</p>
-<p class="small"><a href="../../2028/">The 2028 board</a> · <a href="https://github.com/vrraiv/earlyreturns/blob/main/ELECTORAL_COLLEGE.md">The design note on the electoral college</a></p>
+<p>In design, with the freeze due by May 2028. A second model of a different kind, President Joint, is in development, and both meet 2024 at the same time. There is no 2028 forecast until both parties have a presumptive nominee.</p>
+<p class="small"><a href="../../2028/">The 2028 board</a> · <a href="../president/joint/">President Joint, the model in development</a> · <a href="https://github.com/vrraiv/earlyreturns/blob/main/ELECTORAL_COLLEGE.md">The design note on the electoral college</a></p>
 </section>
 </main>
 <footer><div class="wrap">

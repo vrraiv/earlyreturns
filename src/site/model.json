@@ -541,10 +541,149 @@
           "On election day itself the model was set against a plain average of the last week's polls. It did at least as well on both the state margins and the electoral vote count in 2016 and 2020, and not in 2008 and 2012. Each called 12 of the 224 contests wrong."
         ]
       },
-      "stands": "In design, with the freeze due by May 2028. A second model of a different kind is to be built before then, and both meet 2024 at the same time. There is no 2028 forecast until both parties have a presumptive nominee.",
+      "stands": "In design, with the freeze due by May 2028. A second model of a different kind, President Joint, is in development, and both meet 2024 at the same time. There is no 2028 forecast until both parties have a presumptive nominee.",
       "links": [
         {"text": "The 2028 board", "path": "../2028/"},
+        {"text": "President Joint, the model in development", "path": "president/joint/"},
         {"text": "The design note on the electoral college", "url": "https://github.com/vrraiv/earlyreturns/blob/main/ELECTORAL_COLLEGE.md"}
+      ]
+    },
+    {
+      "key": "president-joint",
+      "path": "president/joint",
+      "tab": "president",
+      "kind": "joint",
+      "name": "President",
+      "status": {"kind": "design", "label": "In development"},
+      "summary": "A second model of who wins the presidency, of a different kind. Every poll and every result goes into one probability model, fitted in a single pass: how far the polls can miss, how opinion drifts and how the states move together all come out of the fit, instead of being set one step at a time. It is developed beside the Stepwise model, and which one the site publishes is not decided.",
+      "flow": {
+        "steps": [
+          {
+            "title": "What past elections teach",
+            "text": "Every election from 2000 up to the one being forecast is in the same fit, with its polls and its results. So the size of each kind of error is learned in the same pass that makes the forecast. The national polls' misses from 1980 to 1996 add five more readings of the miss every state shares.",
+            "fit": "Nothing is fitted in a separate step and handed over.",
+            "reads": [
+              {"t": "Polls and results of earlier elections, from 2000", "past": true},
+              {"t": "How far national polls missed, 1980 to 1996", "past": true}
+            ]
+          },
+          {
+            "title": "Election day in each state",
+            "text": "A state's result is a national level, plus its lean at the last two elections, plus a deviation of its own. States that are alike in their demographics deviate together.",
+            "fit": "",
+            "reads": [
+              {"t": "Each state's lean at the last two elections"},
+              {"t": "State demographics"}
+            ]
+          },
+          {
+            "title": "How the polls can miss",
+            "text": "In each election a state's polls miss by a part that every state shares and a part of their own, and alike states miss together. A state that is unusual one year can be unusual in all its parts at once, so its errors have fat tails.",
+            "fit": "",
+            "reads": []
+          },
+          {
+            "title": "Opinion through the campaign",
+            "text": "Between a poll and election day, opinion drifts: a drift shared by the whole country and each state's own, both ending on election day. The further out a poll, the more room there is to drift.",
+            "fit": "",
+            "reads": []
+          },
+          {
+            "title": "Each poll",
+            "text": "A poll reads its state's opinion on its day, plus its firm's own lean, an adjustment for a poll of registered voters or adults, a tilt toward its sponsor's party, and noise from its sample size. A national poll reads every state at once, weighted by turnout.",
+            "fit": "The firm's lean is estimated for each firm and election.",
+            "reads": [
+              {"t": "Polls of each state and of the nation: the firm, who was asked, the sample and the sponsor"}
+            ]
+          },
+          {
+            "title": "The fundamentals, fading",
+            "text": "The fundamentals' estimate of the national result is one more reading of the national level. Its weight fades as the election nears, much as in the Stepwise model: about half at 100 days, about a tenth a month out, and none on election day.",
+            "fit": "The fundamentals are fitted on elections from 1952.",
+            "reads": [
+              {"t": "The president's approval, the economy, whether the president is term-limited"}
+            ]
+          },
+          {
+            "title": "The fit and the count",
+            "text": "Everything above is fitted at once. A sampler draws thousands of possible elections consistent with the polls and the past, each with a result in every state, and the count gives each contest's winner its electoral votes.",
+            "fit": "",
+            "reads": [
+              {"t": "Electoral votes for each contest"}
+            ]
+          }
+        ],
+        "outputs": [
+          "Each state: the margin, its range, and each side's chance of winning",
+          "The electoral vote count and the chance of reaching 270",
+          "The popular vote, and the chance it splits from the count",
+          "Each firm's lean, and how far the polls are likely to miss together"
+        ],
+        "after": "The steps are drawn in order for reading. In the model they are one probability model, and each is estimated together with the others."
+      },
+      "timeline": {
+        "stages": [
+          {
+            "when": "Before the nominees",
+            "title": "No forecast",
+            "sees": "Nothing is forecast from hypothetical matchups.",
+            "does": "As with the Stepwise model, nothing is fitted until both parties have a presumptive nominee."
+          },
+          {
+            "when": "Once both are presumptive",
+            "title": "The first fit",
+            "sees": "Every poll of the two nominees so far, and the polls and results of earlier elections.",
+            "does": "The whole model is fitted. The fundamentals carry about half the weight at 100 days, and the ranges are at their widest."
+          },
+          {
+            "when": "The months before",
+            "title": "Polls come in",
+            "sees": "New national and state polls.",
+            "does": "The model is fitted again. A what-if (a polling miss, an added poll, more or less weight on the fundamentals) is answered without a new fit, by reweighting the saved draws."
+          },
+          {
+            "when": "The final week",
+            "title": "The polls decide",
+            "sees": "The late national and state polls.",
+            "does": "The fundamentals have almost no weight left, about 1% a week out, and none on election day."
+          },
+          {
+            "when": "Election day",
+            "title": "The forecast is locked",
+            "sees": "Nothing after the lock.",
+            "does": "The last fit is frozen. Nothing is changed after that.",
+            "lock": true
+          },
+          {
+            "when": "Afterwards",
+            "title": "Scored against the results",
+            "sees": "The count, as it finishes.",
+            "does": "The locked numbers are compared with the results. They are never revised.",
+            "lock": true
+          }
+        ],
+        "note": "On past elections, the chance it gave each state's winner was better than the Stepwise model's at 100 and 60 days and worse at 30 days. This describes the model in any cycle; it has not yet run on a live one."
+      },
+      "tested": {
+        "text": "The elections of 2008 to 2020 were forecast again at 100, 60, 30 and 7 days out and on election day, each with only earlier elections in the fit, and scored by the same code as the Stepwise model. The figures are a week out. A first version gave the fundamentals their full weight to the end and was not shown to be better; this version, which fades them, was the one change allowed before 2024.",
+        "stats": [
+          {"v": "5.3 pts", "l": "Typical miss on a state's margin, as for the Stepwise model"},
+          {"v": "76%", "l": "Of results inside the forecast's 80% range (84% for the Stepwise model)"},
+          {"v": "3 of 4", "l": "Elections with the electoral vote count inside its 80% range; 2016 fell outside"},
+          {"v": "3 of 4", "l": "Elections where the winner was the favourite; the 2016 winner was given about 1 in 5"}
+        ],
+        "notes": [
+          "Its ranges a week out are too narrow: 76% of results fell inside the 80% range.",
+          "On the chance it gave each state's winner, it beat the Stepwise model at 100 days in all three elections tested and at 60 days in two of three. A week out it was ahead overall only because of 2016: it was worse in 2008 and 2020.",
+          "On election day, against a plain average of the last week's polls, it won 2 of 4 elections, as the Stepwise model did.",
+          "The test is not blind. The model's starting assumptions about how large each error can be were set by hand, by people who know how the polls missed from 2008 to 2020.",
+          "Four elections cannot show the model is right. 2024 is held out and scored once, at the design freeze, for both models."
+        ]
+      },
+      "stands": "In development, beside the Stepwise model. Both meet 2024 at the design freeze, due by May 2028, and which one the site publishes is decided then. A scenario tool is built on it: on past elections its answers to what-ifs matched a full refit in all six cases checked, but a large batch of new polls took longer than a refit.",
+      "links": [
+        {"text": "The Stepwise model of the presidency", "path": "president/"},
+        {"text": "The design note, section 23", "url": "https://github.com/vrraiv/earlyreturns/blob/main/ELECTORAL_COLLEGE.md#23-a-joint-bayesian-model-as-a-rival-ec-10"}
       ]
     },
     {
