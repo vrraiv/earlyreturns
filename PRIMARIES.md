@@ -1412,12 +1412,16 @@ is complete (1,653 of 2,363 pledged delegates), and the projection is summed ove
 
 - **Wider than nominal.** 88% to 96% within a nominal 80%. The rows are few and far from independent (the same
   candidates on successive dates), so this says the ranges are not too narrow, not that they are too wide.
-- **The misses** are of three kinds. Kasich in 2016 R, below his range through 5 March: forecast at 6 to 58 delegates
-  in the complete places, he won 88, most of them Ohio's 66 on 15 March (winner-take-all at home). Carson on 1
-  March, above his real 8. And the dates after the race was settled, when one candidate is left and the projection
-  is a single number: Trump at 972 or 963 against the target's 940 from 10 May, Obama at 1,718 to 1,735 against the
-  hard totals' 1,748 on the last two dates. Those last are the allocator's own difference from the target on the
-  real results (C1, and for 2008 the later tiers in the hard totals), not forecast misses.
+- **The misses** (corrected after the review of 2026-12-02, which found the directions reversed and two misses left
+  out). Kasich in 2016 R finished above his 90th percentile on 5 of the 6 dates to 5 March (within on 23 February):
+  his expected delegates in the complete places ran from 6 to 58, and he won 88, most of them Ohio's 66 on 15 March
+  (winner-take-all at home). Carson on 1 March finished below his 10th percentile (8 against 9), and Edwards in 2008 D
+  on 29 January below his (32 against 34). Then the dates after a race was settled, when one candidate is left and
+  the projection is a single number: Trump at 972 or 963 against the target's 940 from 10 May, Obama at 1,718 to
+  1,735 against the hard totals' 1,748 on the last two dates; and in 2016 D on 14 June both Clinton and Sanders above
+  their ranges, because six places with no usable result had dropped their 64 delegates (the review's first finding,
+  E10). The settled-race misses are the allocator's own difference from the target on the real results (C1, and for
+  2008 the later tiers in the hard totals), not forecast misses.
 
 **C3, the nominee's chance of a pledged majority, and the chance of no majority**, on each forecast date (main run):
 
@@ -1429,7 +1433,7 @@ is complete (1,653 of 2,363 pledged delegates), and the projection is summed ove
   to three: Trump between 0.59 and 0.73 until 26 April.
 - **2008 D, read against "no majority"** (its target: on the hard totals no one has a pledged majority). No majority
   0.10 on 3 January, 0.06 on 5 February, 0.24 on 4 March, 0.48 on 22 April, 0.70 on 3 May, 0.95 on 13 May, 0.99 on 20
-  May and 1.00 from 1 June. Obama's chance of a pledged majority peaked at 0.56 on 4 March and was 0 from 20 May.
+  May and 1.00 from 1 June. Obama's chance of a pledged majority peaked at 0.56 on 4 March, was 0.005 on 20 May and 0 from 1 June.
 
 **C4, the exit rule.** Left-out log loss against an intercept-only rule fitted on the same six contests:
 
@@ -1464,7 +1468,7 @@ The day is the same by construction (no exit can fall before it). At 30 days the
 these three contests. Candidates still in at the vote: 83%, 91% and 79% within at 30 days.
 
 **C6, a national shock as a path over time.** Almost no difference. C2's counts are the same but for one 2016 R row;
-any candidate's chance moves by at most 0.03 on any date (2016 D 0.69 against 0.71 on 1 February; 2016 R 0.67 against
+any candidate's chance moves by at most 0.034 on any date (2016 D 0.69 against 0.71 on 1 February; 2016 R 0.67 against
 0.69), and no majority by at most 0.03. On these contests, S16 and rule 14 as built make no material difference.
 
 **Reading.** No mark, so no verdict. The delegate ranges are not too narrow, and on the extended contests the

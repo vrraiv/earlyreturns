@@ -38,7 +38,7 @@ def _voting_days(race):
 
 def exit_rows(cycle, party, race=None):
     race = race or Race(cycle, party)
-    alloc = pdl.allocate_results(cycle, party)
+    alloc = pdl.allocate_results(cycle, party, race)
     alloc["day"] = alloc["state"].map(race.held)
     timeline = pd.read_csv(ROOT / "data/interim/primary_candidates.csv", parse_dates=["suspended"])
     susp = dict(zip(timeline[(timeline.cycle == cycle) & (timeline.party == party)]["candidate_key"],
@@ -189,7 +189,7 @@ def simulate(race, as_of, exit_vals, sig_d, values=None, path=False, exits=True,
     # rule 17: places already voted carry the real results through the allocator (delta = 0)
     totals = np.zeros((N, C))
     sub = np.zeros((N, C))                       # the places in `places` only (rule 19's C2 against its target)
-    real = pdl.allocate_results(race.cycle, race.party)
+    real = pdl.allocate_results(race.cycle, race.party, race)
     real["day"] = real["state"].map(race.held)
     done = real[real["day"] < as_of]
     for c, v in done.groupby("candidate_key")["allocated"].sum().items():
@@ -210,12 +210,11 @@ def simulate(race, as_of, exit_vals, sig_d, values=None, path=False, exits=True,
         summed += np.array([r[0].get(c, 0.0) for c in cands])
         if r[2] in cands:
             won[:, cands.index(r[2])] = True
-    if voted:                                  # rule 8's v before the first simulated day: the last real voting day
-        day = voted[-1][0]
-        rs = [race.result(s) for d_, s in voted if d_ == day]
-        rs = [r for r in rs if r is not None and r[1] != "unclear"]
-        if rs:
-            last_v = np.tile(np.mean([[r[0].get(c, 0.0) for c in cands] for r in rs], axis=0), (N, 1))
+    usable = [(d_, r) for d_, s in voted if (r := race.result(s)) is not None and r[1] != "unclear"]
+    if usable:                                 # rule 8's v before the first simulated day: the last usable voting day
+        day = usable[-1][0]
+        rs = [r for d_, r in usable if d_ == day]
+        last_v = np.tile(np.mean([[r[0].get(c, 0.0) for c in cands] for r in rs], axis=0), (N, 1))
 
     # the national standing for rule 8's n: the forecast date's shares times the draw's national shock (S16), or a
     # path over time for C6
@@ -272,7 +271,7 @@ def simulate(race, as_of, exit_vals, sig_d, values=None, path=False, exits=True,
                 top = np.argmax(sh, axis=1)                                              # rule 11
                 won[np.arange(N), top] = True
                 vsum += sh; vcount += 1
-            summed += sh
+                summed += sh
         if not exits or incumbent:
             continue
         # rules 6 to 8: who leaves after day d
@@ -312,5 +311,7 @@ def summary(sim):
     out = pd.DataFrame(dict(candidate_key=sim["cands"], expected=t.mean(0), p10=np.percentile(t, 10, axis=0),
                             p90=np.percentile(t, 90, axis=0), majority=maj.mean(0)))
     out["no_majority"] = float((~maj.any(axis=1)).mean())
+    for d in sim["days"]:                                  # rule 18: still in on the morning of each later voting day
+        out[f"in_{pd.Timestamp(d).date()}"] = sim["live_on"][d].mean(0)
     out["down_to_three"] = len(sim["field"]) <= 3
     return out

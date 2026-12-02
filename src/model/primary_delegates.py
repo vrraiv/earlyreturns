@@ -139,8 +139,7 @@ def two_to_one(s, n, threshold=None, fallbacks=(), trigger=None, sole=False, non
                 out[none] = o
             else:
                 out[none] = proportional(s[none], n)
-    if s.shape[1] == 1:
-        take[:] = True
+    take |= (s > 0).sum(axis=1) <= 1             # one live candidate left takes the unit
     out[take] = 0
     out[take, first[take]] = n
     return out
@@ -148,10 +147,11 @@ def two_to_one(s, n, threshold=None, fallbacks=(), trigger=None, sole=False, non
 
 def top3_one_each(s, n, threshold=None, fallbacks=(), **kw):
     """Rhode Island's district rule: three or more qualify, one each to the top three; otherwise as two-to-one."""
-    out = two_to_one(s, n, threshold=threshold, fallbacks=fallbacks, sole=True, **{k: v for k, v in kw.items()
-                                                                                    if k != "sole"})
+    out = two_to_one(s, n, threshold=threshold, fallbacks=fallbacks, **kw)
     q, _ = qualifying(s, threshold, fallbacks)
-    three = q.sum(axis=1) >= 3
+    trig = kw.get("trigger")
+    hit = s.max(axis=1) > trig if trig is not None and not np.isnan(trig) else np.zeros(len(s), dtype=bool)
+    three = (q.sum(axis=1) >= 3) & ~hit          # a winner over the trigger takes the unit (review, 2026-12-02)
     if three.any():
         order = np.argsort(-np.where(q[three], s[three], -1), axis=1, kind="stable")[:, :3]
         o = np.zeros((three.sum(), s.shape[1]), dtype=np.int64)
@@ -312,6 +312,11 @@ def n_districts(cycle, state):
     return 0
 
 
+@lru_cache(maxsize=None)
+def _alloc_d():
+    return pd.read_csv(INTERIM / "primary_delegate_allocation_d.csv")
+
+
 def d_split(cycle, state, pledged):
     """Democrats: (district delegates, statewide delegates). 2016 on from the allocation spreadsheet; before, from
     the breakdown text ('34 district / 11 at large; 7 Pledged PLEOs'). 2028 from the Call's Appendix B has pledged
@@ -323,7 +328,7 @@ def d_split(cycle, state, pledged):
         dd = int(round(pledged * d / (d + s)))
         return dd, pledged - dd
     if cycle >= 2016:
-        a = pd.read_csv(INTERIM / "primary_delegate_allocation_d.csv")
+        a = _alloc_d()
         x = a[(a.cycle == cycle) & (a.state == state)]
         if len(x):
             x = x.iloc[0]
@@ -501,16 +506,36 @@ def target(cycle, party):
     return u.groupby(["state", "candidate_key"], as_index=False)["delegates"].sum(min_count=1).fillna(0)
 
 
-def allocate_results(cycle, party):
-    """Real results (the main contest's shares, Race.result) through the allocator with delta = 0, every place with a
-    result: one row per place and candidate."""
+def allocate_results(cycle, party, race=None):
+    """Real results (the main contest's shares, Race.result) through the allocator with delta = 0: one row per place
+    and candidate, with its basis. E10 (after the review of 2026-12-02): a place held with no usable result keeps its
+    delegates, from the Green Papers' first allocation where a table has the place (basis 'table'), else allocated on
+    the national average on the result scale that day (basis 'national')."""
     from primary_state import Race
-    race = Race(cycle, party)
+    race = race or Race(cycle, party)
     k = pc.contests(cycle, party)
+    tgt = target(cycle, party) if cycle in pc.PAST and cycle >= 2016 else None
     rows = []
     for _, row in k.iterrows():
         res = race.result(row["state"])
+        day = race.held.get(row["state"])
         if res is None or res[1] == "unclear":
+            if day is None:
+                continue
+            t = tgt[tgt["state"] == row["state"]] if tgt is not None else None
+            if t is not None and len(t) and abs(t["delegates"].sum() - row["pledged"]) < 0.5:
+                for c, v in zip(t["candidate_key"], t["delegates"]):
+                    rows.append(dict(state=row["state"], candidate_key=c, allocated=int(v), unentered=False,
+                                     pledged=row["pledged"], allocation_class=row["allocation_class"], basis="table"))
+                continue
+            nat = race.scaled("US", day)
+            if not nat:
+                continue
+            cands = sorted(nat)
+            d = allocate_place(cycle, party, row, np.array([[nat[c] for c in cands]]))[0]
+            for c, v in zip(cands, d):
+                rows.append(dict(state=row["state"], candidate_key=c, allocated=int(v), unentered=False,
+                                 pledged=row["pledged"], allocation_class=row["allocation_class"], basis="national"))
             continue
         shares = {c: v for c, v in res[0].items() if c}          # points, as Race.result gives them
         cands = sorted(shares)
@@ -520,7 +545,7 @@ def allocate_results(cycle, party):
         unentered = any(p["params"].get("unentered") for p in pools(cycle, party, row))
         for c, v in zip(cands, d):
             rows.append(dict(state=row["state"], candidate_key=c, allocated=int(v), unentered=unentered,
-                             pledged=row["pledged"], allocation_class=row["allocation_class"]))
+                             pledged=row["pledged"], allocation_class=row["allocation_class"], basis="result"))
     return pd.DataFrame(rows)
 
 
@@ -542,6 +567,7 @@ def _uncommitted(cycle, party, state, day):
 
 def check_c1(cycle, party):
     a = allocate_results(cycle, party)
+    a = a[a["basis"] == "result"]
     t = target(cycle, party)
     m = a.merge(t, on=["state", "candidate_key"], how="outer").fillna({"allocated": 0, "delegates": 0})
     m = m[m["state"].isin(set(t["state"]) & set(a["state"]))]
