@@ -6,7 +6,7 @@
    A card that cannot go on for now carries `parked`: since when, why, what would unblock it, and when to look again
    (`revisit`, a month, every three months by default). The page's Parked list gathers them. */
 window.PLAN = {
-  version: "2026-12-01d",
+  version: "2026-12-01e",
 
   deadlines: [
     { id: "primaries", label: "Primaries model, first version", date: "2027-05-31", display: "May 2027", note: "Decided 2026-11-20 (PP-1): the track goes ahead, both parties." },
@@ -487,8 +487,13 @@ window.PLAN = {
             "Leads to check, none verified: academic collections of state polls (DeSart and Holbrook's September polls from 1992 on; Cohen's for 1996), which would mean asking the authors; the Roper Center's archive, which needs a subscription; archived poll-listing sites for 1996 and 2000. The whole 2000 campaign counts as much as the earlier years. A first search on 2026-11-27 found no public file of state polls for 1972 to 1996.",
             "Also to list: what else the older years lack. The state demographics start in 2000 and Maine's and Nebraska's district results in 1996, so older elections could test single features (the pull toward a state's prior, the even shift to the national figure, memory in heavily polled states, a plain poll average as a benchmark), not the assembled model.",
             "If enough exists: a collection card, and a backtest written into `ELECTORAL_COLLEGE.md` before any older poll is loaded: the features, the years, the score, and whether a result may change the design before the freeze (EC-9) or is only reported there. A feature that claims to be recent is not fairly tested on older elections.",
-            "Each source goes through DA-8 before its data is committed. A file sent by an author stays out of the repo and is cited by name."
+            "Each source goes through DA-8 before its data is committed. A file sent by an author stays out of the repo and is cited by name.",
+            "Started 2026-12-01. Decided by the owner before the search: a collection is worth a card only if at least 3 elections before 2004 qualify, an election qualifying if its final 30 days have at least 15 polls across its 10 closest states or polls in at least 15 states. Author-held collections were listed, not asked for.",
+            "Parked 2026-12-01 by that bar. 2000 qualifies from the repo (335 state polls in 49 states in its final 30 days). 1972 to 1996 found none: at most 7 polls in the 10 closest states and 11 states (1988). Almost all of it sits in the Roper Center's archive, whose terms bar redistribution. Pooled ABC News and Washington Post surveys of 48 or 50 states in 1984 and 1988 were not counted as separate polls. Details in `ELECTORAL_COLLEGE.md`, section 11."
           ],
+          parked: { since: "2026-12-01", revisit: "2027-03",
+            why: "Only 1 of the 3 elections needed before 2004 has enough state polls in public sources (2000); 1972 to 1996 sit almost entirely in the Roper Center's archive.",
+            unblock: "A public file of dated state presidential polls for 1972 to 1996, or ICPSR or Roper access on terms that allow derived tables." },
           checklist: [
             { id: "a", text: "Sources, coverage and terms listed" },
             { id: "b", text: "Decided: collect, ask the authors, or stop" }
@@ -855,7 +860,11 @@ window.PLAN = {
             "The state test, if DA-13 finds the polls: memory in a state's own average, against that state's result, with the half-life allowed to depend on how heavily the state is polled. Stage 1 found short memory best in heavily polled states only against the next poll, and its held-out version failed. Elections before 2004 are out of sample for that finding.",
             "Limits. The national series is one reading a day, thin before 1980, with no firms, so firm rules cannot be tested on it, and it says nothing about states. Older state polls will be fewer and mostly late in the campaign.",
             "Written into the note and agreed before it runs: the candidates, the score, the rule, and what a pass may change before the design freeze (EC-9). 2024 is in neither test.",
+            "Parked 2026-12-01 with DA-13, which found no state polls before 2000 to run the state test on. By the condition set on 2026-11-27, the national test alone does not justify the card."
           ],
+          parked: { since: "2026-12-01", revisit: "2027-03",
+            why: "Optional, and conditional on DA-13 finding a lot more data; DA-13 found none before 2000.",
+            unblock: "DA-13 unblocked: dated state polls before 2000 that clear its bar." },
           checklist: [
             { id: "a", text: "Candidates, score and rule written into the note and agreed" },
             { id: "b", text: "Run once and reported" }
