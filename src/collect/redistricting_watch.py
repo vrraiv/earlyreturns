@@ -2,8 +2,9 @@
 
 Two sources, checked weekly:
   - Wikipedia's "2027–2028 United States redistricting" and "2025–2026 United States redistricting" pages: each
-    state's own section (its text with the references taken out) and the group of sections it sits in
-    ("Finalized redistricting plans", "Potential expansion", ...);
+    state's own section (its text with the references taken out), the group of sections it sits in
+    ("Finalized redistricting plans", "Potential expansion", ...), and what the page says of the state outside
+    that section (every paragraph line and table row that names it);
   - All About Redistricting (Loyola Law School): the time each state's page was last modified. Only the times and
     the links are kept, never its text: the site states no licence for reuse.
 
@@ -13,8 +14,8 @@ The watch file, data/interim/redistricting_watch.csv, has one row per state. A p
            force for the next election). "In force" is the map the next election would be held under today.
   changed, note   the date of the last change of status, and why.
 The job owns the rest (what it last saw at each source) and never sets a status (rule 4). A trip (rule 3) is any
-change to what it saw for a state: a section added, removed, reworded or moved to another group, or a newer time at
-All About Redistricting. The changes, with the sentences added on Wikipedia, go to ci_out/redistricting_watch.md,
+change to what it saw for a state: a section added, removed, reworded or moved to another group, a change in what
+the page says of it elsewhere, or a newer time at All About Redistricting. The changes, with the sentences added on Wikipedia, go to ci_out/redistricting_watch.md,
 and the weekly job opens a pull request with them; whoever merges it sets the status.
 
 A source that fails to load or parse raises, so the run fails instead of writing an empty list (rule 7).
@@ -24,7 +25,8 @@ a rebuilt lean is in the repo, and warns for one in_doubt (rule 6). This script 
 Run:  python src/collect/redistricting_watch.py            (writes the watch file and ci_out/redistricting_watch.md)
       python src/collect/redistricting_watch.py --dry-run  (prints the changes, writes nothing but the raw copies)
       python src/collect/redistricting_watch.py replay     (rule 8: the same reading over past revisions of the
-                                                            2025–2026 page, a week apart; writes nothing)
+                                                            2025–2026 page, a week apart: every plan that passed
+                                                            must be flagged within two weeks; writes nothing)
 """
 import datetime as dt
 import difflib
@@ -50,12 +52,14 @@ LLS_API = "https://redistricting.lls.edu/wp-json/wp/v2/state?per_page=100&_field
 STATES = [s for s in STATE_ABBR if s != "District of Columbia"]
 STATUSES = ("2026_lines", "in_doubt", "new_lines")
 OWNED = ["status", "changed", "note"]                                   # a person's columns
-SEEN = [f"{p}_{c}" for p in PAGES for c in ("group", "hash")] + ["lls_modified"]   # the job's
+SEEN = [f"{p}_{c}" for p in PAGES for c in ("group", "hash", "also")] + ["lls_modified"]   # the job's
 COLS = ["state", "name"] + OWNED + SEEN + ["lls_link"]
 # The states whose plans passed in 2025 and 2026 (PLAN.md; the 2025–2026 page's "Finalized redistricting plans").
 # The replay must flag every one (rule 8).
-PASSED_2526 = ["Texas", "California", "Missouri", "North Carolina", "Utah", "Ohio", "Virginia", "Florida",
-               "Tennessee", "Louisiana", "Alabama"]
+ENACTED = {"Texas": "2025-08-29", "Missouri": "2025-09-28", "North Carolina": "2025-10-22", "Ohio": "2025-10-31",
+           "California": "2025-11-04", "Utah": "2025-11-10", "Virginia": "2026-04-21", "Florida": "2026-05-04",
+           "Tennessee": "2026-05-07", "Louisiana": "2026-05-29", "Alabama": "2026-06-02"}   # that page's own table
+PASSED_2526 = list(ENACTED)
 
 
 def prose(wikitext):
@@ -98,6 +102,53 @@ def state_sections(wikitext):
     return out
 
 
+def name_pattern(state):
+    """The state's name as a whole word; not Virginia in West Virginia, nor Washington, D.C."""
+    core = r"\b" + re.escape(state) + r"\b"
+    if state == "Virginia":
+        core = r"(?<!West )" + core
+    if state == "Washington":
+        core += r"(?!,? D\.?C)"
+    return re.compile(core)
+
+
+NAMES = {s: name_pattern(s) for s in STATES}
+
+
+def mentions(wikitext):
+    """{state: text}: what the page says of a state outside the state's own section: every paragraph line and every
+    whole table row that names it, in page order. A state can pass a plan and for months appear only in the page's
+    table of passed plans (Ohio did, from October 2025 to May 2026), so its own section is not enough."""
+    units, owner, level, row, in_table = [], None, 0, [], False
+    for line in wikitext.split("\n"):
+        m = re.match(r"^(={2,6})\s*(.*?)\s*\1\s*$", line)
+        if m:
+            lv, head = len(m.group(1)), re.sub(r"'{2,}|\[\[|\]\]", "", m.group(2)).strip()
+            if owner and lv <= level:
+                owner = None
+            if not owner and head in STATES:
+                owner, level = head, lv
+            continue
+        s = line.strip()
+        if s.startswith("{|"):
+            in_table, row = True, []
+        elif in_table and (s.startswith("|-") or s.startswith("|}")):
+            if row:
+                units.append((owner, " ".join(row)))
+            row, in_table = [], not s.startswith("|}")
+        elif in_table:
+            row.append(s)
+        elif s:
+            units.append((owner, s))
+    out = {}
+    for owner, text in units:
+        t = prose(text)
+        for s, pat in NAMES.items():
+            if s != owner and pat.search(t):
+                out[s] = (out.get(s, "") + " ¶ " + t).strip(" ¶")
+    return out
+
+
 def digest(text):
     return hashlib.sha1(text.encode("utf-8")).hexdigest()[:12] if text else ""
 
@@ -113,7 +164,7 @@ def wiki_page(key):
     secs = state_sections(d["parse"]["wikitext"])
     if not secs:
         raise RuntimeError(f"no state sections found on {title!r}: the page's layout has changed")
-    return secs, d["parse"]["revid"]
+    return secs, mentions(d["parse"]["wikitext"]), d["parse"]["revid"]
 
 
 def lls_states():
@@ -148,9 +199,9 @@ def added(old, new, limit=3, width=320):
 
 def build():
     """What the sources show now: a frame of the job's columns by state, the sections' text, and the revisions."""
-    pages, revs = {}, {}
+    pages, also, revs = {}, {}, {}
     for key in PAGES:
-        pages[key], revs[key] = wiki_page(key)
+        pages[key], also[key], revs[key] = wiki_page(key)
     lls = lls_states()
     rows = []
     for s in STATES:
@@ -158,9 +209,11 @@ def build():
         for key in PAGES:
             g, t = pages[key].get(s, ("", ""))
             r[f"{key}_group"], r[f"{key}_hash"] = g, digest(t)
+            r[f"{key}_also"] = digest(also[key].get(s, ""))
         r["lls_modified"], r["lls_link"] = lls.get(s, ("", ""))
         rows.append(r)
     texts = {key: {s: t for s, (g, t) in pages[key].items()} for key in PAGES}
+    texts.update({f"{key}_also": also[key] for key in PAGES})
     return pd.DataFrame(rows), texts, revs
 
 
@@ -175,6 +228,13 @@ def changes(old, new, texts, before):
         for key, title in PAGES.items():
             g0, h0, g1, h1 = p[f"{key}_group"], p[f"{key}_hash"], getattr(r, f"{key}_group"), getattr(r, f"{key}_hash")
             years = title.split(" ")[0]
+            a0, a1 = p[f"{key}_also"], getattr(r, f"{key}_also")
+            if a0 != a1:
+                what.append(f"what the {years} page says of it outside its own section changed" if a0 and a1 else
+                            f"the {years} page now names it outside its own section" if a1 else
+                            f"the {years} page no longer names it outside its own section")
+                what += [f"  - > {x}" for x in added(before.get(f"{key}_also", {}).get(r.name, "").replace(" ¶ ", ". "),
+                                                       texts[f"{key}_also"].get(r.name, "").replace(" ¶ ", ". "))]
             if h0 == h1 and g0 == g1:
                 continue
             if not h0:
@@ -239,8 +299,8 @@ def main(dry=False):
 
 def replay(step_days=7):
     """Rule 8. Reads the 2025–2026 page as it stood every `step_days` days and reports, for each state whose plan
-    passed, the first date the check would have tripped for it and the first date it sat under a "Finalized" group.
-    Fails if any of them is never flagged. Nothing is saved."""
+    passed, the first date on or after the plan's enactment at which the check would have tripped for it. Fails if
+    any of them took more than two steps. Nothing is saved."""
     title = PAGES["w2526"]
     revs, cont = [], {}
     while True:
@@ -261,7 +321,7 @@ def replay(step_days=7):
         picked.append(revs[-1])
     print(f"{title}: {len(revs)} revisions from {revs[0]['timestamp'][:10]} to {revs[-1]['timestamp'][:10]}; "
           f"reading {len(picked)}, about {step_days} days apart")
-    first_trip, first_final, prev = {}, {}, None
+    trips, prev, steps, tripped_steps = {}, None, 0, 0
     for r in picked:
         for attempt in range(4):                                         # a pause between reads; an error reply is retried
             time.sleep(1 + 5 * attempt)
@@ -274,25 +334,34 @@ def replay(step_days=7):
         if "parse" not in d:                                             # a revision whose text Wikipedia has removed
             print(f"  skipped {r['timestamp'][:10]} (revision {r['revid']}: its text has been removed)")
             continue
-        secs = {s: (g, digest(t)) for s, (g, t) in state_sections(d["parse"]["wikitext"]).items()}
+        wt = d["parse"]["wikitext"]
+        seen = {s: (g, digest(t), "") for s, (g, t) in state_sections(wt).items()}
+        for s, t in mentions(wt).items():
+            seen[s] = seen.get(s, ("", "", ""))[:2] + (digest(t),)
         day = r["timestamp"][:10]
         if prev is not None:
-            for s in set(secs) | set(prev):
-                if secs.get(s) != prev.get(s):
-                    first_trip.setdefault(s, day)
-        for s, (g, h) in secs.items():
-            if re.search(r"finali[sz]ed|passed|enacted", g, flags=re.I):
-                first_final.setdefault(s, day)
-        prev = secs
-    print(f"\n{'state':16}{'first trip':14}{'first under a finalized group'}")
+            moved = [s for s in set(seen) | set(prev) if seen.get(s) != prev.get(s)]
+            for s in moved:
+                trips.setdefault(s, []).append(day)
+            steps += 1
+            tripped_steps += bool(moved)
+        prev = seen
+    created = revs[0]["timestamp"][:10]
+    print(f"\n{'state':16}{'enacted':12}{'first flag on or after':24}{'days'}")
+    late = []
     for s in PASSED_2526:
-        print(f"{s:16}{first_trip.get(s, 'never'):14}{first_final.get(s, 'never')}")
-    others = sorted(set(first_trip) - set(PASSED_2526))
-    print("\nalso tripped (no plan passed): " + ", ".join(f"{s} {first_trip[s]}" for s in others))
-    missed = [s for s in PASSED_2526 if s not in first_trip]
-    if missed:
-        raise SystemExit(f"FAIL: never flagged: {', '.join(missed)}")
-    print(f"\nPASS: all {len(PASSED_2526)} states whose plans passed were flagged")
+        start = max(ENACTED[s], created)                                 # a plan older than the page: from its first week
+        hit = next((x for x in trips.get(s, []) if x >= start), None)
+        lag = (dt.date.fromisoformat(hit) - dt.date.fromisoformat(start)).days if hit else None
+        print(f"{s:16}{ENACTED[s]:12}{hit or 'never':24}{'' if lag is None else lag}")
+        if lag is None or lag > 2 * step_days:
+            late.append(s)
+    others = sorted(set(trips) - set(PASSED_2526))
+    print(f"\nalso flagged at some point (no plan passed): {len(others)} states")
+    print(f"{tripped_steps} of {steps} weekly steps had a change for some state")
+    if late:
+        raise SystemExit(f"FAIL: not flagged within {2 * step_days} days of the plan's enactment: {', '.join(late)}")
+    print(f"\nPASS: all {len(PASSED_2526)} states were flagged within {2 * step_days} days of their plan's enactment")
 
 
 if __name__ == "__main__":

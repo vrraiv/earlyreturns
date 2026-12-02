@@ -131,6 +131,16 @@ def join_lean(df):
     df["pvi"] = [look(y, s, dd, "pvi") for y, s, dd in zip(df.lines_year, df.state, df.district)]
     df["prev_margin"] = [look(y, s, dd, "margin") for y, s, dd in zip(df.lines_year, df.state, df.district)]
     df["prev_inc"] = [look(y, s, dd, "inc") for y, s, dd in zip(df.lines_year, df.state, df.district)]
+    # After the 2026 general the lines can change between regular elections (OP-6; SPECIALS.md, section 6). A special in
+    # a state the redistricting watch has on new lines gets no lean here: the 2026 lean would describe another district.
+    watch = ROOT / "data/interim/redistricting_watch.csv"
+    if watch.exists():
+        moved = set(pd.read_csv(watch, dtype=str, keep_default_na=False).query("status == 'new_lines'").state)
+        hit = (df.date > pd.Timestamp("2026-11-03")) & df.state.isin(moved)
+        if hit.any():
+            print(f"no lean for {int(hit.sum())} special(s) in states on new lines: " +
+                  ", ".join(f"{s}-{d}" for s, d in zip(df.state[hit], df.district[hit])))
+            df.loc[hit, ["pvi", "prev_margin", "prev_inc"]] = np.nan
     df["lean2"] = 2 * df.pvi
     return df
 
