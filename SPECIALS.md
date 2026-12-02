@@ -775,6 +775,9 @@ winner not yet seated).
 - **For a person to check:** TX-23 and FL-20, where the Clerk says "Special Election Date TBD" and Wikipedia "Vacant
   until the next Congress"; FL-1, where the Clerk dates the vacancy 3 January 2025 and Wikipedia Gaetz's resignation
   13 November 2024. These notes stay until a source changes; only changes trip the check.
+- **Amended 2026-12-01 (the owner):** a filled seat needs no watching. Its note stays in the file, but it is no longer
+  listed for a person to check. FL-1 was filled at its special on 1 April 2025, so its vacancy-date note drops off;
+  TX-23 and FL-20 stay listed.
 
 **First run on GitHub Actions (2026-11-27, dispatched by the owner after the merge).** It found no changes from the
 seed, as expected: the House Clerk's page and Wikipedia both serve GitHub's runners, so the Task Scheduler fallback is

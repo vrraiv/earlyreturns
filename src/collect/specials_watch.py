@@ -411,7 +411,8 @@ def main(dry=False):
         summary += ["", "**Live specials** (ready for the SP-7 steps: race details, lean on the lines in force, polls, run, page):", ""]
         summary += [f"- {r.state} {r.seat if r.chamber == 'House' else 'Senate (' + r.seat + ')'}: special {r.special_dates}"
                     for r in lives.itertuples()]
-    notes = merged[(merged["note"] != "") & merged["congress"].astype(int).isin([cur, cur + 1])]
+    # a filled seat needs no watching: its note stays in the file but is not listed (the owner, 2026-12-01, on FL-1)
+    notes = merged[(merged["note"] != "") & merged["congress"].astype(int).isin([cur, cur + 1]) & (merged["status"] != "filled")]
     if len(notes):
         summary += ["", "**For a person to check**", ""]
         summary += [f"- {r.state} {r.seat}: {r.note}" for r in notes.itertuples()]
