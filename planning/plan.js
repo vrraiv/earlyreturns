@@ -1276,11 +1276,11 @@ window.PLAN = {
             "Decided 2026-12-01, the scope: detect and refuse now, rebuild later. A weekly check flags any change to a state's map; a person sets the state's status (on its 2026 lines, in doubt, or on new lines), because no source gives statuses a script could read. The House lean lookup refuses a state on new lines and warns for one in doubt. Rebuilding lean on new lines waits until a change trips, or for CM-9. The rules are in `SPECIALS.md`, section 6, agreed before any code.",
             "Not watched, by the owner's decision: how Maine and Nebraska award their electoral votes. A change there would be widely reported and needs no code.",
             "Sources: Wikipedia's 2027–2028 and 2025–2026 redistricting pages, by state section, and the time All About Redistricting (Loyola Law School) last modified each state's page (times and links only; it states no reuse licence). Democracy Docket and the Redistricting Data Hub were ruled out: their terms bar automated collection.",
-            "Built 2026-12-01. Replayed over the 2025–2026 page's history, the check flags all eleven states whose plans passed. The seed has every state on its 2026 lines. For a later rebuild, the Census Bureau publishes district shapes for the 2026 lines."
+            "Built 2026-12-01. Replayed over the 2025–2026 page's history, the check flags all eleven states whose plans passed, each within a week of its enactment. A first replay found Ohio flagged seven months late, because it sat only in the page's table, so the check also reads what a page says of a state outside its own section. While redistricting is active it will open a pull request most weeks. The seed has every state on its 2026 lines. For a later rebuild, the Census Bureau publishes district shapes for the 2026 lines."
           ],
           checklist: [
             { id: "a", text: "Rules agreed and written into the note" },
-            { id: "b", text: "Watch built; the replay flags every plan that passed in 2025 and 2026" },
+            { id: "b", text: "Watch built; the replay flags every plan that passed in 2025 and 2026 within two weeks" },
             { id: "c", text: "The House lean lookup refuses a state on new lines" },
             { id: "d", text: "First weekly run on GitHub Actions clean" },
             { id: "e", text: "Lean rebuilt for the first state whose lines change (or at CM-9)" }
