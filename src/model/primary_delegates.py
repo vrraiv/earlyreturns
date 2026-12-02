@@ -594,7 +594,10 @@ def district_lines(party):
     u = pd.read_csv(INTERIM / "primary_delegate_units.csv", low_memory=False)
     u = u[(u.party == party) & u["unit"].astype(str).str.match(r"^CD\d+$") & u["votes"].notna()]
     rows = []
+    import primary_avg as pa
     for cy in sorted(u.cycle.unique()):
+        if (int(cy), party) not in pa.OPEN:       # rule 13 as amended 2026-12-02: the open contests only (rule 1)
+            continue
         race = Race(int(cy), party)
         for st, g in u[u.cycle == cy].groupby("state"):
             res = race.result(st)

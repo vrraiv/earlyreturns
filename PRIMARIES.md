@@ -1208,6 +1208,9 @@ before the build and agreed on 2026-12-02, with one change at the owner's reques
     at least 5 points statewide (judgment: small shares are noisy on the log scale), shares floored at 1 point. Only
     congressional districts count (`unit` CD1, CD2 and so on). When a contest is checked (rule 19), σ_d is computed
     with that contest's own tables left out. Each σ_d is reported with its count of lines.
+    - **Amended 2026-12-02, after the review and the second run** (the owner's call): the open contests' tables only,
+      as rule 1 says for anything fitted. The incumbent party's contests (2020 R, 2024 D) are left out: a sitting
+      president's share near 80% cannot vary much by district, which held σ_d down by about 11%.
 14. **Districts and their delegates.** Where the district tables give each district's delegates for that cycle and
     party, those are used. Otherwise a state's district delegates (from the rules) are split evenly across its
     congressional districts, with remainders to the lowest-numbered (judgment). Places with no districts
