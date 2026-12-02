@@ -1551,3 +1551,47 @@ tables above). Rule 20 holds: no change here adopts anything on a pass mark.
   first run on every date.
 - **C4, C5 and C1** are unchanged to the figures reported (C1 reads only places with a result; C5's shares move only
   through the exit rule's third-decimal change). **C6** still makes no material difference (at most 0.034).
+
+### Third and fourth runs (2026-12-02): two amendments by the owner
+
+Both were decided by the owner after the second run had been seen, and both are declared as such. Each run's files
+carry its label (`_run3`, `_run4`); the earlier runs stay as they were.
+
+**Run 3: σ_d from the open contests only** (rule 13 as amended). σ_d with the checked contest left out: 2008 D 0.162
+(was 0.152), 2016 D 0.182 (0.161), 2016 R 0.236 (0.209). Nothing moved materially: C2's counts are the same in all
+three contests, no candidate's chance of a majority moves by more than 0.004, and C4 and C5 are unchanged. Statewide
+uncertainty dominates whole-race delegate totals; the district spread barely reaches them.
+
+**Run 4: delegations seated as known** (rule 16 as amended). Only 2008 D has seating decisions, so 2016 D and 2016 R
+move by at most 0.004 (through the refitted exit rule). In 2008 D the bar is 1,626.5 until 31 May (Florida and
+Michigan stripped) and 1,704.75 from then (both seated at half, as split). On the hard totals as seated on 3 June,
+Obama has 1,743.5: **the event is now a pledged majority for Obama**, not "no majority".
+
+The chance of a pledged majority, 2008 D, run 4 (run 3's figure for Obama in brackets):
+
+| Date | Obama | Clinton | No majority |
+|---|--:|--:|--:|
+| 3 January (Iowa morning) | 0.21 (0.18) | 0.67 | 0.10 |
+| 5 February (Super Tuesday morning) | 0.42 (0.33) | 0.56 | 0.02 |
+| 9 February | 0.57 (0.36) | 0.39 | 0.04 |
+| 19 February | 0.71 (0.51) | 0.24 | 0.04 |
+| 4 March | 0.80 (0.58) | 0.15 | 0.05 |
+| 22 April | 0.88 (0.47) | 0.05 | 0.07 |
+| 13 May | 0.98 (0.08) | 0.00 | 0.02 |
+| 1 June on | 1.00 (0.00) | 0.00 | 0.00 |
+
+- **When the model saw it.** Clinton was the favourite until the morning of Super Tuesday (0.56). Obama was the
+  favourite from 9 February (0.57), the first forecast with Super Tuesday's results in, above 0.8 from 4 March and
+  above 0.95 from 13 May. Under the first counting (Florida and Michigan in full, Michigan's uncommitted delegates to
+  no one) the same draws had given him at most 0.58 and then 0 from 1 June. The difference is the counting rule, not
+  the forecast: most of it is that a stripped delegation no longer counts towards the bar.
+- **C2 is worse for 2008 D** (below / within / above: 6% / 76% / 18%, against 6% / 90% / 4%). Before 31 May the
+  projection, as rule 16 requires, counts Florida and Michigan for nothing, while the target counts them as seated on
+  3 June: 87 votes for Clinton and 63 for Obama that no forecast made before 31 May could include. So Clinton is
+  above her range from 22 April and both are from 13 May. This is the cost of reading forecasts as known against an
+  outcome set by a later decision, and it is the point of the rule: a live forecast in 2027 would be in the same
+  position.
+- **C4 and C5.** The exit rule was refitted, since g changes in 2008 D's rows (Clinton's Florida delegates no longer
+  count before 31 May); the g slope moves by up to 0.36 (2020 D left out; 0.19 to 0.32 in four other folds) and the national input's by 0.02 or less.
+  C4's comparison with a flat rate is unchanged (five of seven). C5 for 2008 D moves (83%, 70% and 95% within on the
+  day, at 7 and at 30 days, against 83%, 83% and 89%), through the exit rule; 2016 D and 2016 R are unchanged.
