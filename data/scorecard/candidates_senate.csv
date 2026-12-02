@@ -16,6 +16,7 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|CO|S|regular,Libertarian,O,Blake Huber,1.23,33143.0,33143.0
 2026|CO|S|regular,Unity,O,Adam Withrow,0.51,13717.0,13717.0
 2026|CO|S|regular,Approval Voting,O,Christopher Baum,0.16,4269.0,4269.0
+2026|CO|S|regular,Write-in,O,Write-in,0.0,34.0,34.0
 2026|DE|S|regular,Democratic,D,Chris Coons,63.35,240587.0,240587.0
 2026|DE|S|regular,Republican,R,Michael Katz,36.3,137837.0,137837.0
 2026|DE|S|regular,Write-in,O,Write-in,0.35,1330.0,1330.0
@@ -33,9 +34,9 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|IA|S|regular,Republican,R,Ashley Hinson,46.3,631276.0,631276.0
 2026|IA|S|regular,Libertarian,O,Thomas Laehn,3.07,41829.0,41829.0
 2026|IA|S|regular,Write-in,O,Write-in,0.12,1653.0,1653.0
-2026|KS|S|regular,Democratic,D,Adam Hamilton,51.18,571573.0,571573.0
-2026|KS|S|regular,Republican,R,Roger Marshall,45.79,511360.0,511360.0
-2026|KS|S|regular,Libertarian,O,David Graham,3.03,33848.0,33848.0
+2026|KS|S|regular,Democratic,D,Adam Hamilton,51.17,572401.0,572401.0
+2026|KS|S|regular,Republican,R,Roger Marshall,45.8,512385.0,512385.0
+2026|KS|S|regular,Libertarian,O,David Graham,3.03,33947.0,33947.0
 2026|KY|S|regular,Republican,R,Andy Barr,54.99,784869.0,784869.0
 2026|KY|S|regular,Democratic,D,Charles Booker,42.9,612357.0,612357.0
 2026|KY|S|regular,Kentucky,O,Christopher Campbell,2.09,29892.0,29892.0
@@ -65,10 +66,11 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|MS|S|regular,Democratic,D,Scott Colom,49.36,480153.0,480153.0
 2026|MS|S|regular,Republican,R,Cindy Hyde-Smith,48.54,472122.0,472122.0
 2026|MS|S|regular,Independent,I,Ty Pinkins,2.1,20469.0,20469.0
-2026|MT|S|regular,Republican,R,Kurt Alme,48.17,235693.0,235693.0
-2026|MT|S|regular,Independent,I,Seth Bodnar,37.72,184574.0,184574.0
-2026|MT|S|regular,Democratic,D,Alani Bankhead,12.26,59984.0,59984.0
+2026|MT|S|regular,Republican,R,Kurt Alme,48.15,235693.0,235693.0
+2026|MT|S|regular,Independent,I,Seth Bodnar,37.71,184574.0,184574.0
+2026|MT|S|regular,Democratic,D,Alani Bankhead,12.25,59984.0,59984.0
 2026|MT|S|regular,Libertarian,O,Kyle Austin,1.84,9018.0,9018.0
+2026|MT|S|regular,Write-in,O,Write-in,0.05,261.0,261.0
 2026|NE|S|regular,Republican,R,Pete Ricketts,49.84,382401.0,382401.0
 2026|NE|S|regular,Independent,I,Dan Osborn,44.15,338741.0,338741.0
 2026|NE|S|regular,Working People,O,Robin Richards,2.61,20045.0,20045.0
@@ -93,11 +95,11 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|OK|S|regular,Independent,I,Curtis Stinnett,1.31,14635.0,14635.0
 2026|OK|S|regular,Independent,I,Ron Meinhardt,1.3,14504.0,14504.0
 2026|OK|S|regular,Libertarian,O,Sevier White,0.91,10209.0,10209.0
-2026|OR|S|regular,Democratic,D,Jeff Merkley,58.15,1150323.0,1150323.0
-2026|OR|S|regular,Republican,R,David Brock Smith,38.49,761536.0,761536.0
-2026|OR|S|regular,Progressive,O,Chris Henry,2.26,44788.0,44788.0
-2026|OR|S|regular,Libertarian,O,Gary Dye,1.03,20292.0,20292.0
-2026|OR|S|regular,Write-in,O,Write-in,0.07,1365.0,1365.0
+2026|OR|S|regular,Democratic,D,Jeff Merkley,58.14,1151954.0,1151954.0
+2026|OR|S|regular,Republican,R,David Brock Smith,38.5,762717.0,762717.0
+2026|OR|S|regular,Progressive,O,Chris Henry,2.27,44946.0,44946.0
+2026|OR|S|regular,Libertarian,O,Gary Dye,1.03,20351.0,20351.0
+2026|OR|S|regular,Write-in,O,Write-in,0.07,1366.0,1366.0
 2026|RI|S|regular,Democratic,D,Jack Reed,66.78,240707.0,240707.0
 2026|RI|S|regular,Republican,R,Raymond McKay,29.26,105459.0,105459.0
 2026|RI|S|regular,Independent,I,Michael Bahry,3.76,13563.0,13563.0
