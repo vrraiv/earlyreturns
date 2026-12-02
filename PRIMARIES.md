@@ -1592,6 +1592,6 @@ The chance of a pledged majority, 2008 D, run 4 (run 3's figure for Obama in bra
   outcome set by a later decision, and it is the point of the rule: a live forecast in 2027 would be in the same
   position.
 - **C4 and C5.** The exit rule was refitted, since g changes in 2008 D's rows (Clinton's Florida delegates no longer
-  count before 31 May); the g slope moves by up to 0.36 (2020 D left out; 0.19 to 0.32 in four other folds) and the national input's by 0.02 or less.
+  count before 31 May); the g slope moves by up to 0.36 (2020 D left out; 0.18 to 0.32 in five other folds) and the national input's by 0.02 or less.
   C4's comparison with a flat rate is unchanged (five of seven). C5 for 2008 D moves (83%, 70% and 95% within on the
   day, at 7 and at 30 days, against 83%, 83% and 89%), through the exit rule; 2016 D and 2016 R are unchanged.
