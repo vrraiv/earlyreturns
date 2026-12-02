@@ -427,6 +427,41 @@ FiveThirtyEight's favourability file starts after 2020. Wording and population d
 11, short of the bar, nothing was collected and the test is not registered. The card is parked until a public, dated
 dataset of nominee favourability reaches back to 1996 or earlier.
 
+**DA-13, parked, and with it EC-11 (2026-12-01).** DA-13 asked what state presidential polls exist before 2004, as an
+availability check: sources, coverage and terms, with no poll file fetched and no result set beside a poll. Before the
+search, the owner set a bar. A collection is worth a card only if at least 3 elections before 2004 qualify. An election
+qualifies if its final 30 days have at least 15 polls in total across its 10 closest states, or polls in at least 15
+states. The 10 closest states were listed from the repo's results, and the search was given only the lists.
+
+- 2000 qualifies from the repo's own file: 335 state polls in 49 states in its final 30 days, 86 of them in the 10
+  closest states (counts only).
+- 1972 to 1996 found nothing that qualifies (the search read archive metadata only: DataCite, Harvard Dataverse,
+  the Roper Center's study pages):
+
+| Election | Polls in the 10 closest states | States with a poll |
+|---|---|---|
+| 1972 | 3 | 2 |
+| 1976 | 3 | 2 |
+| 1980 | 1 | 4 |
+| 1984 | 4 | 7, and 3 more dated by month only |
+| 1988 | 7 | 11, and 2 more dated by month only |
+| 1992 | 3 | 9 |
+| 1996 | 0 | 4 |
+
+- Almost all of it sits in the Roper Center's archive. Its terms bar redistribution and allow derived works only as
+  written narrative. The California Field Poll (Harvard Dataverse) is the one open set, for one state.
+- ABC News and the Washington Post pooled surveys of 48 or 50 states in 1984 and 1988, with a state weight. Counted
+  as separate polls by state they might lift both years to the bar, but each is one survey of a few hundred
+  interviews a state (15,933 over 48 states in 1984), 1988's ran mostly before the final 30 days, and confirming them
+  needs ICPSR's codebook through a member login. They were not counted.
+- Author-held collections would not change the count: DeSart and Holbrook's state polls are from September, Shaw's
+  replication file has no dated polls, and Cohen's 1996 file was not identified. No author was contacted.
+
+With 1 of 3, DA-13 is parked until a public file of dated state polls for 1972 to 1996 appears, or until ICPSR or
+Roper access on terms that allow derived tables. EC-11 was optional on the condition that DA-13 found a lot more data,
+so it is parked with it: its state test has no older polls to run on, and its national test alone was judged
+unlikely to overturn the two diagnostics already run.
+
 **Presumptive rule (confirmed 2026-11-20).**
 
 - A nominee is presumptive from the day news delegate counts gave them a majority of the convention's delegates.
