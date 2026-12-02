@@ -1295,6 +1295,10 @@ before the build and agreed on 2026-12-02, with one change at the owner's reques
 - **Money.** Whether a candidate leaves surely depends on fundraising and on whether they fund themselves (the owner,
   2026-12-02). Neither is in the repo. The FEC's filings (monthly for presidential candidates in an election year)
   would be the source; adding them would be a data card, and a sixth input to rule 8 a change put to the owner.
+- **Home states** (the owner's comment on the check, 2026-12-02). Kasich's miss in 2016 R is mostly Ohio's 66
+  winner-take-all delegates, won at home. Section 3 has no home-state term (its known gaps: a home state is usually
+  polled, so rule 11 covers it). Whether the data would find one is open: Kasich may be an outlier among recent
+  home-state candidates, and 2016 R an outlier among contests. Not modelled; noted.
 
 ### What was built (PP-7, 2026-12-02), before the check was run
 
