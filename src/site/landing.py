@@ -453,8 +453,9 @@ def main(scorecard=None, cards=True):
     import special                  # /specials/<race>/ for each live record (SP-7)
     for path in special.main([]):
         out[path] = None
-    import model                    # /model/ (SI-5), from src/site/model.json
-    out[model.main([])] = None
+    import model                    # /model/ and /model/<key>/ (SI-5, SI-11), from src/site/model.json
+    for path in model.main([]):
+        out[path] = None
     try:
         if not cards:
             raise RuntimeError("left as committed (run landing.py or build.py --all to redraw)")

@@ -381,6 +381,13 @@ ul.dates li.target .when { color: var(--accent); }
 .mdl h2 .tag.st-locked { border-color: var(--accent-line); color: var(--accent); }
 .mdl h3 { margin: 28px 0 8px; }
 .mdl h4 { margin: 0 0 4px; font-size: .95rem; font-weight: 600; color: var(--head); }
+/* a model's own page (SI-11): the bar of tabs is sticky, so a heading jumped to clears it */
+.mpage .mdl { margin-top: 4px; }
+.mpage .mdl h2 { margin-top: 0; }
+.mpage .mdl h3[id], .mpage .ecx { scroll-margin-top: 116px; }
+.onpage { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 14px 0 6px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); font-size: .86rem; max-width: 1000px; }
+.onpage span { font-size: .76rem; font-weight: 600; color: var(--text-3); }
+.onpage ul { display: flex; flex-wrap: wrap; gap: 4px 16px; list-style: none; margin: 0; padding: 0; }
 /* the flow chart: three columns, one row per step. An input sits beside the step that reads it. */
 .flow { --gap: 40px; --line: var(--text-3); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, .95fr); column-gap: var(--gap); row-gap: 24px; margin: 12px 0 8px; max-width: 1000px; }
 .flow .colhead { grid-row: 1; font-size: .78rem; font-weight: 600; color: var(--text-2); margin-bottom: -10px; }

@@ -1,11 +1,17 @@
-"""Build the model page, /model/ (work plan card SI-5): one section per model, each drawn two ways.
+"""Build the model pages (work plan cards SI-5 and SI-11): a main page at /model/ and a page for each model at
+/model/<key>/, each model drawn two ways.
 
-    python src/site/model.py                      (src/site/landing.py runs this too, and so does build.py)
-    python src/site/model.py --preview OUT        writes OUT/model/index.html, leaving site/ alone
+    python src/site/model.py                      (src/site/landing.py runs this too, and so does build.py through it)
+    python src/site/model.py --preview OUT        writes OUT/model/..., leaving site/ alone
 
-Every word and number on the page comes from src/site/model.json; nothing is computed here and nothing is read from
-the model outputs, so the page changes only when that file does. It carries no build date: a rebuild writes the same
-bytes, and the daily scorecard job leaves it alone.
+Every word and number on the pages comes from src/site/model.json; nothing is computed here and nothing is read from
+the model outputs, so the pages change only when that file does. They carry no build date: a rebuild writes the same
+bytes, and the daily scorecard job leaves them alone.
+
+Every page has the same bar under the site's header, as the election data pages do: "The models", linking to the
+main page, and a row of tabs, one for the main page and one for each model, the current one marked. A model page
+then lists what is on it. Old links to a section of the one page (/model/#senate, SI-5) are forwarded by a short
+script on the main page; FORWARD below lists them.
 
 Each model in model.json has:
   flow      the flow chart: `steps` in order (title, text, `fit` = what is estimated or assumed, `reads` = the inputs
@@ -20,7 +26,8 @@ Each model in model.json has:
             makes draws. The script is src/site/model_explorer.js, inlined. Swapping the election means running that
             command for the new one and changing `draws` and the words beside it.
   tested    how it was tested: a sentence, a few figures and their caveats.
-  stands    where the model stands, and `links` (a `path` inside the site, relative to /model/, or a full `url`).
+  stands    where the model stands, and `links` (a `path` inside the site, relative to /model/, or a full `url`;
+            a model's own page sits one level down, so the build adds "../" to each path).
 
 The numbers in model.json are copied by hand from the notes (BACKTEST.md, ELECTORAL_COLLEGE.md, PRIMARIES.md,
 SPECIALS.md, FORECAST.md, the 2026 method tab and the cards' decisions in planning/plan.js); change them there first. The styles are in site/assets/site.css ("the model page").
@@ -132,16 +139,16 @@ def explorer(m):
 """
 
 
-def explorer_script():
-    """The explorer's settings and script, for the end of the page (one explorer, the first model that has one)."""
-    m = next((m for m in M["models"] if m.get("explorer")), None)
-    if not m:
+def explorer_script(m):
+    """The explorer's settings and script, for the end of the model's page. The saved draws stay at /model/data/,
+    one level up from the page."""
+    if not m.get("explorer"):
         return ""
     D, X = draws_meta(m), m["explorer"]
     # the address carries a hash of the file's bytes: the draws are rewritten under one name when the design changes,
     # and the contest-to-bit map lives in this page, so a cached copy from an older build must not be read
     version = hashlib.sha1((DRAWS / D["file"]).read_bytes()).hexdigest()[:10]
-    ex = {"meta": D, "file": f'data/{D["file"]}?v={version}', "dem": X["dem"], "rep": X["rep"],
+    ex = {"meta": D, "file": f'../data/{D["file"]}?v={version}', "dem": X["dem"], "rep": X["rep"],
           "names": {c: landing.BOARD_NAMES[c] for c in D["contests"]},
           "tiles": {c: list(landing.BOARD_TILES[c]) for c in D["contests"] if c in landing.BOARD_TILES},
           "districts": list(landing.BOARD_DISTRICTS)}
@@ -151,7 +158,21 @@ def explorer_script():
 
 
 def links(m):
-    return " · ".join(f'<a href="{E(x.get("path") or x["url"])}">{E(x["text"])}</a>' for x in m.get("links", []))
+    """A path is written relative to /model/; the model's page is one level down."""
+    return " · ".join(f'<a href="{E("../" + x["path"] if x.get("path") else x["url"])}">{E(x["text"])}</a>'
+                      for x in m.get("links", []))
+
+
+def parts(m):
+    """What is on a model's page, in order: (anchor, heading)."""
+    H = M["heads"]
+    return ([("flow", H["flow"]), ("timeline", H["timeline"])] + ([("explorer", m["explorer"]["head"])] if m.get("explorer") else [])
+            + [("tested", H["tested"]), ("stands", H["stands"])])
+
+
+def onpage(m):
+    items = "".join(f'<li><a href="#{a}">{E(t)}</a></li>' for a, t in parts(m))
+    return f'<nav class="onpage" aria-label="On this page"><span>On this page</span><ul>{items}</ul></nav>'
 
 
 def section(m):
@@ -159,51 +180,91 @@ def section(m):
     return f"""<section class="mdl" id="{E(m["key"])}">
 <h2>{E(m["name"])} <span class="tag st-{E(m["status"]["kind"])}">{E(m["status"]["label"])}</span></h2>
 <p class="lede">{E(m["summary"])}</p>
-<h3>{E(H["flow"])}</h3>
+{onpage(m)}
+<h3 id="flow">{E(H["flow"])}</h3>
 {flow(m)}
-<h3>{E(H["timeline"])}</h3>
+<h3 id="timeline">{E(H["timeline"])}</h3>
 {timeline(m)}
-{explorer(m)}<h3>{E(H["tested"])}</h3>
+{explorer(m).replace("<h3>", '<h3 id="explorer">', 1)}<h3 id="tested">{E(H["tested"])}</h3>
 {tested(m)}
-<h3>{E(H["stands"])}</h3>
+<h3 id="stands">{E(H["stands"])}</h3>
 <p>{E(m["stands"])}</p>
 <p class="small">{links(m)}</p>
 </section>
 """
 
 
+def bar(prefix, active):
+    """The bar under the site's header: "The models", linking to the main page, and a tab for the main page and for
+    each model. `prefix` leads from the page to /model/."""
+    tabs = [("index", "Overview", prefix or "./")] + [(m["key"], m["name"], f'{prefix}{m["key"]}/') for m in M["models"]]
+    nav = "".join(f'<a href="{E(p)}"{" class=on aria-current=page" if k == active else ""}>{E(t)}</a>' for k, t, p in tabs)
+    # on a narrow screen the row scrolls sideways: bring the marked tab into view (the row only, never the page), and
+    # again once the web font is in, since the tabs widen when it arrives
+    centre = ("<script>(function(){var n=document.getElementById('mtabs'),a=n&&n.querySelector('a.on');if(!a)return;"
+              "function f(){n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2;}"
+              "f();if(document.fonts)document.fonts.ready.then(f);})();</script>")
+    return (f'<header class="top"><div class="wrap">\n  <div class="topbar"><h1><a href="{prefix or "./"}">{E(M["title"])}</a></h1></div>\n'
+            f'  <nav class="tabs" id="mtabs" aria-label="The models">{nav}</nav>\n</div></header>\n{centre}')
+
+
 def index():
-    """One card per model, linking to its section."""
-    rows = "".join(f'<a class="sec" href="#{E(m["key"])}"><h3>{E(m["name"])}</h3><p>{E(m["status"]["label"])}</p></a>'
+    """One card per model, linking to its page."""
+    rows = "".join(f'<a class="sec" href="{E(m["key"])}/"><h3>{E(m["name"])}</h3><p>{E(m["status"]["label"])}</p></a>'
                    for m in M["models"])
     return f'<div class="sections mindex">{rows}</div>'
 
 
-def page():
+# Old links to a section of the one model page (SI-5), forwarded to the model's own page. A server never sees what
+# follows "#", so a script on the main page does it.
+FORWARD = {**{m["key"]: f'{m["key"]}/' for m in M["models"]},
+           **{"ecx": f'{m["key"]}/#ecx' for m in M["models"] if m.get("explorer")}}
+
+
+def forward_script():
+    return ("<script>(function(){var t=" + json.dumps(FORWARD, separators=(",", ":")) + ";function f(){var h=location.hash.slice(1);"
+            "if(Object.prototype.hasOwnProperty.call(t,h))location.replace(t[h]);}f();addEventListener('hashchange',f);})();</script>\n")
+
+
+def hub():
     title = f'{M["title"]} · {landing.S["name"]}'
-    return landing.head(title, M["description"], "../", landing.og(title, M["description"], "og-home.png", "model/")) + f"""<body class="model">
+    return landing.head(title, M["description"], "../", forward_script() + landing.og(title, M["description"], "og-home.png", "model/")) + f"""<body class="model">
 {shell.header("../", "model")}
+{bar("", "index")}
 <main class="wrap">
-<h1>{E(M["title"])}</h1>
 <p class="lede">{E(M["lede"])}</p>
 <p class="note">{E(M["note"])}</p>
 {index()}
-{"".join(section(m) for m in M["models"])}</main>
-""" + landing.foot(explorer_script())
+</main>
+""" + landing.foot()
+
+
+def page(m):
+    title = f'{m["name"]} · {M["title"]} · {landing.S["name"]}'
+    return landing.head(title, m["summary"], "../../", landing.og(title, m["summary"], "og-home.png", f'model/{m["key"]}/')) + f"""<body class="model mpage">
+{shell.header("../../", "model")}
+{bar("../", m["key"])}
+<main class="wrap">
+{section(m)}</main>
+""" + landing.foot(explorer_script(m))
 
 
 def main(argv=None):
+    """Writes the main page, a page for each model and the saved draws; returns the paths written."""
     argv = sys.argv[1:] if argv is None else argv
-    root = Path(argv[1]) if argv[:1] == ["--preview"] else SITE
-    out = root / "model" / "index.html"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(page(), encoding="utf-8")
+    root = (Path(argv[1]) if argv[:1] == ["--preview"] else SITE) / "model"
+    pages = {root / "index.html": hub(), **{root / m["key"] / "index.html": page(m) for m in M["models"]}}
+    for path, text in pages.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+    out = list(pages)
     for m in M["models"]:                       # the saved draws, copied as committed (never made here)
         if m.get("explorer"):
-            f = draws_meta(m)["file"]
-            (out.parent / "data").mkdir(exist_ok=True)
-            (out.parent / "data" / f).write_bytes((DRAWS / f).read_bytes())
-    print("built", out)
+            f = root / "data" / draws_meta(m)["file"]
+            f.parent.mkdir(exist_ok=True)
+            f.write_bytes((DRAWS / f.name).read_bytes())
+            out.append(f)
+    print("built", ", ".join(str(p.relative_to(root.parent)).replace("\\", "/") for p in out))
     return out
 
 
