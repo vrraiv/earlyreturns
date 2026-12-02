@@ -244,7 +244,8 @@ def index():
 # Old links to a section of the one model page (SI-5), forwarded to the model's own page. A server never sees what
 # follows "#", so a script on the main page does it.
 FORWARD = {**{m["key"]: f'{m["key"]}/' for m in M["models"]},
-           **{"ecx": f'{m["key"]}/#ecx' for m in M["models"] if m.get("explorer")}}
+           **{"ecx": f'{m["key"]}/#ecx' for m in M["models"] if m.get("explorer")},
+           "electoral-college": "president/"}   # the presidential model's section, named for the electoral college until SI-11
 
 
 def forward_script():

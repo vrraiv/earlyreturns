@@ -40,7 +40,9 @@ OLD_TABS = ["overview", "scorecard", "senate", "house", "method", "bias", "backt
 FORWARD = ("<script>(function(){function f(){var h=location.hash.slice(1),t=" + json.dumps(OLD_TABS, separators=(",", ":")) +
            ";if(t.indexOf(h)>=0||h.indexOf('senate/')===0||h.indexOf('house/')===0)"
            "location.replace('2026/forecast/'+location.hash);}f();addEventListener('hashchange',f);})();</script>")
-REDIRECTS = "/data/* /2026/data/:splat 301\n"
+REDIRECTS = ("/data/* /2026/data/:splat 301\n"
+             # the presidential model's page, named for the electoral college before SI-11's names
+             "/model/electoral-college /model/president/ 301\n/model/electoral-college/* /model/president/:splat 301\n")
 
 
 def head(title, desc, prefix, extra=""):
