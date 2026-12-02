@@ -6,7 +6,7 @@
    A card that cannot go on for now carries `parked`: since when, why, what would unblock it, and when to look again
    (`revisit`, a month, every three months by default). The page's Parked list gathers them. */
 window.PLAN = {
-  version: "2026-12-01e",
+  version: "2026-12-01f",
 
   deadlines: [
     { id: "primaries", label: "Primaries model, first version", date: "2027-05-31", display: "May 2027", note: "Decided 2026-11-20 (PP-1): the track goes ahead, both parties." },
@@ -1272,8 +1272,20 @@ window.PLAN = {
           details: [
             "Track passed plans and court rulings.",
             "Rebuild district lean on the lines in force.",
-            "The Downballot's redistribution analyses show how each new district is built from old ones; see CM-9."
-          ] },
+            "The Downballot's redistribution analyses show how each new district is built from old ones; see CM-9.",
+            "Decided 2026-12-01, the scope: detect and refuse now, rebuild later. A weekly check flags any change to a state's map; a person sets the state's status (on its 2026 lines, in doubt, or on new lines), because no source gives statuses a script could read. The House lean lookup refuses a state on new lines and warns for one in doubt. Rebuilding lean on new lines waits until a change trips, or for CM-9. The rules are in `SPECIALS.md`, section 6, agreed before any code.",
+            "Not watched, by the owner's decision: how Maine and Nebraska award their electoral votes. A change there would be widely reported and needs no code.",
+            "Sources: Wikipedia's 2027–2028 and 2025–2026 redistricting pages, by state section, and the time All About Redistricting (Loyola Law School) last modified each state's page (times and links only; it states no reuse licence). Democracy Docket and the Redistricting Data Hub were ruled out: their terms bar automated collection.",
+            "Built 2026-12-01. Replayed over the 2025–2026 page's history, the check flags all eleven states whose plans passed. The seed has every state on its 2026 lines. For a later rebuild, the Census Bureau publishes district shapes for the 2026 lines."
+          ],
+          checklist: [
+            { id: "a", text: "Rules agreed and written into the note" },
+            { id: "b", text: "Watch built; the replay flags every plan that passed in 2025 and 2026" },
+            { id: "c", text: "The House lean lookup refuses a state on new lines" },
+            { id: "d", text: "First weekly run on GitHub Actions clean" },
+            { id: "e", text: "Lean rebuilt for the first state whose lines change (or at CM-9)" }
+          ],
+          refs: ["SPECIALS.md", "src/collect/redistricting_watch.py", "data/interim/redistricting_watch.csv", ".github/workflows/redistricting-watch.yml", "src/model/single_race.py"] },
         { id: "OP-7", title: "Freeze routine for 2028", kind: "story", phase: "p4", needs: ["OP-1"],
           why: "The final-forecast routine handles one election date and two chambers.",
           details: [
