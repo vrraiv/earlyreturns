@@ -1243,6 +1243,18 @@ before the build and agreed on 2026-12-02, with one change at the owner's reques
     `primary_calendar.py` gives them. A candidate wins in a draw with more than half of the pledged delegates of all
     the cycle's places, unbound and cancelled ones included. A draw with no such candidate after the last contest is
     "no majority". Unpledged delegates (superdelegates, automatic delegates, unbound party members) are not modelled.
+    - **Amended 2026-12-02, after the second run (the owner's call): seating as known.** A delegation a national party
+      has sanctioned counts as the party had seated it on the forecast date, in its delegates and in the bar alike:
+      not at all while stripped, at the weight and split the party set once it decided (a split it set replaces the
+      allocation). The decisions are entered in `data/supplement/primary_seating.csv`, each with its source. The
+      majority is read against the bar as known on the forecast date; the event a forecast is scored against is
+      the majority on the last contest's date, under the seating known then. A forecast does not foresee a later
+      seating decision. Written as a live round would need it (2027 on), not because it is expected to forecast
+      better. For 2008 D (from the stored Green Papers pages): Florida stripped as of 5 October 2007 and Michigan on
+      1 December 2007, both before the window opened; on 31 May 2008 both seated at half a vote, with pledged votes
+      of Clinton 52.5, Obama 33.5 and Edwards 6.5 (Florida) and Clinton 34.5 and Obama 29.5 (Michigan). The full
+      votes restored on 24 August came after the calendar. The Republican penalties of 2008 and 2012 are already in
+      the rules file's totals, set by rule before each window, so the file needs no row for them.
 17. **Delegates already won.** On a forecast date, each place that has voted carries the real results run through
     rules 11 to 15 with δ = 0 (as rule 9). For 2028, the published totals are shown beside them.
 
@@ -1290,7 +1302,7 @@ before the build and agreed on 2026-12-02, with one change at the owner's reques
 **Known gaps**
 
 - **2008 D's Florida and Michigan.** The rules file holds the totals the Green Papers give; the half-vote seating
-  decided on 31 May 2008 is not modelled for earlier dates.
+  decided on 31 May 2008 is not modelled for earlier dates. (Closed by rule 16's amendment of 2026-12-02.)
 - **Democratic district delegates in 2008 and 2012** are split evenly across districts (rule 14); the DNC's formula
   weights them by past Democratic vote.
 - **Ballot access, votes cast before a withdrawal and momentum** are not modelled, as in section 3.
