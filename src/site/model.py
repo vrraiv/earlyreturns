@@ -8,6 +8,10 @@ Every word and number on the pages comes from src/site/model.json; nothing is co
 the model outputs, so the pages change only when that file does. They carry no build date: a rebuild writes the same
 bytes, and the daily scorecard job leaves them alone.
 
+The main page carries what the models have in common (`hub` in model.json: the two kinds of model, the shape a
+Stepwise model shares, how to read a model page, how a model is tested, and the status labels). Each model has a
+`kind`, Stepwise or Joint (`kinds`), shown beside its status and linking to the main page's explanation.
+
 Every page has the same bar under the site's header, as the election data pages do: "The models", linking to the
 main page, and a row of tabs, one for the main page and one for each model, the current one marked. A model page
 then lists what is on it. Old links to a section of the one page (/model/#senate, SI-5) are forwarded by a short
@@ -178,7 +182,7 @@ def onpage(m):
 def section(m):
     H = M["heads"]
     return f"""<section class="mdl" id="{E(m["key"])}">
-<h2>{E(m["name"])} <span class="tag st-{E(m["status"]["kind"])}">{E(m["status"]["label"])}</span></h2>
+<h2>{E(m["name"])} {kind_tag(m, "../")}<span class="tag st-{E(m["status"]["kind"])}">{E(m["status"]["label"])}</span></h2>
 <p class="lede">{E(m["summary"])}</p>
 {onpage(m)}
 <h3 id="flow">{E(H["flow"])}</h3>
@@ -192,6 +196,28 @@ def section(m):
 <p class="small">{links(m)}</p>
 </section>
 """
+
+
+def kind_tag(m, prefix):
+    """The kind of model (Stepwise or Joint), linking to where the main page explains the two."""
+    K = M["kinds"][m["kind"]]
+    return f'<a class="tag kind" href="{prefix}#kinds" title="{E(K["title"])}">{E(K["name"])}</a> '
+
+
+def hub_sections():
+    """What the models have in common: each part a heading, paragraphs, and an optional list of terms."""
+    out = []
+    for h in M["hub"]:
+        paras = "".join(f"<p>{E(t)}</p>" for t in h.get("text", []))
+        terms = "".join(f"<dt>{E(x['t'])}</dt><dd>{E(x['d'])}</dd>" for x in h.get("list", []))
+        out.append(f'<section class="hubsec" id="{E(h["id"])}">\n<h2>{E(h["head"])}</h2>\n{paras}'
+                   + (f'<dl class="terms">{terms}</dl>' if terms else "") + "\n</section>\n")
+    return "".join(out)
+
+
+def hub_onpage():
+    items = "".join(f'<li><a href="#{E(h["id"])}">{E(h["head"])}</a></li>' for h in M["hub"])
+    return f'<nav class="onpage" aria-label="On this page"><span>On this page</span><ul>{items}</ul></nav>'
 
 
 def bar(prefix, active):
@@ -235,7 +261,8 @@ def hub():
 <p class="lede">{E(M["lede"])}</p>
 <p class="note">{E(M["note"])}</p>
 {index()}
-</main>
+{hub_onpage()}
+{hub_sections()}</main>
 """ + landing.foot()
 
 
