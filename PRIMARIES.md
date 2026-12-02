@@ -1350,7 +1350,8 @@ rule and the simulation, rules 5 to 10 and 18) and `src/model/primary_nomination
 convergence in six of the eight fits, though no input separates the exits (standardized slopes all under 1.1), so
 rule 9's fallback fired and gave ridge values. It also counted, on the last voting day, any later withdrawal as an
 event (E4). Both were changed after those values had been seen: the fit is now Newton's method, which converges in
-every fold, and E4 was written. Neither run's values have been set against any withdrawal. The values in use:
+every fold, and E4 was written. Neither run's values have been set against any withdrawal. The owner chose the Newton
+fit for the check (2026-12-02). The values in use:
 
 | Left out | a | g | log v | w | log n | Rows | Events |
 |---|--:|--:|--:|--:|--:|--:|--:|
