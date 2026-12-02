@@ -2,9 +2,11 @@
    Card ids and checklist item ids are permanent: saved statuses, ticks and notes are keyed by them.
    Add new ids; never renumber or reuse one.
    Public file: findings quoted here come from PLAN.md, src/postmortem/README.md and the public scorecard page.
-   No provisional numbers and nothing private; those belong in notes on the hosted page. */
+   No provisional numbers and nothing private; those belong in notes on the hosted page.
+   A card that cannot go on for now carries `parked`: since when, why, what would unblock it, and when to look again
+   (`revisit`, a month, every three months by default). The page's Parked list gathers them. */
 window.PLAN = {
-  version: "2026-12-01c",
+  version: "2026-12-01d",
 
   deadlines: [
     { id: "primaries", label: "Primaries model, first version", date: "2027-05-31", display: "May 2027", note: "Decided 2026-11-20 (PP-1): the track goes ahead, both parties." },
@@ -417,8 +419,13 @@ window.PLAN = {
           details: [
             "Added 2026-11-20 from the EC-2 plan. Collect favourable and unfavourable ratings of both nominees over each campaign, for as many past elections as have them.",
             "Then test, beside the sitting president's approval, whether a polling lead or deficit that moves with these ratings is more durable (`ELECTORAL_COLLEGE.md`, section 11, stage 3).",
-            "Sources and how far back they go are not yet known. Each one goes through DA-8 before its data is committed."
+            "Sources and how far back they go are not yet known. Each one goes through DA-8 before its data is committed.",
+            "Started 2026-12-01. Stage 3 had already run: no part of a month's poll movement reverts, with or without approval, so a favourability version was unlikely to pay. Decided by the owner before looking: scout first, and register the test only if at least 8 of the 11 elections from 1980 to 2020 have both nominees' favourability within the 30 days before 150, 100 and 60 days out.",
+            "Parked 2026-12-01 by that bar. A read-only search verified 6 of 11 (2000 to 2020: HuffPost Pollster's archived charts, PollingReport.com and RealClearPolitics). 1980 to 1996 have no public dated source; the readings sit in Roper iPoll, which is subscription-only and bars redistributing compiled data. Nothing was collected. Details in `ELECTORAL_COLLEGE.md`, section 11."
           ],
+          parked: { since: "2026-12-01", revisit: "2027-03",
+            why: "Only 6 of the 11 elections from 1980 to 2020 have dated favourability for both nominees in public sources; the bar set beforehand was 8.",
+            unblock: "A public, dated dataset of both nominees' favourability over the campaign, reaching back to 1996 or earlier (two more elections clear the bar), or access to Roper iPoll on terms that allow derived tables." },
           checklist: [
             { id: "a", text: "Sources and coverage found" },
             { id: "b", text: "Collected" },

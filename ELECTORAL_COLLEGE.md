@@ -406,6 +406,27 @@ from nowcast to forecast is close to nothing. For these candidates:
 
 Still not in the repo: candidate favourability (DA-9).
 
+**DA-9, parked (2026-12-01).** Stage 3 ran before DA-9 could: its candidate 5 gave $\rho = 0$ in every fit, so no part of
+the last month's movement reverts, whether or not it came with approval. A favourability version stayed open: $\rho$
+could not go below 0, favourability covers both nominees, and it splits the movement differently. It would now be a new
+candidate under section 21, declared as suggested by stage 3.
+
+Before collecting anything, the owner set a bar: the test is worth registering only if at least 8 of the 11 elections
+from 1980 to 2020 have both nominees' favourability near 150, 100 and 60 days out. "Near" means a reading whose fieldwork
+ended in the 30 days up to the date. 2024 was not looked at. A read-only search of public sources (2026-12-01) verified
+6 of 11:
+
+| Elections | Source | Reuse |
+|---|---|---|
+| 2012, 2016; Obama in 2008 | HuffPost Pollster favourability charts, via the Internet Archive (CSV and API, with fieldwork dates) | CC BY-NC-SA 3.0 |
+| 2000, 2004; McCain in 2008 (3 readings at 150 days) | PollingReport.com pages, via the Internet Archive | copyrighted, no licence |
+| 2020 | RealClearPolitics favourability tables, via the Internet Archive (rows carry no year) | unclear, likely restricted |
+| 1980 to 1996 | none public with dates: Gallup's open table has one autumn reading per nominee, ANES asks feeling thermometers, and the dated readings sit in Roper iPoll (subscription; its terms bar redistributing compiled data) | |
+
+FiveThirtyEight's favourability file starts after 2020. Wording and population differ between pollsters. With 6 of
+11, short of the bar, nothing was collected and the test is not registered. The card is parked until a public, dated
+dataset of nominee favourability reaches back to 1996 or earlier.
+
 **Presumptive rule (confirmed 2026-11-20).**
 
 - A nominee is presumptive from the day news delegate counts gave them a majority of the convention's delegates.

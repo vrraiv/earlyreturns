@@ -181,6 +181,10 @@ button.primary { font: inherit; font-weight: 600; font-size: .88rem; padding: 6p
 .idea-row .spacer { flex: 1 1 auto; }
 button.ghost { font: inherit; font-size: .8rem; padding: 3px 10px; border-radius: 6px; border: 1px solid var(--border); background: transparent; color: var(--text-2); cursor: pointer; }
 button.ghost.danger { border-color: var(--blocked); color: var(--blocked); }
+.parked { margin: 8px 0 0; padding: 8px 12px; border-left: 3px solid var(--dropped); background: var(--surface-2); border-radius: 0 6px 6px 0; font-size: .88rem; max-width: 74ch; }
+.parked.due { border-left-color: var(--accent); }
+.parked.due .lab { color: var(--accent); }
+.parked p { margin: 4px 0 0; }
 ul.rules { padding-left: 18px; display: flex; flex-direction: column; gap: 9px; max-width: 74ch; margin: 10px 0; }
 
 @media (max-width: 860px) {
@@ -231,7 +235,7 @@ var ST_DEC = { todo: "Open", doing: "Discussing", blocked: "Blocked", done: "Dec
 var KIND = { story: "Story", decision: "Decision", gate: "Gate", session: "Session", milestone: "Milestone" };
 var IDEA_ST = [["new", "New"], ["shortlist", "Shortlisted"], ["parked", "Parked"], ["dropped", "Dropped"]];
 var COLLS = ["cards", "tracks", "ideas"];
-var STATIC = { overview: 1, timeline: 1, decisions: 1, ideas: 1, rules: 1 };
+var STATIC = { overview: 1, timeline: 1, decisions: 1, ideas: 1, parked: 1, rules: 1 };
 
 var cards = {}, trackOf = {}, tracks = {}, phases = {}, order = [];
 P.tracks.forEach(function (t) { tracks[t.id] = t; t.cards.forEach(function (c) { cards[c.id] = c; trackOf[c.id] = t; order.push(c); }); });
@@ -442,6 +446,7 @@ function cardHTML(c) {
     '<span class="caret" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span><span class="cid">' + id + '</span><span class="ctitle">' + esc(c.title) + "</span></button>" + statusSelect(c) + "</div>";
   h += '<div class="card-meta" data-meta>' + metaHTML(c) + "</div>";
   if (c.why) h += '<p class="why">' + md(c.why) + "</p>";
+  if (c.parked) h += parkedHTML(c.parked);
   h += '<div class="card-body" id="b-' + id + '"' + (open ? "" : " hidden") + ">";
   if (c.details && c.details.length) h += "<ul>" + c.details.map(function (d) { return "<li>" + md(d) + "</li>"; }).join("") + "</ul>";
   if (c.checklist && c.checklist.length) h += '<div class="checks"><span class="lab">Steps</span>' + c.checklist.map(function (it) {
@@ -567,6 +572,23 @@ function ideasView() {
     '<form class="idea-form" id="idea-form"><div class="field wide"><label for="idea-text">New idea</label><textarea id="idea-text" rows="2" placeholder="What is the idea, and what would it fix?"></textarea></div>' +
     '<div class="field"><label for="idea-track">Track</label><select class="sm" id="idea-track">' + trackOptions("") + '</select></div><button type="submit" class="primary">Add idea</button></form>' + live("ideas");
 }
+/* Parked cards: plan.js gives each one `parked` (since, why, what would unblock it, revisit as a month). */
+function monthLabel(ym) { var d = new Date(ym + "-15T12:00:00"); return isNaN(d) ? ym : d.toLocaleDateString(undefined, { year: "numeric", month: "long" }); }
+function lookDue(pk) { return !!pk.revisit && new Date().toISOString().slice(0, 7) >= pk.revisit; }
+function parkedHTML(pk) {
+  return '<div class="parked' + (lookDue(pk) ? " due" : "") + '"><span class="lab">Parked since ' + esc(fmtDate(pk.since + "T12:00:00")) +
+    (pk.revisit ? " \u00b7 look again " + (lookDue(pk) ? "now (due " + esc(monthLabel(pk.revisit)) + ")" : "in " + esc(monthLabel(pk.revisit))) : "") + "</span>" +
+    "<p>" + md(pk.why) + "</p>" + (pk.unblock ? "<p><b>Unblocked by</b> " + md(pk.unblock) + "</p>" : "") + "</div>";
+}
+function parkedCards() {
+  return order.filter(function (c) { return c.parked; }).sort(function (a, b) { return String(a.parked.revisit || "9999").localeCompare(String(b.parked.revisit || "9999")); });
+}
+function parkedView() {
+  var cs = parkedCards();
+  var h = '<h1>Parked</h1><p class="lede">Cards that cannot go on for now, kept so they can be picked up if what blocks them changes: a new dataset, new access, a new tool. Each says why it stopped, what would unblock it, and when to look again, every three months unless the card says otherwise. To look again, check whether the blocker still holds; if it does, move the date on in <code>planning/plan.js</code>.</p>';
+  if (!cs.length) return h + '<p class="empty">Nothing is parked.</p>';
+  return h + '<div class="cards" id="parkedlist">' + cs.map(cardHTML).join("") + "</div>";
+}
 function rulesView() {
   return '<h1>Ground rules</h1><p class="lede">Standing rules that every track works under.</p><ul class="rules">' +
     P.rules.map(function (r) { return "<li><strong>" + md(r.title) + "</strong> " + md(r.text) + "</li>"; }).join("") + "</ul>" +
@@ -587,7 +609,9 @@ function railHTML() {
     h += '<a class="rl' + (view === t.id ? " on" : "") + '" href="#' + t.id + '"' + (view === t.id ? ' aria-current="page"' : "") + '><span class="rl-code">' + t.code + '</span><span class="rl-name">' + esc(t.short) + '</span><span class="rl-n">' + n.done + "/" + n.total + "</span>" + barHTML(n) + "</a>";
   });
   var od = order.filter(function (c) { return isDec(c) && !closed(statusOf(c)); }).length, ni = Object.keys(S.ideas).length;
-  return h + '<div class="rail-h">Working lists</div>' + link("decisions", "Decisions", od ? od + " open" : "") + link("ideas", "Ideas", ni || "") + link("rules", "Ground rules");
+  var pk = parkedCards(), pd = pk.filter(function (c) { return lookDue(c.parked); }).length;
+  return h + '<div class="rail-h">Working lists</div>' + link("decisions", "Decisions", od ? od + " open" : "") + link("ideas", "Ideas", ni || "") +
+    link("parked", "Parked", pk.length ? (pd ? pd + " due" : String(pk.length)) : "") + link("rules", "Ground rules");
 }
 
 /* ---------- drawing ---------- */
@@ -632,7 +656,7 @@ function refresh() {
 function render() {
   rail.innerHTML = railHTML();
   var h = store.mode === "local" ? '<p class="banner">This copy is not connected to the saved notes. Changes made here stay in this browser.</p>' : "";
-  h += view === "overview" ? overviewView() : view === "timeline" ? timelineView() : view === "decisions" ? decisionsView() : view === "ideas" ? ideasView() : view === "rules" ? rulesView() : trackView(tracks[view]);
+  h += view === "overview" ? overviewView() : view === "timeline" ? timelineView() : view === "decisions" ? decisionsView() : view === "ideas" ? ideasView() : view === "parked" ? parkedView() : view === "rules" ? rulesView() : trackView(tracks[view]);
   main.innerHTML = h;
   applyFilter(); sizeAll(main);
   var on = rail.querySelector(".on"); if (on && rail.scrollWidth > rail.clientWidth) rail.scrollLeft = Math.max(0, on.offsetLeft - rail.offsetLeft - 16);
