@@ -1,0 +1,21 @@
+{
+  "raceTitle": "U.S. House of Representatives District 19 - Districtwide Results",
+  "Reporting": "100% (428 of 428) precincts reporting",
+  "ReportingTime": "December 1, 2026, 7:14 p.m.",
+  "candidates": [
+    {
+      "Name": "Jimmy Panetta",
+      "Party": "Dem",
+      "Votes": "225,363",
+      "Percent": "72.1",
+      "incumbent": false
+    },
+    {
+      "Name": "Peter Coe Verbica",
+      "Party": "Rep",
+      "Votes": "87,327",
+      "Percent": "27.9",
+      "incumbent": false
+    }
+  ]
+}
