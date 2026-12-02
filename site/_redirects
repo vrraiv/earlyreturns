@@ -1,1 +1,3 @@
 /data/* /2026/data/:splat 301
+/model/electoral-college /model/president/ 301
+/model/electoral-college/* /model/president/:splat 301

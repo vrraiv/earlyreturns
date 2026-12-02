@@ -3,6 +3,65 @@
   "description": "How each forecast on Early Returns is made: what goes in, what the model does, what comes out, and how it was tested.",
   "lede": "How each forecast on this site is made: what goes in, what the model does with it, what comes out, and how it was tested.",
   "note": "Every model follows the same order of work: it is designed, tested on past elections, and then frozen. A forecast is locked before its election and scored against the results afterwards.",
+  "kinds": {
+    "stepwise": {"name": "Stepwise", "title": "Built in steps, each tested on its own"},
+    "joint": {"name": "Joint", "title": "One probability model, fitted in a single pass"}
+  },
+  "hub": [
+    {
+      "id": "kinds",
+      "head": "Two kinds of model",
+      "text": [
+        "Every race on this site has a Stepwise model. It is built in steps: an average of the polls, a starting point for each race, a blend of the two, and a simulation. Each step is tested on its own before it is kept. The House, the Senate and governors have only this kind.",
+        "The presidential forecast also has a Joint model, in development: one probability model of every poll and every result, fitted in a single pass, so that the steps above come out of the fit instead of being set one at a time. Both presidential models are tested on the same past elections, and both meet the 2024 election, held back until then, at the same time. Which one the site publishes is not decided.",
+        "The 2026 House and Senate forecasts were published in three versions: polls only, polls and fundamentals, and bias-adjusted. The Stepwise model carried forward is the polls and fundamentals version, and it is the forecast. The other two are kept as footnotes, reported beside it but not forecasts of their own."
+      ]
+    },
+    {
+      "id": "steps",
+      "head": "What a Stepwise model does",
+      "text": [
+        "Each model's page draws its own steps. Most share this shape."
+      ],
+      "list": [
+        {"t": "The national environment", "d": "How the country as a whole is leaning. For the House and Senate it is the mean of five generic-ballot averages, blended with an estimate from the fundamentals (presidential approval, the last House result and gas prices) fitted on elections from 1962 to 2022; in 2026 the polls got 56% of the weight. The governors model uses the same blend. A special election has no generic ballot to lean on, so its model estimates the environment from approval and the last House vote. The presidential model reads national polls of the two nominees, and the primaries each candidate's national share."},
+        {"t": "A starting point for each race", "d": "The seat's lean against the country, plus the national environment, plus something for an incumbent who runs. A race with no polls rests here."},
+        {"t": "The polls", "d": "Each race's polls, averaged. How differs by model: the House and Senate count recent polls more and shift a poll paid for by a party against its sponsor; governors and special elections take a plain average of the late polls."},
+        {"t": "The blend", "d": "The poll average and the starting point are weighed by how reliable each is. A race with many good polls rests mostly on them; a race with one or two stays near its starting point. The bar on each timeline shows the split."},
+        {"t": "The simulation", "d": "Thousands of simulated elections, drawn with errors the size of past misses. Where races are forecast together, each simulation draws one miss shared by all of them, as happens in real elections, and an error for each race on top."},
+        {"t": "What comes out", "d": "For each race, the margin, its range and each side's chance of winning; for a chamber, the spread of seats and the chance of control; for the presidency, the spread of electoral votes, the chance of reaching 270, and the popular vote."}
+      ]
+    },
+    {
+      "id": "reading",
+      "head": "How to read a model page",
+      "list": [
+        {"t": "From inputs to forecast", "d": "A flow chart. The model's steps run down the middle, each input sits beside the step that reads it, and what the model puts out is on the right. An input drawn dashed is past elections, used to set the model's numbers; a solid one is the election's own data."},
+        {"t": "Through the campaign", "d": "The same model across a campaign: what it sees at each stage and what it does. Where a stage has a bar, the bar is the share of the forecast resting on the polls against the starting point. The filled dots are the stages after the forecast is locked."},
+        {"t": "How it was tested", "d": "The test, a few figures from it, and what they leave open."},
+        {"t": "Where it stands", "d": "The model's status, and links to its design note and its live pages."}
+      ]
+    },
+    {
+      "id": "testing",
+      "head": "How a model is tested",
+      "list": [
+        {"t": "As if at the time", "d": "Each past election is forecast again with the model's numbers fitted without it, for most models on earlier elections only, so the test is a forecast the model could have made then."},
+        {"t": "Written down first", "d": "A change is written into the model's design note before it runs, with the test it must pass. It is kept only if it beats the design before it, and every run is reported, the ones that fail included."},
+        {"t": "Against the plain average", "d": "Where it makes sense, the model is set against a plain average of the polls. A model should tell you more than the polls alone, and where it does not, that is said."},
+        {"t": "Held back", "d": "Some elections are kept out of a model's development and scored once, at the end. The presidential models meet 2024 only when their design is frozen. The governors model's 2026 forecast was written at its freeze, before any 2026 result was collected."}
+      ]
+    },
+    {
+      "id": "status",
+      "head": "Where each model stands",
+      "list": [
+        {"t": "In design", "d": "Being built and tested. It can still change, and it gives no forecast for a coming election."},
+        {"t": "Design frozen, or settled", "d": "Nothing more changes. From here on, only new data moves its forecasts."},
+        {"t": "Used in 2026, locked", "d": "Its 2026 forecast was published, frozen with its time before the election, and scored against the results; that forecast is kept as a record and never revised. The model goes on to 2028 with only the changes that pass its tests."}
+      ]
+    }
+  ],
   "legend": {
     "now": "This election's own data",
     "past": "Past elections, used to set the model's numbers"
@@ -19,6 +78,7 @@
   "models": [
     {
       "key": "house",
+      "kind": "stepwise",
       "name": "House",
       "status": {"kind": "locked", "label": "Used in 2026, locked"},
       "summary": "A forecast for every House district and for control of the chamber. Most districts are never polled, so each one starts from its partisanship and the national mood, and moves only part of the way toward its own polls when it has any.",
@@ -69,7 +129,7 @@
           "Each district: the margin, its range, and each side's chance of winning",
           "The chamber: the spread of seat counts and the chance of a majority"
         ],
-        "after": ""
+        "after": "This is the polls and fundamentals version. In 2026 two others were published beside it and are kept as footnotes: polls only, and a bias-adjusted version."
       },
       "timeline": {
         "stages": [
@@ -127,6 +187,7 @@
     },
     {
       "key": "senate",
+      "kind": "stepwise",
       "name": "Senate",
       "status": {"kind": "locked", "label": "Used in 2026, locked"},
       "summary": "A forecast for every Senate race and for control of the chamber. Each race starts from the state's partisanship and the national mood, then moves toward its own polls as they arrive.",
@@ -177,7 +238,7 @@
           "Each race: the margin, its range, and each side's chance of winning",
           "The chamber: the spread of seat counts and the chance of control"
         ],
-        "after": "Three versions were published in 2026: polls only, polls and fundamentals, and a bias-adjusted version that applies the two corrections that passed a real-time test."
+        "after": "This is the polls and fundamentals version. In 2026 two others were published beside it and are kept as footnotes: polls only, and a bias-adjusted version that applies the two corrections that passed a real-time test."
       },
       "timeline": {
         "stages": [
@@ -234,6 +295,7 @@
     },
     {
       "key": "governors",
+      "kind": "stepwise",
       "name": "Governors",
       "status": {"kind": "frozen", "label": "Design frozen"},
       "summary": "A forecast for each governor race, and for how many each party wins. Governor races are polled less evenly than Senate races, so the model has an order of fallbacks: late polls, then earlier polls, then expert ratings.",
@@ -344,10 +406,11 @@
       ]
     },
     {
-      "key": "electoral-college",
-      "name": "Electoral college",
+      "key": "president",
+      "kind": "stepwise",
+      "name": "President",
       "status": {"kind": "design", "label": "In design"},
-      "summary": "A presidential forecast for each state, added up to electoral votes. National polls set the popular vote, with the fundamentals counting early on; each state is placed against the nation, and the simulation decides how often the states fall together.",
+      "summary": "Who wins the presidency. Both the popular vote and the electoral college are forecast: each state, added up to electoral votes, and the nation as a whole. National polls set the popular vote, with the fundamentals counting early on; each state is placed against the nation, and the simulation decides how often the states fall together.",
       "flow": {
         "steps": [
           {
@@ -486,6 +549,7 @@
     },
     {
       "key": "primaries",
+      "kind": "stepwise",
       "name": "Primaries",
       "status": {"kind": "design", "label": "In design"},
       "summary": "Each candidate's chance of winning each state's primary or caucus, in both parties. Primaries are held in sequence, so the model follows the calendar: what a state's result says about the states that vote after it.",
@@ -598,6 +662,7 @@
     },
     {
       "key": "specials",
+      "kind": "stepwise",
       "name": "Special elections",
       "status": {"kind": "ready", "label": "Design settled, waiting for its first race"},
       "summary": "One House or Senate special election, forecast on its own date. There is no national seat count behind it: the model follows a single race from the vacancy to the result.",
