@@ -161,9 +161,47 @@ def explorer_script(m):
     return f"<script>window.EX={data};</script>\n<script>{js}</script>\n"
 
 
+def where(m):
+    """The model's page under /model/: its `path`, or its key (President Joint sits at president/joint)."""
+    return m.get("path", m["key"])
+
+
+def up(m):
+    """From the model's page back to /model/."""
+    return "../" * (where(m).count("/") + 1)
+
+
+def tab(m):
+    """The tab the model's page marks: its own, or its `tab` (both President models mark President)."""
+    return m.get("tab", m["key"])
+
+
+def twins(m):
+    """The models that share m's tab, in order; more than one only for the President."""
+    return [x for x in M["models"] if tab(x) == tab(m)]
+
+
+def full_name(m):
+    """The name with its kind where two models share a race ("President Stepwise"), the plain name elsewhere."""
+    return f'{m["name"]} {M["kinds"][m["kind"]]["name"]}' if len(twins(m)) > 1 else m["name"]
+
+
+def switch(m):
+    """On a race with two models, a line to move between them, the current one marked."""
+    T = twins(m)
+    if len(T) < 2:
+        return ""
+    def item(x):
+        K = M["kinds"][x["kind"]]
+        if x is m:
+            return f'<b aria-current="page">{E(K["name"])}</b>'
+        return f'<a href="{up(m)}{where(x)}/">{E(K["name"])}</a>'
+    return f'<p class="twins"><span>Two models</span>{"".join(item(x) for x in T)}</p>\n'
+
+
 def links(m):
-    """A path is written relative to /model/; the model's page is one level down."""
-    return " · ".join(f'<a href="{E("../" + x["path"] if x.get("path") else x["url"])}">{E(x["text"])}</a>'
+    """A path is written relative to /model/; the build adds the way back up from the model's page."""
+    return " · ".join(f'<a href="{E(up(m) + x["path"] if x.get("path") else x["url"])}">{E(x["text"])}</a>'
                       for x in m.get("links", []))
 
 
@@ -182,8 +220,8 @@ def onpage(m):
 def section(m):
     H = M["heads"]
     return f"""<section class="mdl" id="{E(m["key"])}">
-<h2>{E(m["name"])} {kind_tag(m, "../")}<span class="tag st-{E(m["status"]["kind"])}">{E(m["status"]["label"])}</span></h2>
-<p class="lede">{E(m["summary"])}</p>
+<h2>{E(m["name"])} {kind_tag(m, up(m))}<span class="tag st-{E(m["status"]["kind"])}">{E(m["status"]["label"])}</span></h2>
+{switch(m)}<p class="lede">{E(m["summary"])}</p>
 {onpage(m)}
 <h3 id="flow">{E(H["flow"])}</h3>
 {flow(m)}
@@ -223,7 +261,7 @@ def hub_onpage():
 def bar(prefix, active):
     """The bar under the site's header: "The models", linking to the main page, and a tab for the main page and for
     each model. `prefix` leads from the page to /model/."""
-    tabs = [("index", "Overview", prefix or "./")] + [(m["key"], m["name"], f'{prefix}{m["key"]}/') for m in M["models"]]
+    tabs = [("index", "Overview", prefix or "./")] + [(m["key"], m["name"], f'{prefix}{m["key"]}/') for m in M["models"] if tab(m) == m["key"]]
     nav = "".join(f'<a href="{E(p)}"{" class=on aria-current=page" if k == active else ""}>{E(t)}</a>' for k, t, p in tabs)
     # on a narrow screen the row scrolls sideways: bring the marked tab into view (the row only, never the page), and
     # again once the web font is in, since the tabs widen when it arrives
@@ -236,14 +274,14 @@ def bar(prefix, active):
 
 def index():
     """One card per model, linking to its page."""
-    rows = "".join(f'<a class="sec" href="{E(m["key"])}/"><h3>{E(m["name"])}</h3><p>{E(m["status"]["label"])}</p></a>'
+    rows = "".join(f'<a class="sec" href="{E(where(m))}/"><h3>{E(full_name(m))}</h3><p>{E(m["status"]["label"])}</p></a>'
                    for m in M["models"])
     return f'<div class="sections mindex">{rows}</div>'
 
 
 # Old links to a section of the one model page (SI-5), forwarded to the model's own page. A server never sees what
 # follows "#", so a script on the main page does it.
-FORWARD = {**{m["key"]: f'{m["key"]}/' for m in M["models"]},
+FORWARD = {**{m["key"]: f'{m["key"]}/' for m in M["models"] if "path" not in m},   # the sections the one page had
            **{"ecx": f'{m["key"]}/#ecx' for m in M["models"] if m.get("explorer")},
            "electoral-college": "president/"}   # the presidential model's section, named for the electoral college until SI-11
 
@@ -268,10 +306,11 @@ def hub():
 
 
 def page(m):
-    title = f'{m["name"]} · {M["title"]} · {landing.S["name"]}'
-    return landing.head(title, m["summary"], "../../", landing.og(title, m["summary"], "og-home.png", f'model/{m["key"]}/')) + f"""<body class="model mpage">
-{shell.header("../../", "model")}
-{bar("../", m["key"])}
+    title = f'{full_name(m)} · {M["title"]} · {landing.S["name"]}'
+    root = up(m) + "../"
+    return landing.head(title, m["summary"], root, landing.og(title, m["summary"], "og-home.png", f'model/{where(m)}/')) + f"""<body class="model mpage">
+{shell.header(root, "model")}
+{bar(up(m), tab(m))}
 <main class="wrap">
 {section(m)}</main>
 """ + landing.foot(explorer_script(m))
@@ -281,7 +320,7 @@ def main(argv=None):
     """Writes the main page, a page for each model and the saved draws; returns the paths written."""
     argv = sys.argv[1:] if argv is None else argv
     root = (Path(argv[1]) if argv[:1] == ["--preview"] else SITE) / "model"
-    pages = {root / "index.html": hub(), **{root / m["key"] / "index.html": page(m) for m in M["models"]}}
+    pages = {root / "index.html": hub(), **{root / where(m) / "index.html": page(m) for m in M["models"]}}
     for path, text in pages.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
