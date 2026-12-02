@@ -6,7 +6,7 @@
    A card that cannot go on for now carries `parked`: since when, why, what would unblock it, and when to look again
    (`revisit`, a month, every three months by default). The page's Parked list gathers them. */
 window.PLAN = {
-  version: "2026-12-02e",
+  version: "2026-12-02f",
 
   deadlines: [
     { id: "primaries", label: "Primaries model, first version", date: "2027-05-31", display: "May 2027", note: "Decided 2026-11-20 (PP-1): the track goes ahead, both parties." },
@@ -1050,7 +1050,23 @@ window.PLAN = {
             { id: "a", text: "Sources, coverage, dating and terms listed" },
             { id: "b", text: "Decided: collect, or stop" }
           ],
-          refs: ["PRIMARIES.md"] }
+          refs: ["PRIMARIES.md"] },
+        { id: "PP-14", title: "Ageing polls out of a state's forecast smoothly", kind: "story", phase: "p3", needs: ["PP-6"],
+          why: "A state's forecast jumps when its last poll leaves the 42-day window: the weight on its own average counts polls and ignores their age, so a six-week-old poll keeps two thirds of the weight until the day it drops to none.",
+          details: [
+            "Added 2026-12-02 at the owner's request, from PP-7's check. Found while explaining 2016 R: on 5 April New Jersey lost its last poll, Trump's forecast there fell from 59 to 40 and his chance of winning its 51 winner-take-all delegates from 0.78 to 0.46, which explains part of his chance of a majority falling from 0.68 to 0.60 that morning, before Wisconsin voted.",
+            "The mechanism (PRIMARIES.md section 1 rule 9, section 3 rule 11): r_s = w × own r + (1 − w) × prior r_s, with w = n / (n + λ), n the polls in the window and λ = 0.5. Recency weights (half-life 7 days once voting starts) set the mix within the average only. One poll gives w = 0.67 whether it is a day old or 41 days; at 43 days w = 0, and the state's shock moves from σ_p to σ_u the same day.",
+            "How often, read from the state forecasts behind PP-6's check: 204 changes from polled to unpolled between forecast dates in the seven checked contests (66 contest-states), with mean moves in a candidate's share of 5 to 8 points and twelve of more than 17. The moves include anything else that changed between the two dates, so they are an upper bound.",
+            "Candidate, suggested by this finding and declared as such: n_eff = sum of the polls' recency weights in place of n, so w fades as polls age (one 41-day-old poll: w about 0.03), and the same w blending σ_p and σ_u. λ is refitted, since it means something different on n_eff. Other candidates may be listed before anything runs.",
+            "Not the poll-count weight closed twice on the electoral college track (2026-11-21 and 2026-11-27): that was adding a count-based weight to the general-election model; here the primaries model already has one, and the question is how it ages.",
+            "Pre-registered in PRIMARIES.md and agreed before any fit. Scored on PP-6's check, plus a measure of stability between forecast dates that the check does not have, defined before the run (for example the mean absolute change in a state's forecast between successive dates, apart from changes on the state's own result). PP-7's check is rerun on the result. Adoption is the owner's call."
+          ],
+          checklist: [
+            { id: "a", text: "Candidates, stability measure and adoption rule written into PRIMARIES.md and agreed" },
+            { id: "b", text: "Run once and reported, with PP-7's check rerun" },
+            { id: "c", text: "Decided: adopt, or keep the cliff" }
+          ],
+          refs: ["PRIMARIES.md", "src/model/primary_avg.py", "src/model/primary_state.py", "data/processed/primary_state_forecasts.csv"] }
       ]
     },
 
