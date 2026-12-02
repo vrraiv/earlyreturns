@@ -6,7 +6,7 @@
    A card that cannot go on for now carries `parked`: since when, why, what would unblock it, and when to look again
    (`revisit`, a month, every three months by default). The page's Parked list gathers them. */
 window.PLAN = {
-  version: "2026-12-02d",
+  version: "2026-12-02e",
 
   deadlines: [
     { id: "primaries", label: "Primaries model, first version", date: "2027-05-31", display: "May 2027", note: "Decided 2026-11-20 (PP-1): the track goes ahead, both parties." },
@@ -497,7 +497,21 @@ window.PLAN = {
           checklist: [
             { id: "a", text: "Sources, coverage and terms listed" },
             { id: "b", text: "Decided: collect, ask the authors, or stop" }
-          ] }
+          ] },
+        { id: "DA-14", title: "Campaign money for primary candidates", kind: "story", phase: "p4",
+          why: "Whether a candidate leaves the race surely depends on money: what they raise, what they have left, and whether they fund themselves. PP-7's exit rule has none of it.",
+          details: [
+            "Added 2026-12-02 at the owner's request, from PP-7's check: the exit rule rests mostly on the national polling average, and leaves too few early exits in a crowded field (2016 R). PP-7 stays in progress until this is tried.",
+            "Source: the FEC's filings for each candidate's principal campaign committee (quarterly before the election year, monthly in it): receipts, spending, cash on hand, debts, and the candidate's own loans and contributions. Public records; check the FEC's terms and the API's limits under DA-8 before anything is committed.",
+            "For the seven open contests (2008 to 2024), every candidate in the state model's field. Dated as known: a filing counts from the day it was filed, not the end of its period, so a forecast date sees only what had been published by then.",
+            "Then, in PP-7: one or two money inputs to the exit rule, written into PRIMARIES.md and agreed before any fit, and the exit rule's check (C4) rerun beside the first. A change to the rule is the owner's call on that comparison."
+          ],
+          checklist: [
+            { id: "a", text: "Source, coverage and terms checked" },
+            { id: "b", text: "Filings collected for the seven open contests, dated as filed" },
+            { id: "c", text: "Money inputs written and agreed for PP-7" }
+          ],
+          refs: ["PRIMARIES.md", "src/model/primary_nomination.py", "DATA.md"] }
       ]
     },
 
@@ -1000,7 +1014,8 @@ window.PLAN = {
             "Rules decided 2026-12-02, before anything was built or run (PRIMARIES.md, section 5). Simulated withdrawals act on the delegate layer only, so the state chances PP-6 scored are unchanged. Within each draw the contests run voting day by voting day; after each, a candidate other than the delegate leader may leave, with a chance fitted on the seven open contests from their delegates against the leader's, their latest shares, whether they have won a state, and their national polling average. District shares spread around the statewide share by an amount estimated from the 2016-2024 district tables. A candidate wins with a majority of pledged delegates, else no majority; odds are shown only once the field is down to three. The build stays on this card. Fundraising and self-funding are not modelled (no data in the repo).",
             "Checked on 2008 D, 2016 D and 2016 R, reported with no pass mark: the allocator on real results, the final delegates against the projection, the nominee's chance, the exit rule, the state ranges with withdrawals, and a national shock that runs as a path over time.",
             "Built and checked 2026-12-02 (PRIMARIES.md section 5), run once. The final delegates fell within the projected 10th-90th range 88% to 96% of the time; the chance of no pledged majority rose towards 1 in 2008 D from March and peaked at 0.41 in 2016 R in early April. Simulated withdrawals bring the state ranges at 30 days from 36-76% within to 85-92% in these contests, though partly through false exits: the exit rule, applied after every voting day, takes a runner-up like Sanders out in about 60% of draws. It beats a flat rate in five of seven contests but leaves too few early exits in a crowded field (2016 R). A path-over-time national shock changes nothing material.",
-            "Reviewed by a Neon agent (2026-12-02, on #163): bugs fixed and a second run reported beside the first; places with no usable result now keep their delegates. The exit rule's rework (fewer inputs, a chance of leaving tied to how much a day decides) is deferred to the round with DA-14's money data. Then two amendments by the owner, each run again and reported: the district spread from the open contests only (no material change), and delegations counted as seated on each date (2008 D: Florida and Michigan stripped until 31 May 2008, then half). With that, the model made Obama the favourite for a pledged majority from 9 February 2008 and gave it 0.98 by 13 May; in 2016 R it made Trump the favourite from the first forecast but saw him certain only once his rivals left in May."
+            "Reviewed by a Neon agent (2026-12-02, on #163): bugs fixed and a second run reported beside the first; places with no usable result now keep their delegates. The exit rule's rework (fewer inputs, a chance of leaving tied to how much a day decides) is deferred to the round with DA-14's money data. Then two amendments by the owner, each run again and reported: the district spread from the open contests only (no material change), and delegations counted as seated on each date (2008 D: Florida and Michigan stripped until 31 May 2008, then half). With that, the model made Obama the favourite for a pledged majority from 9 February 2008 and gave it 0.98 by 13 May; in 2016 R it made Trump the favourite from the first forecast but saw him certain only once his rivals left in May.",
+            "Decided 2026-12-02: once the 2028 rules are known, add diagnostics for anything in them not seen or modelled before (the owner). Unbound delegates count towards the majority bar but go to no one, which made 2008 R and 2012 R look like no majority; left as it is, since binding has been required since 2016."
           ],
           checklist: [
             { id: "a", text: "Rules agreed (PRIMARIES.md, section 5)", done: true },
@@ -1022,7 +1037,20 @@ window.PLAN = {
           why: "The fixed date for this track.",
           details: [
             "At the least: polling averages and the chance of winning each state, backtested on past calendars (raised from averages and a backtest at PP-2, 2026-11-23). The delegate model and nomination odds follow by September 2027 (PP-7)."
-          ] }
+          ] },
+        { id: "PP-13", title: "Endorsements as a signal", kind: "story", phase: "p4",
+          why: "Endorsements from elected officials and other notable figures are the other obvious thing the primaries model lacks: party support may decide who stays in and who gains, apart from the polls.",
+          details: [
+            "Added 2026-12-02 at the owner's request, from PP-7's check. Hard to track and to collect, so an availability check comes first: sources, coverage, dating and terms only. No endorsement is loaded and nothing is compared with a result.",
+            "Leads to check, none verified: endorsement tallies kept by news outlets for recent cycles, and whether any is public with terms that allow derived tables; Wikipedia's endorsement lists for each candidate, which are not always dated; academic collections for older cycles. Each must say when an endorsement was made, so a forecast date sees only those made by then.",
+            "What counts must be decided before any data is read: whose endorsement (governors, senators, House members, others), and whether it is weighted.",
+            "If enough exists: a collection, and the question of where it enters, as an input to PP-7's exit rule, to the state model's momentum, or both, written into PRIMARIES.md and agreed before any fit. Each source goes through DA-8."
+          ],
+          checklist: [
+            { id: "a", text: "Sources, coverage, dating and terms listed" },
+            { id: "b", text: "Decided: collect, or stop" }
+          ],
+          refs: ["PRIMARIES.md"] }
       ]
     },
 
