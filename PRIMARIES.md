@@ -1208,6 +1208,9 @@ before the build and agreed on 2026-12-02, with one change at the owner's reques
     at least 5 points statewide (judgment: small shares are noisy on the log scale), shares floored at 1 point. Only
     congressional districts count (`unit` CD1, CD2 and so on). When a contest is checked (rule 19), σ_d is computed
     with that contest's own tables left out. Each σ_d is reported with its count of lines.
+    - **Amended 2026-12-02, after the review and the second run** (the owner's call): the open contests' tables only,
+      as rule 1 says for anything fitted. The incumbent party's contests (2020 R, 2024 D) are left out: a sitting
+      president's share near 80% cannot vary much by district, which held σ_d down by about 11%.
 14. **Districts and their delegates.** Where the district tables give each district's delegates for that cycle and
     party, those are used. Otherwise a state's district delegates (from the rules) are split evenly across its
     congressional districts, with remainders to the lowest-numbered (judgment). Places with no districts
@@ -1240,6 +1243,18 @@ before the build and agreed on 2026-12-02, with one change at the owner's reques
     `primary_calendar.py` gives them. A candidate wins in a draw with more than half of the pledged delegates of all
     the cycle's places, unbound and cancelled ones included. A draw with no such candidate after the last contest is
     "no majority". Unpledged delegates (superdelegates, automatic delegates, unbound party members) are not modelled.
+    - **Amended 2026-12-02, after the second run (the owner's call): seating as known.** A delegation a national party
+      has sanctioned counts as the party had seated it on the forecast date, in its delegates and in the bar alike:
+      not at all while stripped, at the weight and split the party set once it decided (a split it set replaces the
+      allocation). The decisions are entered in `data/supplement/primary_seating.csv`, each with its source. The
+      majority is read against the bar as known on the forecast date; the event a forecast is scored against is
+      the majority on the last contest's date, under the seating known then. A forecast does not foresee a later
+      seating decision. Written as a live round would need it (2027 on), not because it is expected to forecast
+      better. For 2008 D (from the stored Green Papers pages): Florida stripped as of 5 October 2007 and Michigan on
+      1 December 2007, both before the window opened; on 31 May 2008 both seated at half a vote, with pledged votes
+      of Clinton 52.5, Obama 33.5 and Edwards 6.5 (Florida) and Clinton 34.5 and Obama 29.5 (Michigan). The full
+      votes restored on 24 August came after the calendar. The Republican penalties of 2008 and 2012 are already in
+      the rules file's totals, set by rule before each window, so the file needs no row for them.
 17. **Delegates already won.** On a forecast date, each place that has voted carries the real results run through
     rules 11 to 15 with δ = 0 (as rule 9). For 2028, the published totals are shown beside them.
 
@@ -1287,7 +1302,7 @@ before the build and agreed on 2026-12-02, with one change at the owner's reques
 **Known gaps**
 
 - **2008 D's Florida and Michigan.** The rules file holds the totals the Green Papers give; the half-vote seating
-  decided on 31 May 2008 is not modelled for earlier dates.
+  decided on 31 May 2008 is not modelled for earlier dates. (Closed by rule 16's amendment of 2026-12-02.)
 - **Democratic district delegates in 2008 and 2012** are split evenly across districts (rule 14); the DNC's formula
   weights them by past Democratic vote.
 - **Ballot access, votes cast before a withdrawal and momentum** are not modelled, as in section 3.
@@ -1295,6 +1310,17 @@ before the build and agreed on 2026-12-02, with one change at the owner's reques
 - **Money.** Whether a candidate leaves surely depends on fundraising and on whether they fund themselves (the owner,
   2026-12-02). Neither is in the repo. The FEC's filings (monthly for presidential candidates in an election year)
   would be the source; adding them would be a data card, and a sixth input to rule 8 a change put to the owner.
+- **Home states** (the owner's comment on the check, 2026-12-02). Kasich's miss in 2016 R is mostly Ohio's 66
+  winner-take-all delegates, won at home. Section 3 has no home-state term (its known gaps: a home state is usually
+  polled, so rule 11 covers it). Whether the data would find one is open: Kasich may be an outlier among recent
+  home-state candidates, and 2016 R an outlier among contests. Not modelled; noted.
+- **Unbound delegates in the bar** (found 2026-12-02, after the fourth run, in a description below). Rule 16 counts
+  unbound places' pledged delegates towards the majority bar but gives them to no one. In 2008 R and 2012 R they are
+  20% and 23% of pledged delegates: on the real results through the allocator Romney has 1,122 bound delegates against
+  a bar of 1,143, so no draw can give him a majority, though he won with the unbound delegates' support. Since 2016
+  the RNC has required binding (unbound places 4% of pledged delegates in 2016), so the owner chose not to amend or
+  rerun (2026-12-02). Diagnostics may be added once the 2028 rules are known, for anything in them not seen or
+  modelled before.
 
 ### What was built (PP-7, 2026-12-02), before the check was run
 
@@ -1368,3 +1394,232 @@ The national average carries most of it: a candidate at 5 points nationally agai
 likely to leave on the odds scale (exp(0.908 × log 4)), other things equal. w comes out positive (winning a state
 raises the chance of leaving), which is not plausible on its own; it is the most collinear input (with g and n), and
 the fit is reported as it is.
+
+### The check, run once (2026-12-02)
+
+`python src/model/primary_nomination_check.py`, run once after the build report above. Outputs in `data/processed/`:
+`primary_exit_values.csv` and `primary_nomination_check_*.csv` (described in `DATA.md`). No pass mark (rule 20).
+
+**The exit values the run used** differ a little from the build report's table: the allocator's corrections before
+the run (E5 and the statewide triggers) changed g. The largest move is 2012 R's g slope, −2.21 to −2.41. The run's
+values, which the committed file holds:
+
+| Left out | a | g | log v | w | log n | Rows | Events |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| 2008 D | −0.014 | −0.629 | 0.089 | 0.436 | −0.883 | 261 | 36 |
+| 2008 R | 0.159 | −1.402 | 0.103 | 0.099 | −0.802 | 237 | 35 |
+| 2012 R | −0.146 | −2.414 | 0.284 | 0.582 | −0.809 | 231 | 34 |
+| 2016 D | −0.025 | −0.876 | 0.180 | 0.397 | −0.918 | 266 | 38 |
+| 2016 R | −0.224 | −0.556 | 0.085 | 0.003 | −0.755 | 231 | 28 |
+| 2020 D | 0.764 | −1.391 | 0.198 | 0.824 | −1.319 | 246 | 29 |
+| 2024 R | 0.234 | −1.018 | 0.025 | 0.509 | −0.916 | 274 | 34 |
+| none (for 2028) | 0.077 | −1.126 | 0.133 | 0.390 | −0.902 | 291 | 39 |
+
+σ_d with the checked contest left out: 2008 D 0.152 (no 2008 tables to leave out), 2016 D 0.161, 2016 R 0.209.
+
+**C1, the allocator alone** (real results, statewide shares in every district; places whose table is complete):
+2016 D 144 of 3,987 delegates allocated differently (3.6%), 2016 R 136 of 1,715 (7.9%); as a description, 2020 D 264
+of 3,845 (6.9%) and 2024 R 26 of 1,343 (1.9%). Places whose table is incomplete are listed apart in the file. As in the
+build report: the misses are where a district's result differs from the state's, which C1 by its rule cannot see.
+
+**C2, the final delegates against the projection** (the share of candidate-dates where the final pledged delegates
+fell below the 10th percentile, within, or above the 90th). The 2016 R target covers the 35 of 56 places whose table
+is complete (1,653 of 2,363 pledged delegates), and the projection is summed over the same places (E9).
+
+| | Candidate-dates | Below | Within | Above | Dates | Down to three |
+|---|--:|--:|--:|--:|--:|--:|
+| 2008 D (hard totals) | 51 | 2% | 94% | 4% | 21 | 19 |
+| 2016 D | 49 | 0% | 96% | 4% | 24 | 24 |
+| 2016 R | 80 | 6% | 88% | 6% | 20 | 9 |
+
+- **Wider than nominal.** 88% to 96% within a nominal 80%. The rows are few and far from independent (the same
+  candidates on successive dates), so this says the ranges are not too narrow, not that they are too wide.
+- **The misses** (corrected after the review of 2026-12-02, which found the directions reversed and two misses left
+  out). Kasich in 2016 R finished above his 90th percentile on 5 of the 6 dates to 5 March (within on 23 February):
+  his expected delegates in the complete places ran from 6 to 58, and he won 88, most of them Ohio's 66 on 15 March
+  (winner-take-all at home). Carson on 1 March finished below his 10th percentile (8 against 9), and Edwards in 2008 D
+  on 29 January below his (32 against 34). Then the dates after a race was settled, when one candidate is left and
+  the projection is a single number: Trump at 972 or 963 against the target's 940 from 10 May, Obama at 1,718 to
+  1,735 against the hard totals' 1,748 on the last two dates; and in 2016 D on 14 June both Clinton and Sanders above
+  their ranges, because six places with no usable result had dropped their 64 delegates (the review's first finding,
+  E10). The settled-race misses are the allocator's own difference from the target on the real results (C1, and for
+  2008 the later tiers in the hard totals), not forecast misses.
+
+**C3, the nominee's chance of a pledged majority, and the chance of no majority**, on each forecast date (main run):
+
+- **2016 D.** Clinton 0.69 on 1 February, 0.79 to 0.88 through March, 0.78 to 0.85 in April, 0.92 from 3 May, 0.99
+  from 4 June. No majority at most 0.05. The field was two (down to three) on every date.
+- **2016 R.** Trump 0.67 on 1 February, between 0.59 and 0.75 through 26 April, 0.86 on 3 May, 1.00 from 10 May (his
+  rivals gone in every draw). No majority rose from 0.06 to 0.41 on 5 April (Wisconsin) and fell to 0.14 on 3 May.
+  Cruz 0.21 on 1 February, 0.05 by 15 March. Odds would have been published from 22 March, when the field was down
+  to three: Trump between 0.59 and 0.73 until 26 April.
+- **2008 D, read against "no majority"** (its target: on the hard totals no one has a pledged majority). No majority
+  0.10 on 3 January, 0.06 on 5 February, 0.24 on 4 March, 0.48 on 22 April, 0.70 on 3 May, 0.95 on 13 May, 0.99 on 20
+  May and 1.00 from 1 June. Obama's chance of a pledged majority peaked at 0.56 on 4 March, was 0.005 on 20 May and 0 from 1 June.
+
+**C4, the exit rule.** Left-out log loss against an intercept-only rule fitted on the same six contests:
+
+| Left out | Rows | Withdrawals | Exit rule | Intercept only |
+|---|--:|--:|--:|--:|
+| 2008 D | 30 | 3 | 0.217 | 0.332 |
+| 2008 R | 54 | 4 | 0.314 | 0.290 |
+| 2012 R | 60 | 5 | 0.304 | 0.306 |
+| 2016 D | 25 | 1 | 0.097 | 0.226 |
+| 2016 R | 60 | 11 | 0.404 | 0.492 |
+| 2020 D | 45 | 10 | 0.626 | 0.573 |
+| 2024 R | 17 | 5 | 0.661 | 0.707 |
+
+Better than the intercept in five of seven, worse in 2008 R and 2020 D (Super Tuesday 2020, when the field
+collapsed around one candidate within days). Expected against real withdrawals over the checked contests: 2008 D 2.2
+against 3, 2016 D 1.3 against 1, 2016 R 8.5 against 11. The rule leaves too few in 2016 R, most of the shortfall on
+the first three voting days (5.1 expected, 7 real).
+
+**C5, the state ranges with withdrawals** (reported only; rule 4 holds). The share of results within the 10th to
+90th percentile, the 50 states and DC, against the state model's own ranges on the same rows (`primary_state_forecasts.csv`):
+
+| | The day | 7 days | 30 days |
+|---|--:|--:|--:|
+| 2008 D, with withdrawals | 83% | 83% | 89% |
+| 2008 D, state model | 83% | 61% | 45% |
+| 2016 D, with withdrawals | 83% | 78% | 92% |
+| 2016 D, state model | 83% | 80% | 76% |
+| 2016 R, with withdrawals | 79% | 83% | 85% |
+| 2016 R, state model | 79% | 71% | 36% |
+
+The day is the same by construction (no exit can fall before it). At 30 days the shortfall PP-6 found is gone in
+these three contests. Candidates still in at the vote: 83%, 91% and 79% within at 30 days.
+
+**C6, a national shock as a path over time.** Almost no difference. C2's counts are the same but for one 2016 R row;
+any candidate's chance moves by at most 0.034 on any date (2016 D 0.69 against 0.71 on 1 February; 2016 R 0.67 against
+0.69), and no majority by at most 0.03. On these contests, S16 and rule 14 as built make no material difference.
+
+**Reading.** No mark, so no verdict. The delegate ranges are not too narrow, and on the extended contests the
+nominee's chance and the chance of no majority moved the way the races did: 2008 D towards no pledged majority from
+March, 2016 R's contested-convention risk peaking in early April. Simulated withdrawals mend the state ranges at 30
+days, which was PP-6's finding. The exit rule beats a flat rate in five of seven contests but leaves too few early
+exits in a crowded field (2016 R) and misses a sudden consolidation (2020 D). No change is proposed; any would be put
+to the owner as suggested by this check.
+
+### The review, and a second run (2026-12-02)
+
+A Neon agent (Gemini 4) reviewed PP-7 before #163 was merged; the review is on the pull request. The owner accepted
+the bug fixes and deferred the exit rule's rework. Everything below was changed after the first run had been seen,
+so the second run is declared as such and reported beside the first, which stays as it was (its files, and the
+tables above). Rule 20 holds: no change here adopts anything on a pass mark.
+
+**Fixed (bugs: the code did not do what the rules say):**
+
+- **E10. A place that has voted but has no usable result keeps its delegates** (the review's first finding): from
+  the Green Papers' first allocation where a table has the place, otherwise allocated on the national average on the
+  result scale that day. Before, such places (territories, Maine D 2016, DC and the Northern Marianas R 2016, Wyoming
+  R 2024) dropped to no one once their date had passed, while still counting in the majority bar: that alone gave
+  2016 D, a two-candidate race, up to 0.05 of "no majority". It also changes g, so the exit rule was refitted (its
+  values move in the third decimal).
+- **The top-three district rule** (Oklahoma and Washington) now leaves the district to a winner over the trigger, and
+  takes `sole_qualifier_takes_all` from the file instead of forcing it; Washington's districts have the page's
+  top-three fallback when no one qualifies (it had been left blank).
+- **Two-to-one with one live candidate left** gives that candidate the district.
+- **Rule 8's v before the first simulated day** comes from the last voting day with a usable result.
+- **Rule 7's tiebreak** sums shares over the 50 states and DC only; **rule 18's** chance of still being in on each later
+  voting day is in the summary.
+
+**Not changed, and why:**
+
+- **σ_d** still includes the incumbent-party tables (2020 R, 2024 D), as rule 13 says ("every candidate line in the
+  2016 to 2024 district tables"). Rule 1 says the open contests for anything fitted. Leaving the incumbents out would
+  raise σ_d by about 11% (2016 D left out: 0.161 to 0.182; 2016 R left out: 0.209 to 0.236). Open, for the owner, with
+  the exit rule's rework.
+- **The exit rule** (deferred to the round with DA-14's money data, the owner's call). The review's points, recorded
+  here: five values on 39 withdrawals, with only the national average clearly apart from noise (the others' z under
+  1.1); log v positive in every fold as well as w; and a chance of leaving applied after every voting day, however few
+  delegates it decides. Over 2016 D's 23 voting days a runner-up at Sanders' standing leaves in about 60% of draws,
+  where he never left: the 1.26 withdrawals expected in 2016 D are mostly his. **So C5's gain at 30 days is partly this
+  false attrition, not better ranges**: 2016 D's coverage rose from 76% to 92% though no one left after 1 February,
+  because many draws hold a Sanders who has gone. 2008 D's and 2016 R's gains rest more on real exits (6 and 11 of
+  them), but the same mechanism is in them too. The reading under C5 above is to be read with this.
+- Rule 11's ties (argmax, not split) touch only exact ties, which do not occur in the draws or the results; rule
+  21's count of delegates under assumed rules is for the 2028 forecast, not built yet.
+
+**The second run** (`python src/model/primary_nomination_check.py run2`; files ending `_run2`):
+
+| | Run 1: below / within / above | Run 2 |
+|---|--:|--:|
+| C2, 2008 D | 2% / 94% / 4% | 6% / 90% / 4% |
+| C2, 2016 D | 0% / 96% / 4% | 2% / 96% / 2% |
+| C2, 2016 R | 6% / 88% / 6% | 8% / 86% / 6% |
+
+- **C2.** The new misses are all on settled or nearly settled dates, where the projection is nearly a single number
+  and the allocator's own difference from the target decides it: Clinton and Obama in 2008 D on 1 and 3 June (the
+  places now kept moved them a few delegates off the hard totals), Rubio in 2016 R on 15 March (157 to 328 against
+  153), and 2016 D on 14 June (Sanders 1,842 against 1,829 to 1,836).
+- **C3.** 2016 D: no majority 0.00 on every date (it was up to 0.05); Clinton 0.69 on 1 February, as before, and 0.94
+  to 0.97 in May. 2008 D: no majority rises more slowly (0.19 on 4 March, 0.39 on 22 April, 0.60 on 3 May, 0.96 on
+  20 May, 1.00 from 1 June); Obama's chance of a pledged majority peaks at 0.58 on 4 March. 2016 R within 0.01 of the
+  first run on every date.
+- **C4, C5 and C1** are unchanged to the figures reported (C1 reads only places with a result; C5's shares move only
+  through the exit rule's third-decimal change). **C6** still makes no material difference (at most 0.034).
+
+### Third and fourth runs (2026-12-02): two amendments by the owner
+
+Both were decided by the owner after the second run had been seen, and both are declared as such. Each run's files
+carry its label (`_run3`, `_run4`); the earlier runs stay as they were.
+
+**Run 3: σ_d from the open contests only** (rule 13 as amended). σ_d with the checked contest left out: 2008 D 0.162
+(was 0.152), 2016 D 0.182 (0.161), 2016 R 0.236 (0.209). Nothing moved materially: C2's counts are the same in all
+three contests, no candidate's chance of a majority moves by more than 0.004, and C4 and C5 are unchanged. Statewide
+uncertainty dominates whole-race delegate totals; the district spread barely reaches them.
+
+**Run 4: delegations seated as known** (rule 16 as amended). Only 2008 D has seating decisions, so 2016 D and 2016 R
+move by at most 0.004 (through the refitted exit rule). In 2008 D the bar is 1,626.5 until 31 May (Florida and
+Michigan stripped) and 1,704.75 from then (both seated at half, as split). On the hard totals as seated on 3 June,
+Obama has 1,743.5: **the event is now a pledged majority for Obama**, not "no majority".
+
+The chance of a pledged majority, 2008 D, run 4 (run 3's figure for Obama in brackets):
+
+| Date | Obama | Clinton | No majority |
+|---|--:|--:|--:|
+| 3 January (Iowa morning) | 0.21 (0.18) | 0.67 | 0.10 |
+| 5 February (Super Tuesday morning) | 0.42 (0.33) | 0.56 | 0.02 |
+| 9 February | 0.57 (0.36) | 0.39 | 0.04 |
+| 19 February | 0.71 (0.51) | 0.24 | 0.04 |
+| 4 March | 0.80 (0.58) | 0.15 | 0.05 |
+| 22 April | 0.88 (0.47) | 0.05 | 0.07 |
+| 13 May | 0.98 (0.08) | 0.00 | 0.02 |
+| 1 June on | 1.00 (0.00) | 0.00 | 0.00 |
+
+- **When the model saw it.** Clinton was the favourite until the morning of Super Tuesday (0.56). Obama was the
+  favourite from 9 February (0.57), the first forecast with Super Tuesday's results in, above 0.8 from 4 March and
+  above 0.95 from 13 May. Under the first counting (Florida and Michigan in full, Michigan's uncommitted delegates to
+  no one) the same draws had given him at most 0.58 and then 0 from 1 June. The difference is the counting rule, not
+  the forecast: most of it is that a stripped delegation no longer counts towards the bar.
+- **C2 is worse for 2008 D** (below / within / above: 6% / 76% / 18%, against 6% / 90% / 4%). Before 31 May the
+  projection, as rule 16 requires, counts Florida and Michigan for nothing, while the target counts them as seated on
+  3 June: 87 votes for Clinton and 63 for Obama that no forecast made before 31 May could include. So Clinton is
+  above her range from 22 April and both are from 13 May. This is the cost of reading forecasts as known against an
+  outcome set by a later decision, and it is the point of the rule: a live forecast in 2027 would be in the same
+  position.
+- **C4 and C5.** The exit rule was refitted, since g changes in 2008 D's rows (Clinton's Florida delegates no longer
+  count before 31 May); the g slope moves by up to 0.36 (2020 D left out; 0.18 to 0.32 in five other folds) and the national input's by 0.02 or less.
+  C4's comparison with a flat rate is unchanged (five of seven). C5 for 2008 D moves (83%, 70% and 95% within on the
+  day, at 7 and at 30 days, against 83%, 83% and 89%), through the exit rule; 2016 D and 2016 R are unchanged.
+
+### A description outside the check: the favourite in all seven contests (2026-12-02)
+
+Asked by the owner after the fourth run, and run with its settings (each contest on values fitted without it) on every
+voting day of all seven open contests. In-sample in the sense that matters (the rules were written knowing how these
+races ended), and outside rule 19's three contests, so a description, not a check. "Wrong" here: on a forecast date
+the favourite for a pledged majority is not the eventual nominee, or "no majority" is rated above every candidate.
+
+- **2008 D.** Clinton favourite until the morning of Super Tuesday; Obama from 9 February (as in run 4).
+- **2008 R.** McCain at 0.04 before Iowa and New Hampshire (Huckabee about 0.2, "no majority" above both). McCain
+  first among candidates from 15 January, but below "no majority" until 9 February, after Super Tuesday and Romney's
+  withdrawal (0.75); 0.47 again on the morning of 4 March, the day he clinched, then 1.00 once Huckabee left. So the
+  comeback hindsight sees shows up about a month late. Part of the March dip is the unbound delegates in the bar.
+- **2012 R.** Gingrich favourite on the morning of Iowa (0.54, from his December national lead); Romney favourite
+  from 10 January to 7 February; then "no majority" from 28 February to 24 April and again at the end (Romney 0.10 in
+  early April, 0.08 after the last contest). Mostly the unbound delegates in the bar (known gaps, above).
+- **2016 D, 2016 R, 2024 R.** The eventual nominee favourite on every date (Trump in 2024 at 0.99 from the first).
+- **2020 D.** Biden 0.41 on the morning of Iowa, then 0.10, 0.06 and 0.10 on the mornings of New Hampshire, Nevada and
+  South Carolina; Sanders favourite from 22 February to the morning of Super Tuesday (0.29 to 0.38), with "no majority"
+  above both. Biden 0.70 after Super Tuesday, 1.00 once Sanders left. The consolidation around Biden after South
+  Carolina was not foreseen, and 2020 D is where the exit rule did worst (C4).

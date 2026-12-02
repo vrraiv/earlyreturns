@@ -38,7 +38,7 @@ def _voting_days(race):
 
 def exit_rows(cycle, party, race=None):
     race = race or Race(cycle, party)
-    alloc = pdl.allocate_results(cycle, party)
+    alloc = pdl.allocate_results(cycle, party, race)
     alloc["day"] = alloc["state"].map(race.held)
     timeline = pd.read_csv(ROOT / "data/interim/primary_candidates.csv", parse_dates=["suspended"])
     susp = dict(zip(timeline[(timeline.cycle == cycle) & (timeline.party == party)]["candidate_key"],
@@ -52,7 +52,7 @@ def exit_rows(cycle, party, race=None):
         field = list(race.field(d))
         if not field:
             continue
-        dels = alloc[alloc["day"] <= d].groupby("candidate_key")["allocated"].sum()
+        dels = pdl.seated(alloc[alloc["day"] <= d], cycle, party, d).groupby("candidate_key")["allocated"].sum()
         today = [s for s, r in results.items() if race.held[s] == d]
         so_far = [s for s, r in results.items() if race.held[s] <= d]
         summed = {c: sum(results[s][0].get(c, 0.0) for s in so_far) for c in field}
@@ -184,14 +184,15 @@ def simulate(race, as_of, exit_vals, sig_d, values=None, path=False, exits=True,
     info = comp.drop_duplicates("state").set_index("state")
     k = pc.contests(race.cycle, race.party, as_of)
     rows = {r["state"]: r for _, r in k.iterrows()}
-    pledged_total = float(k["pledged"].fillna(0).sum())
+    pledged_total = pdl.seated_pledged(k, race.cycle, race.party, as_of)          # rule 16 as amended
 
     # rule 17: places already voted carry the real results through the allocator (delta = 0)
     totals = np.zeros((N, C))
     sub = np.zeros((N, C))                       # the places in `places` only (rule 19's C2 against its target)
-    real = pdl.allocate_results(race.cycle, race.party)
+    real = pdl.allocate_results(race.cycle, race.party, race)
     real["day"] = real["state"].map(race.held)
-    done = real[real["day"] < as_of]
+    done = pdl.seated(real[real["day"] < as_of], race.cycle, race.party, as_of)
+    done["state"] = done["state"].astype(str)
     for c, v in done.groupby("candidate_key")["allocated"].sum().items():
         if c in cands:
             totals[:, cands.index(c)] += v
@@ -210,12 +211,11 @@ def simulate(race, as_of, exit_vals, sig_d, values=None, path=False, exits=True,
         summed += np.array([r[0].get(c, 0.0) for c in cands])
         if r[2] in cands:
             won[:, cands.index(r[2])] = True
-    if voted:                                  # rule 8's v before the first simulated day: the last real voting day
-        day = voted[-1][0]
-        rs = [race.result(s) for d_, s in voted if d_ == day]
-        rs = [r for r in rs if r is not None and r[1] != "unclear"]
-        if rs:
-            last_v = np.tile(np.mean([[r[0].get(c, 0.0) for c in cands] for r in rs], axis=0), (N, 1))
+    usable = [(d_, r) for d_, s in voted if (r := race.result(s)) is not None and r[1] != "unclear"]
+    if usable:                                 # rule 8's v before the first simulated day: the last usable voting day
+        day = usable[-1][0]
+        rs = [r for d_, r in usable if d_ == day]
+        last_v = np.tile(np.mean([[r[0].get(c, 0.0) for c in cands] for r in rs], axis=0), (N, 1))
 
     # the national standing for rule 8's n: the forecast date's shares times the draw's national shock (S16), or a
     # path over time for C6
@@ -264,7 +264,12 @@ def simulate(race, as_of, exit_vals, sig_d, values=None, path=False, exits=True,
                         y = sh * np.exp(sig_d * rng.standard_normal((N, C)))           # rule 12
                         y = np.where(live, y, 0.0)
                         dist.append(y / np.maximum(y.sum(axis=1, keepdims=True), 1e-12) * tot)
-                got = pdl.allocate_place(race.cycle, race.party, row, sh, _per_district(pl, dist))
+                got = pdl.allocate_place(race.cycle, race.party, row, sh, _per_district(pl, dist)).astype(np.float64)
+                wt, split = pdl.seating(race.cycle, race.party, s, as_of)
+                if split is not None:
+                    got = np.tile([split.get(c, 0.0) for c in cands], (N, 1))
+                else:
+                    got = got * wt
                 totals += got
                 if places is not None and s in places:
                     sub += got
@@ -272,7 +277,7 @@ def simulate(race, as_of, exit_vals, sig_d, values=None, path=False, exits=True,
                 top = np.argmax(sh, axis=1)                                              # rule 11
                 won[np.arange(N), top] = True
                 vsum += sh; vcount += 1
-            summed += sh
+                summed += sh
         if not exits or incumbent:
             continue
         # rules 6 to 8: who leaves after day d
@@ -312,5 +317,7 @@ def summary(sim):
     out = pd.DataFrame(dict(candidate_key=sim["cands"], expected=t.mean(0), p10=np.percentile(t, 10, axis=0),
                             p90=np.percentile(t, 90, axis=0), majority=maj.mean(0)))
     out["no_majority"] = float((~maj.any(axis=1)).mean())
+    for d in sim["days"]:                                  # rule 18: still in on the morning of each later voting day
+        out[f"in_{pd.Timestamp(d).date()}"] = sim["live_on"][d].mean(0)
     out["down_to_three"] = len(sim["field"]) <= 3
     return out

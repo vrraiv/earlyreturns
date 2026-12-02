@@ -27,7 +27,8 @@ Share-alike is required because many tables are adapted from Wikipedia (CC BY-SA
   from it poll by poll, is under the same licence: non-commercial use only, with credit to HuffPost Pollster
   and to this project. The 2012 and 2016 rows of the primary polling averages (`data/processed/primary_avg_*.csv`)
   and of the primary state forecasts (`data/processed/primary_state_forecasts.csv`) and their backtest scores
-  (`data/processed/primary_backtest.csv`) are built from it and carry the same terms.
+  (`data/processed/primary_backtest.csv`) are built from it and carry the same terms, as do the 2016 rows of the
+  delegate simulation's check (`data/processed/primary_nomination_check_*.csv`).
 - **State election offices' 2024 presidential primary files** in `data/raw/state_primary/` are public records kept
   as published, not this project's to license; the Missouri Democratic Party's results sheet there is the party's.
 - **TheGreenPapers.com**'s pages, its downloaded spreadsheets and the 2016 computation tables its webmaster sent us to
@@ -36,7 +37,8 @@ Share-alike is required because many tables are adapted from Wikipedia (CC BY-SA
   `primary_results_greenpapers_check.csv`, `primary_greenpapers_tallies.csv`, `primary_delegate_units.csv`,
   `primary_delegate_count.csv`, `primary_delegate_allocation_d.csv`, `primary_delegate_allocation_r.csv`,
   `primary_greenpapers_events.csv`, and the hand-entered `data/supplement/primary_calendar_additions.csv`,
-  `primary_contest_flags.csv` and `primary_allocation_classes.csv`, which draw on its pages) are covered above, attributed to
+  `primary_contest_flags.csv`, `primary_allocation_classes.csv` and `primary_r_allocation_detail.csv`, which draw on its
+  pages) are covered above, attributed to
   TheGreenPapers.com, as the site asked, with a link to [thegreenpapers.com](https://www.thegreenpapers.com/); the site gave leave to use its data.
 - **University of Michigan consumer sentiment** (in the raw FRED folder) is copyrighted and not used in any output.
 

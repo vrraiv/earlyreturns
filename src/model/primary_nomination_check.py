@@ -1,6 +1,8 @@
 """PP-7's check (PRIMARIES.md section 5, rule 19), reported with no pass mark. Run once.
 
     python src/model/primary_nomination_check.py            (everything; set PRIMARY_STATE_CACHE)
+    python src/model/primary_nomination_check.py run2       (the second run, after the review's fixes; its files end
+                                                             _run2, beside the first run's)
 
 Writes data/processed/primary_nomination_check_*.csv and prints the tables for the note. The three checked contests
 use the exit rule and sigma_d fitted with them left out (rules 9 and 13).
@@ -13,19 +15,20 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import primary_avg as pa  # noqa: E402
+import primary_calendar as pc  # noqa: E402
 import primary_delegates as pdl  # noqa: E402
 import primary_nomination as pn  # noqa: E402
 import primary_state as ps  # noqa: E402
 
 CHECKED = [(2008, "D"), (2016, "D"), (2016, "R")]
 OUT = ps.OUT
+LABEL = f"_{sys.argv[1]}" if len(sys.argv) > 1 else ""
 
 
 def final_target(cycle, party):
-    """(target by candidate, the places it covers or None for all). Rule 19's target: the Green Papers' first
+    """(target by candidate, the places it covers or None for all). As seated on the last contest's date (rule 16). Rule 19's target: the Green Papers' first
     allocations for 2016 on, over the places whose table accounts for all their pledged delegates (R1, so the
     projection is summed over the same places); the hard totals for 2008, every place (declared)."""
-    import primary_calendar as pc
     if cycle >= 2016:
         t = pdl.target(cycle, party)
         k = pc.contests(cycle, party).set_index("state")["pledged"]
@@ -37,7 +40,14 @@ def final_target(cycle, party):
         return t.groupby("candidate_key")["delegates"].sum(), complete
     d = pd.read_csv(ps.ROOT / "data/interim/primary_delegates.csv")
     d = d[(d.cycle == cycle) & (d.party == party) & (d.line == "candidate")]
-    return d.groupby("candidate_key")["delegates"].sum(), None
+    # rule 16 as amended: seated as known on the last contest's date (2008 D: Florida and Michigan at half, as split)
+    last = max(ps.Race(cycle, party).held.values())
+    d = pdl.seated(d.rename(columns={"delegates": "allocated"}), cycle, party, last)
+    t = d.groupby("candidate_key")["allocated"].sum()
+    bar = pdl.seated_pledged(pc.contests(cycle, party), cycle, party, last) / 2
+    print(f"  target {cycle} {party} as seated on {last.date()}: bar {bar:.2f}; "
+          + ", ".join(f"{c} {v:.1f}" for c, v in t.sort_values(ascending=False).head(3).items()))
+    return t, None
 
 
 def nominee(cycle, party):
@@ -136,28 +146,28 @@ def main():
     sig = {p: pdl.sigma_d(p) for p in "DR"}
     sig_lo = {f"{c} {p}": pdl.sigma_d(p, leave_out=c) for c, p in CHECKED}
     fmt = dict(index=False, float_format="%.4f")
-    vals.to_csv(OUT / "primary_exit_values.csv", **fmt)
+    vals.to_csv(OUT / f"primary_exit_values{LABEL}.csv", **fmt)
     print("Exit rule (rule 8), every fold:\n", vals.to_string(index=False))
     print("sigma_d (rule 13):", sig, "left out:", sig_lo)
     a = c1()
-    a.to_csv(OUT / "primary_nomination_check_c1.csv", **fmt)
+    a.to_csv(OUT / f"primary_nomination_check_c1{LABEL}.csv", **fmt)
     print("C1:\n", a.groupby(["cycle", "party", "complete"]).agg(places=("state", "size"), target=("target", "sum"),
                                                                  miss=("miss", "sum")).to_string())
     by_day, ll = c4(all_rows, vals)
-    by_day.to_csv(OUT / "primary_nomination_check_c4_days.csv", **fmt)
-    ll.to_csv(OUT / "primary_nomination_check_c4_loss.csv", **fmt)
+    by_day.to_csv(OUT / f"primary_nomination_check_c4_days{LABEL}.csv", **fmt)
+    ll.to_csv(OUT / f"primary_nomination_check_c4_loss{LABEL}.csv", **fmt)
     print("C4:\n", ll.to_string(index=False))
     print(pdl.sigma_report().to_string(index=False))
     for k in CHECKED:                     # each contest's files as it finishes, so a crash costs no rerun of the rest
         tag = f"{k[0]}{k[1]}"
-        done = OUT / f"primary_nomination_check_c5_{tag}.csv"
+        done = OUT / f"primary_nomination_check_c5_{tag}{LABEL}.csv"
         if done.exists():
             print("already written:", tag)
             continue
         x2, x3 = run_contest(*k, vals)
         y2, y3 = run_contest(*k, vals, path=True)
         for name, df in (("c2", x2), ("c3", x3), ("c6_c2", y2), ("c6_c3", y3)):
-            df.to_csv(OUT / f"primary_nomination_check_{name}_{tag}.csv", date_format="%Y-%m-%d", **fmt)
+            df.to_csv(OUT / f"primary_nomination_check_{name}_{tag}{LABEL}.csv", date_format="%Y-%m-%d", **fmt)
         c5(*k, vals).to_csv(done, date_format="%Y-%m-%d", **fmt)
         print("written:", tag)
 
