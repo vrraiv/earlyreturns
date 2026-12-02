@@ -1295,3 +1295,75 @@ before the build and agreed on 2026-12-02, with one change at the owner's reques
 - **Money.** Whether a candidate leaves surely depends on fundraising and on whether they fund themselves (the owner,
   2026-12-02). Neither is in the repo. The FEC's filings (monthly for presidential candidates in an election year)
   would be the source; adding them would be a data card, and a sixth input to rule 8 a change put to the owner.
+
+### What was built (PP-7, 2026-12-02), before the check was run
+
+`src/model/primary_delegates.py` (the allocator, rules 11 to 17, and σ_d), `src/model/primary_nomination.py` (the exit
+rule and the simulation, rules 5 to 10 and 18) and `src/model/primary_nomination_check.py` (rule 19).
+`data/supplement/primary_r_allocation_detail.csv` holds the hand-entered Republican rules: 125 pools in 76 places
+(2016 and 2024), read from the stored Green Papers pages, each with its page and a note quoting the rule.
+
+**Readings made while building** (not put as questions):
+
+- E1. A voting day, for rule 9, is a day on which any place held its main contest. A candidate is live on its morning
+  if they are in the state model's field that morning (section 3, S9). So the exit rule is fitted only on candidates
+  with a national average, as the simulation uses them: 39 withdrawals in 291 candidate-days, not the 46 counted when
+  the rules were written (Dodd, Kucinich and Gravel in 2008 D, among others, had no national average).
+- E2. Delegates so far (g) are the allocator's on the real results, every place with a result, territories included.
+- E3. n is each field candidate's national average the morning after day d (or on d where their line has ended that
+  night), scaled together to 100 less that morning's other share.
+- E4. On the last voting day only a withdrawal that night is an event (Sanders' in July 2016 is not): after the last
+  contest an exit changes nothing.
+- E5. An uncommitted line in a result takes its delegates to no one (Michigan D 2008, 40%: Clinton gets 71, not all
+  128).
+- E6. Rules the five methods do not express are named in the file's `variant` column: two-to-one with one each to
+  the top three when no one reaches the threshold (Tennessee, Texas, North Carolina 2024, Virginia 2024 districts);
+  one delegate each at 15% with a majority taking the rest (Arkansas); shares of the total vote with the leftovers to
+  the winner (New Hampshire; Michigan 2024, rounded down); a threshold that applies only when two or three reach it
+  (Kansas 2016, Utah); a lone qualifier sharing with the runner-up (Texas statewide); Minnesota 2024's tiers by
+  district. Judgments: delegates elected by name with a preference (Illinois, West Virginia 2016) go to the unit's
+  winner; Minnesota 2024's leftover district delegate goes to the winner; a blank "none qualify" means proportional
+  to all; a statewide trigger that takes every pool (Missouri and Minnesota 2016) is read on the statewide share.
+- E7. A Republican place with no hand entry (2008 and 2012 only: 18 and 20 places) is proportional at the rules
+  file's threshold with its majority trigger ("majority" read as 50). Virginia 2024's three leaders, entered with no
+  method, are unbound.
+- E8. σ_d divides a candidate's district vote by the district's whole vote (`unit_votes`): from 2020 the tables list
+  only candidates who won delegates, so the listed votes come to 89% to 98% of the vote. Lines of candidates not
+  listed are missing, which leaves σ_d short for trailing candidates (a gap).
+- E9. Rule 19's target for 2016 is summed over the places whose table accounts for all their pledged delegates, and
+  the projection in C2 over the same places. C6's path is built into the contest shares as well as into n: each
+  contest takes the walk at its own horizon in place of the draws' √h × z, with the districts' and exits' random
+  numbers the same in both runs.
+
+**What had been seen before the check** (none of it a projection set against the delegates won):
+
+- C1 as it went, with the allocator corrected between runs. As it stands (real results, statewide shares in every
+  district; places whose table is complete): 2016 D 144 of 3,987 delegates allocated differently (3.6%), 2016 R 136 of
+  1,715 (7.9%), 2020 D 264 of 3,845 (6.9%), 2024 R 26 of 1,343 (1.9%). The misses are where districts differ from the
+  state (Missouri, Georgia, Wisconsin, Texas and New York Republicans 2016; California and Texas Democrats).
+- σ_d: Democrats 0.152 over 2,094 district lines (2016 alone 0.136, without 2016 0.161); Republicans 0.214 over 1,470
+  (2016 alone 0.217, without 2016 0.209). Mean deviation about −0.01 for both.
+- The exit rule's values in every fold (below), and a first fit's.
+- One smoke-test projection, 2016 D on 15 March, with no exits, while building (its numbers were printed).
+
+**The exit rule fitted twice; for the owner.** The first fit used a general-purpose optimizer that reported no
+convergence in six of the eight fits, though no input separates the exits (standardized slopes all under 1.1), so
+rule 9's fallback fired and gave ridge values. It also counted, on the last voting day, any later withdrawal as an
+event (E4). Both were changed after those values had been seen: the fit is now Newton's method, which converges in
+every fold, and E4 was written. Neither run's values have been set against any withdrawal. The values in use:
+
+| Left out | a | g | log v | w | log n | Rows | Events |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| 2008 D | −0.011 | −0.596 | 0.086 | 0.429 | −0.884 | 261 | 36 |
+| 2008 R | 0.163 | −1.418 | 0.107 | 0.102 | −0.808 | 237 | 35 |
+| 2012 R | −0.131 | −2.206 | 0.274 | 0.530 | −0.821 | 231 | 34 |
+| 2016 D | −0.017 | −0.790 | 0.174 | 0.383 | −0.923 | 266 | 38 |
+| 2016 R | −0.214 | −0.465 | 0.079 | −0.015 | −0.761 | 231 | 28 |
+| 2020 D | 0.774 | −1.324 | 0.195 | 0.816 | −1.327 | 246 | 29 |
+| 2024 R | 0.243 | −0.942 | 0.020 | 0.496 | −0.923 | 274 | 34 |
+| none (for 2028) | 0.085 | −1.051 | 0.129 | 0.377 | −0.908 | 291 | 39 |
+
+The national average carries most of it: a candidate at 5 points nationally against one at 20 is about 3.5 times as
+likely to leave on the odds scale (exp(0.908 × log 4)), other things equal. w comes out positive (winning a state
+raises the chance of leaving), which is not plausible on its own; it is the most collinear input (with g and n), and
+the fit is reported as it is.

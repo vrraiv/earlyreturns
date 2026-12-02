@@ -168,7 +168,7 @@ def _state_values(cycle, party):
     return {k: float(row[k]) for k in ("beta", "kappa", "lambda", "tau", "sigma_p", "sigma_u")}
 
 
-def simulate(race, as_of, exit_vals, sig_d, values=None, path=False, exits=True, record=()):
+def simulate(race, as_of, exit_vals, sig_d, values=None, path=False, exits=True, record=(), places=None):
     """One forecast date (rules 5 to 18). Returns a dict of arrays over draws:
     cands, totals[draw, cand] (pledged delegates at the end), live[day][draw, cand], days, pledged_total."""
     as_of = pd.Timestamp(as_of)
@@ -179,7 +179,8 @@ def simulate(race, as_of, exit_vals, sig_d, values=None, path=False, exits=True,
     if C == 0:
         return None
     N = D.shape[0]
-    rng = np.random.default_rng([SIM_SEED, race.cycle, int(race.party == "R"), as_of.toordinal(), int(path)])
+    # the districts' and exits' stream is the same with and without the path (C6 changes only the national shock)
+    rng = np.random.default_rng([SIM_SEED, race.cycle, int(race.party == "R"), as_of.toordinal()])
     info = comp.drop_duplicates("state").set_index("state")
     k = pc.contests(race.cycle, race.party, as_of)
     rows = {r["state"]: r for _, r in k.iterrows()}
@@ -187,12 +188,17 @@ def simulate(race, as_of, exit_vals, sig_d, values=None, path=False, exits=True,
 
     # rule 17: places already voted carry the real results through the allocator (delta = 0)
     totals = np.zeros((N, C))
+    sub = np.zeros((N, C))                       # the places in `places` only (rule 19's C2 against its target)
     real = pdl.allocate_results(race.cycle, race.party)
     real["day"] = real["state"].map(race.held)
     done = real[real["day"] < as_of]
     for c, v in done.groupby("candidate_key")["allocated"].sum().items():
         if c in cands:
             totals[:, cands.index(c)] += v
+    if places is not None:
+        for c, v in done[done["state"].isin(places)].groupby("candidate_key")["allocated"].sum().items():
+            if c in cands:
+                sub[:, cands.index(c)] += v
     summed = np.zeros((N, C))
     won = np.zeros((N, C), dtype=bool)
     last_v, last_day = None, None
@@ -223,7 +229,15 @@ def simulate(race, as_of, exit_vals, sig_d, values=None, path=False, exits=True,
     for j, s in enumerate(contests):
         by_day.setdefault(info.loc[s, "date_known"], []).append(j)
     live_on, days, recorded = {}, sorted(by_day), {}
-    prev_h, walk = 0.0, np.zeros((N, C))
+    # C6: the national shock as a path over time. Each voting day's horizon h = days / 30 gets the walk's value, with
+    # independent increments; in the shares, tau * (walk_h - sqrt(h) z) replaces the draws' tau * sqrt(h) z.
+    walk_at, w, prev = {}, np.zeros((N, C)), 0.0
+    if path:
+        prng = np.random.default_rng([SIM_SEED, race.cycle, int(race.party == "R"), as_of.toordinal(), 1])
+        for d in days:
+            h = max((d - as_of).days, 1) / 30.0
+            w = w + np.sqrt(max(h - prev, 0.0)) * prng.standard_normal((N, C))
+            walk_at[d], prev = w.copy(), h
     for d in days:
         live_on[d] = live.copy()
         vsum = np.zeros((N, C)); vcount = 0
@@ -231,6 +245,10 @@ def simulate(race, as_of, exit_vals, sig_d, values=None, path=False, exits=True,
             s = contests[j]
             x = D[:, j, :].astype(np.float64)
             tot = x.sum(axis=1, keepdims=True)
+            if path:
+                h = info.loc[s, "days"] / 30.0
+                x = x * np.exp(values["tau"] * (walk_at[d] - np.sqrt(h) * z))
+                x = x / x.sum(axis=1, keepdims=True) * tot
             sh = np.where(live, x, 0.0)
             sh = sh / np.maximum(sh.sum(axis=1, keepdims=True), 1e-12) * tot            # rule 5
             if s in record:
@@ -246,7 +264,10 @@ def simulate(race, as_of, exit_vals, sig_d, values=None, path=False, exits=True,
                         y = sh * np.exp(sig_d * rng.standard_normal((N, C)))           # rule 12
                         y = np.where(live, y, 0.0)
                         dist.append(y / np.maximum(y.sum(axis=1, keepdims=True), 1e-12) * tot)
-                totals += pdl.allocate_place(race.cycle, race.party, row, sh, _per_district(pl, dist))
+                got = pdl.allocate_place(race.cycle, race.party, row, sh, _per_district(pl, dist))
+                totals += got
+                if places is not None and s in places:
+                    sub += got
             if info.loc[s, "in51"]:
                 top = np.argmax(sh, axis=1)                                              # rule 11
                 won[np.arange(N), top] = True
@@ -257,12 +278,7 @@ def simulate(race, as_of, exit_vals, sig_d, values=None, path=False, exits=True,
         # rules 6 to 8: who leaves after day d
         h = max((d - as_of).days, 1) / 30.0
         tau = values["tau"]
-        if path:
-            walk = walk + np.sqrt(max(h - prev_h, 0.0)) * rng.standard_normal((N, C))
-            shock = tau * walk
-            prev_h = h
-        else:
-            shock = tau * np.sqrt(h) * z
+        shock = tau * walk_at[d] if path else tau * np.sqrt(h) * z
         n = nat0[None, :] * np.exp(shock)
         n = np.where(live, n, 0.0)
         n = n / np.maximum(n.sum(axis=1, keepdims=True), 1e-12) * (100 - other0)
@@ -279,7 +295,7 @@ def simulate(race, as_of, exit_vals, sig_d, values=None, path=False, exits=True,
         leave[np.arange(N), lead] = False                                                 # rule 7
         live &= ~leave
     return dict(cands=cands, totals=totals, live_on=live_on, days=days, pledged_total=pledged_total,
-                field=list(race.field(as_of)), recorded=recorded)
+                field=list(race.field(as_of)), recorded=recorded, sub=sub)
 
 
 def _per_district(pools, dist):

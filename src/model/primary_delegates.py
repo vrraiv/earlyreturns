@@ -390,10 +390,14 @@ def pools(cycle, party, row):
         out = []
         for _, p in det.iterrows():
             n = int(_num(p["delegates"]))
+            if p["method"] == "":                    # entered with no method: unbound (Virginia 2024's leaders)
+                continue
             params = dict(threshold=_num(p["threshold"]), fallbacks=_fallbacks(p["fallbacks"]),
                           trigger=_num(p["trigger"]), sole=str(p["sole_qualifier_takes_all"]).lower() == "true",
                           none_qualify=p["none_qualify"] or "proportional",
                           denominator=p["denominator"] or "qualified")
+            if p.get("trigger_scope", "") == "state":
+                params["trigger_scope"] = "state"
             method = p["method"] or "proportional"
             variant = p.get("variant", "")
             if variant == "by_name":                 # delegates elected by name: the unit's winner (judgment)
@@ -414,7 +418,22 @@ def pools(cycle, party, row):
     if cls == "winner_take_all":
         return [dict(pool="statewide", unit="state", n=pledged, method="wta", params={})]
     return [dict(pool="statewide", unit="state", n=pledged, method="proportional",
-                 params=dict(threshold=thr, trigger=np.nan, unentered=cls == "winner_take_most"))]
+                 params=dict(threshold=thr, trigger=_rules_trigger(cycle, row["state"]),
+                             unentered=cls == "winner_take_most"))]
+
+
+def _rules_trigger(cycle, state):
+    """Rule 15, a place with no hand entry: the rules file's majority trigger ('majority' is 50; a number is taken
+    as given), else none."""
+    r = _rules_raw()
+    x = r[(r.cycle == cycle) & (r.party == "R") & (r.state == state)]["wta_trigger"].dropna()
+    if not len(x):
+        return np.nan
+    t = str(x.iat[0])
+    if "majority" in t.lower():
+        return 50.0
+    m = re.search(r"(\d+(?:\.\d+)?)", t)
+    return float(m.group(1)) if m else np.nan
 
 
 def _d_proportional(s, n):
@@ -433,7 +452,7 @@ def run_pool(p, s, party):
     """Allocate one pool on shares s[draw, cand] (one unit)."""
     if party == "D":
         return _d_proportional(s, p["n"] if p["unit"] == "state" else None)
-    prm = {k: v for k, v in p["params"].items() if k not in ("unentered", "variant")}
+    prm = {k: v for k, v in p["params"].items() if k not in ("unentered", "variant", "trigger_scope")}
     v = p["params"].get("variant")
     if v:
         return VARIANTS[v](s, p["n"], **prm)
@@ -445,13 +464,22 @@ def allocate_place(cycle, party, row, state_shares, district_shares=None):
     at 0). district_shares[district][draw, cand], or None for rule 19's delta = 0 (statewide shares everywhere)."""
     out = np.zeros(state_shares.shape, dtype=np.int64)
     for p in pools(cycle, party, row):
+        take = None
+        if p["params"].get("trigger_scope") == "state":      # a statewide trigger that takes this pool too
+            take = state_shares.max(axis=1) > p["params"]["trigger"]
+            p = dict(p, params=dict(p["params"], trigger=np.nan))
+        part = np.zeros(state_shares.shape, dtype=np.int64)
         if p["unit"] == "state":
-            out += run_pool(p, state_shares, party)
+            part += run_pool(p, state_shares, party)
         else:
             for i, n in enumerate(p["n"]):
                 s = state_shares if district_shares is None else district_shares[i]
-                q = dict(p, n=n, unit="state")
-                out += run_pool(q, s, party)
+                part += run_pool(dict(p, n=n, unit="state"), s, party)
+        if take is not None and take.any():
+            whole = part[take].sum(axis=1)
+            part[take] = 0
+            part[take, _top(state_shares[take])] = whole
+        out += part
     return out
 
 
@@ -486,13 +514,30 @@ def allocate_results(cycle, party):
             continue
         shares = {c: v for c, v in res[0].items() if c}          # points, as Race.result gives them
         cands = sorted(shares)
-        s = np.array([[shares[c] for c in cands]])
-        d = allocate_place(cycle, party, row, s)[0]
+        unc = _uncommitted(cycle, party, row["state"], race.held.get(row["state"]))
+        s = np.array([[shares[c] for c in cands] + [unc]])        # E5: an uncommitted line's delegates go to no one
+        d = allocate_place(cycle, party, row, s)[0][:-1]
         unentered = any(p["params"].get("unentered") for p in pools(cycle, party, row))
         for c, v in zip(cands, d):
             rows.append(dict(state=row["state"], candidate_key=c, allocated=int(v), unentered=unentered,
                              pledged=row["pledged"], allocation_class=row["allocation_class"]))
     return pd.DataFrame(rows)
+
+
+@lru_cache(maxsize=None)
+def _raw_results():
+    r = pd.read_csv(INTERIM / "primary_results.csv", low_memory=False)
+    r = r[r["rcv_round"].isna() | r["rcv_round"].eq("first")]
+    return r.assign(date=pd.to_datetime(r["date"]))
+
+
+def _uncommitted(cycle, party, state, day):
+    """E5: the summed share (points) of a contest's uncommitted lines."""
+    if day is None:
+        return 0.0
+    r = _raw_results()
+    x = r[(r.cycle == cycle) & (r.party == party) & (r.state == state) & (r.date == day) & (r.line == "uncommitted")]
+    return float(100 * x["share"].sum())
 
 
 def check_c1(cycle, party):
@@ -530,8 +575,8 @@ def district_lines(party):
             if res is None or res[1] == "unclear":
                 continue
             t = g[g["table"] == g["table"].iat[0]]
-            tot = t.groupby("unit")["votes"].transform("sum")
-            t = t.assign(dshare=100 * t["votes"] / tot)
+            tot = t["unit_votes"].where(t["unit_votes"] > 0, t.groupby("unit")["votes"].transform("sum"))
+            t = t.assign(dshare=100 * t["votes"] / tot)          # the district's whole vote (2020 on: winners listed only)
             t = t[t["line"] == "candidate"]
             for _, x in t.iterrows():
                 s = res[0].get(x["candidate_key"])
@@ -543,9 +588,25 @@ def district_lines(party):
     return d
 
 
-def sigma_d(party, leave_out=None):
-    """Rule 13: the SD of log(district share / state share); leave_out=(cycle) drops that cycle's tables."""
-    d = district_lines(party)
+@lru_cache(maxsize=None)
+def _lines(party):
+    return district_lines(party)
+
+
+def sigma_d(party, leave_out=None, only=None):
+    """Rule 13: the SD of log(district share / state share); leave_out drops that cycle's tables, only keeps one."""
+    d = _lines(party)
     if leave_out is not None:
         d = d[d["cycle"] != leave_out]
+    if only is not None:
+        d = d[d["cycle"] == only]
     return float(d["dev"].std(ddof=1)), len(d)
+
+
+def sigma_report():
+    rows = []
+    for p in "DR":
+        d = _lines(p)
+        for label, x in (("all", d), ("2016 only", d[d.cycle == 2016]), ("without 2016", d[d.cycle != 2016])):
+            rows.append(dict(party=p, lines=label, n=len(x), sd=x["dev"].std(ddof=1), mean=x["dev"].mean()))
+    return pd.DataFrame(rows)
