@@ -1368,3 +1368,104 @@ The national average carries most of it: a candidate at 5 points nationally agai
 likely to leave on the odds scale (exp(0.908 × log 4)), other things equal. w comes out positive (winning a state
 raises the chance of leaving), which is not plausible on its own; it is the most collinear input (with g and n), and
 the fit is reported as it is.
+
+### The check, run once (2026-12-02)
+
+`python src/model/primary_nomination_check.py`, run once after the build report above. Outputs in `data/processed/`:
+`primary_exit_values.csv` and `primary_nomination_check_*.csv` (described in `DATA.md`). No pass mark (rule 20).
+
+**The exit values the run used** differ a little from the build report's table: the allocator's corrections before
+the run (E5 and the statewide triggers) changed g. The largest move is 2012 R's g slope, −2.21 to −2.41. The run's
+values, which the committed file holds:
+
+| Left out | a | g | log v | w | log n | Rows | Events |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| 2008 D | −0.014 | −0.629 | 0.089 | 0.436 | −0.883 | 261 | 36 |
+| 2008 R | 0.159 | −1.402 | 0.103 | 0.099 | −0.802 | 237 | 35 |
+| 2012 R | −0.146 | −2.414 | 0.284 | 0.582 | −0.809 | 231 | 34 |
+| 2016 D | −0.025 | −0.876 | 0.180 | 0.397 | −0.918 | 266 | 38 |
+| 2016 R | −0.224 | −0.556 | 0.085 | 0.003 | −0.755 | 231 | 28 |
+| 2020 D | 0.764 | −1.391 | 0.198 | 0.824 | −1.319 | 246 | 29 |
+| 2024 R | 0.234 | −1.018 | 0.025 | 0.509 | −0.916 | 274 | 34 |
+| none (for 2028) | 0.077 | −1.126 | 0.133 | 0.390 | −0.902 | 291 | 39 |
+
+σ_d with the checked contest left out: 2008 D 0.152 (no 2008 tables to leave out), 2016 D 0.161, 2016 R 0.209.
+
+**C1, the allocator alone** (real results, statewide shares in every district; places whose table is complete):
+2016 D 144 of 3,987 delegates allocated differently (3.6%), 2016 R 136 of 1,715 (7.9%); as a description, 2020 D 264
+of 3,845 (6.9%) and 2024 R 26 of 1,343 (1.9%). Places whose table is incomplete are listed apart in the file. As in the
+build report: the misses are where a district's result differs from the state's, which C1 by its rule cannot see.
+
+**C2, the final delegates against the projection** (the share of candidate-dates where the final pledged delegates
+fell below the 10th percentile, within, or above the 90th). The 2016 R target covers the 35 of 56 places whose table
+is complete (1,653 of 2,363 pledged delegates), and the projection is summed over the same places (E9).
+
+| | Candidate-dates | Below | Within | Above | Dates | Down to three |
+|---|--:|--:|--:|--:|--:|--:|
+| 2008 D (hard totals) | 51 | 2% | 94% | 4% | 21 | 19 |
+| 2016 D | 49 | 0% | 96% | 4% | 24 | 24 |
+| 2016 R | 80 | 6% | 88% | 6% | 20 | 9 |
+
+- **Wider than nominal.** 88% to 96% within a nominal 80%. The rows are few and far from independent (the same
+  candidates on successive dates), so this says the ranges are not too narrow, not that they are too wide.
+- **The misses** are of three kinds. Kasich in 2016 R, below his range through 5 March: forecast at 6 to 58 delegates
+  in the complete places, he won 88, most of them Ohio's 66 on 15 March (winner-take-all at home). Carson on 1
+  March, above his real 8. And the dates after the race was settled, when one candidate is left and the projection
+  is a single number: Trump at 972 or 963 against the target's 940 from 10 May, Obama at 1,718 to 1,735 against the
+  hard totals' 1,748 on the last two dates. Those last are the allocator's own difference from the target on the
+  real results (C1, and for 2008 the later tiers in the hard totals), not forecast misses.
+
+**C3, the nominee's chance of a pledged majority, and the chance of no majority**, on each forecast date (main run):
+
+- **2016 D.** Clinton 0.69 on 1 February, 0.79 to 0.88 through March, 0.78 to 0.85 in April, 0.92 from 3 May, 0.99
+  from 4 June. No majority at most 0.05. The field was two (down to three) on every date.
+- **2016 R.** Trump 0.67 on 1 February, between 0.59 and 0.75 through 26 April, 0.86 on 3 May, 1.00 from 10 May (his
+  rivals gone in every draw). No majority rose from 0.06 to 0.41 on 5 April (Wisconsin) and fell to 0.14 on 3 May.
+  Cruz 0.21 on 1 February, 0.05 by 15 March. Odds would have been published from 22 March, when the field was down
+  to three: Trump between 0.59 and 0.73 until 26 April.
+- **2008 D, read against "no majority"** (its target: on the hard totals no one has a pledged majority). No majority
+  0.10 on 3 January, 0.06 on 5 February, 0.24 on 4 March, 0.48 on 22 April, 0.70 on 3 May, 0.95 on 13 May, 0.99 on 20
+  May and 1.00 from 1 June. Obama's chance of a pledged majority peaked at 0.56 on 4 March and was 0 from 20 May.
+
+**C4, the exit rule.** Left-out log loss against an intercept-only rule fitted on the same six contests:
+
+| Left out | Rows | Withdrawals | Exit rule | Intercept only |
+|---|--:|--:|--:|--:|
+| 2008 D | 30 | 3 | 0.217 | 0.332 |
+| 2008 R | 54 | 4 | 0.314 | 0.290 |
+| 2012 R | 60 | 5 | 0.304 | 0.306 |
+| 2016 D | 25 | 1 | 0.097 | 0.226 |
+| 2016 R | 60 | 11 | 0.404 | 0.492 |
+| 2020 D | 45 | 10 | 0.626 | 0.573 |
+| 2024 R | 17 | 5 | 0.661 | 0.707 |
+
+Better than the intercept in five of seven, worse in 2008 R and 2020 D (Super Tuesday 2020, when the field
+collapsed around one candidate within days). Expected against real withdrawals over the checked contests: 2008 D 2.2
+against 3, 2016 D 1.3 against 1, 2016 R 8.5 against 11. The rule leaves too few in 2016 R, most of the shortfall on
+the first three voting days (5.1 expected, 7 real).
+
+**C5, the state ranges with withdrawals** (reported only; rule 4 holds). The share of results within the 10th to
+90th percentile, the 50 states and DC, against the state model's own ranges on the same rows (`primary_state_forecasts.csv`):
+
+| | The day | 7 days | 30 days |
+|---|--:|--:|--:|
+| 2008 D, with withdrawals | 83% | 83% | 89% |
+| 2008 D, state model | 83% | 61% | 45% |
+| 2016 D, with withdrawals | 83% | 78% | 92% |
+| 2016 D, state model | 83% | 80% | 76% |
+| 2016 R, with withdrawals | 79% | 83% | 85% |
+| 2016 R, state model | 79% | 71% | 36% |
+
+The day is the same by construction (no exit can fall before it). At 30 days the shortfall PP-6 found is gone in
+these three contests. Candidates still in at the vote: 83%, 91% and 79% within at 30 days.
+
+**C6, a national shock as a path over time.** Almost no difference. C2's counts are the same but for one 2016 R row;
+any candidate's chance moves by at most 0.03 on any date (2016 D 0.69 against 0.71 on 1 February; 2016 R 0.67 against
+0.69), and no majority by at most 0.03. On these contests, S16 and rule 14 as built make no material difference.
+
+**Reading.** No mark, so no verdict. The delegate ranges are not too narrow, and on the extended contests the
+nominee's chance and the chance of no majority moved the way the races did: 2008 D towards no pledged majority from
+March, 2016 R's contested-convention risk peaking in early April. Simulated withdrawals mend the state ranges at 30
+days, which was PP-6's finding. The exit rule beats a flat rate in five of seven contests but leaves too few early
+exits in a crowded field (2016 R) and misses a sudden consolidation (2020 D). No change is proposed; any would be put
+to the owner as suggested by this check.
