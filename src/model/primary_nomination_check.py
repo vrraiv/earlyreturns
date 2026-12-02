@@ -15,6 +15,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import primary_avg as pa  # noqa: E402
+import primary_calendar as pc  # noqa: E402
 import primary_delegates as pdl  # noqa: E402
 import primary_nomination as pn  # noqa: E402
 import primary_state as ps  # noqa: E402
@@ -25,10 +26,9 @@ LABEL = f"_{sys.argv[1]}" if len(sys.argv) > 1 else ""
 
 
 def final_target(cycle, party):
-    """(target by candidate, the places it covers or None for all). Rule 19's target: the Green Papers' first
+    """(target by candidate, the places it covers or None for all). As seated on the last contest's date (rule 16). Rule 19's target: the Green Papers' first
     allocations for 2016 on, over the places whose table accounts for all their pledged delegates (R1, so the
     projection is summed over the same places); the hard totals for 2008, every place (declared)."""
-    import primary_calendar as pc
     if cycle >= 2016:
         t = pdl.target(cycle, party)
         k = pc.contests(cycle, party).set_index("state")["pledged"]
@@ -40,7 +40,14 @@ def final_target(cycle, party):
         return t.groupby("candidate_key")["delegates"].sum(), complete
     d = pd.read_csv(ps.ROOT / "data/interim/primary_delegates.csv")
     d = d[(d.cycle == cycle) & (d.party == party) & (d.line == "candidate")]
-    return d.groupby("candidate_key")["delegates"].sum(), None
+    # rule 16 as amended: seated as known on the last contest's date (2008 D: Florida and Michigan at half, as split)
+    last = max(ps.Race(cycle, party).held.values())
+    d = pdl.seated(d.rename(columns={"delegates": "allocated"}), cycle, party, last)
+    t = d.groupby("candidate_key")["allocated"].sum()
+    bar = pdl.seated_pledged(pc.contests(cycle, party), cycle, party, last) / 2
+    print(f"  target {cycle} {party} as seated on {last.date()}: bar {bar:.2f}; "
+          + ", ".join(f"{c} {v:.1f}" for c, v in t.sort_values(ascending=False).head(3).items()))
+    return t, None
 
 
 def nominee(cycle, party):

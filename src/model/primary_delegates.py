@@ -639,3 +639,45 @@ def sigma_report():
         for label, x in (("all", d), ("2016 only", d[d.cycle == 2016]), ("without 2016", d[d.cycle != 2016])):
             rows.append(dict(party=p, lines=label, n=len(x), sd=x["dev"].std(ddof=1), mean=x["dev"].mean()))
     return pd.DataFrame(rows)
+
+
+# ---------------------------------------------------------------- rule 16 as amended: delegations seated as known
+
+@lru_cache(maxsize=None)
+def _seating():
+    f = SUPP / "primary_seating.csv"
+    if not f.exists():
+        return pd.DataFrame(columns=["cycle", "party", "state", "from_date", "weight", "split"])
+    d = pd.read_csv(f, dtype={"cycle": int}, keep_default_na=False)
+    return d.assign(from_date=pd.to_datetime(d["from_date"]), weight=d["weight"].astype(float))
+
+
+def seating(cycle, party, state, as_of):
+    """(weight, split or None) for a place as known on a date: the latest decision on or before it; else (1, None)."""
+    d = _seating()
+    x = d[(d.cycle == cycle) & (d.party == party) & (d.state == state) & (d.from_date <= pd.Timestamp(as_of))]
+    if not len(x):
+        return 1.0, None
+    r = x.sort_values("from_date").iloc[-1]
+    split = None
+    if r["split"]:
+        split = {k: float(v) for k, v in (p.split(":") for p in r["split"].split(";"))}
+    return float(r["weight"]), split
+
+
+def seated(alloc, cycle, party, as_of):
+    """Allocations (rows of allocate_results) as seated on a date: weighted, or replaced by a split the party set."""
+    out = []
+    for st, g in alloc.groupby("state", sort=False):
+        w, split = seating(cycle, party, st, as_of)
+        if split is not None:
+            out.append(pd.DataFrame(dict(state=st, candidate_key=list(split), allocated=list(split.values()))))
+        else:
+            out.append(g[["state", "candidate_key"]].assign(allocated=g["allocated"] * w))
+    return pd.concat(out, ignore_index=True) if out else alloc[["state", "candidate_key", "allocated"]]
+
+
+def seated_pledged(contests, cycle, party, as_of):
+    """The bar's denominator: every place's pledged delegates times its weight as known on the date."""
+    return float(sum((r["pledged"] if pd.notna(r["pledged"]) else 0.0) * seating(cycle, party, r["state"], as_of)[0]
+                     for _, r in contests.iterrows()))
