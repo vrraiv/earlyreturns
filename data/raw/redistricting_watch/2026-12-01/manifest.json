@@ -1,17 +1,17 @@
 {
   "w2728.json": {
     "url": "https://en.wikipedia.org/w/api.php?action=parse&page=2027%E2%80%932028+United+States+redistricting&prop=wikitext%7Crevid&format=json&formatversion=2",
-    "retrieved": "2026-12-01T23:26:31",
+    "retrieved": "2026-12-01T23:35:46",
     "bytes": 26347
   },
   "w2526.json": {
     "url": "https://en.wikipedia.org/w/api.php?action=parse&page=2025%E2%80%932026+United+States+redistricting&prop=wikitext%7Crevid&format=json&formatversion=2",
-    "retrieved": "2026-12-01T23:26:31",
+    "retrieved": "2026-12-01T23:35:46",
     "bytes": 122120
   },
   "lls_states.json": {
     "url": "https://redistricting.lls.edu/wp-json/wp/v2/state?per_page=100&_fields=slug,modified,link",
-    "retrieved": "2026-12-01T23:26:32",
+    "retrieved": "2026-12-01T23:35:47",
     "bytes": 5808
   }
 }

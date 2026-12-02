@@ -18,7 +18,7 @@ KS,Kansas,2026_lines,,,Failed proposals,7a063dac7fed,,Failed proposals and litig
 KY,Kentucky,2026_lines,,,,,,,,,2025-08-24T14:39:23,https://redistricting.lls.edu/state/kentucky/
 LA,Louisiana,2026_lines,,,,,b60890164a64,Finalized redistricting plans,11027a17ed59,1e3c8ab2dc64,2026-08-16T22:20:23,https://redistricting.lls.edu/state/louisiana/
 ME,Maine,2026_lines,,,,,,,,,2026-12-01T18:13:55,https://redistricting.lls.edu/state/maine/
-MD,Maryland,2026_lines,,,State redistricting efforts,83133e86bae0,ab116f1afd76,Failed proposals and litigation,0f2908e41db7,fe36a79afc41,2026-11-08T18:20:33,https://redistricting.lls.edu/state/maryland/
+MD,Maryland,in_doubt,2026-12-01,"Voters approved a redistricting constitutional amendment (Question 3) on 2026-11-03; no new map yet. Marked in doubt by the owner, 2026-12-01.",State redistricting efforts,83133e86bae0,ab116f1afd76,Failed proposals and litigation,0f2908e41db7,fe36a79afc41,2026-11-08T18:20:33,https://redistricting.lls.edu/state/maryland/
 MA,Massachusetts,2026_lines,,,,,,,,,2025-07-26T11:51:06,https://redistricting.lls.edu/state/massachusetts/
 MI,Michigan,2026_lines,,,,,,,,,2025-10-02T14:49:26,https://redistricting.lls.edu/state/michigan/
 MN,Minnesota,2026_lines,,,,,,,,,2025-10-07T18:49:06,https://redistricting.lls.edu/state/minnesota/
@@ -30,7 +30,7 @@ NV,Nevada,2026_lines,,,,,,,,,2025-10-25T16:38:32,https://redistricting.lls.edu/s
 NH,New Hampshire,2026_lines,,,,,,Failed proposals and litigation,cf7470d14da1,,2025-10-25T11:18:06,https://redistricting.lls.edu/state/new-hampshire/
 NJ,New Jersey,2026_lines,,,Declined proposals,afb5d01b03ca,,Failed proposals and litigation,12cc41f4605f,,2025-08-31T16:39:08,https://redistricting.lls.edu/state/new-jersey/
 NM,New Mexico,2026_lines,,,,,,,,,2025-07-23T22:49:37,https://redistricting.lls.edu/state/new-mexico/
-NY,New York,2026_lines,,,State redistricting efforts,a958234ab211,ab116f1afd76,Failed proposals and litigation,83aeeb85943b,829209e24628,2026-06-13T14:43:10,https://redistricting.lls.edu/state/new-york/
+NY,New York,in_doubt,2026-12-01,"A constitutional amendment to bypass the redistricting commission passed the legislature once (2026-06-03); a second vote and a 2027 referendum would let a new map take effect for 2028. Marked in doubt by the owner, 2026-12-01.",State redistricting efforts,a958234ab211,ab116f1afd76,Failed proposals and litigation,83aeeb85943b,829209e24628,2026-06-13T14:43:10,https://redistricting.lls.edu/state/new-york/
 NC,North Carolina,2026_lines,,,,,,Finalized redistricting plans,28db04408409,764f27831f06,2026-02-23T01:07:47,https://redistricting.lls.edu/state/north-carolina/
 ND,North Dakota,2026_lines,,,,,,,,,2025-10-26T13:05:36,https://redistricting.lls.edu/state/north-dakota/
 OH,Ohio,2026_lines,,,,,,Finalized redistricting plans,e272efeae0c3,67995202d8f3,2025-12-29T14:05:05,https://redistricting.lls.edu/state/ohio/
