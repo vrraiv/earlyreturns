@@ -1477,3 +1477,62 @@ March, 2016 R's contested-convention risk peaking in early April. Simulated with
 days, which was PP-6's finding. The exit rule beats a flat rate in five of seven contests but leaves too few early
 exits in a crowded field (2016 R) and misses a sudden consolidation (2020 D). No change is proposed; any would be put
 to the owner as suggested by this check.
+
+### The review, and a second run (2026-12-02)
+
+A Neon agent (Gemini 4) reviewed PP-7 before #163 was merged; the review is on the pull request. The owner accepted
+the bug fixes and deferred the exit rule's rework. Everything below was changed after the first run had been seen,
+so the second run is declared as such and reported beside the first, which stays as it was (its files, and the
+tables above). Rule 20 holds: no change here adopts anything on a pass mark.
+
+**Fixed (bugs: the code did not do what the rules say):**
+
+- **E10. A place that has voted but has no usable result keeps its delegates** (the review's first finding): from
+  the Green Papers' first allocation where a table has the place, otherwise allocated on the national average on the
+  result scale that day. Before, such places (territories, Maine D 2016, DC and the Northern Marianas R 2016, Wyoming
+  R 2024) dropped to no one once their date had passed, while still counting in the majority bar: that alone gave
+  2016 D, a two-candidate race, up to 0.05 of "no majority". It also changes g, so the exit rule was refitted (its
+  values move in the third decimal).
+- **The top-three district rule** (Oklahoma and Washington) now leaves the district to a winner over the trigger, and
+  takes `sole_qualifier_takes_all` from the file instead of forcing it; Washington's districts have the page's
+  top-three fallback when no one qualifies (it had been left blank).
+- **Two-to-one with one live candidate left** gives that candidate the district.
+- **Rule 8's v before the first simulated day** comes from the last voting day with a usable result.
+- **Rule 7's tiebreak** sums shares over the 50 states and DC only; **rule 18's** chance of still being in on each later
+  voting day is in the summary.
+
+**Not changed, and why:**
+
+- **σ_d** still includes the incumbent-party tables (2020 R, 2024 D), as rule 13 says ("every candidate line in the
+  2016 to 2024 district tables"). Rule 1 says the open contests for anything fitted. Leaving the incumbents out would
+  raise σ_d by about 11% (2016 D left out: 0.161 to 0.182; 2016 R left out: 0.209 to 0.236). Open, for the owner, with
+  the exit rule's rework.
+- **The exit rule** (deferred to the round with DA-14's money data, the owner's call). The review's points, recorded
+  here: five values on 39 withdrawals, with only the national average clearly apart from noise (the others' z under
+  1.1); log v positive in every fold as well as w; and a chance of leaving applied after every voting day, however few
+  delegates it decides. Over 2016 D's 23 voting days a runner-up at Sanders' standing leaves in about 60% of draws,
+  where he never left: the 1.26 withdrawals expected in 2016 D are mostly his. **So C5's gain at 30 days is partly this
+  false attrition, not better ranges**: 2016 D's coverage rose from 76% to 92% though no one left after 1 February,
+  because many draws hold a Sanders who has gone. 2008 D's and 2016 R's gains rest more on real exits (6 and 11 of
+  them), but the same mechanism is in them too. The reading under C5 above is to be read with this.
+- Rule 11's ties (argmax, not split) touch only exact ties, which do not occur in the draws or the results; rule
+  21's count of delegates under assumed rules is for the 2028 forecast, not built yet.
+
+**The second run** (`python src/model/primary_nomination_check.py run2`; files ending `_run2`):
+
+| | Run 1: below / within / above | Run 2 |
+|---|--:|--:|
+| C2, 2008 D | 2% / 94% / 4% | 6% / 90% / 4% |
+| C2, 2016 D | 0% / 96% / 4% | 2% / 96% / 2% |
+| C2, 2016 R | 6% / 88% / 6% | 8% / 86% / 6% |
+
+- **C2.** The new misses are all on settled or nearly settled dates, where the projection is nearly a single number
+  and the allocator's own difference from the target decides it: Clinton and Obama in 2008 D on 1 and 3 June (the
+  places now kept moved them a few delegates off the hard totals), Rubio in 2016 R on 15 March (157 to 328 against
+  153), and 2016 D on 14 June (Sanders 1,842 against 1,829 to 1,836).
+- **C3.** 2016 D: no majority 0.00 on every date (it was up to 0.05); Clinton 0.69 on 1 February, as before, and 0.94
+  to 0.97 in May. 2008 D: no majority rises more slowly (0.19 on 4 March, 0.39 on 22 April, 0.60 on 3 May, 0.96 on
+  20 May, 1.00 from 1 June); Obama's chance of a pledged majority peaks at 0.58 on 4 March. 2016 R within 0.01 of the
+  first run on every date.
+- **C4, C5 and C1** are unchanged to the figures reported (C1 reads only places with a result; C5's shares move only
+  through the exit rule's third-decimal change). **C6** still makes no material difference (at most 0.034).
