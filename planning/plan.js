@@ -4,7 +4,7 @@
    Public file: findings quoted here come from PLAN.md, src/postmortem/README.md and the public scorecard page.
    No provisional numbers and nothing private; those belong in notes on the hosted page. */
 window.PLAN = {
-  version: "2026-11-29d",
+  version: "2026-12-01a",
 
   deadlines: [
     { id: "primaries", label: "Primaries model, first version", date: "2027-05-31", display: "May 2027", note: "Decided 2026-11-20 (PP-1): the track goes ahead, both parties." },
@@ -509,7 +509,8 @@ window.PLAN = {
             "Footer on every page: a line naming the author and saying the site is a hobby, the author's one-line disclaimer, and links to the author's LinkedIn, GitHub and X profiles.",
             "Old links. The forecast's tab links (`/#senate`, `/#scorecard` and the rest) are forwarded by a short script on the landing page, because a server never sees what follows `#`. `/data/*` moves to `/2026/data/*` behind a redirect rule, to be checked on a preview build. `/history/*` and `/og.png` stay put. Links inside the site are relative, so the rename only swaps the hostname.",
             "Order of work: (1) shared header and footer, the landing page at `/`, and today's page moved whole to `/2026/forecast/` with its tabs (SI-6, SI-3); (2) the `/2028/` page and a first model page (SI-3, SI-5); (3) once the scorecard is final, 2026 split into its two pages with the post-mortem (SI-2, SI-4); (4) the rename, whenever the name is chosen (SI-9).",
-            "2026-11-22: the name and the rename moved to their own card, SI-9, so this card covers the structure and the addresses only. Within a phase the cards are listed in the order of work, and what each one needs follows that order."
+            "2026-11-22: the name and the rename moved to their own card, SI-9, so this card covers the structure and the addresses only. Within a phase the cards are listed in the order of work, and what each one needs follows that order.",
+            "Reopened 2026-12-01 by the project owner, on one point: the model page. One page at `/model/` with a section per model turned out too long, and too easy to get lost on. It becomes a page for each model under a main page (SI-11). Every other address decided here stands."
           ] },
         { id: "SI-6", title: "Split the template and the build", kind: "story", phase: "p2", needs: ["SI-1"],
           why: "The site is one large template built for one election.",
@@ -560,7 +561,8 @@ window.PLAN = {
             "The timeline's first stage differs by model: the electoral college starts when both nominees are presumptive (before that the page shows the board, EC-8), the primaries when candidates announce, a special election at the vacancy.",
             "Built 2026-11-27: six sections. Every word and number is in `src/site/model.json`, copied by hand from the notes, so a change to a model is made in its note first and then there. The page carries no build date and the daily scorecard job leaves it alone. No forecast numbers from an unfrozen model, nothing from 2024 for the electoral college, and no 2026 governor figures.",
             "Left out for now (2026-11-27): the per-draw file for the electoral college, which `ELECTORAL_COLLEGE.md` section 15 points here. The design is not frozen and no chart on the page needs it yet.",
-            "Reversed the same day (2026-11-27): the per-draw file is written and the electoral college section gets a what-if explorer over it, like the 2026 forecast page's. It shows 2020 a week out, the latest election the model has already been scored on. 2024 was asked for first and set aside because it is held out until the design freeze; it replaces 2020 once EC-9 has recorded its score, and 2028 replaces it when there is a forecast (SI-7). The draws are a replay of the run EC-7 scored, checked equal to it before anything was written (`ELECTORAL_COLLEGE.md`, section 18)."
+            "Reversed the same day (2026-11-27): the per-draw file is written and the electoral college section gets a what-if explorer over it, like the 2026 forecast page's. It shows 2020 a week out, the latest election the model has already been scored on. 2024 was asked for first and set aside because it is held out until the design freeze; it replaces 2020 once EC-9 has recorded its score, and 2028 replaces it when there is a forecast (SI-7). The draws are a replay of the run EC-7 scored, checked equal to it before anything was written (`ELECTORAL_COLLEGE.md`, section 18).",
+            "2026-12-01: the one page is split into a page for each model (SI-11). The design agreed here, the flow chart and the timeline for each model, carries over unchanged, and so does the copy at the split."
           ],
           checklist: [
             { id: "a", text: "Layout agreed" },
@@ -569,6 +571,29 @@ window.PLAN = {
             { id: "d", text: "What-if explorer on the electoral college section (2020, a week out)" }
           ],
           refs: ["src/site/model.py", "src/site/model.json", "src/site/model_explorer.js", "site/assets/site.css", "data/processed/pres_draws_2020_7.json"] },
+        { id: "SI-11", title: "A page for each model, and the two kinds of model", kind: "story", phase: "p2", needs: ["SI-5"],
+          why: "The one model page runs to about 4,700 words in six sections, and it is too easy to get lost on it. Its words for the kinds of model are also 2026's, and the electoral college now has a second model of a different kind.",
+          details: [
+            "Opened 2026-12-01 by the project owner, reopening SI-1's decision of one model page.",
+            "Decided 2026-12-01, the pages: a page for each model; a main models page that explains what the models have in common; and a page of its own for the Bayesian electoral college model in development (EC-10).",
+            "Decided 2026-12-01, the kinds of model. There are two. The first is the kind used in 2026, carried forward under one name: it is common to every race, and it is the only kind run for the House, the Senate and governors. 2026 published three versions of it, for the House and Senate only; of those, polls and fundamentals becomes the headline, and polls only and bias-adjusted become reporting footnotes beside it. The second kind is the joint Bayesian model, which only the electoral college has, and it gets a name of its own. The kind gets the new name; the headline version needs none of its own and is simply the forecast.",
+            "Decided 2026-12-01, the names: Stepwise for the first kind (so \"House Stepwise\" and so on for each race) and Joint for the second. Considered and set aside: Main and Joint (it would say which electoral college model the site publishes, which EC-10 leaves open); Classic and Dynamic (both models move with every poll); Chained, Collected, Assembled, Modular. To a statistical reader \"stepwise\" can mean stepwise regression, so the main page defines it in one sentence: a model built in steps, each tested alone.",
+            "Decided 2026-12-01: the landing page's scorecard card drops its \"polls + fundamentals\" label. The archived 2026 page keeps its own words.",
+            "Proposed, what does not change: the archived 2026 forecast page and its data files keep 2026's words, because they are the record of that forecast as locked (SI-1, SI-2). The design notes keep \"the assembled model\" and \"J\" and \"JF\", because their pre-registrations are records too; the note and the main page each carry one line saying which name is which.",
+            "Proposed, to be confirmed. Addresses: `/model/` is the main page, with `/model/house/`, `/model/senate/`, `/model/governors/`, `/model/electoral-college/`, `/model/primaries/` and `/model/specials/` beneath it, and the Joint model at `/model/electoral-college/joint/` Old links to a section (`/model/#senate`) are forwarded by a short script on the main page, as SI-1 did for the 2026 tabs. The explorer's saved draws stay at `/model/data/`.",
+            "Proposed: finding your way. Every model page carries a row of links to all the models with the current one marked, a short list of what is on the page, and a link back to the main page. Splitting the page does not give these by itself.",
+            "Proposed: what moves up to the main page. The order of work (designed, tested on past elections, frozen, locked before the election, scored afterwards, never revised); the shape the models of the first kind share (a starting point, polls, a blend, a simulation) and what each puts out (a margin, a range, a chance); how to read a model page; the rules of testing; the status labels; the two kinds and their names; and the national environment, which the House and Senate pages now each describe in the same words. The governors page points to it with fewer inputs, and special elections and odd-year governor races estimate it another way, with no generic ballot; those pages keep their own account and link to the shared one.",
+            "Proposed: the Joint model's page says what the model is, how it differs from the other electoral college model, how it was tested and where it stands. It carries the 2008 to 2020 backtest figures, copied from section 23 of `ELECTORAL_COLLEGE.md`, as the electoral college page already does for an unfrozen design; nothing from 2024 and no 2028 numbers; and it says plainly that which model the site publishes is not decided (EC-10). The electoral college page's line that a second model \"is to be built\" is brought up to date.",
+            "Proposed: three pull requests. (1) The split with the copy unchanged: each new page's text is checked against its old section, and a rebuild gives the same bytes, so the daily scorecard job keeps leaving these pages alone; a scorecard pull request open across the merge is closed and rerun, as at SI-6. (2) The main page's copy and the new names, which move and reword copy the owner approved, so the owner reads it first. (3) The Joint model's page.",
+            "With this, item a of SI-10 (one page or separate pages) is decided ahead of the freeze. The Gallup discussion still waits for it."
+          ],
+          checklist: [
+            { id: "a", text: "Names of the two kinds of model settled" },
+            { id: "b", text: "The split live: a page for each model under the main page, old links forwarded, copy unchanged" },
+            { id: "c", text: "The main page's copy and the new names approved and live" },
+            { id: "d", text: "The Joint model's page live" }
+          ],
+          refs: ["src/site/model.py", "src/site/model.json", "src/site/landing.py", "src/site/site.json", "site/assets/site.css", "ELECTORAL_COLLEGE.md"] },
         { id: "SI-2", title: "Archive the 2026 forecast", kind: "story", phase: "p2", needs: ["SC-1", "SI-6"],
           why: "The forecast is history now and should read as a record, not a live page.",
           details: [
@@ -645,7 +670,8 @@ window.PLAN = {
             "What it covers: Gallup stopped publishing presidential approval in February 2026. The electoral college model's fundamentals read approval: Gallup to January 2025, then Reuters/Ipsos among adults plus 0.22 points, chosen over Economist/YouGov on a comparison with Gallup from 2017 to mid-2024 (`ELECTORAL_COLLEGE.md`, section 22). It is one source, and in 2025 it read about 1.2 points above Gallup. The other models that read approval (the House and Senate environment, governors, special elections) say what they use in its place.",
             "This may mean separate model pages in place of the one page's sections (SI-1 decided one page at `/model/`), organized with anchor links. Decided here, when the content is written.",
             "Not before the design freeze: the electoral college design can still change at EC-9, and the page carries nothing from an unfrozen model that it would have to take back.",
-            "The same pages take the discussion the owner asked for on EC-9's card: how the model did at each distance from election day."
+            "The same pages take the discussion the owner asked for on EC-9's card: how the model did at each distance from election day.",
+            "2026-12-01: the choice between one page and separate pages is made ahead of the freeze, at SI-11: separate pages under a main page. What is left here is the content that waits for the freeze: the Gallup discussion and the discussion by distance from election day."
           ],
           checklist: [
             { id: "a", text: "One page or separate pages decided" },
