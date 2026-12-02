@@ -1098,3 +1098,273 @@ rules 4 and 5 that leaves PP-9 with the model's chances; the owner was not asked
   viability thresholds from the draws.
 - **Not taken up:** a wider spread by horizon (it would flatten chances that are close to what happened) and a wider
   range for trailing candidates. 2016 R, the top chance bin and the dates beyond 30 days were not looked into.
+
+## 5. Delegates and nomination odds (PP-7)
+
+### Scope (the owner's choices, 2026-12-02, made before any rule below was drafted)
+
+Four questions were put as options. The options chosen, as worded then:
+
+- **Withdrawals and the first version.** "Delegates only. State chances stay exactly as PP-6 scored them;
+  withdrawals act only in the delegate layer." The state model (section 3) and its table are not changed.
+- **Districts.** "Add district spread. Each district's share = statewide share plus a district deviation whose size
+  is estimated from the 2016-2024 district tables."
+- **Withdrawals.** "Small fitted rule. After each voting day, a candidate's chance of leaving depends on two or three
+  things fixed in advance (e.g. delegate standing, wins so far, latest shares), fitted with each open contest left
+  out."
+- **Definitions.** "Pledged majority. Wins = a majority of pledged (bound) delegates by the end of the calendar, else
+  'no majority'. Down to three = three or fewer announced candidates not yet withdrawn."
+
+### What had been seen when this was written
+
+- Everything listed as seen in sections 3 and 4, including PP-6's scores and the diagnostic on the share ranges
+  (section 4, "The declared round").
+- **The candidate timeline** (`primary_candidates.csv`), counted by contest: candidates in the field on the day of the
+  first contest, and how many withdrew between the first and last contests. 2008 D 8 and 6, 2008 R 8 and 6, 2012 R 9
+  and 6, 2016 D 3 and 1, 2016 R 12 and 11, 2020 D 11 and 10, 2024 R 8 and 6: 46 withdrawals in all. The date each
+  nominee secured the nomination, from the same file.
+- **What the delegate data holds.** District tables (`primary_delegate_units.csv`) with candidate votes by
+  congressional district: 2016 D 41 places, 2016 R 22, 2020 D 37, 2020 R 15, 2024 D 40, 2024 R 19; none before 2016.
+  Thresholds in `primary_delegate_rules.csv` for almost every Democratic place and for 15 to 22 of 56 Republican places
+  a cycle; a majority trigger for 5 to 10. Of the Republican places in 2016, 6 of 14 proportional and 12 of 26
+  winner-take-most have no threshold; in 2024, 4 of 9 and 12 of 27.
+- **The hard totals** (`primary_delegates.csv`) summed by contest and candidate: 2008 D Obama 1,747.5, Clinton
+  1,730.5, Edwards 32 and 908 uncommitted, against 3,566 pledged; 2016 D Clinton 2,205 and Sanders 1,846. Iowa D 2008:
+  Obama 24, Clinton 14, Edwards 7 and 12 uncommitted, against caucus shares of 37.6, 29.4 and 29.7. The hard totals
+  therefore reflect later tiers and, for Democrats in 2008, more than pledged delegates. The 2008 rows for Florida and
+  Michigan (Clinton 73 and 84 uncommitted in Michigan).
+- **Suspension dates one by one** for 2008 and 2016, and that 15 of the 46 withdrawals fall on a voting day itself
+  (Biden and Dodd on the night of Iowa 2008, among them).
+- **How the state model's draws are built** (`Race.draws()`): shares per draw, contest and candidate, contests in
+  calendar order, from a fixed seed.
+- **Not seen:** any district deviation, any fitted exit chance, any allocation of delegates from results or from
+  draws, and any projection set against the delegates won.
+
+### Rules (written 2026-12-02 before anything was built or run)
+
+Rules 4, 9, 13 and 16 carry the owner's four choices. Everything else is a judgment, put to the owner as a whole
+before the build and agreed on 2026-12-02, with one change at the owner's request: rule 8's polling input, n.
+
+**What is simulated**
+
+1. **Races.** The seven open contests of section 3 for anything fitted (rules 8 and 13), and 2028. The check
+   (rule 19) is reported on the three extended contests PP-2 named, 2008 D, 2016 D and 2016 R, with no pass mark.
+2. **Forecast dates.** Every voting day of the cycle, as of the morning (section 3, rule 3); for 2028, any date.
+3. **The state model as it stands.** Each simulation starts from the state model's draws for that forecast date
+   (`Race.draws()`, at the values S21 gives that race), as committed. Nothing in section 3 is refitted or changed.
+4. **Withdrawals change only the delegate layer** (the owner's call). The state table, its chances and its ranges
+   are as section 3 and PP-6 left them.
+
+**Withdrawals inside a draw**
+
+5. **Order.** Within each draw the contests still to come are run voting day by voting day, in calendar order as
+   known on the forecast date. On each voting day the live candidates' shares are taken from the draw. Each candidate
+   who has left by then is dropped, and their share is given to those still live in proportion (as section 3,
+   rule 6). The other share stays as the draw has it.
+6. **When a candidate can leave.** Only after a voting day's contests, on the simulated results of the voting days so
+   far. A candidate who leaves is gone from the next voting day on. Withdrawals before the first contest are not
+   simulated: a forecast made then keeps its field until the first voting day.
+7. **The leader stays.** The candidate with the most pledged delegates after a voting day cannot leave on that day
+   (ties: the higher summed share so far). Judgment: no nominee in the seven contests withdrew, and it keeps every
+   draw's field from emptying.
+8. **The exit rule.** After voting day d, a live candidate other than the leader leaves with probability p, where
+
+       logit p = a + b1 × g + b2 × log(v) + b3 × w + b4 × log(n),
+
+   - g: the candidate's pledged delegates won so far over the leader's, 0 to 1 (0 when the leader has none);
+   - v: the candidate's mean share, in points, in the contests held on day d among the 50 states and DC (floored at
+     1 point). If there were none that day, their mean on the last day there were;
+   - w: 1 if the candidate has won any contest of the 50 states and DC so far (rule 11's winner), else 0;
+   - n: the candidate's national polling average on the result scale (section 3, rule 6), floored at 1 point, as of
+     the morning after day d. In a draw it is the forecast date's national share times the draw's national shock for
+     that horizon (section 3, rule 13 and S16), rescaled over the candidates still live. Added at the owner's request
+     (2026-12-02), before anything was fitted.
+
+   Five values, fitted by maximum likelihood (judgment on the inputs; the owner chose a small fitted rule and asked for
+   the polling input). Nothing else is fitted for the exit rule.
+9. **Fitting it** (the owner's call: with each open contest left out). One row per candidate live on the morning of a
+   voting day, other than that day's leader (rule 7), on each voting day from the first contest to the last, in the
+   seven open contests. The event: the candidate's suspension date in `primary_candidates.csv` falls on that voting
+   day or after it and before the next one (up to the last contest, for the last). A withdrawal on the night of a
+   vote therefore follows that vote's results. g, v and w come from the real results and n from section 1's national averages; delegates won so far are the
+   real results run through rules 11 to 15 with δ = 0, summed over the places voted by that day, so the fit and the
+   simulation measure g the same way. The hard totals are not used here: they reflect later tiers (see what had been
+   seen). The values are fitted with each open contest left out in turn, and once on all seven for 2028. All are
+   reported, with the counts of rows and events.
+   - **If the fit fails** (no convergence, or a slope beyond ±10 on standardized inputs, as when one input separates
+     the exits), it is refitted with a ridge penalty of 1 on the four slopes, inputs standardized, and the failure
+     is reported (judgment, written before any fit).
+10. **The incumbent party's contests.** No exits are simulated. A sitting president's contest runs on the field as
+    known.
+
+**Shares by district**
+
+11. **A contest's winner** is the top live candidate in it by the draw's share (ties split, as S18).
+12. **District shares.** In each draw, each live candidate's share in a district is the state share times exp(δ),
+    δ ~ N(0, σ_d²), independent across candidates, districts and draws. The live candidates' district shares are
+    then rescaled to sum to the state's 100 less the other share. One σ_d for each party.
+13. **σ_d** (the owner's call: estimated from the district tables). The standard deviation of log(district share /
+    state share) over every candidate line in the 2016 to 2024 district tables for that party where the candidate has
+    at least 5 points statewide (judgment: small shares are noisy on the log scale), shares floored at 1 point. Only
+    congressional districts count (`unit` CD1, CD2 and so on). When a contest is checked (rule 19), σ_d is computed
+    with that contest's own tables left out. Each σ_d is reported with its count of lines.
+14. **Districts and their delegates.** Where the district tables give each district's delegates for that cycle and
+    party, those are used. Otherwise a state's district delegates (from the rules) are split evenly across its
+    congressional districts, with remainders to the lowest-numbered (judgment). Places with no districts
+    (territories, Democrats Abroad, states with one seat) have none.
+
+**Allocating delegates**
+
+15. **By the allocation class of section 2, rule 8**, as known on the forecast date, on the shares of rules 11 to 14.
+    Rounding is by largest remainder within each pool of delegates (judgment: the parties' own rounding rules differ
+    in detail).
+    - **Proportional, Democrats.** District delegates by each district's shares, at-large and pledged party leaders by
+      the statewide shares, among candidates at 15 points or more in that unit. If no one reaches 15, the threshold
+      is the leader's share less 10 points (the DNC's rule).
+    - **Proportional, Republicans.** All pledged delegates by the statewide shares, among candidates at or above the
+      rules file's threshold (none if it gives none). A candidate over the majority trigger, where the rules file
+      gives one, takes all of them.
+    - **Winner-take-all.** All pledged delegates to the statewide winner.
+    - **Winner-take-most or mixed.** By a rule entered by hand for each place in
+      `data/supplement/primary_r_allocation_detail.csv`: for the district delegates and for the at-large delegates
+      separately, one of winner-take-all, two-to-one (the winner two and the runner-up one, unless the winner passes
+      the trigger), or proportional, with the threshold and the trigger. A place in this class with no entry is
+      allocated as proportional above, and counted.
+    - **The hand-entered file** covers every Republican place in the proportional and winner-take-most classes in
+      2016 and 2024 (2016 for the check; 2024 is 2028's stand-in under section 2, rule 11), each with its Green Papers
+      page and a note, since the rules file leaves many thresholds blank. Where it has an entry, the entry is used in
+      place of the rules file's threshold and trigger.
+    - **Unbound.** Its pledged delegates count towards the total but go to no candidate.
+    - **No contest** (cancelled). As unbound (judgment).
+16. **A pledged majority** (the owner's call). Pledged delegates are the total less the unpledged, as
+    `primary_calendar.py` gives them. A candidate wins in a draw with more than half of the pledged delegates of all
+    the cycle's places, unbound and cancelled ones included. A draw with no such candidate after the last contest is
+    "no majority". Unpledged delegates (superdelegates, automatic delegates, unbound party members) are not modelled.
+17. **Delegates already won.** On a forecast date, each place that has voted carries the real results run through
+    rules 11 to 15 with δ = 0 (as rule 9). For 2028, the published totals are shown beside them.
+
+**Output**
+
+18. **For each forecast date:** each candidate's expected pledged delegates at the end, the 10th and 90th
+    percentiles, the chance of a pledged majority and the chance of "no majority"; each candidate's chance of still
+    being in on each later voting day; and whether the field is down to three, the field being section 3's (S9:
+    announced, not withdrawn, and with a national average that day). Minor candidates with no national average (Keyes
+    in 2008, Binkley in 2024) do not count. **Nomination odds are published only when it is**, as PP-2 decided. 10,000 draws, as
+    in section 3.
+
+**The check (reported, no pass mark)**
+
+19. **What is reported**, on 2008 D, 2016 D and 2016 R, with that contest left out of rules 9 and 13:
+    - **The target.** Pledged delegates by place and candidate as first allocated, from the Green Papers' delegate
+      tables (`primary_delegate_units.csv`, 2016 to 2024). 2008 has no such table in the repo, so 2008 D is read
+      against the hard totals, which reflect later tiers and on which no candidate has a pledged majority (Obama
+      1,747.5 of 3,566). Declared: 2008 D's C2 and C3 are read against that, and it has no C1.
+    - **C1, the allocator alone.** Real results through rules 11 to 15 with no draws and δ = 0, against the target by
+      place and candidate: the absolute miss in delegates per place, summed by contest. A build check: it reads no
+      forecast. Run on 2020 D and 2024 R too, as a description.
+    - **C2, the final delegates.** On each forecast date, where each candidate's final pledged delegates fall in the
+      projection: below the 10th percentile, within, or above the 90th. The count of forecast dates on which the
+      field was down to three.
+    - **C3, the nominee's chance.** The chance of a pledged majority given to the eventual nominee on each forecast
+      date, and to everyone else; the chance of "no majority" beside them. In 2008 D the event that happened, on its
+      target, is "no majority".
+    - **C4, the exit rule.** For the left-out contest, the expected and real number of withdrawals after each voting
+      day. For all seven contests, the left-out log loss of the exit rule against an intercept-only rule.
+    - **C5, the state ranges with withdrawals.** PP-6's coverage measure (section 4, D1 and D2), recomputed on the
+      shares after rule 5. Reported only: rule 4 holds whatever it shows.
+    - **C6, section 3's S16 and rule 14.** C2 and C3 rerun with the national shock as a path over time (independent
+      increments between voting days, with the same total variance at each horizon) in place of one draw scaled by
+      horizon. Reported beside the main run; the main run is the one built for 2028. Rule 14 is otherwise kept:
+      results move later contests within a draw only through withdrawals.
+20. **No round.** The check has no pass mark, so nothing in it adopts or rejects a change. Any change it suggests is
+    put to the owner and declared as suggested by the check.
+
+**2028**
+
+21. Republican rules are 2024's until the RNC publishes 2028's (section 2, rule 11). Every 2028 forecast states how
+    many pledged delegates sit in places with assumed rules, beside section 2, rule 12's counts.
+
+**Known gaps**
+
+- **2008 D's Florida and Michigan.** The rules file holds the totals the Green Papers give; the half-vote seating
+  decided on 31 May 2008 is not modelled for earlier dates.
+- **Democratic district delegates in 2008 and 2012** are split evenly across districts (rule 14); the DNC's formula
+  weights them by past Democratic vote.
+- **Ballot access, votes cast before a withdrawal and momentum** are not modelled, as in section 3.
+- **Superdelegates** are outside the count (rule 16), though in 2008 they decided the nomination.
+- **Money.** Whether a candidate leaves surely depends on fundraising and on whether they fund themselves (the owner,
+  2026-12-02). Neither is in the repo. The FEC's filings (monthly for presidential candidates in an election year)
+  would be the source; adding them would be a data card, and a sixth input to rule 8 a change put to the owner.
+
+### What was built (PP-7, 2026-12-02), before the check was run
+
+`src/model/primary_delegates.py` (the allocator, rules 11 to 17, and σ_d), `src/model/primary_nomination.py` (the exit
+rule and the simulation, rules 5 to 10 and 18) and `src/model/primary_nomination_check.py` (rule 19).
+`data/supplement/primary_r_allocation_detail.csv` holds the hand-entered Republican rules: 125 pools in 76 places
+(2016 and 2024), read from the stored Green Papers pages, each with its page and a note quoting the rule.
+
+**Readings made while building** (not put as questions):
+
+- E1. A voting day, for rule 9, is a day on which any place held its main contest. A candidate is live on its morning
+  if they are in the state model's field that morning (section 3, S9). So the exit rule is fitted only on candidates
+  with a national average, as the simulation uses them: 39 withdrawals in 291 candidate-days, not the 46 counted when
+  the rules were written (Dodd, Kucinich and Gravel in 2008 D, among others, had no national average).
+- E2. Delegates so far (g) are the allocator's on the real results, every place with a result, territories included.
+- E3. n is each field candidate's national average the morning after day d (or on d where their line has ended that
+  night), scaled together to 100 less that morning's other share.
+- E4. On the last voting day only a withdrawal that night is an event (Sanders' in July 2016 is not): after the last
+  contest an exit changes nothing.
+- E5. An uncommitted line in a result takes its delegates to no one (Michigan D 2008, 40%: Clinton gets 71, not all
+  128).
+- E6. Rules the five methods do not express are named in the file's `variant` column: two-to-one with one each to
+  the top three when no one reaches the threshold (Tennessee, Texas, North Carolina 2024, Virginia 2024 districts);
+  one delegate each at 15% with a majority taking the rest (Arkansas); shares of the total vote with the leftovers to
+  the winner (New Hampshire; Michigan 2024, rounded down); a threshold that applies only when two or three reach it
+  (Kansas 2016, Utah); a lone qualifier sharing with the runner-up (Texas statewide); Minnesota 2024's tiers by
+  district. Judgments: delegates elected by name with a preference (Illinois, West Virginia 2016) go to the unit's
+  winner; Minnesota 2024's leftover district delegate goes to the winner; a blank "none qualify" means proportional
+  to all; a statewide trigger that takes every pool (Missouri and Minnesota 2016) is read on the statewide share.
+- E7. A Republican place with no hand entry (2008 and 2012 only: 18 and 20 places) is proportional at the rules
+  file's threshold with its majority trigger ("majority" read as 50). Virginia 2024's three leaders, entered with no
+  method, are unbound.
+- E8. σ_d divides a candidate's district vote by the district's whole vote (`unit_votes`): from 2020 the tables list
+  only candidates who won delegates, so the listed votes come to 89% to 98% of the vote. Lines of candidates not
+  listed are missing, which leaves σ_d short for trailing candidates (a gap).
+- E9. Rule 19's target for 2016 is summed over the places whose table accounts for all their pledged delegates, and
+  the projection in C2 over the same places. C6's path is built into the contest shares as well as into n: each
+  contest takes the walk at its own horizon in place of the draws' √h × z, with the districts' and exits' random
+  numbers the same in both runs.
+
+**What had been seen before the check** (none of it a projection set against the delegates won):
+
+- C1 as it went, with the allocator corrected between runs. As it stands (real results, statewide shares in every
+  district; places whose table is complete): 2016 D 144 of 3,987 delegates allocated differently (3.6%), 2016 R 136 of
+  1,715 (7.9%), 2020 D 264 of 3,845 (6.9%), 2024 R 26 of 1,343 (1.9%). The misses are where districts differ from the
+  state (Missouri, Georgia, Wisconsin, Texas and New York Republicans 2016; California and Texas Democrats).
+- σ_d: Democrats 0.152 over 2,094 district lines (2016 alone 0.136, without 2016 0.161); Republicans 0.214 over 1,470
+  (2016 alone 0.217, without 2016 0.209). Mean deviation about −0.01 for both.
+- The exit rule's values in every fold (below), and a first fit's.
+- One smoke-test projection, 2016 D on 15 March, with no exits, while building (its numbers were printed).
+
+**The exit rule fitted twice; for the owner.** The first fit used a general-purpose optimizer that reported no
+convergence in six of the eight fits, though no input separates the exits (standardized slopes all under 1.1), so
+rule 9's fallback fired and gave ridge values. It also counted, on the last voting day, any later withdrawal as an
+event (E4). Both were changed after those values had been seen: the fit is now Newton's method, which converges in
+every fold, and E4 was written. Neither run's values have been set against any withdrawal. The owner chose the Newton
+fit for the check (2026-12-02). The values in use:
+
+| Left out | a | g | log v | w | log n | Rows | Events |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| 2008 D | −0.011 | −0.596 | 0.086 | 0.429 | −0.884 | 261 | 36 |
+| 2008 R | 0.163 | −1.418 | 0.107 | 0.102 | −0.808 | 237 | 35 |
+| 2012 R | −0.131 | −2.206 | 0.274 | 0.530 | −0.821 | 231 | 34 |
+| 2016 D | −0.017 | −0.790 | 0.174 | 0.383 | −0.923 | 266 | 38 |
+| 2016 R | −0.214 | −0.465 | 0.079 | −0.015 | −0.761 | 231 | 28 |
+| 2020 D | 0.774 | −1.324 | 0.195 | 0.816 | −1.327 | 246 | 29 |
+| 2024 R | 0.243 | −0.942 | 0.020 | 0.496 | −0.923 | 274 | 34 |
+| none (for 2028) | 0.085 | −1.051 | 0.129 | 0.377 | −0.908 | 291 | 39 |
+
+The national average carries most of it: a candidate at 5 points nationally against one at 20 is about 3.5 times as
+likely to leave on the odds scale (exp(0.908 × log 4)), other things equal. w comes out positive (winning a state
+raises the chance of leaving), which is not plausible on its own; it is the most collinear input (with g and n), and
+the fit is reported as it is.

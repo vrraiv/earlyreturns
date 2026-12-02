@@ -6,7 +6,7 @@
    A card that cannot go on for now carries `parked`: since when, why, what would unblock it, and when to look again
    (`revisit`, a month, every three months by default). The page's Parked list gathers them. */
 window.PLAN = {
-  version: "2026-12-01f",
+  version: "2026-12-02a",
 
   deadlines: [
     { id: "primaries", label: "Primaries model, first version", date: "2027-05-31", display: "May 2027", note: "Decided 2026-11-20 (PP-1): the track goes ahead, both parties." },
@@ -996,8 +996,18 @@ window.PLAN = {
             "Decided at PP-2 (2026-11-23): built, after the first version and ideally by September 2027. Nomination odds are published only once the field is down to three candidates; what counts as a candidate still in the race is fixed before any backtest runs.",
             "Checked on the extended contests from 2008 to 2024 and reported, with no pass threshold: there are too few to test against one.",
             "From PP-5 (2026-11-25): simulating future withdrawals moved here, since the state model uses only announced ones. Built on PP-12's draws, which are kept in calendar order.",
-            "From PP-6 (2026-11-25): the share ranges in the draws are too narrow away from the vote. A result falls from the 10th to the 90th percentile 60% of the time against a nominal 80%, and 46% at 30 days. Most of the shortfall is candidates who withdrew between the forecast and the vote, which the simulated withdrawals here should mend. A smaller one is left among candidates behind the top two (57% to 69% within their range). Viability thresholds are read from these draws, so check coverage again once withdrawals are simulated."
-          ] },
+            "From PP-6 (2026-11-25): the share ranges in the draws are too narrow away from the vote. A result falls from the 10th to the 90th percentile 60% of the time against a nominal 80%, and 46% at 30 days. Most of the shortfall is candidates who withdrew between the forecast and the vote, which the simulated withdrawals here should mend. A smaller one is left among candidates behind the top two (57% to 69% within their range). Viability thresholds are read from these draws, so check coverage again once withdrawals are simulated.",
+            "Rules decided 2026-12-02, before anything was built or run (PRIMARIES.md, section 5). Simulated withdrawals act on the delegate layer only, so the state chances PP-6 scored are unchanged. Within each draw the contests run voting day by voting day; after each, a candidate other than the delegate leader may leave, with a chance fitted on the seven open contests from their delegates against the leader's, their latest shares, whether they have won a state, and their national polling average. District shares spread around the statewide share by an amount estimated from the 2016-2024 district tables. A candidate wins with a majority of pledged delegates, else no majority; odds are shown only once the field is down to three. The build stays on this card. Fundraising and self-funding are not modelled (no data in the repo).",
+            "Checked on 2008 D, 2016 D and 2016 R, reported with no pass mark: the allocator on real results, the final delegates against the projection, the nominee's chance, the exit rule, the state ranges with withdrawals, and a national shock that runs as a path over time."
+          ],
+          checklist: [
+            { id: "a", text: "Rules agreed (PRIMARIES.md, section 5)", done: true },
+            { id: "b", text: "Allocator built, with the hand-entered Republican rules for 2016 and 2024" },
+            { id: "c", text: "Exit rule and district spread fitted" },
+            { id: "d", text: "Simulation built" },
+            { id: "e", text: "Check reported" }
+          ],
+          refs: ["PRIMARIES.md", "src/model/primary_state.py", "src/model/primary_calendar.py"] },
         { id: "PP-8", title: "Primaries pages on the site", kind: "story", phase: "p3", needs: ["PP-10", "PP-11", "SI-6"],
           why: "The track is only useful once it is published.",
           details: [
