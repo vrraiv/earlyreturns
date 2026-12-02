@@ -954,3 +954,74 @@ Each run as of a date before the race, with the polls whose field ended by then;
     build after `ends`; the daily scorecard job rebuilds only while it runs, so check the landing page then.)
 11. **A dry run or a check** of any record: `python src/site/special.py --preview ci_out/preview <record.json>` and
     serve `ci_out/preview` (with a copy of `site/assets`) locally; nothing under `site/` changes.
+
+## 6. Redistricting watch (OP-6)
+
+A House special is forecast from its district's lean on the lines in force. Until this section, the lookup took the
+2026 lean for any date after the 2026 general, whatever had happened to the state's map since. District lines can
+change again before 2028, so a weekly check now watches for it, and the lookup refuses where the lines have changed.
+
+### Rules (agreed 2026-12-01, before any code)
+
+1. **What is watched.** Each state's congressional map, from the 2026 general to the 2028 election.
+   `data/interim/redistricting_watch.csv` has one row per state: a status, the date of its last change and a note
+   (a person's columns), and what the job last saw at each source. The seed is every state on its 2026 lines.
+2. **Sources.** Two, read each week:
+   - Wikipedia's "2027–2028 United States redistricting" and "2025–2026 United States redistricting" pages: each
+     state's own section, with its references taken out, and the group of sections it sits in.
+   - All About Redistricting (Loyola Law School): the time each state's page was last modified. Only the times and
+     the links are stored, never its text, because the site states no licence for reuse.
+3. **What trips a pull request.** A state's section on either Wikipedia page is added, removed or reworded; a state
+   moves between the page's groups; or its All About Redistricting page is modified. The pull request lists each
+   state with what changed and, for Wikipedia, the sentences added.
+4. **The job never sets a status.** No source has a table of statuses a script could read; all are prose. The job
+   flags, and whoever merges the pull request reads the change and sets the status first:
+   - `2026_lines`: nothing has changed.
+   - `in_doubt`: a new plan has passed but is not yet in effect, or a court has struck the map down or ordered a
+     redraw, including while that is stayed or on appeal.
+   - `new_lines`: a different map is in force for the next election.
+5. **"In force"** is the map the next election would be held under today. A ruling that is stayed leaves the old
+   map in force, with the state marked `in_doubt`.
+6. **The lookup.** For a date after the 2026 general, `lookup_lean2` refuses a state on `new_lines` and says why; it
+   works again once a rebuilt lean for that state is in the repo. For a state `in_doubt` it warns and uses the 2026
+   lines: a special is held on the lines in force, and a challenge alone does not change them. A state missing from
+   the watch file is refused. The watch never rebuilds lean; that is done when a change trips, or at CM-9.
+7. **Failures are loud.** A source that fails to load or parse fails the run; it never writes an empty list.
+8. **The test before it goes live.** The same reading, replayed over past revisions of the 2025–2026 page, must
+   flag every state whose plan passed in 2025 and 2026.
+
+Not watched, by the owner's decision (2026-12-01): how Maine and Nebraska award their electoral votes. A change
+there would be widely reported and needs no code.
+
+### Build report (2026-12-01)
+
+`src/collect/redistricting_watch.py` writes the watch file and the change list `ci_out/redistricting_watch.md`;
+`.github/workflows/redistricting-watch.yml` runs it on Monday mornings, in the shape of the specials watch
+(section 4). `lines_check` in `src/model/single_race.py` is rule 6.
+
+- **The replay (rule 8) passes.** The 2025–2026 page has 699 revisions from 27 October 2025 to 24 November 2026;
+  the replay read 47 of them, a week apart (one more had its text removed by Wikipedia and was skipped). All eleven
+  states whose plans passed were flagged:
+
+  | State | First flagged | State | First flagged |
+  |---|---|---|---|
+  | Texas | 2025-11-03 | Virginia | 2025-11-03 |
+  | California | 2025-11-03 | Florida | 2026-01-28 |
+  | Missouri | 2025-11-03 | Tennessee | 2026-05-07 |
+  | North Carolina | 2025-11-03 | Louisiana | 2026-05-07 |
+  | Utah | 2025-11-17 | Alabama | 2026-06-08 |
+  | Ohio | 2026-05-23 | | |
+
+  It also flagged thirteen states where no plan passed (proposals that failed or were declined). That is the
+  intended behaviour: the job flags and a person decides.
+- **What the replay shows about the page.** The group "Finalized redistricting plans" appeared only on 2 October
+  2026, after every plan had passed, so the page's groups cannot be read as statuses. And a state is seen only once
+  it has a section under its own name: one mentioned only in a table or in another section's prose is not. All
+  About Redistricting's per-state times cover every state and are the cover for that.
+- **The seed (2026-12-01).** Every state is on its `2026_lines`. On the 2027–2028 page that day: New York and
+  Maryland under "State redistricting efforts" (a constitutional amendment part-way through in New York; Maryland's
+  voters approved one on 3 November 2026; neither has a new map), six states under "Potential expansion", three
+  under "Declined proposals" and two under "Failed proposals".
+- **Checks.** The section reader on a made-up page (nested sub-sections, a state with two sections, references
+  removed); a second run straight after the seed reports no change; the lookup returns the 2026 lean for a state on
+  its 2026 lines, warns for one `in_doubt`, and refuses one on `new_lines` or missing from the file.

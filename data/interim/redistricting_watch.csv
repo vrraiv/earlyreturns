@@ -1,0 +1,51 @@
+state,name,status,changed,note,w2728_group,w2728_hash,w2526_group,w2526_hash,lls_modified,lls_link
+AL,Alabama,2026_lines,,,,,Finalized redistricting plans,50c3e0225a7d,2026-09-28T21:53:23,https://redistricting.lls.edu/state/alabama/
+AK,Alaska,2026_lines,,,,,,,2025-10-15T10:29:19,https://redistricting.lls.edu/state/alaska/
+AZ,Arizona,2026_lines,,,,,,,2025-08-02T16:21:04,https://redistricting.lls.edu/state/arizona/
+AR,Arkansas,2026_lines,,,,,Failed proposals and litigation,418162a6bffb,2025-08-02T17:02:53,https://redistricting.lls.edu/state/arkansas/
+CA,California,2026_lines,,,,,Finalized redistricting plans,30a67f147f45,2026-08-16T21:57:10,https://redistricting.lls.edu/state/california/
+CO,Colorado,2026_lines,,,Potential expansion,8d8c99f8f68f,,,2025-08-24T12:59:30,https://redistricting.lls.edu/state/colorado/
+CT,Connecticut,2026_lines,,,,,,,2025-08-24T14:30:25,https://redistricting.lls.edu/state/connecticut/
+DE,Delaware,2026_lines,,,,,,,2025-08-24T14:53:36,https://redistricting.lls.edu/state/delaware/
+FL,Florida,2026_lines,,,,,Finalized redistricting plans,2c6cd2d37dba,2026-08-16T22:01:10,https://redistricting.lls.edu/state/florida/
+GA,Georgia,2026_lines,,,Declined proposals,c20a34c64bda,,,2026-09-06T13:43:48,https://redistricting.lls.edu/state/georgia/
+HI,Hawaii,2026_lines,,,,,,,2025-07-31T21:26:12,https://redistricting.lls.edu/state/hawaii/
+ID,Idaho,2026_lines,,,,,,,2025-07-23T22:05:13,https://redistricting.lls.edu/state/idaho/
+IL,Illinois,2026_lines,,,,,Failed proposals and litigation,4b4dde6cc686,2026-08-16T22:11:35,https://redistricting.lls.edu/state/illinois/
+IN,Indiana,2026_lines,,,Declined proposals,a98368995ff9,Failed proposals and litigation,abcd74e92afc,2025-12-11T16:58:21,https://redistricting.lls.edu/state/indiana/
+IA,Iowa,2026_lines,,,,,,,2025-07-23T22:09:07,https://redistricting.lls.edu/state/iowa/
+KS,Kansas,2026_lines,,,Failed proposals,7a063dac7fed,Failed proposals and litigation,75a53ea87ba7,2025-08-24T14:17:49,https://redistricting.lls.edu/state/kansas/
+KY,Kentucky,2026_lines,,,,,,,2025-08-24T14:39:23,https://redistricting.lls.edu/state/kentucky/
+LA,Louisiana,2026_lines,,,,,Finalized redistricting plans,11027a17ed59,2026-08-16T22:20:23,https://redistricting.lls.edu/state/louisiana/
+ME,Maine,2026_lines,,,,,,,2026-12-01T18:13:55,https://redistricting.lls.edu/state/maine/
+MD,Maryland,2026_lines,,,State redistricting efforts,83133e86bae0,Failed proposals and litigation,0f2908e41db7,2026-11-08T18:20:33,https://redistricting.lls.edu/state/maryland/
+MA,Massachusetts,2026_lines,,,,,,,2025-07-26T11:51:06,https://redistricting.lls.edu/state/massachusetts/
+MI,Michigan,2026_lines,,,,,,,2025-10-02T14:49:26,https://redistricting.lls.edu/state/michigan/
+MN,Minnesota,2026_lines,,,,,,,2025-10-07T18:49:06,https://redistricting.lls.edu/state/minnesota/
+MS,Mississippi,2026_lines,,,Potential expansion,0f200d25c592,,,2026-05-27T16:36:28,https://redistricting.lls.edu/state/mississippi/
+MO,Missouri,2026_lines,,,Failed proposals,21939b8f24e9,Finalized redistricting plans,080375e752b7,2026-11-04T10:43:52,https://redistricting.lls.edu/state/missouri/
+MT,Montana,2026_lines,,,,,,,2025-08-24T12:19:06,https://redistricting.lls.edu/state/montana/
+NE,Nebraska,2026_lines,,,,,,,2025-08-24T12:29:52,https://redistricting.lls.edu/state/nebraska/
+NV,Nevada,2026_lines,,,,,,,2025-10-25T16:38:32,https://redistricting.lls.edu/state/nevada/
+NH,New Hampshire,2026_lines,,,,,Failed proposals and litigation,cf7470d14da1,2025-10-25T11:18:06,https://redistricting.lls.edu/state/new-hampshire/
+NJ,New Jersey,2026_lines,,,Declined proposals,afb5d01b03ca,Failed proposals and litigation,12cc41f4605f,2025-08-31T16:39:08,https://redistricting.lls.edu/state/new-jersey/
+NM,New Mexico,2026_lines,,,,,,,2025-07-23T22:49:37,https://redistricting.lls.edu/state/new-mexico/
+NY,New York,2026_lines,,,State redistricting efforts,a958234ab211,Failed proposals and litigation,83aeeb85943b,2026-06-13T14:43:10,https://redistricting.lls.edu/state/new-york/
+NC,North Carolina,2026_lines,,,,,Finalized redistricting plans,28db04408409,2026-02-23T01:07:47,https://redistricting.lls.edu/state/north-carolina/
+ND,North Dakota,2026_lines,,,,,,,2025-10-26T13:05:36,https://redistricting.lls.edu/state/north-dakota/
+OH,Ohio,2026_lines,,,,,Finalized redistricting plans,e272efeae0c3,2025-12-29T14:05:05,https://redistricting.lls.edu/state/ohio/
+OK,Oklahoma,2026_lines,,,,,,,2025-07-24T14:53:10,https://redistricting.lls.edu/state/oklahoma/
+OR,Oregon,2026_lines,,,,,,,2025-07-24T14:56:04,https://redistricting.lls.edu/state/oregon/
+PA,Pennsylvania,2026_lines,,,,,,,2025-07-22T16:47:20,https://redistricting.lls.edu/state/pennsylvania/
+RI,Rhode Island,2026_lines,,,,,,,2025-07-22T17:14:26,https://redistricting.lls.edu/state/rhode-island/
+SC,South Carolina,2026_lines,,,Potential expansion,19aa8b928457,Failed proposals and litigation,86d58cde5a33,2026-05-26T14:59:26,https://redistricting.lls.edu/state/south-carolina/
+SD,South Dakota,2026_lines,,,,,,,2025-09-14T14:16:18,https://redistricting.lls.edu/state/south-dakota/
+TN,Tennessee,2026_lines,,,,,Finalized redistricting plans,5ad786c59508,2026-05-07T13:07:52,https://redistricting.lls.edu/state/tennessee/
+TX,Texas,2026_lines,,,,,Finalized redistricting plans,0a9af0971201,2025-12-10T11:20:26,https://redistricting.lls.edu/state/texas/
+UT,Utah,2026_lines,,,,,Finalized redistricting plans,01f41505350c,2026-05-05T17:40:26,https://redistricting.lls.edu/state/utah/
+VT,Vermont,2026_lines,,,,,,,2025-09-03T23:34:46,https://redistricting.lls.edu/state/vermont/
+VA,Virginia,2026_lines,,,Potential expansion,cfc4c41e0954,Finalized redistricting plans,8d509391271c,2026-05-08T10:12:31,https://redistricting.lls.edu/state/virginia/
+WA,Washington,2026_lines,,,Potential expansion,e76236926827,Failed proposals and litigation,368f984fa3b4,2025-09-04T19:20:53,https://redistricting.lls.edu/state/washington/
+WV,West Virginia,2026_lines,,,,,,,2025-09-05T14:47:04,https://redistricting.lls.edu/state/west-virginia/
+WI,Wisconsin,2026_lines,,,Potential expansion,b96bf266e8af,Failed proposals and litigation,d3bffd0e694a,2025-09-05T14:32:41,https://redistricting.lls.edu/state/wisconsin/
+WY,Wyoming,2026_lines,,,,,,,2025-09-05T16:24:13,https://redistricting.lls.edu/state/wyoming/

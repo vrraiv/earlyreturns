@@ -302,10 +302,33 @@ def backtest():
     print(b[b.date >= "2025-01-01"][["date", "race", "actual", "mu", "sd", "p_dem", "env", "recent_shift"]].round(1).to_string(index=False))
 
 
+def lines_check(state, watch=None):
+    """The redistricting watch's word on a state's lines after the 2026 general (OP-6; SPECIALS.md, section 6,
+    rule 6). On new lines the 2026 lean no longer describes the district, so this refuses until a rebuilt lean is in
+    the repo; a map that is only in doubt is still the map in force, so that warns and goes on. A state missing from
+    the watch file, or a missing file, refuses too: the lookup does not guess."""
+    watch = ROOT / "data/interim/redistricting_watch.csv" if watch is None else watch
+    w = pd.read_csv(watch, dtype=str, keep_default_na=False)
+    row = w[w.state == state]
+    if len(row) != 1:
+        raise RuntimeError(f"{state} has no row in {watch.name}, so its lines cannot be checked")
+    status, note = row.status.iloc[0], row.note.iloc[0]
+    if status == "new_lines":
+        raise RuntimeError(f"{state} is on new congressional lines ({watch.name}: {note or 'no note'}). The 2026 lean "
+                           "does not describe its districts; rebuild the lean on the new lines first (OP-6, CM-9)")
+    if status == "in_doubt":
+        import warnings
+        warnings.warn(f"{state}'s congressional map is in doubt ({note or 'no note'}); using its 2026 lines, which are "
+                      "still in force", stacklevel=3)
+    elif status != "2026_lines":
+        raise RuntimeError(f"{watch.name}: unknown status {status!r} for {state}")
+
+
 def lookup_lean2(state, district, date):
     """2 x Cook PVI on the lines in force on the date (House history; 2026 lines after the 2026 general)."""
     date = pd.Timestamp(date)
     if date > pd.Timestamp("2026-11-03"):
+        lines_check(state)
         r = pd.read_csv(ROOT / "data/interim/house_2026_races.csv")
         return 2 * float(r[(r.state == state) & (r.district == district)].pvi.iloc[0])
     h = pd.read_csv(ROOT / "data/interim/house_history.csv")
