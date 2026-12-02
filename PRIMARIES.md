@@ -1,6 +1,6 @@
 # Presidential primaries: design note
 
-The note for the primaries track (work plan cards PP-1 to PP-12 in `planning/plan.js`). Started 2026-11-24 with PP-3.
+The note for the primaries track (work plan cards PP-1 to PP-14 in `planning/plan.js`). Started 2026-11-24 with PP-3.
 Rules are written here before anything they govern is built or run, agreed with the project owner, and every run is
 reported. PP-2 kept no holdout (too few open contests), so nothing is tuned against results unless it is declared as
 such.
@@ -1623,3 +1623,231 @@ the favourite for a pledged majority is not the eventual nominee, or "no majorit
   South Carolina; Sanders favourite from 22 February to the morning of Super Tuesday (0.29 to 0.38), with "no majority"
   above both. Biden 0.70 after Super Tuesday, 1.00 once Sanders left. The consolidation around Biden after South
   Carolina was not foreseen, and 2020 D is where the exit rule did worst (C4).
+
+## 6. Ageing polls out smoothly (PP-14)
+
+### Scope (the owner's choices, 2026-12-02, made before anything below was built or run)
+
+The owner treats this as calibration, not fitting. A forecast that jumps because a poll has left the sample is
+something the model should not do in practice. Some removal of the cliff is adopted provided it does not materially
+worsen fit. Ideally it touches the forecast only on the days around a poll's exit, so every other day is roughly
+unchanged. Four questions were put as options. The options chosen:
+
+- **The candidate.** An edge taper, with all six fitted values held. The card's candidate (`n_eff` = the sum of the
+  polls' recency weights, λ refitted) is run beside it as a description, with no adoption from it. It changes w on
+  every day, not just near an exit.
+- **The scope.** All three ways a poll leaves (below) and every effect of its leaving except the national average. The
+  baseline is tapered too, so PP-6's comparison stays like-for-like.
+- **The fade length.** F = 14 days.
+- **The adoption rule.** A pooled tolerance on PP-6's headline (rule 9 below). The race count is reported, not required.
+
+### What had been seen when this was written
+
+- **PP-7's finding** (section 5 and the card). On 5 April 2016 New Jersey lost its last Republican poll. Trump's
+  forecast there fell from 59 to 40, and his chance of its 51 winner-take-all delegates from 0.78 to 0.46.
+- **The card's count.** 204 changes from polled to unpolled between forecast dates of the committed table, with mean
+  moves of 5 to 8 points. Confounded with everything else that changed between those dates.
+- **A count of exits by cause** (a scratch script, not committed). It is an approximation: it uses poll end dates only,
+  with no thinning and no candidate lines, on every day from 30 days before the first contest to each state's vote. It
+  found days on which a state lost its last poll. 66 came through the 42-day window after the first contest and 36
+  through the 60-day rule before it. 23 came on the first contest's own morning, when the window shrinks from 180 days
+  to 42; 2024 R had 10 of them. There were also 412 days on which a state lost some but not all of its polls.
+- **Everything PP-6 and PP-7 reported** (sections 4 and 5). No forecast under any taper had been computed.
+
+### The three exits and the four effects
+
+A poll leaves a state's average in one of three ways, all from section 1:
+
+- **The window** (rule 9). From the first contest, 42 days.
+- **The 60-day rule** (rule 12). Before the first contest a state's average needs a poll from the past 60 days,
+  although the window is 180 days.
+- **The switch** (rules 8 and 9). On the first contest's morning the window shrinks from 180 days to 42, and every
+  poll 43 to 180 days old leaves at once.
+
+A poll's exit has four effects in the state model (section 3), each a step today:
+
+- **w** (rule 11): the weight on the state's own average.
+- **The state shock** (rule 13): its SD switches from σ_p to σ_u when the last poll leaves.
+- **Evidence** (rule 9): the state stops being a half-weight observation in every other state's prior. With κ = 0
+  fitted, that passes straight into the pattern.
+- **The average itself** (section 1, rule 7): when the polls left behind are old too, their weights are close and the
+  average moves.
+
+### The review (Neon, 2026-12-02), before anything was built or run
+
+The draft below was reviewed by the Neon agent through Antigravity (agy conversation
+72eceb8a-abb1-4111-9184-451c0535e683). It confirmed the exit dates and every plugged-in figure, and found five gaps:
+
+- **The pollster count.** k (section 1, rule 7) stayed an integer, so a surviving poll's weight jumped by √(k/(k − 1)).
+- **Spillover.** With κ = 0 in every fold, a fading state moves every other state's prior through evidence. The draft's
+  claim that other days are unchanged was wrong: some state is fading on most days.
+- **The fade was per state, not per candidate.** A candidate's last poll can leave while a newer poll that omits them
+  keeps the state's fade at 1. At λ = 0 the taper then did nothing.
+- **The fit tolerance was diluted.** It was pooled over forecasts the taper does not touch, and there was no comparison
+  with the tapered baseline.
+- **The stability bar** asked for any improvement at all, and left out the chance of winning.
+
+It also listed clarifications to the definitions. The owner agreed every fix the same day, kept the fade in the
+evidence (spillover measured, not removed), and kept the tolerances, anchored to the exact figures and with the
+tapered-baseline condition added. The rules below are the revised text. Nothing had been built or run.
+
+### Rules (written 2026-12-02 before anything was built or run; revised after the review the same day)
+
+**The taper (candidate T)**
+
+1. **When a poll leaves.** On a forecast date d, poll i (end date e_i, in a place's thinned window) leaves on the first
+   day it would be outside the window if nothing else changed. With fc the first contest (as held, the date rule 8
+   already uses):
+
+   $$D_i = \min\big(\max(fc,\ e_i + 43),\ e_i + 181\big)$$
+
+   This covers the window both before the first contest and after it, and the switch. A 50-day-old poll seen 10 days
+   before fc leaves on fc (`max(fc, e+43) = fc`). A poll ending 5 days before fc leaves at e + 43.
+   - **The average ends** on the first day it would be empty, which adds the 60-day rule:
+
+     $$D_{place} = \min\big(e_{newest} + 61,\ \max_i D_i\big)$$
+
+   - **A candidate's line in the place ends** when the last poll naming them leaves, or when the average ends, if
+     that is earlier: $D_c = \min\big(D_{place},\ \max_{i \ni c} D_i\big)$. Where every poll names c, D_c = D_place.
+   - **The cause of an exit**, for reporting, is taken in this order:
+     - the 60-day rule, where D_place = e_newest + 61 < max_i D_i;
+     - otherwise the switch, where D = fc;
+     - otherwise the window.
+2. **The fade.** With F = 14 days:
+
+   $$c_i = \min\big(1,\ (D_i - d)/F\big), \qquad g_c = \min\big(1,\ (D_c - d)/F\big), \qquad g = \min\big(1,\ (D_{place} - d)/F\big)$$
+
+   - c_i is a poll's count, g_c a candidate's and g the place's.
+   - Each is 1 until 14 days before the exit, then falls by 1/14 a day, and reaches 1/14 on the last day the poll, line
+     or average is in.
+   - **In a fade zone** means D − d < 14.
+3. **w.** For each candidate c, with n_eff the sum of c_i over the polls naming c in the place's window:
+
+   $$w_T = g_c \cdot \frac{n_{eff}}{n_{eff} + \lambda}$$
+
+   λ = ∞ still gives 0. λ = 0 (the 2016 D fold and the baseline) gives w_T = g_c, so the taper works there too. A taper
+   on the count alone would leave w = 1 until the last day.
+   - **Plugged in**, one poll after the first contest, λ = 0.5. Up to 29 days old, w = 0.667, as today. At 35 days,
+     c = g_c = 8/14 and w = 0.571 × 0.571 / 1.071 = 0.305. At 41 days, c = 2/14 and w = 0.032. At 42 days, w = 0.009.
+     At 43 days, 0, as today. At λ = 0 the same days give 1, 0.571, 0.143, 0.071, 0.
+   - **Two polls, one fading** (ages 30 and 5, both naming c, λ = 0.5): n_eff = 13/14 + 1 = 1.929, w = 0.794. Today w
+     is 0.800 and falls to 0.667 when the old poll leaves.
+   - **A candidate dropped from a newer poll** (an old poll names c, a fresh one does not, λ = 0): today w = 1 until the
+     old poll leaves, then 0. Under T, w = g_c, which falls over the poll's last 14 days.
+4. **The state shock.** In place of rule 13's switch, the variance is blended by the place's g:
+
+   $$\sigma_s^2 = g\,\sigma_p^2 + (1 - g)\,\sigma_u^2$$
+
+   - The caucus multiplier is applied after the blend.
+   - A place with no own average, current or frozen (rule 7), has g = 0 (σ_u).
+   - At the fitted σ_p = 0.3 and σ_u = 0.4: g = 1 gives 0.30, g = 0.5 gives 0.354, and g = 1/14 gives 0.394.
+5. **Evidence.** For candidate c, a state with a current average that has not voted enters rule 9 at weight ½ × g_c. A
+   voted state is unchanged (weight 1).
+6. **The average.** In a place's own average, which feeds both w and evidence, each poll's section 1 rule 7 weight is
+   multiplied by c_i. The pollster count k in that weight becomes the sum of c_j over the pollster's polls in the
+   window. With k = 2 and counts (1/14, 1), that is √(15/14) = 1.035 in place of √2 on the exit day.
+   - The national average and the averages section 1 publishes are not changed.
+7. **What is unchanged, and what is not covered.**
+   - **Unchanged:** all six fitted values, for every fold. Nothing is refitted (the owner's call).
+   - **The baseline** is tapered by rules 2 to 6 at its λ = 0.
+   - **Places:** rules 1 to 6 apply to any place with polls of its own, territories included.
+   - **A frozen average.** Before a main contest that follows a non-binding vote (rule 11, S7), the average keeps the
+     counts, fades and weights computed on the first vote, frozen with it.
+   - **Exactly today's numbers** come out on a forecast date only where no place in the race is in a fade zone. Through
+     evidence (rule 5), a fading state moves every other state's prior: κ = 0 in every fold, so the pattern is used in
+     full. The owner kept this; rule 10 measures it.
+   - **Not covered**, declared residuals:
+     - the half-life switch on the first contest's morning, which reweights every average at once;
+     - the national average's own exits;
+     - a candidate's raw share leaving the total when their last poll in a place leaves: the step in rule 6 of section
+       3 that scales the live candidates up to the result scale;
+     - a new poll arriving mid-fade, which sets the fades back to 1 (and before fc can bring older polls back in);
+     - thinning when a newer release replaces an older one.
+
+     The last two happen only on days with a new poll, which are not quiet days (rule 10).
+   - **One reading.** The taper reads the first contest's date as held, as rule 8 does for the half-life. The calendar
+     file records three moves of Iowa (2008 D, 2008 R, 2012 R), all announced in October, long before fc − 30, the
+     earliest date used here. So reading fc as held changes nothing in PP-6 or PP-14. In 2028 fc is read from the
+     calendar as known on the day.
+
+**The card's candidate (R), a description**
+
+8. **How R works.** It follows the card, with the readings below declared.
+   - **w.** For each candidate, $n_{R,c} = \sum_{i \ni c} 0.5^{age_i / hl}$ over the polls naming c in the window, using
+     section 1's recency weights. Then w = n_{R,c} / (n_{R,c} + λ).
+   - **The shock** is blended as rule 4, with g replaced by min(1, n_R), where n_R is the same sum over all the place's
+     polls.
+     - The card says "the same w". Read literally, that would put fresh polled states partly on σ_u, since w < 1 (one
+       fresh poll at λ = 0.5: σ = 0.337 in place of 0.300). That reading is declared.
+   - **What R does not change.** Rules 5 and 6 do not apply. A frozen average keeps n_R as computed on the first vote.
+   - **λ** alone is refitted, by rule 16's squared error, in every fold; the other five values are held. Since n_R is
+     well below n, λ's grid gains 0.05, 0.1 and 0.25 for R only. A refitted λ of 0 gives w = 1 and no taper on w; if it
+     happens, it is reported.
+   - **Scope.** R is model-only, with no baseline of its own; it is compared with the committed baseline. It is scored
+     and measured as T is, at its own refitted λ, and reported beside T. It cannot be adopted from this run.
+
+**Scoring and adoption**
+
+9. **Fit.** The committed forecasts (all nine cycles, as committed) are rebuilt under T at the committed values (S21),
+   model and baseline. PP-6's first reading (section 4, rules 1 to 13) is run on them unchanged.
+   - **The status of the rescore.** It is a description: PP-6's mark was read on its first run and its one declared
+     round is spent.
+   - **`polled`** in the output stays "has an own average", so PP-6's split by polled means what it did.
+   - **The exact figures.** Today's headline figures are taken unrounded from `primary_backtest.csv`: model log loss
+     0.61343, squared error 144.256; baseline 0.62489 and 148.949. **The fit is not materially worse** under T if all
+     three hold:
+     - **(a)** the model's pooled headline log loss is at most 0.005 above 0.61343, about 44% of its margin over the
+       baseline;
+     - **(b)** its pooled squared error is at most 1.5 above 144.256, about 1%;
+     - **(c)** its pooled headline log loss is below the tapered baseline's.
+   - **The touched forecasts.** Also reported, without a mark: the same measures, today against T, on the headline
+     forecasts the taper touches, those where any field candidate has g_c < 1, any own poll has c_i < 1, or the frozen
+     average is fading. This guards against a local blow-up hidden in the pooled figure.
+   - **The race count** (model ahead of the tapered baseline) is reported, and flagged to the owner if it falls below
+     5 of 7. It does not block adoption.
+10. **Stability.** Every day from 30 days before each open contest's first contest to its last vote, under today's
+    rule, T and R. Today's rule and T use each race's left-out values (S21); R uses its own refitted λ. For each of the
+    50 states and DC with a contest still to come and a field of two or more, on each day d with a forecast on d − 1
+    for the same state:
+    - **The move.** m_d is the largest change, over the candidates in both fields, in expected share (points). v_d is
+      the same for the chance of winning.
+      - The draws are seeded by date as now. Independent draws on successive days alone give v_d a floor of about
+        0.006 at a chance of 0.5 (√(2 × 0.25 / 10,000) ≈ 0.007 per candidate), the same under every rule.
+    - **Quiet days.** The state-days on which all of these hold:
+      - the voted states (section 3, S6) are the same on d and d − 1;
+      - the field (section 3, rule 5) is the same on d and d − 1, which excludes a withdrawal dated d − 1 (a line ends
+        after its withdrawal date) and any line ending in the national average;
+      - no poll of that state ended on d;
+      - the state's contest date as known is the same on d and d − 1.
+
+      On a quiet day a state's forecast moves only through ageing, the national average and other states' polls.
+    - **Reported**, per rule, pooled and by race, on quiet state-days:
+      - the mean, 95th and 99th percentiles and maximum of m_d and v_d;
+      - the counts with m_d above 5 and 10 points, and with v_d above 0.10 and 0.20.
+    - **Split three ways** by the state-day's position:
+      - **(a)** its own state is in a fade zone (any field candidate's g_c, g, any own c_i, or a frozen fade);
+      - **(b)** its own state is not, but another not-yet-voted state is;
+      - **(c)** no state of the race is.
+
+      Group (b) measures the spillover. In group (c), T's forecasts must equal today's exactly. Any difference there is
+      a build error, fixed before anything is reported.
+    - **By exit.** Under today's rule, every state-day on which a poll leaves the state's average, worked out on the
+      real thinned averages, with its cause as rule 1. For each, the largest m_d and v_d over the exit day and the 13
+      days before it (the fade zone, [D − 13, D]), on quiet days, under each rule. The same is reported over all days,
+      quiet or not.
+    - **Unchanged elsewhere.** Before anything is scored, the code with the taper off must reproduce today's committed
+      table exactly.
+11. **The rule.** T is recommended for adoption if both of these hold:
+    - the fit is not materially worse (rule 9, (a) to (c));
+    - on quiet state-days, T cuts the count of m_d above 5 points and the count of v_d above 0.10 each by at least 20%
+      from today, and lowers the 99th percentiles of both m_d and v_d.
+
+    The mean quiet-day m_d in group (b) is reported, so that any noise added by spillover shows. Adoption is the owner's
+    call, written here.
+12. **PP-7's check** (section 5, rule 19) is rerun once under T, beside run 4 and with run 4's settings. The exit
+    rule's values and σ_d are held as committed; neither is fitted on state polls. It is a description with no mark.
+13. **Outputs.** Every file is written beside the committed ones, never over them, with names ending `_pp14`.
+    - **The cache.** Averages under the taper are kept in a cache folder of their own, so no stale average is read.
+    - **The switch.** The taper is turned on by a setting in `primary_state.py` that is off by default until it is
+      adopted.
+    - **The daily runs** cover the seven open contests.
