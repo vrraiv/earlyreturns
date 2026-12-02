@@ -1314,6 +1314,13 @@ before the build and agreed on 2026-12-02, with one change at the owner's reques
   winner-take-all delegates, won at home. Section 3 has no home-state term (its known gaps: a home state is usually
   polled, so rule 11 covers it). Whether the data would find one is open: Kasich may be an outlier among recent
   home-state candidates, and 2016 R an outlier among contests. Not modelled; noted.
+- **Unbound delegates in the bar** (found 2026-12-02, after the fourth run, in a description below). Rule 16 counts
+  unbound places' pledged delegates towards the majority bar but gives them to no one. In 2008 R and 2012 R they are
+  20% and 23% of pledged delegates: on the real results through the allocator Romney has 1,122 bound delegates against
+  a bar of 1,143, so no draw can give him a majority, though he won with the unbound delegates' support. Since 2016
+  the RNC has required binding (unbound places 4% of pledged delegates in 2016), so the owner chose not to amend or
+  rerun (2026-12-02). Diagnostics may be added once the 2028 rules are known, for anything in them not seen or
+  modelled before.
 
 ### What was built (PP-7, 2026-12-02), before the check was run
 
@@ -1595,3 +1602,24 @@ The chance of a pledged majority, 2008 D, run 4 (run 3's figure for Obama in bra
   count before 31 May); the g slope moves by up to 0.36 (2020 D left out; 0.18 to 0.32 in five other folds) and the national input's by 0.02 or less.
   C4's comparison with a flat rate is unchanged (five of seven). C5 for 2008 D moves (83%, 70% and 95% within on the
   day, at 7 and at 30 days, against 83%, 83% and 89%), through the exit rule; 2016 D and 2016 R are unchanged.
+
+### A description outside the check: the favourite in all seven contests (2026-12-02)
+
+Asked by the owner after the fourth run, and run with its settings (each contest on values fitted without it) on every
+voting day of all seven open contests. In-sample in the sense that matters (the rules were written knowing how these
+races ended), and outside rule 19's three contests, so a description, not a check. "Wrong" here: on a forecast date
+the favourite for a pledged majority is not the eventual nominee, or "no majority" is rated above every candidate.
+
+- **2008 D.** Clinton favourite until the morning of Super Tuesday; Obama from 9 February (as in run 4).
+- **2008 R.** McCain at 0.04 before Iowa and New Hampshire (Huckabee about 0.2, "no majority" above both). McCain
+  first among candidates from 15 January, but below "no majority" until 9 February, after Super Tuesday and Romney's
+  withdrawal (0.75); 0.47 again on the morning of 4 March, the day he clinched, then 1.00 once Huckabee left. So the
+  comeback hindsight sees shows up about a month late. Part of the March dip is the unbound delegates in the bar.
+- **2012 R.** Gingrich favourite on the morning of Iowa (0.54, from his December national lead); Romney favourite
+  from 10 January to 7 February; then "no majority" from 28 February to 24 April and again at the end (Romney 0.10 in
+  early April, 0.08 after the last contest). Mostly the unbound delegates in the bar (known gaps, above).
+- **2016 D, 2016 R, 2024 R.** The eventual nominee favourite on every date (Trump in 2024 at 0.99 from the first).
+- **2020 D.** Biden 0.41 on the morning of Iowa, then 0.10, 0.06 and 0.10 on the mornings of New Hampshire, Nevada and
+  South Carolina; Sanders favourite from 22 February to the morning of Super Tuesday (0.29 to 0.38), with "no majority"
+  above both. Biden 0.70 after Super Tuesday, 1.00 once Sanders left. The consolidation around Biden after South
+  Carolina was not foreseen, and 2020 D is where the exit rule did worst (C4).
