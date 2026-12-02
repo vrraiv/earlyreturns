@@ -60,7 +60,7 @@
       "image_line": "No forecast until both nominees are known. Until then: the board, and how each state has voted since 2000.",
       "tracks": [
         {"name": "Primaries", "text": "The 2028 nomination contests in both parties.", "target": "First version by May 2027"},
-        {"name": "Electoral college", "text": "A presidential forecast by state, simulated through to electoral votes.", "target": "Frozen by May 2028"},
+        {"name": "President", "text": "Who wins the presidency: the popular vote, and each state added up to electoral votes.", "target": "Frozen by May 2028"},
         {"name": "House and Senate", "text": "The 2026 models, carried to 2028 with the changes that pass their tests.", "target": "Frozen by May 2028"},
         {"name": "Governors", "text": "The 2027 and 2028 governor races, tested on 2026.", "target": "Frozen by May 2028"},
         {"name": "Special elections", "text": "A single House or Senate special election, whenever one is called.", "target": "No fixed date"}
@@ -70,7 +70,7 @@
         {"when": "May 2027", "text": "Target: the first primaries model.", "target": true},
         {"when": "Fall 2027", "text": "Governor races in Kentucky, Louisiana and Mississippi."},
         {"when": "Early 2028", "text": "The first primaries and caucuses. The order of states is not set yet."},
-        {"when": "May 2028", "text": "Target: every model frozen, the electoral college included.", "target": true},
+        {"when": "May 2028", "text": "Target: every model frozen, the presidential model included.", "target": true},
         {"when": "Summer 2028", "text": "The party conventions. The nominees are known."},
         {"when": "November 7, 2028", "text": "Election Day."}
       ],
