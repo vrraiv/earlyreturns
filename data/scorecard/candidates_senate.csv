@@ -111,16 +111,17 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|SC|S|regular,Write-in,O,Write-in,0.24,4899.0,4899.0
 2026|SD|S|regular,Republican,R,Mike Rounds,60.5,184590.0,184590.0
 2026|SD|S|regular,Independent,I,Brian Bengs,39.5,120513.0,120513.0
-2026|TN|S|regular,Republican,R,Bill Hagerty,55.08,1138436.0,1138436.0
-2026|TN|S|regular,Democratic,D,Marquita Bradshaw,42.91,886974.0,886974.0
-2026|TN|S|regular,Independent,I,Robert Jones,0.45,9398.0,9398.0
-2026|TN|S|regular,Independent,I,Tharon Chandler,0.37,7689.0,7689.0
-2026|TN|S|regular,Independent,I,Andrew Gerena,0.27,5633.0,5633.0
-2026|TN|S|regular,Independent,I,"Catherine Barcel ""Barcy"" Whitson",0.25,5113.0,5113.0
-2026|TN|S|regular,Independent,I,Jeremy Dean Hearn,0.24,4937.0,4937.0
-2026|TN|S|regular,Independent,I,David Sutman Jr.,0.15,3087.0,3087.0
-2026|TN|S|regular,Independent,I,Yoshi D. Matthews,0.15,3026.0,3026.0
-2026|TN|S|regular,Independent,I,James William Macon III,0.12,2576.0,2576.0
+2026|TN|S|regular,Republican,R,Bill Hagerty,55.07,1138901.0,1138901.0
+2026|TN|S|regular,Democratic,D,Marquita Bradshaw,42.92,887622.0,887622.0
+2026|TN|S|regular,Independent,I,Robert Jones,0.46,9404.0,9404.0
+2026|TN|S|regular,Independent,I,Tharon Chandler,0.37,7694.0,7694.0
+2026|TN|S|regular,Independent,I,Andrew Gerena,0.27,5641.0,5641.0
+2026|TN|S|regular,Independent,I,"Catherine Barcel ""Barcy"" Whitson",0.25,5115.0,5115.0
+2026|TN|S|regular,Independent,I,Jeremy Dean Hearn,0.24,4940.0,4940.0
+2026|TN|S|regular,Independent,I,David Sutman Jr.,0.15,3091.0,3091.0
+2026|TN|S|regular,Independent,I,Yoshi D. Matthews,0.15,3034.0,3034.0
+2026|TN|S|regular,Independent,I,James William Macon III,0.12,2579.0,2579.0
+2026|TN|S|regular,Write-in,O,Write-in,0.0,1.0,1.0
 2026|TX|S|regular,Democratic,D,James Talarico,55.06,5447080.0,5447080.0
 2026|TX|S|regular,Republican,R,Ken Paxton,42.97,4250704.0,4250704.0
 2026|TX|S|regular,Libertarian,O,Ted Brown,1.92,190293.0,190293.0
@@ -137,8 +138,8 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|FL|S|special,Republican,R,Ashley Moody,50.86,4211733.0,4211733.0
 2026|FL|S|special,Democratic,D,Angie Nixon,48.0,3975375.0,3975375.0
 2026|FL|S|special,Independent,I,Neil J. Gillespie,1.14,94681.0,94681.0
-2026|OH|S|special,Democratic,D,Sherrod Brown,50.16,2334442.0,2334442.0
-2026|OH|S|special,Republican,R,Jon Husted,45.0,2094366.0,2094366.0
-2026|OH|S|special,Libertarian,O,Bill Redpath,2.79,129906.0,129906.0
-2026|OH|S|special,Independent,I,Greg Levy,2.05,95468.0,95468.0
+2026|OH|S|special,Democratic,D,Sherrod Brown,50.16,2336547.0,2336547.0
+2026|OH|S|special,Republican,R,Jon Husted,45.0,2094784.0,2094784.0
+2026|OH|S|special,Libertarian,O,Bill Redpath,2.79,129928.0,129928.0
+2026|OH|S|special,Independent,I,Greg Levy,2.05,95483.0,95483.0
 2026|OH|S|special,Write-in,O,Write-in,,,

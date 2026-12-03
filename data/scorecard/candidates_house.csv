@@ -350,18 +350,18 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|IA|H|4,Republican,R,Chris McGowan,58.97,178960.0,178960.0
 2026|IA|H|4,Democratic,D,Dave Dawson,40.9,124128.0,124128.0
 2026|IA|H|4,Write-in,O,Write-in,0.13,402.0,402.0
-2026|KS|H|1,Republican,R,Tracey Mann,59.2,151805.0,151805.0
-2026|KS|H|1,Democratic,D,Lauren Reinhold,38.07,97628.0,97628.0
-2026|KS|H|1,Libertarian,O,Steven Jacob,2.7,6978.0,6978.0
-2026|KS|H|2,Republican,R,Derek Schmidt,51.03,126915.0,126915.0
-2026|KS|H|2,Democratic,D,Don Coover,45.18,112365.0,112365.0
-2026|KS|H|2,Libertarian,O,John Hauer,3.79,9404.0,9404.0
-2026|KS|H|3,Democratic,D,Sharice Davids,59.64,204626.0,204626.0
-2026|KS|H|3,Republican,R,Eric Jenkins,38.3,131418.0,131418.0
-2026|KS|H|3,Libertarian,O,Steven A. Hohe,2.07,7086.0,7086.0
-2026|KS|H|4,Republican,R,Ron Estes,53.33,141285.0,141285.0
-2026|KS|H|4,Democratic,D,Katy Tyndell,44.27,117274.0,117274.0
-2026|KS|H|4,Libertarian,O,Drew Cranmer,2.4,6347.0,6347.0
+2026|KS|H|1,Republican,R,Tracey Mann,59.18,152521.0,152521.0
+2026|KS|H|1,Democratic,D,Lauren Reinhold,38.09,98159.0,98159.0
+2026|KS|H|1,Libertarian,O,Steven Jacob,2.73,7024.0,7024.0
+2026|KS|H|2,Republican,R,Derek Schmidt,51.06,127189.0,127189.0
+2026|KS|H|2,Democratic,D,Don Coover,45.15,112472.0,112472.0
+2026|KS|H|2,Libertarian,O,John Hauer,3.79,9423.0,9423.0
+2026|KS|H|3,Democratic,D,Sharice Davids,59.63,204691.0,204691.0
+2026|KS|H|3,Republican,R,Eric Jenkins,38.3,131489.0,131489.0
+2026|KS|H|3,Libertarian,O,Steven A. Hohe,2.07,7089.0,7089.0
+2026|KS|H|4,Republican,R,Ron Estes,53.34,141349.0,141349.0
+2026|KS|H|4,Democratic,D,Katy Tyndell,44.26,117291.0,117291.0
+2026|KS|H|4,Libertarian,O,Drew Cranmer,2.4,6350.0,6350.0
 2026|KY|H|1,Republican,R,James R. Comer,67.6,154910.0,154910.0
 2026|KY|H|1,Democratic,D,"John ""Drew"" Williams",32.4,74260.0,74260.0
 2026|KY|H|2,Republican,R,S. Brett Guthrie,62.82,145139.0,145139.0
@@ -433,8 +433,8 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|MD|H|3,Democratic,D,Sarah Elfreth,67.74,212087.0,212087.0
 2026|MD|H|3,Republican,R,Berney Flowers,31.97,100088.0,100088.0
 2026|MD|H|3,Write-in,O,Write-in,0.29,892.0,892.0
-2026|MD|H|4,Democratic,D,Glenn Ivey,89.25,186302.0,186302.0
-2026|MD|H|4,Republican,R,George McDermott,5.93,12379.0,12379.0
+2026|MD|H|4,Democratic,D,Glenn Ivey,89.25,186318.0,186318.0
+2026|MD|H|4,Republican,R,George McDermott,5.93,12382.0,12382.0
 2026|MD|H|4,Green,O,Sam Husseini,4.65,9713.0,9713.0
 2026|MD|H|4,Write-in,O,Write-in,0.16,343.0,343.0
 2026|MD|H|5,Democratic,D,Adrian Boafo,70.72,229408.0,229408.0
@@ -738,10 +738,11 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|NY|H|10,Republican,R,Jennifer Moore,,,
 2026|NY|H|10,Conservative,O,Jennifer Moore,,,
 2026|NY|H|10,Total,O,Jennifer Moore,,,
-2026|NY|H|11,Republican,R,Nicole Malliotakis,,,
-2026|NY|H|11,Conservative,O,Nicole Malliotakis,,,
-2026|NY|H|11,Total,O,Nicole Malliotakis,,,
-2026|NY|H|11,Democratic,D,Michael DeCillis,,,
+2026|NY|H|11,Republican,R,Nicole Malliotakis,51.9,97420.0,97420.0
+2026|NY|H|11,Conservative,O,Nicole Malliotakis,3.7,6980.0,6980.0
+2026|NY|H|11,Total,O,Nicole Malliotakis,55.6,104400.0,104400.0
+2026|NY|H|11,Democratic,D,Michael DeCillis,44.3,83201.0,83201.0
+2026|NY|H|11,Write-in,O,Write-in,0.1,234.0,234.0
 2026|NY|H|12,Democratic,D,Micah Lasher,,,
 2026|NY|H|12,Republican,R,Caroline Shinkle,,,
 2026|NY|H|12,Conservative,O,Caroline Shinkle,,,
@@ -1254,16 +1255,16 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|WI|H|8,Republican,R,Tony Wied,54.08,177291.0,177291.0
 2026|WI|H|8,Democratic,D,Rick Crosson,45.86,150334.0,150334.0
 2026|WI|H|8,Write-in,O,Write-in,0.06,189.0,189.0
-2026|CA|H|1,Dem,D,Mike McGuire,59.0,171248.0,171248.0
-2026|CA|H|1,Rep,R,James Gallagher,41.0,119105.0,119105.0
+2026|CA|H|1,Dem,D,Mike McGuire,59.0,171254.0,171254.0
+2026|CA|H|1,Rep,R,James Gallagher,41.0,119107.0,119107.0
 2026|CA|H|2,Dem,D,Jared Huffman,66.6,215620.0,215620.0
 2026|CA|H|2,Rep,R,Robin Littau,33.4,108103.0,108103.0
 2026|CA|H|3,Dem,D,Ami Bera,58.8,181785.0,181785.0
 2026|CA|H|3,Rep,R,Robb Tucker,41.2,127313.0,127313.0
 2026|CA|H|4,Dem,D,Eric Jones,52.5,136445.0,136445.0
 2026|CA|H|4,Dem,D,Mike Thompson,47.5,123384.0,123384.0
-2026|CA|H|5,Dem,D,Michael Masuda,44.4,132032.0,132032.0
-2026|CA|H|5,Rep,R,Tom McClintock,55.6,165147.0,165147.0
+2026|CA|H|5,Dem,D,Michael Masuda,44.4,132046.0,132046.0
+2026|CA|H|5,Rep,R,Tom McClintock,55.6,165205.0,165205.0
 2026|CA|H|6,Dem,D,Richard Pan,58.9,164078.0,164078.0
 2026|CA|H|6,NPP,I,Kevin Kiley,41.1,114581.0,114581.0
 2026|CA|H|7,Dem,D,Doris Matsui,52.1,133564.0,133564.0
@@ -1290,8 +1291,8 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|CA|H|17,Rep,R,Ritesh Tandon,27.2,57881.0,57881.0
 2026|CA|H|18,Dem,D,Zoe Lofgren,73.1,146385.0,146385.0
 2026|CA|H|18,Rep,R,Shane Lewis,26.9,53856.0,53856.0
-2026|CA|H|19,Dem,D,Jimmy Panetta,72.1,225363.0,225363.0
-2026|CA|H|19,Rep,R,Peter Coe Verbica,27.9,87327.0,87327.0
+2026|CA|H|19,Dem,D,Jimmy Panetta,72.1,225646.0,225646.0
+2026|CA|H|19,Rep,R,Peter Coe Verbica,27.9,87508.0,87508.0
 2026|CA|H|20,Dem,D,Sandra Van Scotter,39.0,98765.0,98765.0
 2026|CA|H|20,Rep,R,Vince Fong,61.0,154547.0,154547.0
 2026|CA|H|21,Dem,D,Jim Costa,65.1,111199.0,111199.0
@@ -1300,8 +1301,8 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|CA|H|22,Rep,R,David G. Valadao,31.8,48471.0,48471.0
 2026|CA|H|23,Dem,D,Tessa Lynn Hodge,49.3,107332.0,107332.0
 2026|CA|H|23,Rep,R,Jay Obernolte,50.7,110243.0,110243.0
-2026|CA|H|24,Dem,D,Salud Carbajal,66.4,197248.0,197248.0
-2026|CA|H|24,Rep,R,Bob Smith,33.6,99655.0,99655.0
+2026|CA|H|24,Dem,D,Salud Carbajal,66.6,199086.0,199086.0
+2026|CA|H|24,Rep,R,Bob Smith,33.4,100038.0,100038.0
 2026|CA|H|25,Dem,D,Raul Ruiz,66.2,147841.0,147841.0
 2026|CA|H|25,Rep,R,Joe Males,33.8,75646.0,75646.0
 2026|CA|H|26,Dem,D,Jacqui Irwin,63.5,178908.0,178908.0
