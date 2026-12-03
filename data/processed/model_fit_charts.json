@@ -3905,6 +3905,13 @@
     "polled": true
    },
    {
+    "race": "HI-1-2010-05-22",
+    "date": "2010-05-22",
+    "forecast": 9.91,
+    "actual": 19.43,
+    "polled": false
+   },
+   {
     "race": "NY-26-2011-05-24",
     "date": "2011-05-24",
     "forecast": 0.66,
@@ -4183,6 +4190,13 @@
     "forecast": -10.91,
     "actual": -4.0,
     "polled": true
+   },
+   {
+    "race": "AK-0-2022-08-16",
+    "date": "2022-08-16",
+    "forecast": -19.44,
+    "actual": -8.21,
+    "polled": false
    },
    {
     "race": "NY-19-2022-08-23",

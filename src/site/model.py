@@ -4,8 +4,9 @@
     python src/site/model.py                      (src/site/landing.py runs this too, and so does build.py through it)
     python src/site/model.py --preview OUT        writes OUT/model/..., leaving site/ alone
 
-Every word and number on the pages comes from src/site/model.json; nothing is computed here and nothing is read from
-the model outputs, so the pages change only when that file does. They carry no build date: a rebuild writes the same
+Every word and number on the pages comes from src/site/model.json, and the fit charts' numbers (SI-12) from the committed
+data/processed/model_fit_charts.json; nothing is computed here and no model output is read directly, so the pages change
+only when those files do. They carry no build date: a rebuild writes the same
 bytes, and the daily scorecard job leaves them alone.
 
 The main page carries what the models have in common (`hub` in model.json: the two kinds of model, the shape a

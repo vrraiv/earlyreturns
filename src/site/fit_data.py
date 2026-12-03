@@ -16,7 +16,8 @@ Sources (planning/plan.js, SI-12):
                    (the committed backtest_asof_races.csv holds the first design's). Checked on 2026-12-02: that run's
                    governor and Senate scores against the baseline equal backtest_asof_govdesign_adopted_vs_baseline.json
                    exactly (its House scores need the 2004 districts' file, which is not in the repo)
-  specials         data/processed/special_polls_house.csv (P1: polls where there are any) and
+  specials         data/processed/special_polls_house.csv, all 68 races (P1: polls where there are any; the two
+                   races the poll comparison excludes keep the prior, as P1 gives them) and
                    senate_specials_races.csv (L1 with F1, the special set)
 
 Words (headings, labels, notes) are in src/site/model.json under each model's `fit`; only numbers are here.
@@ -102,7 +103,6 @@ def governors():
 
 def specials():
     h = pd.read_csv(P / "special_polls_house.csv")
-    h = h[~h.excluded.astype(bool)]
     s = pd.read_csv(P / "senate_specials_races.csv")
     s = s[s.set == "special"]
     house = [dict(race=r.key, date=r.date, forecast=round(float(r.P1_mu), 2), actual=round(float(r.actual), 2),

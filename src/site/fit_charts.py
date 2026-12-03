@@ -25,8 +25,12 @@ def f1(x):
 
 
 def readout(points):
-    """The pointer's readout: x positions in the chart's own units and the line shown at each."""
-    return E(json.dumps({"x": [round(x, 1) for x, _ in points], "t": [t for _, t in points]}, separators=(",", ":")))
+    """The pointer's readout: positions in the chart's own units and the line shown at each. A point given as
+    (x, y, text) is found by both coordinates (a scatter); as (x, text), by x alone (a line over time)."""
+    d = {"x": [round(p[0], 1) for p in points], "t": [p[-1] for p in points]}
+    if points and len(points[0]) == 3:
+        d["y"] = [round(p[1], 1) for p in points]
+    return E(json.dumps(d, separators=(",", ":")))
 
 
 def frame(w, h, body, label, points, cls=""):
@@ -193,7 +197,8 @@ def calibration(data, words):
     rows = [[f'{b["lo"]:.0%} to {b["hi"]:.0%}', str(b["n"]), f'{b["forecast"]:.1%}', str(b["wins"]), f'{b["won"]:.1%}'] for b in data["bins"]]
     key = (f'<div class="fitkey"><span><i class="dot" style="background:var(--tint)"></i>{E(words["series"])}</span>'
            f'<span><i class="dash"></i>{E(words["diag"])}</span></div>')
-    return (f'<div class="fitgrid one"><figure class="fitpanel"><figcaption>{E(words["caption"].format(n=f"{data["races"]:,}", span=span))}</figcaption>'
+    cap = words["caption"].format(n=format(data["races"], ","), span=span)
+    return (f'<div class="fitgrid one"><figure class="fitpanel"><figcaption>{E(cap)}</figcaption>'
             f'{frame(W, H, "".join(body), label, read, " sq")}<p class="fitread" aria-live="polite"></p></figure></div>{key}'
             + table(["Forecast chance", "Races", "Average forecast", "Democrat won", "Share won"], rows, words["table"]))
 
@@ -216,7 +221,7 @@ def scatter(races, words, title, lim):
         a, b = max(-lim, min(lim, r["forecast"])), max(-lim, min(lim, r["actual"]))
         fill = 'fill="var(--tint)"' if r["polled"] else 'fill="var(--surface)" stroke="var(--tint)"'
         body.append(f'<circle class="dot" cx="{x(a):.1f}" cy="{y(b):.1f}" r="4" {fill}/>')
-        read.append((x(a), f'{r["race"]}: forecast {r["forecast"]:+.1f}, result {r["actual"]:+.1f}'
+        read.append((x(a), y(b), f'{r["race"]}: forecast {r["forecast"]:+.1f}, result {r["actual"]:+.1f}'
                            + (" (polled)" if r["polled"] else "")))
     return (f'<figure class="fitpanel"><figcaption>{E(title)}</figcaption>'
             f'{frame(W, H, "".join(body), title + ": " + words["alt"], read, " sq")}<p class="fitread" aria-live="polite"></p></figure>')
@@ -241,8 +246,8 @@ DRAW = {"primaries": primaries, "president": president, "calibration": calibrati
 FIT_SCRIPT = """<script>(function(){document.querySelectorAll('svg.fitsvg').forEach(function(s){var d=JSON.parse(s.getAttribute('data-read')),
 o=s.parentNode.querySelector('.fitread'),c=s.querySelector('.cross'),v=s.viewBox.baseVal;if(!d.x.length)return;
 function show(i){o.textContent=d.t[i];c.setAttribute('x1',d.x[i]);c.setAttribute('x2',d.x[i]);c.setAttribute('y1',0);c.setAttribute('y2',v.height);c.style.display='block';}
-function at(e){var r=s.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*v.width,b=0;
-for(var i=1;i<d.x.length;i++)if(Math.abs(d.x[i]-px)<Math.abs(d.x[b]-px))b=i;show(b);}
+function at(e){var r=s.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*v.width,py=(e.clientY-r.top)/r.height*v.height,b=0,best=1e9;
+for(var i=0;i<d.x.length;i++){var q=d.y?Math.hypot(d.x[i]-px,d.y[i]-py):Math.abs(d.x[i]-px);if(q<best){best=q;b=i;}}show(b);}
 s.addEventListener('pointermove',at);s.addEventListener('pointerdown',at);
 s.addEventListener('pointerleave',function(){o.textContent='';c.style.display='none';});
 s.setAttribute('tabindex','0');var k=-1;s.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){

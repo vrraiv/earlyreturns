@@ -53,8 +53,8 @@
 <script>(function(){document.querySelectorAll('svg.fitsvg').forEach(function(s){var d=JSON.parse(s.getAttribute('data-read')),
 o=s.parentNode.querySelector('.fitread'),c=s.querySelector('.cross'),v=s.viewBox.baseVal;if(!d.x.length)return;
 function show(i){o.textContent=d.t[i];c.setAttribute('x1',d.x[i]);c.setAttribute('x2',d.x[i]);c.setAttribute('y1',0);c.setAttribute('y2',v.height);c.style.display='block';}
-function at(e){var r=s.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*v.width,b=0;
-for(var i=1;i<d.x.length;i++)if(Math.abs(d.x[i]-px)<Math.abs(d.x[b]-px))b=i;show(b);}
+function at(e){var r=s.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*v.width,py=(e.clientY-r.top)/r.height*v.height,b=0,best=1e9;
+for(var i=0;i<d.x.length;i++){var q=d.y?Math.hypot(d.x[i]-px,d.y[i]-py):Math.abs(d.x[i]-px);if(q<best){best=q;b=i;}}show(b);}
 s.addEventListener('pointermove',at);s.addEventListener('pointerdown',at);
 s.addEventListener('pointerleave',function(){o.textContent='';c.style.display='none';});
 s.setAttribute('tabindex','0');var k=-1;s.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
