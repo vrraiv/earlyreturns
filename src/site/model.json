@@ -78,6 +78,7 @@
   "models": [
     {
       "key": "house",
+      "fit": {"draw": "calibration", "data": "house", "head": "Its forecasts against the results", "text": "One forecast per race, made at the end of the campaign: a snapshot, not a path through the campaign. Races are grouped by the chance the model gave the Democrat; a group on the dashed line won exactly as often as it was given.", "label_head": "How these were fitted:", "label": "Fitted as of each election on earlier elections only (polls and fundamentals).", "words": {"xlab": "Forecast chance of a Democratic win", "ylab": "Share the Democrat won", "series": "A group of races (larger: more races)", "diag": "Won exactly as often as forecast", "caption": "{n} races, {span}", "alt": "{n} races, {span}: the forecast chance of a Democratic win against the share the Democrat won, in tenths.", "table": "The numbers"}, "notes": ["The 2004 districts are scored with a file that is not in the repository, so the chart starts in 2006. Seats with only one major party on the ballot are fixed, and sit at 0% and 100%."]},
       "kind": "stepwise",
       "name": "House",
       "status": {"kind": "locked", "label": "Used in 2026, locked"},
@@ -187,6 +188,7 @@
     },
     {
       "key": "senate",
+      "fit": {"draw": "calibration", "data": "senate", "head": "Its forecasts against the results", "text": "One forecast per race, made at the end of the campaign: a snapshot, not a path through the campaign. Races are grouped by the chance the model gave the Democrat; a group on the dashed line won exactly as often as it was given.", "label_head": "How these were fitted:", "label": "Fitted as of each election on earlier elections only (polls and fundamentals).", "words": {"xlab": "Forecast chance of a Democratic win", "ylab": "Share the Democrat won", "series": "A group of races (larger: more races)", "diag": "Won exactly as often as forecast", "caption": "{n} races, {span}", "alt": "{n} races, {span}: the forecast chance of a Democratic win against the share the Democrat won, in tenths.", "table": "The numbers"}},
       "kind": "stepwise",
       "name": "Senate",
       "status": {"kind": "locked", "label": "Used in 2026, locked"},
@@ -295,6 +297,7 @@
     },
     {
       "key": "governors",
+      "fit": {"draw": "calibration", "data": "governors", "head": "Its forecasts against the results", "text": "One forecast per race, made at the end of the campaign: a snapshot, not a path through the campaign. Races are grouped by the chance the model gave the Democrat; a group on the dashed line won exactly as often as it was given.", "label_head": "How these were fitted:", "label": "Fitted as of each election on earlier elections only, with the frozen design (GV-4).", "words": {"xlab": "Forecast chance of a Democratic win", "ylab": "Share the Democrat won", "series": "A group of races (larger: more races)", "diag": "Won exactly as often as forecast", "caption": "{n} races, {span}", "alt": "{n} races, {span}: the forecast chance of a Democratic win against the share the Democrat won, in tenths.", "table": "The numbers"}, "notes": ["Even-year races only, as tested. No 2026 governor figures appear here."]},
       "kind": "stepwise",
       "name": "Governors",
       "status": {"kind": "frozen", "label": "Design frozen"},
@@ -407,6 +410,7 @@
     },
     {
       "key": "president",
+      "fit": {"draw": "president", "data": "president", "head": "Its forecasts in past elections", "text": "The chance the model gave the Democrat of reaching 270 electoral votes 100, 60, 30 and 7 days before each election, against what happened.", "label_head": "How these were fitted:", "label": "Every number fitted on earlier elections only. The model is in development, so these charts are redrawn if its design changes. 2024 is held out until the design is frozen (EC-9), and joins these charts then.", "words": {"dems": {"2008": "Obama", "2012": "Obama", "2016": "Clinton", "2020": "Biden"}, "won": "{name} won, {count} electoral votes", "lost": "{name} lost, with {count} electoral votes", "alt": "the chance the model gave {name} of reaching 270 electoral votes, 100, 60, 30 and 7 days out.", "series": "The Democrat's chance of reaching 270, by days before the election", "xlab": "Days before the election", "table": "The numbers"}},
       "kind": "stepwise",
       "name": "President",
       "status": {"kind": "design", "label": "In design"},
@@ -550,6 +554,7 @@
     },
     {
       "key": "president-joint",
+      "fit": {"draw": "president", "data": "president-joint", "head": "Its forecasts in past elections", "text": "The chance the model gave the Democrat of reaching 270 electoral votes 100, 60, 30 and 7 days before each election, against what happened.", "label_head": "How these were fitted:", "label": "Every number fitted on earlier elections only. The model is in development, so these charts are redrawn if its design changes. 2024 is held out until the design is frozen (EC-9), and joins these charts then.", "words": {"dems": {"2008": "Obama", "2012": "Obama", "2016": "Clinton", "2020": "Biden"}, "won": "{name} won, {count} electoral votes", "lost": "{name} lost, with {count} electoral votes", "alt": "the chance the model gave {name} of reaching 270 electoral votes, 100, 60, 30 and 7 days out.", "series": "The Democrat's chance of reaching 270, by days before the election", "xlab": "Days before the election", "table": "The numbers"}, "notes": ["For 2008 the Joint model was run at 30 and 7 days only, so its panel has two points."]},
       "path": "president/joint",
       "tab": "president",
       "kind": "joint",
@@ -688,6 +693,7 @@
     },
     {
       "key": "primaries",
+      "fit": {"draw": "primaries", "data": "primaries", "head": "Its forecasts in past races", "text": "Each panel is a past open race: the model's chance, on every day from 30 days before the first contest to the last voting day, that each candidate wins a majority of the pledged delegates, or that no one does.", "label_head": "How these were fitted:", "label": "Each race on values fitted without it. The model is in development, so these charts are redrawn if its design changes.", "words": {"contests": {"2008 D": "2008 Democrats", "2016 R": "2016 Republicans", "2016 D": "2016 Democrats", "2020 D": "2020 Democrats"}, "alt": "the model's chance on each day that each candidate wins a majority of the pledged delegates, and that no one does.", "none": "No majority", "others": "Never above 5%, so not drawn:", "nominee": "The nominee was {name}, who secured the nomination on {date}.", "table": "The numbers, weekly"}, "notes": ["The charts are a replay of the adopted rule (with the poll-age taper), with the exit rule's values and the district spread each fitted with the race left out, as the check of record under the taper was (PRIMARIES.md, section 6). For 2008, 2016 Democrats and 2016 Republicans the replay equals that check on every voting day. 2020 Democrats has no check of record to compare with."]},
       "kind": "stepwise",
       "name": "Primaries",
       "status": {"kind": "design", "label": "In design"},
@@ -801,6 +807,7 @@
     },
     {
       "key": "specials",
+      "fit": {"draw": "specials", "data": "specials", "head": "Its forecasts against the results", "text": "One forecast per race, not a path through the campaign: each special election's forecast margin against its result, Democrat minus Republican, in points.", "label_head": "How these were fitted:", "label": "Each race forecast from what was known before it, one at a time in date order.", "words": {"house": "House specials, {n} races, 2008 to 2026", "senate": "Senate specials off the November calendar, {n} races since 1970, forecast without polls", "xlab": "Forecast margin (D minus R)", "ylab": "Result", "polled": "With polls", "unpolled": "Without polls", "diag": "Result equal to the forecast", "clip": "Margins beyond {lim} points either way are drawn at the edge.", "alt": "each race's forecast margin against its result.", "table": "The numbers"}},
       "kind": "stepwise",
       "name": "Special elections",
       "status": {"kind": "ready", "label": "Design settled, waiting for its first race"},

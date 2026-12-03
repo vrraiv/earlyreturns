@@ -4,8 +4,9 @@
     python src/site/model.py                      (src/site/landing.py runs this too, and so does build.py through it)
     python src/site/model.py --preview OUT        writes OUT/model/..., leaving site/ alone
 
-Every word and number on the pages comes from src/site/model.json; nothing is computed here and nothing is read from
-the model outputs, so the pages change only when that file does. They carry no build date: a rebuild writes the same
+Every word and number on the pages comes from src/site/model.json, and the fit charts' numbers (SI-12) from the committed
+data/processed/model_fit_charts.json; nothing is computed here and no model output is read directly, so the pages change
+only when those files do. They carry no build date: a rebuild writes the same
 bytes, and the daily scorecard job leaves them alone.
 
 The main page carries what the models have in common (`hub` in model.json: the two kinds of model, the shape a
@@ -30,6 +31,10 @@ Each model in model.json has:
             makes draws. The script is src/site/model_explorer.js, inlined. Swapping the election means running that
             command for the new one and changing `draws` and the words beside it.
   tested    how it was tested: a sentence, a few figures and their caveats.
+  fit       optional (SI-12): fit charts of the model's past runs against the results. `draw` names the drawing in
+            src/site/fit_charts.py, `data` the entry in data/processed/model_fit_charts.json (written by
+            src/site/fit_data.py from the models' committed outputs, never at build time), and the words sit here:
+            `head`, `text`, `label` (how the numbers were fitted) and `words` for the chart.
   stands    where the model stands, and `links` (a `path` inside the site, relative to /model/, or a full `url`;
             a model's own page sits one level down, so the build adds "../" to each path).
 
@@ -41,6 +46,7 @@ import json
 import sys
 from pathlib import Path
 
+import fit_charts
 import landing
 import shell
 
@@ -49,6 +55,7 @@ E = landing.E
 M = json.loads(Path(__file__).with_name("model.json").read_text(encoding="utf-8"))
 ARROW = '<span class="{}" aria-hidden="true"></span>'
 DRAWS = landing.ROOT / "data" / "processed"
+FIT = json.loads((DRAWS / "model_fit_charts.json").read_text(encoding="utf-8"))
 SHADES = (("d3", "95% or more"), ("d2", "75 to 95%"), ("d1", "60 to 75%"), ("toss", "40 to 60%"), ("r1", "25 to 40%"),
           ("r2", "5 to 25%"), ("r3", "under 5%"))
 
@@ -209,7 +216,7 @@ def parts(m):
     """What is on a model's page, in order: (anchor, heading)."""
     H = M["heads"]
     return ([("flow", H["flow"]), ("timeline", H["timeline"])] + ([("explorer", m["explorer"]["head"])] if m.get("explorer") else [])
-            + [("tested", H["tested"]), ("stands", H["stands"])])
+            + [("tested", H["tested"])] + ([("fit", m["fit"]["head"])] if m.get("fit") else []) + [("stands", H["stands"])])
 
 
 def onpage(m):
@@ -229,7 +236,7 @@ def section(m):
 {timeline(m)}
 {explorer(m).replace("<h3>", '<h3 id="explorer">', 1)}<h3 id="tested">{E(H["tested"])}</h3>
 {tested(m)}
-<h3 id="stands">{E(H["stands"])}</h3>
+{fit_charts.section(m, FIT)}<h3 id="stands">{E(H["stands"])}</h3>
 <p>{E(m["stands"])}</p>
 <p class="small">{links(m)}</p>
 </section>
@@ -313,7 +320,7 @@ def page(m):
 {bar(up(m), tab(m))}
 <main class="wrap">
 {section(m)}</main>
-""" + landing.foot(explorer_script(m))
+""" + landing.foot(explorer_script(m) + (fit_charts.FIT_SCRIPT if m.get("fit") else ""))
 
 
 def main(argv=None):
