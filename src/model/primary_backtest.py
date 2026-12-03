@@ -11,6 +11,7 @@ refits nothing. Both write `data/processed/primary_backtest.csv`, one row per sc
 Set PRIMARY_STATE_CACHE for the second reading: it rebuilds the averages otherwise. Run the first reading before
 the second: the first writes the table afresh, without the second's rows, and the second adds its own.
 """
+import os
 import sys
 from pathlib import Path
 
@@ -20,8 +21,9 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import primary_state as ps  # noqa: E402
 
-OUT = ps.OUT / "primary_backtest.csv"
-FORECASTS = ps.OUT / "primary_state_forecasts.csv"
+SUFFIX = os.environ.get("PRIMARY_BACKTEST_SUFFIX", "")     # PP-14 (section 6, rule 13): files beside the committed
+OUT = ps.OUT / f"primary_backtest{SUFFIX}.csv"
+FORECASTS = ps.OUT / f"primary_state_forecasts{SUFFIX}.csv"
 VALUES = ps.OUT / "primary_state_values.csv"
 MODELS = ["state_model", "baseline"]
 EDGES = [0, 0.05, 0.15, 0.30, 0.50, 0.70, 0.85, 0.95, 1.0]                  # rule 7: calibration bins

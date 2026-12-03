@@ -1851,3 +1851,100 @@ tapered-baseline condition added. The rules below are the revised text. Nothing 
     - **The switch.** The taper is turned on by a setting in `primary_state.py` that is off by default until it is
       adopted.
     - **The daily runs** cover the seven open contests.
+
+### What was run (PP-14, 2026-12-02)
+
+`src/model/primary_taper.py` drives the run. `primary_avg.average()` gained the taper (`fade`) and the exit dates, and
+`primary_state.py` gained the setting `PRIMARY_TAPER` (off by default). `primary_backtest.py` reads and writes
+suffixed files when asked. Everything ran once, in the order of the script's docstring. Outputs, all ending `_pp14`,
+are described in `DATA.md`.
+
+- **Taper off, today's table reproduced.** The table was rebuilt at the committed values, with the taper switched off,
+  before anything was scored. It matches `primary_state_forecasts.csv` byte for byte: 42,232 rows.
+- **One build fix before that run.** A frozen average whose first-vote date has no average now gives no own average,
+  as before. The first attempt stopped on it. Nothing had been scored.
+- **R's λ** (rule 8) refitted to 0.05 in five folds and on all seven, 0.1 with 2024 R left out, and 0 with 2016 D
+  left out, as before (the grid's end). At λ = 0.05, w = n_R / (n_R + 0.05) is still 0.5 when one poll is about 4.3
+  half-lives old. So R moves the cliff later and makes it smaller; it does not remove it.
+- **A correction to the card.** New Jersey's last 2016 Republican poll left its average on 29 March, between the
+  voting days of 22 March and 5 April. The card dates it 5 April, the first forecast date without it.
+
+**Fit (rule 9).** Headline as in section 4: 303 contests, 864 forecasts, each race on its left-out values.
+
+| | Model log loss | Model squared error | Baseline log loss | Baseline squared error | Model ahead in |
+|---|--:|--:|--:|--:|--:|
+| Today | 0.61343 | 144.256 | 0.62489 | 148.949 | 5 of 7 |
+| T | 0.61023 | 142.951 | 0.62207 (tapered) | 148.074 (tapered) | 5 of 7 |
+| R (description) | 0.60772 | 144.287 | 0.62489 (committed) | 148.949 | 6 of 7 |
+
+- **Every part of rule 9 holds for T.**
+  - (a) Log loss falls by 0.0032; the tolerance allowed a rise of 0.005.
+  - (b) Squared error falls by 1.31; the tolerance allowed a rise of 1.5.
+  - (c) The model is below the tapered baseline, 0.61023 against 0.62207.
+- **The seven differences under T** (model less tapered baseline): −0.003, −0.033, −0.022, −0.024, +0.036, −0.052,
+  +0.010. They favour the same five races as in section 4.
+- **The forecasts T touches** (own state fading on the forecast date): 213 headline forecasts in 112 contests.
+
+  | | Model log loss | Model squared error | Baseline log loss | Baseline squared error |
+  |---|--:|--:|--:|--:|
+  | Today | 0.5465 | 79.75 | 0.5517 | 80.43 |
+  | T | 0.5394 | 76.94 | 0.5304 | 76.49 |
+
+- **The other 651 forecasts** move only through spillover. For the model, log loss goes from 0.6233 to 0.6215 and
+  squared error from 155.64 to 155.01. The baseline's are unchanged, since it uses no evidence. There is no local
+  blow-up: both groups improve.
+- **R's 6 of 7** is beside a baseline that is not tapered, and comes with a refitted λ. It is a description only.
+
+**Stability (rule 10).** 30,348 state-days with a move, 25,185 of them quiet. On quiet state-days, pooled:
+
+| | Mean m | 99th pct m | Max m | m > 5 | m > 10 | Mean v | 99th pct v | Max v | v > 0.10 | v > 0.20 |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| Today | 0.334 | 3.48 | 39.0 | 110 | 31 | 0.010 | 0.060 | 0.88 | 130 | 40 |
+| T | 0.330 | 2.35 | 5.7 | 3 | 0 | 0.009 | 0.052 | 0.19 | 35 | 0 |
+| R | 0.337 | 3.44 | 49.6 | 99 | 21 | 0.010 | 0.060 | 0.90 | 120 | 28 |
+
+- **Rule 11's stability condition is met.**
+  - Moves above 5 points fall by 97% (110 to 3) and win-chance moves above 0.10 by 73% (130 to 35).
+  - Both 99th percentiles fall.
+  - T has no quiet-day move above 10 points or 0.20, against 31 and 40 today.
+- **Where T's large moves are left.** 31 of T's 35 win-chance moves above 0.10 are in 2008 R. Why was not looked
+  into.
+- **The three groups** (quiet state-days; mean m, today then T):
+  - **(a) own state fading:** 4,454 state-days, 0.091 then 0.319. The move is spread over the fade, where today it
+    comes all at once on the exit day, which falls in group (b) or (c).
+  - **(b) only another state fading:** 19,802, 0.390 then 0.334. The spillover adds no noise; it smooths other states'
+    cliffs too.
+  - **(c) none fading:** 929, 0.315 then 0.295. On every one of group (c)'s 4,069 rows, quiet or not, T's shares and
+    chances equal today's exactly, as rule 10 requires.
+- **How far T moves the forecast's level** (every state-day, against today):
+  - **Group (b):** a mean of 0.15 points and at most 4.5 in share; at most 0.13 in the chance of winning.
+  - **Group (a):** a mean of 0.64 points, and at most 36.7. That is the cliff itself, now spread over its 14 days.
+- **By exit** (today's exits; the largest one-day move over the exit day and the 13 days before it, on quiet days;
+  mean of the largest move, then the largest of all):
+
+  | Cause | Exits | Today, m | T, m | Today, v | T, v |
+  |---|--:|--:|--:|--:|--:|
+  | 60-day rule | 35 | 8.26 (39.0) | 1.01 (2.95) | 0.165 (0.88) | 0.023 (0.05) |
+  | Switch | 129 | 3.90 (20.5) | 1.23 (3.97) | 0.070 (0.51) | 0.026 (0.13) |
+  | Window | 421 | 1.51 (21.0) | 0.60 (4.05) | 0.037 (0.68) | 0.018 (0.13) |
+
+  Over all days, quiet or not, the largest moves near an exit are on days that are not quiet (results, withdrawals,
+  new polls). They are about the same under both rules (29.5 points for the window).
+
+**PP-7's check under T (rule 12).** Run with run 4's settings. The exit rule's values are byte-identical to run 4's.
+
+- **C2** (final delegates against the projection) is unchanged in all three contests.
+- **C5** (state ranges with withdrawals, candidates still in; on the day, at 7 and at 30 days):
+  - 2008 D: unchanged.
+  - 2016 D: 83%, 78%, 91% become 85%, 78%, 93%.
+  - 2016 R: 79%, 83%, 79% become 79%, 83%, 80%.
+- **C3, the nominee's chance of a pledged majority,** moves by at most 0.018 on any date.
+- **2016 R.** Trump's chance is 0.681 on 22 March and 0.597 on 5 April under today's rule, and 0.663 and 0.589 under
+  T. On voting days the drop between the two dates is 0.084 today and 0.074 under T. New Jersey's fade runs from 16
+  to 28 March, so by 22 March part of the drop has already happened. What is left of the fall on 5 April comes from
+  everything else that changed between the two dates. The voting-day check cannot see the daily smoothing.
+
+**The recommendation (rule 11).** T is recommended for adoption, since both conditions hold. The fit is better, not
+just within tolerance. Large one-day moves on quiet days nearly disappear. Days with nothing fading are unchanged
+exactly. Adoption is the owner's call and is written here when made. If adopted, the setting's default becomes T, and
+the committed table and PP-6's file are rebuilt from it in a change of their own.

@@ -215,9 +215,24 @@ def weights(t, as_of, hl):
     return 0.5 ** (age / hl) * np.sqrt(n / N0) * t["pop"].map(POP_W) / np.sqrt(k)
 
 
-def average(cycle, party, place, as_of, poll_rows=None):
+def exit_dates(cycle, party, t):
+    """PRIMARIES.md section 6, rule 1: the first day each poll (end dates in `t`) would be outside the window if
+    nothing else changed, D_i = min(max(fc, e + 43), e + 181), and the first day the place's average would be empty,
+    D_place = min(e_newest + 61, max D_i)."""
+    fc = first_contest(cycle, party)
+    post = pd.Timedelta(days=WINDOW_HALF_LIVES * HALF_LIFE_FROM + 1)
+    pre = pd.Timedelta(days=WINDOW_HALF_LIVES * HALF_LIFE_BEFORE + 1)
+    d_i = np.minimum(np.maximum(fc, t["end"] + post), t["end"] + pre)
+    d_place = min(t["end"].max() + pd.Timedelta(days=RECENT_DAYS + 1), d_i.max())
+    return d_i, d_place
+
+
+def average(cycle, party, place, as_of, poll_rows=None, fade=None):
     """The average for one place as of a date: one row per live candidate line, or an empty frame.
-    `poll_rows` replaces polls(cycle, party) (for the checks)."""
+    `poll_rows` replaces polls(cycle, party) (for the checks). `fade` (days, PRIMARIES.md section 6, rule 6) multiplies
+    each poll's weight by its count c_i and replaces the pollster count k by the sum of the counts; None (the default)
+    leaves the average as section 1 sets it. The columns n_eff, d_c, n_r (and the place's d_place, c_min, n_r_place)
+    are given either way, n_eff and c_min at `fade` (at 14 days where fade is None)."""
     as_of = pd.Timestamp(as_of)
     if not place_open(cycle, party, place, as_of):
         return pd.DataFrame()
@@ -231,8 +246,19 @@ def average(cycle, party, place, as_of, poll_rows=None):
     t = thin(t)
     if t.empty or (place != "US" and t["end"].max() < as_of - pd.Timedelta(days=RECENT_DAYS)):
         return pd.DataFrame()                                  # rule 12: a state needs a poll in the past 60 days
-    t = t.assign(w=weights(t, as_of, hl).values)
-    r = p.merge(t[["poll", "w"]], on="poll")
+    d_i, d_place = exit_dates(cycle, party, t)
+    f = fade or 14
+    c = np.minimum(1.0, (d_i - as_of).dt.days / f).to_numpy()
+    rec = 0.5 ** ((as_of - t["end"]).dt.days / hl)
+    t = t.assign(d_i=d_i.values, c=c, rec=rec.values)
+    if fade:
+        k_eff = t.groupby("pollster")["c"].transform("sum")
+        n = t["n"].fillna(N0).clip(upper=N_CAP)
+        w = rec * np.sqrt(n / N0) * t["pop"].map(POP_W) / np.sqrt(k_eff) * t["c"]
+    else:
+        w = weights(t, as_of, hl)
+    t = t.assign(w=w.values)
+    r = p.merge(t[["poll", "w", "d_i", "c", "rec"]], on="poll")
     r["line_end"] = [line_end(cycle, party, k) for k in r["candidate_key"]]
     r = r[r["line_end"].isna() | (r["line_end"] >= as_of)]
     if r.empty:
@@ -243,7 +269,8 @@ def average(cycle, party, place, as_of, poll_rows=None):
                         avg=float(np.average(g["pct"], weights=g["w"])),
                         band_lo=wpercentile(g["pct"], g["w"], 0.10), band_hi=wpercentile(g["pct"], g["w"], 0.90),
                         n_polls=int(g["poll"].nunique()), n_pollsters=int(g["pollster"].nunique()),
-                        latest=g["end"].max()))
+                        latest=g["end"].max(), n_eff=float(g["c"].sum()), d_c=min(d_place, g["d_i"].max()),
+                        n_r=float(g["rec"].sum())))
     out = pd.DataFrame(out)
     n = len(out)                                                # rule 11: lines named in the window, not ended
     out["cut"] = 100 / (2 * n + 1)
@@ -255,6 +282,8 @@ def average(cycle, party, place, as_of, poll_rows=None):
     out["half_life"] = hl
     out["polls_in_place"] = len(t)
     out["pollsters_in_place"] = t["pollster"].nunique()
+    out["d_place"], out["c_min"], out["n_r_place"] = d_place, float(t["c"].min()), float(t["rec"].sum())
+    out["newest"], out["max_d_i"] = t["end"].max(), t["d_i"].max()
     return out.sort_values("avg", ascending=False).reset_index(drop=True)
 
 

@@ -49,6 +49,12 @@ GRID_SIGMA_P = [0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.6, 0.8]
 GRID_SIGMA_U = [0.1, 0.2, 0.3, 0.4, 0.6, 0.8, 1.0, 1.5]
 BASELINE_POINT = (0.0, np.inf, 0.0)   # rule 18
 
+# PP-14 (section 6): "" is section 3 as built; "T" the edge taper (rules 1-7); "R" the card's candidate (rule 8).
+# Off by default until adopted. Set PRIMARY_TAPER before importing.
+TAPER = os.environ.get("PRIMARY_TAPER", "")
+FADE = 14                                 # section 6, rule 2: days
+GRID_LAMBDA_R = sorted(GRID_LAMBDA + [0.05, 0.1, 0.25])   # section 6, rule 8
+
 STATES = sorted(ES.STATE_REGION)       # the 50 states and DC
 
 
@@ -99,7 +105,7 @@ class Race:
         self._disk = None
         folder = os.environ.get("PRIMARY_STATE_CACHE")
         if cache and polls is None and folder:
-            self._disk = Path(folder) / f"primary_state_avg_{cycle}_{party}.pkl"
+            self._disk = Path(folder) / f"primary_state_avg_{cycle}_{party}{'_T' if TAPER == 'T' else ''}.pkl"
             if self._disk.exists():
                 self._avg = pickle.loads(self._disk.read_bytes())
         self._saved = len(self._avg)
@@ -113,13 +119,39 @@ class Race:
     # ---- inputs as of a date
 
     def avg(self, place, as_of):
-        """{candidate: (average, n_polls)} for a place as of a date; empty where there is none."""
+        """{candidate: (average, n_polls, n_eff, d_c, n_r)} for a place as of a date; empty where there is none.
+        Section 6: under T a state's average is tapered (rule 6); the national average never is."""
+        return self._avg_place(place, as_of)[0]
+
+    def place_info(self, place, as_of):
+        """Section 6: (d_place, c_min, n_r_place, newest, max_d_i) for a place's average, or None where there is none."""
+        return self._avg_place(place, as_of)[1]
+
+    def _avg_place(self, place, as_of):
         k = (place, as_of)
         if k not in self._avg:
             rows = self._polls.get(place)
-            a = pa.average(self.cycle, self.party, place, as_of, poll_rows=rows) if rows is not None else []
-            self._avg[k] = {c: (v, n) for c, v, n in zip(a["candidate_key"], a["avg"], a["n_polls"])} if len(a) else {}
+            fade = FADE if TAPER == "T" and place != "US" else None
+            a = pa.average(self.cycle, self.party, place, as_of, poll_rows=rows, fade=fade) \
+                if rows is not None else []
+            if len(a):
+                self._avg[k] = ({c: (v, n, ne, dc, nr) for c, v, n, ne, dc, nr in
+                                 zip(a["candidate_key"], a["avg"], a["n_polls"], a["n_eff"], a["d_c"], a["n_r"])},
+                                (a["d_place"].iat[0], float(a["c_min"].iat[0]), float(a["n_r_place"].iat[0]),
+                                 a["newest"].iat[0], a["max_d_i"].iat[0]))
+            else:
+                self._avg[k] = ({}, None)
         return self._avg[k]
+
+    def fades(self, place, as_of):
+        """Section 6, rule 2: ({candidate: g_c}, g, fading) for a place's average as of a date, where fading says
+        whether anything in it is in a fade zone (any g_c, g or c_i below 1)."""
+        info = self.place_info(place, as_of)
+        if info is None:
+            return {}, 0.0, False
+        gc = {c: min(1.0, (v[3] - as_of).days / FADE) for c, v in self.avg(place, as_of).items()}
+        g = min(1.0, (info[0] - as_of).days / FADE)
+        return gc, g, bool(g < 1 or info[1] < 1 or any(x < 1 for x in gc.values()))
 
     def field(self, as_of):
         """Rules 4 and 5, S9 as changed after run 1: the candidates with a live national line that day who are in
@@ -181,7 +213,7 @@ class Race:
     def scaled(self, place, as_of):
         """S9, S11: a place's average on the result scale, over the field candidates it names."""
         field = self.field(as_of)
-        a = {c: v for c, (v, _) in self.avg(place, as_of).items() if c in field}
+        a = {c: v[0] for c, v in self.avg(place, as_of).items() if c in field}
         total = sum(a.values())
         if not a or total <= 0:
             return {}
@@ -194,20 +226,27 @@ class Race:
         return {c: float(np.log(max(v, FLOOR) / max(nat[c], FLOOR))) for c, v in st.items()}
 
     def own(self, state, as_of):
-        """Rule 11, S7: a state's own average as ({candidate: r}, {candidate: n_polls}); the last average before a
-        non-binding vote where the main contest is still to come."""
+        """Rule 11, S7: a state's own average as ({candidate: r}, {candidate: n_polls}, extras); the last average
+        before a non-binding vote where the main contest is still to come. extras (section 6) holds n_eff, g_c and
+        n_r by candidate, and g, n_r_place and fading for the place, all as of the average's date (frozen with it)."""
         ref = as_of
         if not self.avg(state, as_of):
             first = pa.voting_day(self.cycle, self.party, state)
             if pd.isna(first) or not first < as_of:
-                return {}, {}
+                return {}, {}, {}
             ref = first
         r = self.standing(state, ref)
-        return r, {c: self.avg(state, ref)[c][1] for c in r}
+        if not r:
+            return {}, {}, {}
+        a = self.avg(state, ref)
+        gc, g, fading = self.fades(state, ref)
+        ex = dict(n_eff={c: a[c][2] for c in r}, g_c={c: gc[c] for c in r}, n_r={c: a[c][4] for c in r}, g=g,
+                  n_r_place=self.place_info(state, ref)[2], fading=fading)
+        return r, {c: a[c][1] for c in r}, ex
 
     def observations(self, as_of):
-        """Rule 9: {state: (weight, {candidate: r})} for today's field. Voted states at 1; states with a current
-        average that have not voted at a half."""
+        """Rule 9: {state: ({candidate: weight}, {candidate: r})} for today's field. Voted states at 1; states with a
+        current average that have not voted at a half (section 6, rule 5: times g_c under T)."""
         if as_of in self._obs:
             return self._obs[as_of]
         field = self.field(as_of)
@@ -218,10 +257,11 @@ class Race:
                 nat, shares = self.scaled("US", day), self.result(s)[0]
                 r = {c: float(np.log(max(shares[c], FLOOR) / max(nat[c], FLOOR)))
                      for c in field if c in shares and c in nat}       # S1, S12
-                w = 1.0
+                w = {c: 1.0 for c in r}
             elif self.held.get(s) is None or self.held[s] >= as_of:
                 r = {c: v for c, v in self.standing(s, as_of).items() if c in field} if self.avg(s, as_of) else {}
-                w = POLLED_WEIGHT                                      # S7: a current average only
+                gc = self.fades(s, as_of)[0] if TAPER == "T" and r else {}
+                w = {c: POLLED_WEIGHT * gc.get(c, 1.0) for c in r}     # S7: a current average only
             else:
                 r = {}
             if r:
@@ -248,7 +288,7 @@ class Race:
                 continue
             if day < as_of:                                             # S26: its date as known has passed
                 continue
-            own_r, own_n = self.own(state, as_of)
+            own_r, own_n, ex = self.own(state, as_of)
             in51 = state in self.K.index
             use = [t for t in obs if t != state]                        # rule 11: not its own average
             for c in field:
@@ -256,7 +296,7 @@ class Race:
                 if in51:
                     t = [x for x in use if c in obs[x][1]]
                     if t:
-                        w = np.array([obs[x][0] for x in t])
+                        w = np.array([obs[x][0][c] for x in t])
                         r = np.array([obs[x][1][c] for x in t])
                         level = float(np.average(r, weights=w))
                         kw = self.K.loc[state, t].to_numpy() * w
@@ -265,7 +305,10 @@ class Race:
                 rows.append(dict(cycle=self.cycle, party=self.party, as_of=as_of, state=state, date_known=day,
                                  days=max((day - as_of).days, 1), caucus=kind in ("caucus", "convention"),
                                  polled=bool(own_r), in51=in51, other=other, candidate_key=c, nat=nat[c],
-                                 level=level, W=W, pattern=pm, own_r=own_r.get(c, np.nan), own_n=own_n.get(c, 0)))
+                                 level=level, W=W, pattern=pm, own_r=own_r.get(c, np.nan), own_n=own_n.get(c, 0),
+                                 own_neff=ex.get("n_eff", {}).get(c, 0.0), own_gc=ex.get("g_c", {}).get(c, 0.0),
+                                 own_nr=ex.get("n_r", {}).get(c, 0.0), own_g=ex.get("g", 0.0),
+                                 own_nr_place=ex.get("n_r_place", 0.0), own_fading=ex.get("fading", False)))
         out = pd.DataFrame(rows)
         return out.sort_values(["date_known", "state", "candidate_key"], kind="stable").reset_index(drop=True) \
             if len(out) else out
@@ -300,7 +343,7 @@ class Race:
         for state, g in comp.groupby("state", sort=False):
             g = g.set_index("candidate_key").loc[cands]
             first = g.iloc[0]
-            sd = (values["sigma_p"] if first["polled"] else values["sigma_u"]) * (CAUCUS if first["caucus"] else 1.0)
+            sd = state_sd(first, values["sigma_p"], values["sigma_u"]) * (CAUCUS if first["caucus"] else 1.0)
             es = e[:, STATES.index(state), :] if first["in51"] else self.territory_draws(as_of, state, len(cands))
             x = np.log(g["share"].to_numpy(dtype=np.float32)) \
                 + np.float32(values["tau"] * np.sqrt(first["days"] / 30)) * z + np.float32(sd) * es
@@ -330,14 +373,37 @@ class Race:
 
 # ---------------------------------------------------------------- rules 10 to 12 for any point values
 
+def state_sd(row, sigma_p, sigma_u):
+    """Rule 13's state shock before the caucus multiplier. Section 6: under T the variance is blended by g (rule 4),
+    under R by min(1, n_R) (rule 8); a state with no own average is at sigma_u."""
+    if not row["polled"]:
+        return sigma_u
+    if TAPER == "T":
+        f = row["own_g"]
+    elif TAPER == "R":
+        f = min(1.0, row["own_nr_place"])
+    else:
+        return sigma_p
+    return float(np.sqrt(f * sigma_p ** 2 + (1 - f) * sigma_u ** 2))
+
+
+def own_weight(comp, lam):
+    """Rule 11's w; section 6, rule 3 (T) and rule 8 (R)."""
+    col = {"T": "own_neff", "R": "own_nr"}.get(TAPER, "own_n")
+    n = comp[col].to_numpy(dtype=float)
+    w = np.zeros(len(comp)) if np.isinf(lam) else np.divide(n, n + lam, out=np.zeros(len(comp)), where=n > 0)
+    if TAPER == "T":
+        w = w * comp["own_gc"].to_numpy(dtype=float)
+    return w
+
+
 def shares(comp, beta, kappa, lam):
     """Expected shares, in points, for components() rows."""
-    W, n = comp["W"].to_numpy(), comp["own_n"].to_numpy(dtype=float)
+    W = comp["W"].to_numpy()
     shrink = np.zeros(len(comp)) if np.isinf(kappa) else np.divide(W, W + kappa, out=np.zeros(len(comp)), where=W > 0)
     prior = np.where(comp["in51"], beta * comp["level"] + shrink * comp["pattern"], 0.0)
     has = comp["own_r"].notna().to_numpy()
-    w = np.zeros(len(comp)) if np.isinf(lam) else np.divide(n, n + lam, out=np.zeros(len(comp)), where=n > 0)
-    w = np.where(has, w, 0.0)                                           # S13
+    w = np.where(has, own_weight(comp, lam), 0.0)                      # S13
     raw = comp["nat"].to_numpy() * np.exp(w * comp["own_r"].fillna(0.0).to_numpy() + (1 - w) * prior)
     key = [comp[c] for c in ("cycle", "party", "as_of", "state")]
     return raw * (100 - comp["other"].to_numpy()) / pd.Series(raw).groupby([k.to_numpy() for k in key]).transform("sum").to_numpy()
