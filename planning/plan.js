@@ -6,7 +6,7 @@
    A card that cannot go on for now carries `parked`: since when, why, what would unblock it, and when to look again
    (`revisit`, a month, every three months by default). The page's Parked list gathers them. */
 window.PLAN = {
-  version: "2026-12-02h",
+  version: "2026-12-02i",
 
   deadlines: [
     { id: "primaries", label: "Primaries model, first version", date: "2027-05-31", display: "May 2027", note: "Decided 2026-11-20 (PP-1): the track goes ahead, both parties." },
@@ -621,6 +621,30 @@ window.PLAN = {
             { id: "d", text: "The Joint model's page live" }
           ],
           refs: ["src/site/model.py", "src/site/model.json", "src/site/landing.py", "src/site/site.json", "site/assets/site.css", "ELECTORAL_COLLEGE.md"] },
+        { id: "SI-12", title: "Fit charts on the model pages", kind: "story", phase: "p2", needs: ["SI-11"],
+          why: "A model page says how a model was tested, but not what its forecasts looked like in the elections it was tested on. A chart of past runs set against the results shows that at a glance.",
+          details: [
+            "Asked for by the project owner on 2026-12-02, after a chart made for PP-14 (daily nomination odds in four past contests). Every model page under `/model/` shows fit charts for a few past elections: the model's forecast set against what happened.",
+            "The template, from PP-14: small multiples, one per contest, each showing every day's chance of a pledged majority for each candidate and for no majority, labelled at the line ends. That chart came from scratch scripts outside the repo; here its data is made by a committed script.",
+            "Decided 2026-12-02, pages without a path through the campaign. Only the primaries have a forecast for every day, and President has one at four distances. The House, Senate, governor and special election backtests hold one forecast per race, made in the final weeks. Those pages get a snapshot chart now, labelled as one forecast per race and not a path through the campaign. Rerunning their backtests at several distances would give them a path; that is work for the model tracks, on a pre-registered card of its own, and is not part of this card.",
+            "Decided 2026-12-02, designs not yet frozen. The primaries model and both President models are unfrozen, and their pages already carry 2008 to 2020 backtest figures. Their charts follow that precedent: shown now, marked as in development, and redrawn if the design changes. No 2028 number appears on any chart.",
+            "Decided 2026-12-02, the format: SVG written by the site build (`src/site/`) into each page, from committed files, with values on hover and a table view. It follows the light and dark modes and adds no dependency to the build. The build runs no simulation and writes no date, so a rebuild gives the same bytes and the daily scorecard job keeps leaving these pages alone.",
+            "Decided 2026-12-02, the labels. Each chart says how its numbers were fitted, and no more; how each design was chosen stays in the page's own text.",
+            "Holdouts, as standing rules require: nothing from 2024 on either President page until EC-9 has recorded its score, when 2024 joins those charts. The House and Senate snapshots may include 2024, which is held out of the electoral college track only.",
+            "Decided 2026-12-02, the primaries chart: the template, for 2008 D, 2016 R, 2016 D and 2020 D. A committed script replays `primary_nomination.simulate()` (seeded, so the same each run) for every day of each contest under the adopted taper (T), with the exit rule's values from run 4 and σ_d with the contest left out, as PP-14's check under T did (`PRIMARIES.md`, section 6). It writes a committed file. 2008 D, 2016 D and 2016 R are checked equal to the `_pp14` check files on the days they share before anything is drawn, as SI-5 did for the explorer's draws. 2020 D has no file of record to check against; its chart says so. Label: each race on values fitted without it.",
+            "Decided 2026-12-02, the President charts: for 2008, 2012, 2016 and 2020, the chance the Democrat wins the electoral college at 100, 60, 30 and 7 days out, with the result marked. Stepwise from `pres_sim_asof.json` (last rewritten when the early fundamentals were adopted, 2026-11-29); Joint from `pres_joint_fade_asof.json` (JF), which has 2008 at 30 and 7 days only, so its 2008 panel shows two points. Label: every number fitted on earlier elections only.",
+            "Decided 2026-12-02, the House and Senate snapshots: every race from 2004 to 2024 in `backtest_asof_races.csv` (polls and fundamentals), grouped by forecast chance and set against how often the Democrat won. Label: fitted as of each cycle on earlier cycles.",
+            "Decided 2026-12-02, the governors snapshot: the same chart from the design of record (`govdesign_adopted`, `BACKTEST.md`), 2004 to 2024, the years the as-of backtest covers; the odd-year races in the first governor backtest (1998 to 2025) are a different design and stay out. The committed table's governor rows may be the baseline's, so the build first checks which design they hold; if needed, a committed rerun writes that design's rows, checked against `backtest_asof_govdesign_adopted_vs_baseline.json`. No 2026 governor figures. Label: fitted as of each cycle on earlier cycles.",
+            "Decided 2026-12-02, the special elections snapshot: each race's forecast margin against its result, from the adopted design (Senate: `senate_specials_races.csv`), because these backtests are scored on margins. Label as `SPECIALS.md` states for each set of races.",
+            "Decided 2026-12-02: one palette for candidates. Blue and red stay the parties (SI-6), so the candidates of one party get a palette of their own, checked for colour-blind readers in both modes."
+          ],
+          checklist: [
+            { id: "a", text: "Card agreed: the charts, their data and their labels" },
+            { id: "b", text: "The primaries' daily file written by a committed script, and checked equal to the `_pp14` check files where they exist" },
+            { id: "c", text: "Primaries and President charts live, each with its provenance stated" },
+            { id: "d", text: "House, Senate, governors and special elections snapshots live, each with its provenance stated" }
+          ],
+          refs: ["src/site/model.py", "src/site/model.json", "site/assets/site.css", "src/model/primary_nomination.py", "data/processed/pres_sim_asof.json", "data/processed/pres_joint_fade_asof.json", "data/processed/backtest_asof_races.csv", "PRIMARIES.md"] },
         { id: "SI-2", title: "Archive the 2026 forecast", kind: "story", phase: "p2", needs: ["SC-1", "SI-6"],
           why: "The forecast is history now and should read as a record, not a live page.",
           details: [
