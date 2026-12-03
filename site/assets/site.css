@@ -497,3 +497,33 @@ dl.terms dd { margin: 0; font-size: .92rem; }
 .echist line.res { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 3 3; }
 .echist line.ax { stroke: var(--border-strong); }
 .echist text.lab { font-size: 10px; fill: var(--text-2); }
+
+/* the model pages' fit charts (src/site/fit_charts.py, SI-12): small multiples of past runs against the results */
+.fitlabel { font-size: .9rem; border-left: 3px solid var(--accent-line); background: var(--accent-bg); padding: 6px 10px; border-radius: 0 6px 6px 0; }
+.fitgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 14px; margin: 12px 0 6px; }
+.fitgrid.four { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+.fitgrid.one { grid-template-columns: minmax(0, 420px); }
+.fitpanel { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px 8px; }
+.fitpanel figcaption { font-weight: 600; color: var(--head); font-size: .92rem; margin-bottom: 4px; }
+.fitpanel figcaption .muted { font-weight: 400; }
+.fitsvg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+.fitsvg:focus { outline: 2px solid var(--border-strong); outline-offset: 2px; }
+.fitsvg .grid { stroke: var(--border); stroke-width: 1; }
+.fitsvg .tick { stroke: var(--border-strong); }
+.fitsvg .half { stroke: var(--text-3); stroke-width: 1; stroke-dasharray: 4 3; }
+.fitsvg .ax { font-size: 10px; fill: var(--text-3); }
+.fitsvg .fend { font-size: 10.5px; fill: var(--text); }
+.fitsvg .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.fitsvg .dot { stroke-width: 1.5; }
+.fitsvg .cross { stroke: var(--text-2); stroke-width: 1; display: none; pointer-events: none; }
+.fitread { min-height: 1.3em; margin: 4px 0 0; font-size: .8rem; color: var(--text-2); }
+.fitkey { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .8rem; color: var(--text-2); margin: 4px 0; }
+.fitkey span { display: inline-flex; align-items: center; gap: 6px; }
+.fitkey i { display: inline-block; width: 16px; height: 3px; border-radius: 2px; }
+.fitkey i.dash { background: repeating-linear-gradient(90deg, var(--text-3) 0 4px, transparent 4px 7px); }
+.fitkey i.dot { width: 9px; height: 9px; border-radius: 50%; }
+.fitkey i.dot.hollow { border: 1.5px solid var(--tint); background: var(--surface); width: 7px; height: 7px; }
+.fitpanel .tiny { margin: 4px 0 0; }
+.fittable table { border-collapse: collapse; width: 100%; }
+.fittable th, .fittable td { text-align: left; padding: 3px 8px; border-bottom: 1px solid var(--border); }
+.fittable .tablewrap { overflow-x: auto; max-height: 360px; overflow-y: auto; }
