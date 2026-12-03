@@ -1,15 +1,16 @@
 """PP-14: ageing polls out smoothly (PRIMARIES.md section 6). Run once, in this order, one process at a time:
 
-    python src/model/primary_taper.py repro              PRIMARY_TAPER unset: today's rule rebuilt at the committed
+    PRIMARY_TAPER=off python src/model/primary_taper.py repro   taper off: today's rule rebuilt at the committed
                                                          values must reproduce primary_state_forecasts.csv exactly
     PRIMARY_TAPER=R python src/model/primary_taper.py rlambda    rule 8: lambda alone refitted for R, every fold
     PRIMARY_TAPER=T python src/model/primary_taper.py forecasts  rule 9: the table rebuilt under T (model and baseline)
     PRIMARY_TAPER=R python src/model/primary_taper.py forecasts  rule 8: R's model rows, with the committed baseline
-    python src/model/primary_taper.py daily              rule 10, under today's rule (also T and R, with PRIMARY_TAPER)
+    PRIMARY_TAPER=off python src/model/primary_taper.py daily   rule 10, under today's rule (T and R likewise)
     python src/model/primary_taper.py report             rules 10 and 11: the stability tables
     python src/model/primary_taper.py selftest           the registered formulas on synthetic inputs
 
-Set PRIMARY_STATE_CACHE (averages; under T they go to files of their own). Every output ends _pp14 (rule 13). The fit
+Since the adoption (2026-12-02) T is the default, so today's rule needs PRIMARY_TAPER=off. Set PRIMARY_STATE_CACHE
+(averages; under T they go to files of their own). Every output ends _pp14 (rule 13). The fit
 measures (rule 9) come from primary_backtest.py run with PRIMARY_BACKTEST_SUFFIX=_T_pp14 or _R_pp14.
 """
 import sys

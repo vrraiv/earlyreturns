@@ -49,9 +49,10 @@ GRID_SIGMA_P = [0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.6, 0.8]
 GRID_SIGMA_U = [0.1, 0.2, 0.3, 0.4, 0.6, 0.8, 1.0, 1.5]
 BASELINE_POINT = (0.0, np.inf, 0.0)   # rule 18
 
-# PP-14 (section 6): "" is section 3 as built; "T" the edge taper (rules 1-7); "R" the card's candidate (rule 8).
-# Off by default until adopted. Set PRIMARY_TAPER before importing.
-TAPER = os.environ.get("PRIMARY_TAPER", "")
+# PP-14 (section 6): "T" the edge taper (rules 1-7), adopted 2026-12-02 and the default; "off" is section 3 as built;
+# "R" the card's candidate (rule 8). Set PRIMARY_TAPER before importing.
+TAPER = os.environ.get("PRIMARY_TAPER", "T")
+TAPER = "" if TAPER.lower() in ("off", "none", "") else TAPER
 FADE = 14                                 # section 6, rule 2: days
 GRID_LAMBDA_R = sorted(GRID_LAMBDA + [0.05, 0.1, 0.25])   # section 6, rule 8
 
@@ -575,10 +576,16 @@ def forecast_dates(race):
 
 
 def build():
+    """Section 3's fit and table; under a taper (section 6, the default since PP-14) the table only, at the committed
+    values, which are held."""
     races = {k: Race(*k) for k in pa.CYCLES}
-    values, sc, no_result = fit({k: races[k] for k in OPEN})
     fmt = dict(index=False, date_format="%Y-%m-%d")
-    values.to_csv(OUT / "primary_state_values.csv", float_format="%.4f", **fmt)
+    if TAPER:
+        values = pd.read_csv(OUT / "primary_state_values.csv")
+        sc, no_result = scored_set({k: races[k] for k in OPEN})
+    else:
+        values, sc, no_result = fit({k: races[k] for k in OPEN})
+        values.to_csv(OUT / "primary_state_values.csv", float_format="%.4f", **fmt)
     print(values.to_string(index=False))
     print(f"scored: {sc.groupby(['cycle', 'party', 'state']).ngroups} contests, "
           f"{sc.groupby(['cycle', 'party', 'state', 'horizon']).ngroups} forecasts; left out: {no_result}")

@@ -1972,3 +1972,21 @@ the committed table and PP-6's file are rebuilt from it in a change of their own
   `fit()` now refuses to run under a taper.
 - **A refit under T** for 2028 would need `win_chances()` to blend the shock first, and is not part of this card.
 - **The averages' cache files** carry `_v2` in their names, since their contents changed. Old files are not read.
+
+### The decision (the owner, 2026-12-02)
+
+**T is adopted.** The owner's call, after the report above, made on rule 11's recommendation. What changed:
+
+- **The default.** `PRIMARY_TAPER` now defaults to T in `primary_state.py`; `PRIMARY_TAPER=off` gives section 3's rule
+  as built. `primary_state.build()` under the taper rebuilds the table at the committed values and does not refit.
+- **The committed table.** `primary_state_forecasts.csv` is now T's table (the file `primary_state_forecasts_T_pp14.csv`
+  holds the same rows).
+- **PP-6's file.** In `primary_backtest.csv` the first reading's rows ("race left out") are now T's. The second
+  reading's rows ("year left out") are kept from before the taper, since that reading refits values and `fit()` does
+  not run under a taper. They are labelled as such in `DATA.md`.
+- **Sections 3 to 5** keep their reports as run, on the rule as it then was.
+- **PP-7's check.** Its files from run 4 stay; `_pp14` is the check under T.
+- **The daily runs** behind rule 10 are committed, at the owner's request.
+- **Values.** The six fitted values are unchanged. A refit under T (for 2028) would first need `win_chances()` to blend
+  the shock as rule 4 does.
+
