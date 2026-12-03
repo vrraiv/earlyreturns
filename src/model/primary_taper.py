@@ -7,6 +7,7 @@
     PRIMARY_TAPER=R python src/model/primary_taper.py forecasts  rule 8: R's model rows, with the committed baseline
     python src/model/primary_taper.py daily              rule 10, under today's rule (also T and R, with PRIMARY_TAPER)
     python src/model/primary_taper.py report             rules 10 and 11: the stability tables
+    python src/model/primary_taper.py selftest           the registered formulas on synthetic inputs
 
 Set PRIMARY_STATE_CACHE (averages; under T they go to files of their own). Every output ends _pp14 (rule 13). The fit
 measures (rule 9) come from primary_backtest.py run with PRIMARY_BACKTEST_SUFFIX=_T_pp14 or _R_pp14.
@@ -276,5 +277,43 @@ def report():
         print(f"\nrule 11, stability: cuts {cut}; p99 (T, today) {p99}; met: {ok}")
 
 
+def selftest():
+    """The registered formulas on synthetic inputs (section 6, rules 1-4 and 6), against the note's plugged-in values."""
+    ps.TAPER = "T"
+    one = lambda n_eff, gc: pd.DataFrame(dict(own_neff=[n_eff], own_gc=[gc], own_n=[1], own_nr=[0.0]))
+    c35 = 8 / 14
+    assert abs(ps.own_weight(one(c35, c35), 0.5)[0] - 0.305) < 5e-4
+    assert abs(ps.own_weight(one(2 / 14, 2 / 14), 0.5)[0] - 0.032) < 5e-4
+    assert abs(ps.own_weight(one(1 / 14, 1 / 14), 0.5)[0] - 0.009) < 5e-4
+    assert abs(ps.own_weight(one(13 / 14 + 1, 1.0), 0.5)[0] - 0.794) < 5e-4
+    assert abs(ps.own_weight(one(c35, c35), 0.0)[0] - c35) < 1e-12               # lambda = 0: w = g_c
+    assert ps.own_weight(one(1.0, 1.0), np.inf)[0] == 0.0
+    row = dict(polled=True, own_g=0.5, own_nr_place=0.0)
+    assert abs(ps.state_sd(row, 0.3, 0.4) - 0.354) < 5e-4
+    assert abs(ps.state_sd(dict(row, own_g=1 / 14), 0.3, 0.4) - 0.394) < 5e-4
+    assert ps.state_sd(dict(row, polled=False), 0.3, 0.4) == 0.4
+    # rule 1: exit dates after, before and across the first contest (2016 R: Iowa 1 February)
+    fc = pa.first_contest(2016, "R")
+    t = pd.DataFrame(dict(end=[fc + 10 * DAY, fc - 50 * DAY - 10 * DAY, fc - 5 * DAY, fc - 200 * DAY]))
+    d_i, d_place = pa.exit_dates(2016, "R", t)
+    assert list(d_i) == [fc + 53 * DAY, fc, fc + 38 * DAY, fc - 19 * DAY]
+    assert d_place == min(t["end"].max() + 61 * DAY, d_i.max())
+    # rule 6: k_eff. One pollster, two polls in a state, ages 42 (c = 1/14) and 5 (c = 1), after the first contest
+    d = fc + 60 * DAY
+    p = pd.DataFrame(dict(cycle=2016, party="R", geo="ZZ", poll=[1, 2], question_id=[1, 2], poll_id=[1, 2],
+                          pollster="X", pop="lv", n=600.0, start=[d - 44 * DAY, d - 7 * DAY],
+                          end=[d - 42 * DAY, d - 5 * DAY], candidate_key="donald-trump", candidate_name="T", pct=[10.0, 20.0],
+                          file="t", file_rule=np.nan))
+    pa.place_open = lambda *a: True
+    a0, a1 = pa.average(2016, "R", "ZZ", d, poll_rows=p), pa.average(2016, "R", "ZZ", d, poll_rows=p, fade=14)
+    w_old, w_new = 0.5 ** 6 / np.sqrt(2), 0.5 ** (5 / 7) / np.sqrt(2)          # today: both divided by sqrt(2)
+    assert abs(a0["avg"].iat[0] - (10 * w_old + 20 * w_new) / (w_old + w_new)) < 1e-9
+    k = 1 / 14 + 1
+    w_old, w_new = 0.5 ** 6 / np.sqrt(k) / 14, 0.5 ** (5 / 7) / np.sqrt(k)       # T: k_eff, and c on the old poll
+    assert abs(a1["avg"].iat[0] - (10 * w_old + 20 * w_new) / (w_old + w_new)) < 1e-9
+    assert abs(a1["n_eff"].iat[0] - k) < 1e-12 and a1["n_polls"].iat[0] == 2
+    print("selftest: all registered values reproduced")
+
+
 if __name__ == "__main__":
-    {"repro": repro, "rlambda": rlambda, "forecasts": forecasts, "daily": daily, "report": report}[sys.argv[1]]()
+    {"selftest": selftest, "repro": repro, "rlambda": rlambda, "forecasts": forecasts, "daily": daily, "report": report}[sys.argv[1]]()

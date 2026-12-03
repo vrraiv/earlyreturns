@@ -1643,7 +1643,8 @@ unchanged. Four questions were put as options. The options chosen:
 
 ### What had been seen when this was written
 
-- **PP-7's finding** (section 5 and the card). On 5 April 2016 New Jersey lost its last Republican poll. Trump's
+- **PP-7's finding** (section 5 and the card). On 5 April 2016 New Jersey lost its last Republican poll (corrected
+  after the run: it left on 29 March; 5 April was the first forecast date without it). Trump's
   forecast there fell from 59 to 40, and his chance of its 51 winner-take-all delegates from 0.78 to 0.46.
 - **The card's count.** 204 changes from polled to unpolled between forecast dates of the committed table, with mean
   moves of 5 to 8 points. Confounded with everything else that changed between those dates.
@@ -1856,16 +1857,28 @@ tapered-baseline condition added. The rules below are the revised text. Nothing 
 
 `src/model/primary_taper.py` drives the run. `primary_avg.average()` gained the taper (`fade`) and the exit dates, and
 `primary_state.py` gained the setting `PRIMARY_TAPER` (off by default). `primary_backtest.py` reads and writes
-suffixed files when asked. Everything ran once, in the order of the script's docstring. Outputs, all ending `_pp14`,
-are described in `DATA.md`.
+suffixed files when asked. Each scored step ran once, in the order of the script's docstring. Outputs, all ending
+`_pp14`, are described in `DATA.md`. T is a candidate suggested by PP-7's finding (the card), and is declared as such
+with every result below.
 
+- **Before the runs, a build check.** New Jersey 2016 R was traced day by day under today's rule and T, to see that
+  the fade worked: Trump's share fell from 61 to 41 over 16 to 28 March under T, where today it holds at 58 and drops
+  to 41 on 29 March. Nothing was scored.
+- **After the runs, a check on the formulas** (`primary_taper.py selftest`, synthetic inputs). It reproduces every
+  plugged-in value in rules 1 to 4 and 6: w = 0.305, 0.032, 0.009 and 0.794 at λ = 0.5; w = g_c at λ = 0; the shock
+  SD 0.354 and 0.394; the exit dates; k_eff and c_i in the average. The reproduction and group (c) test T only where
+  it reduces to today's rule; this tests it where it is active.
 - **Taper off, today's table reproduced.** The table was rebuilt at the committed values, with the taper switched off,
   before anything was scored. It matches `primary_state_forecasts.csv` byte for byte: 42,232 rows.
 - **One build fix before that run.** A frozen average whose first-vote date has no average now gives no own average,
-  as before. The first attempt stopped on it. Nothing had been scored.
+  as before. The first attempt stopped on it. Nothing had been scored. The report step also failed once on a merge
+  bug in its own code (a column name clash), with no data changed, and was rerun.
 - **R's λ** (rule 8) refitted to 0.05 in five folds and on all seven, 0.1 with 2024 R left out, and 0 with 2016 D
-  left out, as before (the grid's end). At λ = 0.05, w = n_R / (n_R + 0.05) is still 0.5 when one poll is about 4.3
-  half-lives old. So R moves the cliff later and makes it smaller; it does not remove it.
+  left out, as before (the grid's end). At λ = 0.05, w = n_R / (n_R + 0.05) stays near 1 for most of a poll's life,
+  and a poll still leaves on the same day, so R keeps the cliff.
+  - **Window exits:** it makes them smaller (1.10 against 1.51, below).
+  - **60-day and switch exits:** it makes them larger. A lone poll 60 days old before the first contest has
+    n_R = 0.25, so w = 0.25 / 0.30 = 0.83 against today's 0.67, and more is lost on the exit day.
 - **A correction to the card.** New Jersey's last 2016 Republican poll left its average on 29 March, between the
   voting days of 22 March and 5 April. The card dates it 5 April, the first forecast date without it.
 
@@ -1912,8 +1925,13 @@ are described in `DATA.md`.
 - **The three groups** (quiet state-days; mean m, today then T):
   - **(a) own state fading:** 4,454 state-days, 0.091 then 0.319. The move is spread over the fade, where today it
     comes all at once on the exit day, which falls in group (b) or (c).
-  - **(b) only another state fading:** 19,802, 0.390 then 0.334. The spillover adds no noise; it smooths other states'
-    cliffs too.
+  - **(b) only another state fading:** 19,802, 0.390 then 0.334. Today's own-exit cliffs fall in this group (100 of
+    the 110 moves above 5 points), so most of that fall is the cliff removed.
+    - **Without those 260 own exit days:** 19,542 state-days, mean m 0.341 today and 0.331 under T, the 99th
+      percentile 3.01 and 2.44, moves above 5 points 25 and 3. The chance of winning: mean v 0.0097 and 0.0094, 99th
+      percentile 0.053 and 0.050, moves above 0.10 53 and 29.
+    - **So the spillover adds no measurable noise.** The other states' fading evidence smooths their cliffs as they
+      pass into this state's prior.
   - **(c) none fading:** 929, 0.315 then 0.295. On every one of group (c)'s 4,069 rows, quiet or not, T's shares and
     chances equal today's exactly, as rule 10 requires.
 - **How far T moves the forecast's level** (every state-day, against today):
@@ -1948,3 +1966,9 @@ are described in `DATA.md`.
 just within tolerance. Large one-day moves on quiet days nearly disappear. Days with nothing fading are unchanged
 exactly. Adoption is the owner's call and is written here when made. If adopted, the setting's default becomes T, and
 the committed table and PP-6's file are rebuilt from it in a change of their own.
+
+- **The rebuild is at held values,** through `primary_taper.py`, not `primary_state.build()`. `fit()` would refit all
+  six values, and its spread fit (`win_chances()`) still uses the binary σ_p/σ_u switch, not rule 4's blend. So
+  `fit()` now refuses to run under a taper.
+- **A refit under T** for 2028 would need `win_chances()` to blend the shock first, and is not part of this card.
+- **The averages' cache files** carry `_v2` in their names, since their contents changed. Old files are not read.

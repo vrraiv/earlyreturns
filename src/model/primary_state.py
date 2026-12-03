@@ -105,7 +105,7 @@ class Race:
         self._disk = None
         folder = os.environ.get("PRIMARY_STATE_CACHE")
         if cache and polls is None and folder:
-            self._disk = Path(folder) / f"primary_state_avg_{cycle}_{party}{'_T' if TAPER == 'T' else ''}.pkl"
+            self._disk = Path(folder) / f"primary_state_avg_{cycle}_{party}_v2{'_T' if TAPER == 'T' else ''}.pkl"
             if self._disk.exists():
                 self._avg = pickle.loads(self._disk.read_bytes())
         self._saved = len(self._avg)
@@ -521,6 +521,8 @@ def fit(races=None, results=None, extra=None):
     """Rule 16. Returns (values, scored set): one row per model (state model, baseline) and fold (each open contest
     left out, and all seven). `extra` adds folds that leave out several open contests together, {label: [contests]}
     (section 4, rule 10: the year left out); the other folds are unchanged by it."""
+    if TAPER:   # section 6, rule 7: values are held under a taper, and win_chances() has no blended shock
+        raise RuntimeError("fit() is section 3's; under a taper rebuild at held values with primary_taper.py")
     races = races or {k: Race(*k, results=results) for k in OPEN}
     extra = extra or {}
     sc, no_result = scored_set(races)
