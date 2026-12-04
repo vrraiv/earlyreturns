@@ -907,3 +907,18 @@ How the results are collected and scored:
   result, plus half the share equal to it.
 - **Not run daily.** The collector is not part of the daily scorecard run, so no uncertified 2026 governor number is
   committed before the score.
+
+*Built 2026-12-03, before any result was looked at.* The work is done by two scripts:
+
+- `src/collect/governors_2026_results.py` fetches both pages once, checks them against the certification table, and
+  writes `data/processed/governor_2026_results.csv`.
+- `src/model/governor_2026_score.py` writes `governor_2026_score.json`, with the race-by-race table beside it. Its
+  scores come from `backtest_asof.score`, so they are rule 5's.
+
+Each script has a `selftest`, and neither self-test reads a 2026 governor result.
+
+- The collector's self-test reproduces the 2022 and 2024 margins in `governor_history.csv` exactly. It also reads
+  the ranked-choice rounds of Alaska's 2022 House race.
+- The scorer's self-test runs every step on made-up results.
+
+In order: fill in the table as states certify, then run `collect`, then the score, once.
