@@ -18,6 +18,8 @@ Nothing here runs daily (it is not part of run_scorecard.py), so no uncertified 
 Run:  python src/collect/governors_2026_results.py template   write the certification table to fill in; reads no result
       python src/collect/governors_2026_results.py selftest   the parsing on 2022 and 2024 and on a past Alaska
                                                               ranked-choice page; reads no 2026 governor result
+      python src/collect/governors_2026_results.py dryrun DIR the whole chain, scorer included, on 2022 results
+                                                              into DIR (outside the repo)
       python src/collect/governors_2026_results.py collect    fetch both pages once and write
                                                               data/processed/governor_2026_results.csv; refuses until
                                                               every row of the certification table is complete
@@ -46,7 +48,6 @@ OUT = ROOT / "data/processed/governor_2026_results.csv"
 CERT_TOL = 0.5          # points of two-party margin between Wikipedia and the certified count
 CERT_COLS = ["state", "dem_cand", "opp_cand", "certified_date", "canvass_url", "dem_votes_certified", "opp_votes_certified", "note"]
 OPPONENT = {"RI": "block"}          # the three-way rule's opponent (BACKTEST.md, GV-4): an independent, not the Republican
-RCV_STATES = {"AK"}
 
 
 def surname(s):
@@ -55,8 +56,18 @@ def surname(s):
     return fold(s).split()[-1] if s else ""
 
 
+def has_name(key, name):
+    """Surname `key` is a word of `name`. Alaska's boxes list each ticket in one cell ("Les Gara Jessica Cook"), so the
+    last word can be the running mate's."""
+    return key in re.sub(r"[^a-z\-\s]", " ", fold(name)).split()
+
+
 def margin_2p(d, r):
-    return 100 * (d - r) / (d + r) if d + r > 0 else np.nan
+    """100 (d - r) / (d + r), NaN where d + r is not positive; numbers or columns."""
+    d, r = np.asarray(d, float), np.asarray(r, float)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        m = np.where(d + r > 0, 100 * (d - r) / (d + r), np.nan)
+    return float(m) if m.ndim == 0 else m
 
 
 def nominees():
@@ -91,7 +102,10 @@ def overview_margin(cands, dem, opp=None, rep=None):
 
 def overview_races(html, rev, year, races):
     """One row per race in `races` (state, dem, opp, rep) from an overview page; specials are left out."""
-    rows = {r["state"]: r for r in overview_rows(html, year, rev) if not r["special"]}
+    rows = {}
+    for r in overview_rows(html, year, rev):          # the first row per state, as governors.history() keeps
+        if not r["special"]:
+            rows.setdefault(r["state"], r)
     out = []
     for _, n in races.iterrows():
         r = rows.get(n.state)
@@ -109,7 +123,7 @@ def rcv_margin(rows, dem):
     from one ranked-choice box's rows (results_margins.parse_box). The final round is the last in which the Democrat
     and a Republican both have a count; the opponent is the leading Republican in that round."""
     rows = [x for x in candidate_rows(rows) if not WRITE_IN.match(str(x["candidate"]))]
-    d = [x for x in rows if surname(x["candidate"]) == dem]
+    d = [x for x in rows if has_name(dem, x["candidate"])]
     if len(d) != 1:
         raise ValueError(f"expected one {dem} in the box, found {len(d)}")
     d, n = d[0], len(rows[0]["votes_by_round"])
@@ -142,31 +156,41 @@ def alaska_box(html, exclude=r"special"):
 
 
 # ---------------------------------------------------------------- the certification table
-def template():
-    if CERT.exists():
-        sys.exit(f"{CERT.relative_to(ROOT)} exists; not overwritten")
+TEMPLATE_NOTES = {
+    "AK": "final ranked-choice round from the state's certified tabulation; opp_cand is the Republican left in it",
+    "RI": "Block (independent), the three-way rule's opponent, not the Republican",
+    "GA": "the Nov 3 general-election count, not a runoff",
+    "VT": "the Nov 3 count, whoever the legislature picks",
+    "NY": "each candidate's votes summed over all their party lines (fusion)",
+    "CT": "each candidate's votes summed over all their party lines (fusion)",
+}
+
+
+def template(path=CERT):
+    if path.exists():
+        sys.exit(f"{path} exists; not overwritten")
     t = nominees()
-    note = {"AK": "final ranked-choice round from the state's certified tabulation; opp_cand is the Republican left in it",
-            "RI": "Block (independent), the three-way rule's opponent, not the Republican"}
     df = pd.DataFrame({"state": t.state, "dem_cand": t.dem, "opp_cand": np.where(t.state == "AK", "", t.opp),
                        "certified_date": "", "canvass_url": "", "dem_votes_certified": "", "opp_votes_certified": "",
-                       "note": t.state.map(note).fillna("")})
-    CERT.parent.mkdir(parents=True, exist_ok=True)
-    df[CERT_COLS].to_csv(CERT, index=False)
-    print(f"wrote {CERT.relative_to(ROOT)}: 36 rows to fill in as each state certifies")
+                       "note": t.state.map(TEMPLATE_NOTES).fillna("")})
+    path.parent.mkdir(parents=True, exist_ok=True)
+    df[CERT_COLS].to_csv(path, index=False)
+    print(f"wrote {path}: 36 rows to fill in as each state certifies")
 
 
-def certification(today=None):
-    """The table, checked complete: every state, a date not after today, a link, two vote counts."""
-    if not CERT.exists():
-        raise SystemExit(f"no {CERT.relative_to(ROOT)}: run `template` first")
-    c = pd.read_csv(CERT, dtype=str).fillna("")
+def certification(path=CERT, states=None, today=None):
+    """The table, checked complete: every state, a date not after today, a link, two vote counts (each candidate's
+    total over all their party lines)."""
+    if not path.exists():
+        raise SystemExit(f"no {path}: run `template` first")
+    c = pd.read_csv(path, dtype=str).fillna("")
     today = today or date.today()
-    missing = sorted(set(nominees().state) - set(c.state))
+    states = set(nominees().state) if states is None else set(states)
+    missing = sorted(states - set(c.state))
     bad = [s for s, r in c.set_index("state").iterrows()
            if not all(r[k].strip() for k in ("opp_cand", "certified_date", "canvass_url", "dem_votes_certified", "opp_votes_certified"))
            or pd.Timestamp(r.certified_date).date() > today]
-    if missing or bad:
+    if missing or bad or len(c) != len(states):
         raise SystemExit(f"not every state is certified: missing {missing}, incomplete or future-dated {bad}")
     for k in ("dem_votes_certified", "opp_votes_certified"):
         c[k] = c[k].str.replace(",", "").astype(int)
@@ -178,7 +202,7 @@ def reconcile(w, c):
     """Scored margin per race: Wikipedia's unless it is more than CERT_TOL from the certified count."""
     m = w.merge(c[["state", "opp_cand", "certified_date", "canvass_url", "margin_certified"]].rename(columns={"opp_cand": "opp_cert"}),
                 on="state", validate="1:1")
-    names = [s for s, a, b in zip(m.state, m.opp_cand, m.opp_cert) if surname(a) != surname(b)]
+    names = [s for s, a, b in zip(m.state, m.opp_cand, m.opp_cert) if not has_name(surname(b), a)]
     if names:
         raise SystemExit(f"the certification table names another opponent than the page for {names}")
     m["gap"] = m.margin - m.margin_certified
@@ -189,26 +213,74 @@ def reconcile(w, c):
     return m
 
 
+OUT_COLS = ["state", "dem_cand", "opp_cand", "actual", "source", "margin", "margin_certified", "gap", "dem_pct", "opp_pct",
+            "round", "margin_first_round", "opp_first_round", "certified_date", "canvass_url", "overview_revision", "alaska_revision"]
+
+
+def build(c, t, html, rev, year, ak_rows, ak_rev, out):
+    """The results file from the overview page, Alaska's ranked-choice box and the certification table."""
+    if not any(x[3] is not None for r in overview_rows(html, year, rev) for x in json.loads(r["candidates"])):
+        raise SystemExit("the overview page shows no vote shares")
+    w = overview_races(html, rev, year, t[t.state != "AK"])
+    ak = rcv_margin(ak_rows, t.set_index("state").dem["AK"])
+    w = pd.concat([w, pd.DataFrame([{"state": "AK", "overview_revision": rev, "alaska_revision": ak_rev, **ak}])], ignore_index=True)
+    m = reconcile(w, c).set_index("state").loc[t.state].reset_index()
+    m.reindex(columns=OUT_COLS).round(4).to_csv(out, index=False)
+    print(f"wrote {out}: {len(m)} races (overview revision {rev}, Alaska revision {ak_rev}); "
+          f"{(m.source == 'certified').sum()} on the certified count")
+    return m
+
+
+def alaska_page():
+    """The Alaska page, fetched once: a copy saved on an earlier day is reused, as get_page does."""
+    saved = sorted((ROOT / "data/raw/governors_2026").glob(f"*/{ALASKA}.html"))
+    path = saved[-1] if saved else fetch("governors_2026", f"{ALASKA}.html", REST.format(ALASKA))
+    html = path.read_text(encoding="utf-8")
+    return html, page_meta(html, path)["revision"]
+
+
 def collect():
     c = certification()
-    t = nominees()
     html, rev = get_page(OVERVIEW, cache_name=f"{OVERVIEW}__results")
-    if not any(cs for r in overview_rows(html, 2026, rev) for cs in [json.loads(r["candidates"])] if any(x[3] is not None for x in cs)):
-        raise SystemExit("the overview page shows no vote shares")
-    w = overview_races(html, rev, 2026, t[~t.state.isin(RCV_STATES)])
-    ak_path = fetch("governors_2026", f"{ALASKA}.html", REST.format(ALASKA))
-    ak_html = ak_path.read_text(encoding="utf-8")
-    ak_rev = page_meta(ak_html, ak_path)["revision"]
-    ak = rcv_margin(alaska_box(ak_html)["rows"], t.set_index("state").dem["AK"])
-    w = pd.concat([w, pd.DataFrame([{"state": "AK", "dem_cand": "Kreiss-Tomkins", "overview_revision": rev, "alaska_revision": ak_rev, **ak}])],
-                  ignore_index=True)
-    m = reconcile(w, c)
-    cols = ["state", "dem_cand", "opp_cand", "actual", "source", "margin", "margin_certified", "gap", "dem_pct", "opp_pct",
-            "round", "margin_first_round", "opp_first_round", "certified_date", "canvass_url", "overview_revision", "alaska_revision"]
-    m = m.set_index("state").loc[t.state].reset_index()
-    m.reindex(columns=cols).round(4).to_csv(OUT, index=False)
-    print(f"wrote {OUT.relative_to(ROOT)}: 36 races (overview revision {rev}, Alaska revision {ak_rev}); "
-          f"{(m.source == 'certified').sum()} on the certified count")
+    ak_html, ak_rev = alaska_page()
+    build(c, nominees(), html, rev, 2026, alaska_box(ak_html)["rows"], ak_rev, OUT)
+
+
+def dryrun(outdir):
+    """The whole chain on 2022 (the same 36 states), into `outdir`: a made-up filled certification table (one row
+    moved past the 0.5-point check), the results file, then the scorer on it. Then a wrong opponent name, which
+    must stop. Nothing in the repo is written."""
+    import importlib
+    outdir = Path(outdir)
+    outdir.mkdir(parents=True, exist_ok=True)
+    h = pd.read_csv(INTERIM / "governor_history.csv")
+    h = h[(h.year == 2022) & ~h.special].set_index("state")
+    t = nominees()[["state"]].assign(dem=lambda x: x.state.map(h.dem_cand).map(surname),
+                                     rep=lambda x: x.state.map(h.rep_cand).map(surname))
+    t["opp"] = t.rep
+    html, rev = get_page("2022_United_States_gubernatorial_elections")
+    ak_rows = alaska_box(rest_html("2022_Alaska_gubernatorial_election"))["rows"]
+    c = pd.DataFrame({"state": t.state, "dem_cand": t.dem, "opp_cand": t.opp, "certified_date": "2022-12-05",
+                      "canvass_url": "https://example.invalid/canvass",
+                      "dem_votes_certified": (t.state.map(h.d_pct) * 1000).round().astype(int),
+                      "opp_votes_certified": (t.state.map(h.r_pct) * 1000).round().astype(int), "note": ""})
+    c.loc[c.state == "AK", "opp_cand"] = "dunleavy"
+    c.loc[c.state == "OH", "dem_votes_certified"] += 2000          # two points of share: past the check
+    cp = outdir / "certification.csv"
+    c.to_csv(cp, index=False)
+    m = build(certification(cp, t.state), t, html, rev, 2022, ak_rows, None, outdir / "results.csv")
+    assert list(m[m.source == "certified"].state) == ["OH"], m[m.source == "certified"]
+    assert (m.drop(columns="alaska_revision").set_index("state").actual.notna()).all() and len(m) == 36
+    S = importlib.import_module("governor_2026_score")
+    S.main(results=outdir / "results.csv", out=outdir / "score.json", out_races=outdir / "score_races.csv", cert=cp, states=t.state)
+    c.loc[c.state == "TX", "opp_cand"] = "someone"
+    c.to_csv(cp, index=False)
+    try:
+        build(certification(cp, t.state), t, html, rev, 2022, ak_rows, None, outdir / "results_bad.csv")
+        raise AssertionError("a wrong opponent name should stop")
+    except SystemExit as e:
+        print(f"  stopped as it should: {e}")
+    print(f"dry run passed (2022 results into {outdir}; nothing in the repo written)")
 
 
 # ---------------------------------------------------------------- self-test, on past years only
@@ -239,7 +311,7 @@ def selftest():
     r = rcv_margin(box["rows"], "peltola")
     print(f"  Alaska 2022 House: final round {r['round']}, Peltola {r['margin']:+.2f} against {r['opp_cand']}; "
           f"first round {r['margin_first_round']:+.2f} against {r['opp_first_round']}")
-    assert surname(r["opp_cand"]) == "palin" and 9 < r["margin"] < 11 and r["round"] == box["n_rounds"]
+    assert has_name("palin", r["opp_cand"]) and 9 < r["margin"] < 11 and r["round"] == box["n_rounds"]
     # the Democrat out before the last round: scored on the last round with both in
     rows = [{"party": "Democratic", "party_code": "D", "candidate": "A Smith", "votes_by_round": [30.0, 35.0, np.nan]},
             {"party": "Republican", "party_code": "R", "candidate": "B Jones", "votes_by_round": [40.0, 41.0, 55.0]},
@@ -252,4 +324,8 @@ def selftest():
 
 if __name__ == "__main__":
     cmd = (sys.argv[1:] or ["selftest"])[0]
-    {"template": template, "selftest": selftest, "collect": collect}[cmd]()
+    if cmd == "dryrun":
+        sys.path.insert(0, str(ROOT / "src/model"))
+        dryrun(sys.argv[2])
+    else:
+        {"template": template, "selftest": selftest, "collect": collect}[cmd]()

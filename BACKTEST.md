@@ -876,8 +876,14 @@ New Mexico, Oklahoma and Wyoming are within 15 points only in the baseline, and 
 comparison of the two uses the baseline's competitive set, as `--compare` does. The design's own competitive set
 is reported beside it.
 
-*Added 2026-12-03, before any 2026 governor result was collected or looked at. These are your choices of that day.*
-How the results are collected and scored:
+*Added 2026-12-03, before any 2026 governor result was collected or looked at.* How the results are collected and
+scored. You chose four points that day: the source and the certification check, Alaska's final round, and the
+design's count on 36 only. Four others were proposed with them and await your confirmation before any result exists:
+
+- Georgia and Vermont on the Nov 3 count;
+- a win as the sign of the margin, whoever takes office;
+- Alaska's fallback round;
+- the run-once refusal.
 
 - **Source.** The results come from Wikipedia's "2026 United States gubernatorial elections" page. It is read once,
   at one revision fetched after the last state has certified, and its id is recorded. It is parsed by the code that
@@ -920,5 +926,10 @@ Each script has a `selftest`, and neither self-test reads a 2026 governor result
 - The collector's self-test reproduces the 2022 and 2024 margins in `governor_history.csv` exactly. It also reads
   the ranked-choice rounds of Alaska's 2022 House race.
 - The scorer's self-test runs every step on made-up results.
+- `governors_2026_results.py dryrun DIR` runs the whole chain on 2022's results for the same 36 states, writing only
+  into DIR.
+  - The chain covers a filled-in certification table, the results file and the scorer.
+  - It checks that a row more than 0.5 points off falls back to the certified count, and that a wrong opponent name
+    stops the run.
 
 In order: fill in the table as states certify, then run `collect`, then the score, once.
