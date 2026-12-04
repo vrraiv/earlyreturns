@@ -875,3 +875,73 @@ also reported on those 35. The result is recorded whichever way it goes, and not
 New Mexico, Oklahoma and Wyoming are within 15 points only in the baseline, and Oregon only in the design. The
 comparison of the two uses the baseline's competitive set, as `--compare` does. The design's own competitive set
 is reported beside it.
+
+*Added 2026-12-03, before any 2026 governor result was collected or looked at.* How the results are collected and
+scored. You chose four points that day: the source and the certification check, Alaska's final round, and the
+design's count on 36 only. Four others were proposed with them and await your confirmation before any result exists:
+
+- Georgia and Vermont on the Nov 3 count;
+- a win as the sign of the margin, whoever takes office;
+- Alaska's fallback round;
+- the run-once refusal.
+
+- **Source.** The results come from Wikipedia's "2026 United States gubernatorial elections" page. It is read once,
+  at one revision fetched after the last state has certified, and its id is recorded. It is parsed by the code that
+  built the training target (`src/collect/governors.py`: `overview_rows`, `parse_candidates`, `outcome`).
+- **Margin.** The margin is defined as the training target is. It is two-party: the top Democrat's share minus the
+  top Republican's, divided by the two together. Fusion lines count for their candidate. Third candidates are left
+  out, not folded into either side.
+  - Rhode Island is Foulkes against Block.
+  - Georgia and Vermont are scored on the Nov 3 count, whatever happens later. Georgia holds a runoff if no one
+    has a majority, and Vermont's legislature picks the governor in that case.
+  - A race counts as a Democratic win when this margin is above zero, as in the harness, whoever takes office.
+- **Alaska.** Alaska is scored on the final ranked-choice round, Kreiss-Tomkins against the Republican left in it.
+  That is what six of the seven polls measured: two-way, against Wilson. The count comes from the "2026 Alaska
+  gubernatorial election" page at a recorded revision, and the first round is reported beside it.
+  - If Kreiss-Tomkins is eliminated before the final round, the race is scored on the last round in which he and a
+    Republican both remain, against the leading Republican in that round.
+- **Certified.** A table kept by hand, `data/raw/governors_2026/certification.csv`. Each state's row holds the date
+  it certified, a link to its official canvass, and the certified votes of the two candidates scored, typed from that
+  canvass. A state counts as certified once its row is complete.
+  - Each Wikipedia margin is checked against the certified one. Where they differ by more than 0.5 points, the
+    certified count is used, and the run says so.
+- **When.** The score runs once, after all 36 rows are complete. The scorer refuses to run if a row is incomplete,
+  or if any of the four forecast files differs from the tag `governor-design-2026`.
+- **The design on the baseline's 35.** The design's race scores are reported on the 35. Its count of wins is
+  reported on all 36 only, from the stored distribution. Nothing is rerun.
+- **The count's percentile.** It is defined as the harness's seat percentile: the share of simulations below the
+  result, plus half the share equal to it.
+- **Not run daily.** The collector is not part of the daily scorecard run, so no uncertified 2026 governor number is
+  committed before the score.
+
+*Changed 2026-12-03 after the Neon agent's review, still before any result was looked at.* The certification check
+is tightened in four ways:
+
+- **The certified count is also used when the two sources disagree on the winner,** even within 0.5 points.
+  Wikipedia rounds shares to 0.1, so a race won by a few hundredths can show as a tie there, and a tie scores as a
+  Republican win.
+- **Georgia always uses its certified Nov 3 count.** After a runoff, Wikipedia may show the runoff's shares instead.
+- **A gap of more than 5 points stops the run.** It is taken for a typing error in the table. The row's note must say
+  "gap checked" before the run goes on.
+- **The table must be complete.** Vote counts must be positive, and both candidates' names must match the page. The
+  scorer also refuses a results file built from an earlier version of the table.
+
+*Built 2026-12-03, before any result was looked at.* The work is done by two scripts:
+
+- `src/collect/governors_2026_results.py` fetches both pages once, checks them against the certification table, and
+  writes `data/processed/governor_2026_results.csv`.
+- `src/model/governor_2026_score.py` writes `governor_2026_score.json`, with the race-by-race table beside it. Its
+  scores come from `backtest_asof.score`, so they are rule 5's.
+
+Each script has a `selftest`, and neither self-test reads a 2026 governor result.
+
+- The collector's self-test reproduces the 2022 and 2024 margins in `governor_history.csv` exactly. It also reads
+  the ranked-choice rounds of Alaska's 2022 House race.
+- The scorer's self-test runs every step on made-up results.
+- `governors_2026_results.py dryrun DIR` runs the whole chain on 2022's results for the same 36 states, writing only
+  into DIR.
+  - The chain covers a filled-in certification table, the results file and the scorer.
+  - It checks that a row more than 0.5 points off falls back to the certified count, and that a wrong opponent name
+    stops the run.
+
+In order: fill in the table as states certify, then run `collect`, then the score, once.

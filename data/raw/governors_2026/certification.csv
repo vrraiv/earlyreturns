@@ -1,0 +1,37 @@
+state,dem_cand,opp_cand,certified_date,canvass_url,dem_votes_certified,opp_votes_certified,note
+AL,jones,tuberville,,,,,
+AK,kreiss-tomkins,,,,,,"final ranked-choice round with Kreiss-Tomkins and a Republican both in, from the state's certified tabulation; opp_cand is that Republican's surname only (not the ticket)"
+AZ,hobbs,biggs,,,,,
+AR,love,sanders,,,,,
+CA,becerra,hilton,,,,,
+CO,weiser,marx,,,,,
+CT,lamont,fazio,,,,,each candidate's votes summed over all their party lines (fusion)
+FL,jolly,donalds,,,,,
+GA,bottoms,jackson,,,,,"the Nov 3 general-election count, not a runoff; always the scored count"
+HI,green,cordery,,,,,
+ID,pickens,little,,,,,
+IL,pritzker,bailey,,,,,
+IA,sand,lahn,,,,,
+KS,holscher,masterson,,,,,
+ME,pingree,charles,,,,,
+MD,moore,cox,,,,,
+MA,healey,minogue,,,,,
+MI,benson,james,,,,,
+MN,klobuchar,demuth,,,,,
+NE,walz,pillen,,,,,
+NV,ford,lombardo,,,,,
+NH,warmington,ayotte,,,,,
+NM,haaland,hull,,,,,
+NY,hochul,blakeman,,,,,each candidate's votes summed over all their party lines (fusion)
+OH,acton,ramaswamy,,,,,
+OK,munson,mazzei,,,,,
+OR,kotek,drazan,,,,,
+PA,shapiro,garrity,,,,,
+RI,foulkes,block,,,,,"Block (independent), the three-way rule's opponent, not the Republican"
+SC,johnson,wilson,,,,,
+SD,ahlers,rhoden,,,,,
+TN,green,blackburn,,,,,
+TX,hinojosa,abbott,,,,,
+VT,janoo,scott,,,,,"the Nov 3 count, whoever the legislature picks"
+WI,crowley,tiffany,,,,,
+WY,casner,barlow,,,,,
