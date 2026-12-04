@@ -36,7 +36,7 @@
       "id": "reading",
       "head": "How to read a model page",
       "list": [
-        {"t": "From inputs to forecast", "d": "A flow chart. The model's steps run down the middle, each input sits beside the step that reads it, and what the model puts out is on the right. An input drawn dashed is past elections, used to set the model's numbers; a solid one is the election's own data."},
+        {"t": "From inputs to forecast", "d": "A flow chart. The model's steps run down the middle, each input sits beside the step that reads it, and what the model puts out is on the right. An input drawn dashed is past elections, used to set the model's numbers; a solid one is the election's own data. President Joint has no steps to put in order, so its page draws the model as one box with the data on either side of the part it bears on, then how it is fitted, then how it differs from President Stepwise."},
         {"t": "Through the campaign", "d": "The same model across a campaign: what it sees at each stage and what it does. Where a stage has a bar, the bar is the share of the forecast resting on the polls against the starting point. The filled dots are the stages after the forecast is locked."},
         {"t": "How it was tested", "d": "The test, a few figures from it, and what they leave open."},
         {"t": "Where it stands", "d": "The model's status, and links to its design note and its live pages."}
@@ -415,6 +415,7 @@
       "name": "President",
       "status": {"kind": "design", "label": "In design"},
       "summary": "Who wins the presidency. Both the popular vote and the electoral college are forecast: each state, added up to electoral votes, and the nation as a whole. National polls set the popular vote, with the fundamentals counting early on; each state is placed against the nation, and the simulation decides how often the states fall together.",
+      "compare": {"with": "president-joint", "head": "Beside the Joint model", "text": "Both presidential models end in 40,000 simulated elections. This one settles each of its numbers first, and its simulations draw only the errors around them. The Joint model, in development, estimates everything at once: each of its draws brings its own centre and spread, and the sizes of its errors are uncertain too.", "link": "The full comparison, on the President Joint page"},
       "flow": {
         "steps": [
           {
@@ -561,70 +562,111 @@
       "name": "President",
       "status": {"kind": "design", "label": "In development"},
       "summary": "A second model of who wins the presidency, of a different kind. Every poll and every result goes into one probability model, fitted in a single pass: how far the polls can miss, how opinion drifts and how the states move together all come out of the fit, instead of being set one step at a time. It is developed beside the Stepwise model, and which one the site publishes is not decided.",
-      "flow": {
-        "steps": [
-          {
-            "title": "What past elections teach",
-            "text": "Every election from 2000 up to the one being forecast is in the same fit, with its polls and its results. So the size of each kind of error is learned in the same pass that makes the forecast. The national polls' misses from 1980 to 1996 add five more readings of the miss every state shares.",
-            "fit": "Nothing is fitted in a separate step and handed over.",
-            "reads": [
-              {"t": "Polls and results of earlier elections, from 2000", "past": true},
-              {"t": "How far national polls missed, 1980 to 1996", "past": true}
+      "anatomy": {
+        "head": "How it is built and fitted",
+        "intro": "This model has no steps to follow in order, so it is not drawn as a flow chart. The first picture is the model itself: what it estimates, and the data that bears on each part. The second is how it is fitted. The third sets it beside the Stepwise model.",
+        "model": {
+          "head": "One model",
+          "cols": {"now": "This election's data", "mid": "What the model estimates, all at once", "past": "Earlier elections"},
+          "layers": [
+            {
+              "kind": "sizes",
+              "title": "How large each part can be",
+              "text": "How far the polls can miss, how fast opinion drifts, how much firms differ and how closely alike states move together. Each size is an unknown too, estimated in the same fit as the parts it governs.",
+              "fit": "Two things come from outside the fit: the fundamentals' reading with the size of its error, and each state's share of the national vote."
+            },
+            {
+              "sign": "sets the size of each part below",
+              "title": "Election day in each state",
+              "text": "A state's result is a national level, plus a weighted blend of its lean at the last two elections, plus a deviation of its own. States that are alike, in their demographics or in how they lean, deviate together.",
+              "fit": "The fundamentals' weight on the national level fades much as in the Stepwise model: about half at 100 days, about a tenth a month out, none on election day.",
+              "now": [
+                {"t": "The fundamentals", "d": "The president's approval, the economy, whether the president is term-limited. One more reading of the national level. It and the size of its error are estimated outside the fit, on elections from 1952."}
+              ],
+              "past": [
+                {"t": "Their results in every state", "d": "Known, so the fit can see how far those polls missed."}
+              ]
+            },
+            {
+              "sign": "+",
+              "title": "How far the polls miss",
+              "text": "In each election a state's polls miss by a part that every state shares and a part of their own, and alike states miss together. A state's own parts, here, on election day and in its drift, are scaled together, so one state can be unusual in all three at once: big surprises in a single state come more often than a plain bell curve allows. The shared parts are not scaled this way.",
+              "past": [
+                {"t": "How far national polls missed, 1980 to 1996", "d": "Five more readings of the miss every state shares."}
+              ]
+            },
+            {
+              "sign": "+",
+              "title": "Drift before election day",
+              "text": "Between a poll and election day, opinion drifts: a drift shared by the whole country and each state's own, both ending on election day. The further out a poll, the more room there is to drift."
+            },
+            {
+              "sign": "+",
+              "title": "The poll's own quirks",
+              "text": "Its firm's own lean, an adjustment for a poll of registered voters or adults, a tilt toward its sponsor's party, and noise: from its sample size, plus extra noise between polls that the model estimates.",
+              "fit": "The firm's lean is estimated for each firm and election."
+            }
+          ],
+          "sum": {
+            "sign": "=",
+            "title": "What a poll shows",
+            "text": "The sum of the parts above, for its state on its day. A national poll reads every state at once, weighted by turnout, plus a small offset that national polls share in each election.",
+            "now": [
+              {"t": "Polls of each state and of the nation", "d": "The firm, who was asked, the sample and the sponsor."}
+            ],
+            "past": [
+              {"t": "Their polls, from 2000"}
             ]
           },
-          {
-            "title": "Election day in each state",
-            "text": "A state's result is a national level, plus its lean at the last two elections, plus a deviation of its own. States that are alike in their demographics deviate together.",
-            "fit": "",
-            "reads": [
-              {"t": "Each state's lean at the last two elections"},
-              {"t": "State demographics"}
-            ]
+          "given": {"label": "Taken as given", "items": ["Each state's lean at the last two elections", "State demographics", "Each state's share of the national vote (from 2008, a trend fitted for the Stepwise model)", "Electoral votes for each contest"]},
+          "key": {"now": "This election's own data", "past": "Past elections, in the same fit"},
+          "caption": "In an earlier election both ends are known, the polls and the result, so the fit can see what lay between them: how far the polls missed and how far opinion drifted. In the election being forecast only the polls are known. The same sizes apply to it, and its result is what is left to estimate."
+        },
+        "engine": {
+          "head": "The fit",
+          "text": "Fitting means finding the settings of the unknowns that agree with the polls and the past, and how likely each is. It runs in four stages, on two open libraries, NumPyro and JAX.",
+          "stages": [
+            {"tag": "NumPyro", "title": "The model as a program", "text": "The picture above, written in NumPyro, a library for probability models: each unknown, and how every poll and result arises from them. The backtest's fit of 2020 a week out had 14,040 unknowns.", "to": "the model"},
+            {"tag": "JAX", "title": "Compiled, with its gradient", "text": "JAX turns the program into one fast function. For any setting of the unknowns it returns how well that setting fits, and which way each unknown should move to fit better.", "to": "fit and gradient"},
+            {"tag": "NUTS", "title": "Four chains explore", "text": "The No-U-Turn Sampler, part of NumPyro, uses the gradient to steer long moves across the settings that fit. Four chains, separate runs started apart, each make 1,000 warm-up moves and then keep 2,000 draws. A draw is one plausible setting of every unknown.", "to": "8,000 draws"},
+            {"tag": "Checks", "title": "Read before any forecast", "text": "The four chains must agree, there must be enough independent draws, and the sampler must not have lost its way. A fit that fails is not read."}
+          ],
+          "sketch": {
+            "head": "What the sampler does",
+            "tag": "A sketch",
+            "alt": "A sketch of the sampler. A chain starts far from the settings that fit and moves in during warm-up. Then it travels among them in long curved moves, each made of many small steps, and keeps one draw from each move.",
+            "labels": {"x": "one unknown", "y": "another unknown", "fits": "settings that fit well: the darker, the better", "warm": "warm-up: thrown away", "kept": "kept draws", "move": "one move: many small|steps, steered by the gradient", "stop": "stops when the path|starts to turn back", "keep": "the draw it keeps"},
+            "caption": "Two unknowns out of thousands, with shapes chosen to show the idea. These are not the model's numbers."
           },
-          {
-            "title": "How the polls can miss",
-            "text": "In each election a state's polls miss by a part that every state shares and a part of their own, and alike states miss together. A state that is unusual one year can be unusual in all its parts at once, so its errors have fat tails.",
-            "fit": "",
-            "reads": []
-          },
-          {
-            "title": "Opinion through the campaign",
-            "text": "Between a poll and election day, opinion drifts: a drift shared by the whole country and each state's own, both ending on election day. The further out a poll, the more room there is to drift.",
-            "fit": "",
-            "reads": []
-          },
-          {
-            "title": "Each poll",
-            "text": "A poll reads its state's opinion on its day, plus its firm's own lean, an adjustment for a poll of registered voters or adults, a tilt toward its sponsor's party, and noise from its sample size. A national poll reads every state at once, weighted by turnout.",
-            "fit": "The firm's lean is estimated for each firm and election.",
-            "reads": [
-              {"t": "Polls of each state and of the nation: the firm, who was asked, the sample and the sponsor"}
-            ]
-          },
-          {
-            "title": "The fundamentals, fading",
-            "text": "The fundamentals' estimate of the national result is one more reading of the national level. Its weight fades as the election nears, much as in the Stepwise model: about half at 100 days, about a tenth a month out, and none on election day.",
-            "fit": "The fundamentals are fitted on elections from 1952.",
-            "reads": [
-              {"t": "The president's approval, the economy, whether the president is term-limited"}
-            ]
-          },
-          {
-            "title": "The fit and the count",
-            "text": "Everything above is fitted at once. A sampler draws thousands of possible elections consistent with the polls and the past, each with a result in every state, and the count gives each contest's winner its electoral votes.",
-            "fit": "",
-            "reads": [
-              {"t": "Electoral votes for each contest"}
-            ]
-          }
-        ],
+          "terms": [
+            {"t": "A move", "d": "Each move starts from the last draw with a random push. The gradient then bends its path, step by small step, to keep it among the settings that fit: between 127 and 255 steps in a typical move in the backtest. The move stops when the path starts to turn back on itself, and keeps a point on it as the next draw. A sampler that took small random steps would need far longer with this many unknowns."},
+            {"t": "Warm-up", "d": "Each chain starts somewhere arbitrary. Its first 1,000 moves find the settings that fit and tune the size of the steps. They are thrown away."},
+            {"t": "The checks", "d": "The four chains must end up describing the same thing. The kept draws must be worth at least 1,000 independent ones for every size, and a week out at least 4,000 for each state's centre. At most one move in a thousand may go wrong, and a check on the polls themselves must pass. The last backtest round ran 22 fits: 18 of the version now in use and 4 longer refits of the first version, a week out. All passed with no move going wrong. Fits of 8,000 draws took 3.5 to 14 minutes; fits of 32,000 draws, a week out, 11 to 32."},
+            {"t": "The draws", "d": "Each kept draw fixes every unknown: the national level, the parts states share, each firm's lean and every size. That leaves each state a centre and some uncertainty still to come. The chance of each outcome in the electoral college is worked out exactly for each draw and averaged over the draws. The ranges and the popular vote come from five simulated elections per draw: 40,000 from 8,000 draws."}
+          ]
+        },
+        "compare": {
+          "head": "Beside the Stepwise model",
+          "text": "Both models end in 40,000 simulated elections, and both work out the electoral college's chances exactly. What differs is what changes from one simulation to the next. The Stepwise model settles each of its numbers first, and its simulations draw only the errors around them. In the Joint model each draw is a different setting of everything, the sizes of the errors included.",
+          "x": "A state's margin",
+          "stepwise": {"head": "President Stepwise", "alt": "One bell curve: a single centre and a single spread.", "note": "One centre and one spread for the state, set before the simulation. Each simulated election draws an error from it."},
+          "joint": {"head": "President Joint", "alt": "Seven bell curves with different centres and widths.", "note": "Each draw brings its own centre and its own spread. Seven draws are shown."},
+          "caption": "Sketches, not the models' numbers.",
+          "cols": ["", "President Stepwise", "President Joint"],
+          "rows": [
+            {"what": "How its numbers are set", "stepwise": "One step at a time. Each step is fitted on past elections on its own and hands a single number to the next.", "joint": "All at once, apart from the fundamentals and each state's share of the vote. Every other unknown is estimated together with the rest, as a spread of values and not one number."},
+            {"what": "Where the simulated elections come from", "stepwise": "40,000 independent draws of the errors, around centres that stay fixed.", "joint": "8,000 draws kept by NUTS, each move starting from the last, then five simulated elections from each."},
+            {"what": "What differs from one simulation to the next", "stepwise": "The errors only: a national miss, the errors alike states share, and each state's own.", "joint": "Everything: the national level, every state, every firm's lean, and the size of each kind of error."},
+            {"what": "Doubt about the error sizes", "stepwise": "Not carried. Each size is one fitted number.", "joint": "Carried into the forecast's ranges."},
+            {"what": "Written in", "stepwise": "NumPy and SciPy", "joint": "NumPyro, on JAX"}
+          ]
+        },
         "outputs": [
           "Each state: the margin, its range, and each side's chance of winning",
           "The electoral vote count and the chance of reaching 270",
           "The popular vote, and the chance it splits from the count",
-          "Each firm's lean, and how far the polls are likely to miss together"
-        ],
-        "after": "The steps are drawn in order for reading. In the model they are one probability model, and each is estimated together with the others."
+          "How much firms differ, and how far the polls are likely to miss together"
+        ]
       },
       "timeline": {
         "stages": [
