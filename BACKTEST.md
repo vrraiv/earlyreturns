@@ -914,6 +914,18 @@ design's count on 36 only. Four others were proposed with them and await your co
 - **Not run daily.** The collector is not part of the daily scorecard run, so no uncertified 2026 governor number is
   committed before the score.
 
+*Changed 2026-12-03 after the Neon agent's review, still before any result was looked at.* The certification check
+is tightened in four ways:
+
+- **The certified count is also used when the two sources disagree on the winner,** even within 0.5 points.
+  Wikipedia rounds shares to 0.1, so a race won by a few hundredths can show as a tie there, and a tie scores as a
+  Republican win.
+- **Georgia always uses its certified Nov 3 count.** After a runoff, Wikipedia may show the runoff's shares instead.
+- **A gap of more than 5 points stops the run.** It is taken for a typing error in the table. The row's note must say
+  "gap checked" before the run goes on.
+- **The table must be complete.** Vote counts must be positive, and both candidates' names must match the page. The
+  scorer also refuses a results file built from an earlier version of the table.
+
 *Built 2026-12-03, before any result was looked at.* The work is done by two scripts:
 
 - `src/collect/governors_2026_results.py` fetches both pages once, checks them against the certification table, and

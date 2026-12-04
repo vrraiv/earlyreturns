@@ -106,17 +106,25 @@ def report(out):
 
 def main(results=RESULTS, out=OUT, out_races=OUT_RACES, cert=None, states=None):
     """The score, once. The paths are arguments only for the collector's dry run on 2022 (governors_2026_results.py)."""
-    if out.exists():
-        raise SystemExit(f"{out} exists: the 2026 governor score is run once")
+    if out.exists() or out_races.exists():
+        raise SystemExit(f"{out} or {out_races} exists: the 2026 governor score is run once")
     unchanged_since_tag()
     import governors_2026_results as GR
-    GR.certification(*(() if cert is None else (cert, states)))
+    c = GR.certification(*(() if cert is None else (cert, states))).set_index("state")
     res = pd.read_csv(results)
     if len(res) != 36 or not res.state.is_unique:
         raise SystemExit(f"{results} must hold the 36 races once each")
+    # the results file must come from the certification table as it stands (re-run `collect` after any edit to it)
+    r = res.set_index("state")
+    stale = sorted(s for s in r.index if abs(r.margin_certified[s] - c.margin_certified[s]) > 1e-3
+                   or str(r.certified_date[s]) != str(c.certified_date[s]))
+    if stale:
+        raise SystemExit(f"{results} does not match the certification table for {stale}: run `collect` again")
     o, races = evaluate(res[["state", "actual"]], load())
     rev = lambda c: int(res[c].dropna().iloc[0]) if res[c].notna().any() else None  # noqa: E731
-    o["results"] = {"file": Path(results).as_posix(), "on_certified_count": sorted(res[res.source == "certified"].state),
+    rp = Path(results).resolve()
+    o["results"] = {"file": (rp.relative_to(ROOT) if rp.is_relative_to(ROOT) else rp).as_posix(),
+                    "on_certified_count": sorted(res[res.source == "certified"].state),
                     "overview_revision": rev("overview_revision"), "alaska_revision": rev("alaska_revision")}
     out.write_text(json.dumps(o, indent=1, default=float) + "\n", encoding="utf-8")
     races.round(4).to_csv(out_races, index=False)

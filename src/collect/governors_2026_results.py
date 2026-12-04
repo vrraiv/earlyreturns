@@ -37,8 +37,8 @@ from bs4 import BeautifulSoup
 sys.path.insert(0, str(Path(__file__).parent))
 from common import ROOT, SESSION, fetch  # noqa: E402
 from governors import INTERIM, get_page, outcome, overview_rows  # noqa: E402
-from results import fold  # noqa: E402
-from results_margins import WRITE_IN, candidate_rows, general_boxes, page_meta  # noqa: E402
+from results import clean, fold, grid, header_labels  # noqa: E402
+from results_margins import WRITE_IN, candidate_rows, general_boxes, page_meta, parse_box, section_headings  # noqa: E402
 
 OVERVIEW = "2026_United_States_gubernatorial_elections"
 ALASKA = "2026_Alaska_gubernatorial_election"
@@ -46,20 +46,28 @@ REST = "https://en.wikipedia.org/api/rest_v1/page/html/{}"   # the page format r
 CERT = ROOT / "data/raw/governors_2026/certification.csv"
 OUT = ROOT / "data/processed/governor_2026_results.csv"
 CERT_TOL = 0.5          # points of two-party margin between Wikipedia and the certified count
+CERT_STOP = 5.0         # a gap this large is taken for a typing error in the table (unless the row's note says checked)
+ALWAYS_CERTIFIED = {"GA"}   # Georgia's Nov 3 count: after a runoff, Wikipedia may show the runoff's shares
 CERT_COLS = ["state", "dem_cand", "opp_cand", "certified_date", "canvass_url", "dem_votes_certified", "opp_votes_certified", "note"]
 OPPONENT = {"RI": "block"}          # the three-way rule's opponent (BACKTEST.md, GV-4): an independent, not the Republican
 
 
+def words(s):
+    """Lower-case words without accents or punctuation; any dash becomes '-' (Kreiss–Tomkins), apostrophes go."""
+    s = re.sub(r"[‐-―−]", "-", fold(s)).replace("'", "").replace("’", "")
+    return re.sub(r"[^a-z\-\s]", " ", s).split()
+
+
 def surname(s):
     """As pollavg.lastname: the key the 2026 inputs use for each nominee (lower case, no accents or suffixes)."""
-    s = re.sub(r"\s+(Jr|Sr|III|II|IV)\.?\s*$", "", str(s)).replace(".", " ").strip()
-    return fold(s).split()[-1] if s else ""
+    w = words(re.sub(r"\s+(Jr|Sr|III|II|IV)\.?\s*$", "", str(s)).replace(".", " "))
+    return w[-1] if w else ""
 
 
 def has_name(key, name):
     """Surname `key` is a word of `name`. Alaska's boxes list each ticket in one cell ("Les Gara Jessica Cook"), so the
     last word can be the running mate's."""
-    return key in re.sub(r"[^a-z\-\s]", " ", fold(name)).split()
+    return surname(key) in words(name)
 
 
 def margin_2p(d, r):
@@ -138,7 +146,8 @@ def rcv_margin(rows, dem):
     first = at(0)
     if final is None or first is None:
         raise ValueError("no round with both the Democrat and a Republican")
-    return {"margin": final[1], "round": final[0], "opp_cand": final[2], "margin_first_round": first[0], "opp_first_round": first[1]}
+    return {"dem_cand": d["candidate"], "margin": final[1], "round": final[0], "opp_cand": final[2],
+            "margin_first_round": first[0], "opp_first_round": first[1]}
 
 
 def rest_html(title):
@@ -148,18 +157,41 @@ def rest_html(title):
     return r.text
 
 
-def alaska_box(html, exclude=r"special"):
-    boxes = [(c, b) for _, c, b in general_boxes(BeautifulSoup(html, "lxml"), "governor") if not re.search(exclude, c, re.I)]
+BOX_SKIP = r"special|primary|runoff|convention|by county|by borough|by (state )?house district|by district|by region"
+
+
+def alaska_box(html, exclude=BOX_SKIP):
+    """The general-election result box. Under a "General election" section or, as editors often fold it after the
+    election, a top-level "Results" section; when several qualify, those captioned for the governor's race. Anything
+    but exactly one stops the run. So does a votes column that is not a round (a "Maximum votes" or transfer column)."""
+    soup = BeautifulSoup(html, "lxml")
+    boxes = []
+    for t in soup.find_all("table"):
+        cap = t.find("caption")
+        cap = clean(cap.get_text(" ", strip=True)) if cap else ""
+        secs = [s.lower() for s in section_headings(t)]
+        if not cap or re.search(exclude, cap, re.I) or not (any(s.startswith("general election") for s in secs) or secs == ["results"]):
+            continue
+        b = parse_box(t)
+        if b:
+            boxes.append((cap, t, b))
+    gov = [x for x in boxes if re.search(r"governor|gubernatorial", x[0], re.I)]
+    boxes = gov if len(boxes) > 1 and gov else boxes
     if len(boxes) != 1:
-        raise ValueError(f"expected one general-election box, found {len(boxes)}: {[c for c, _ in boxes]}")
-    return boxes[0][1]
+        raise ValueError(f"expected one general-election box, found {len(boxes)}: {[c for c, _, _ in boxes]}")
+    labels, _ = header_labels(grid(boxes[0][1]))
+    odd = [x for x in labels if re.search(r"\bvotes\b", x, re.I) and re.search(r"maximum|transfer|change", x, re.I)]
+    if odd:
+        raise ValueError(f"the box has votes columns that are not rounds: {odd}; read it by hand")
+    return boxes[0][2]
 
 
 # ---------------------------------------------------------------- the certification table
 TEMPLATE_NOTES = {
-    "AK": "final ranked-choice round from the state's certified tabulation; opp_cand is the Republican left in it",
+    "AK": "final ranked-choice round with Kreiss-Tomkins and a Republican both in, from the state's certified tabulation; "
+          "opp_cand is that Republican's surname only (not the ticket)",
     "RI": "Block (independent), the three-way rule's opponent, not the Republican",
-    "GA": "the Nov 3 general-election count, not a runoff",
+    "GA": "the Nov 3 general-election count, not a runoff; always the scored count",
     "VT": "the Nov 3 count, whoever the legislature picks",
     "NY": "each candidate's votes summed over all their party lines (fusion)",
     "CT": "each candidate's votes summed over all their party lines (fusion)",
@@ -187,30 +219,42 @@ def certification(path=CERT, states=None, today=None):
     today = today or date.today()
     states = set(nominees().state) if states is None else set(states)
     missing = sorted(states - set(c.state))
+    fields = ("dem_cand", "opp_cand", "certified_date", "canvass_url", "dem_votes_certified", "opp_votes_certified")
     bad = [s for s, r in c.set_index("state").iterrows()
-           if not all(r[k].strip() for k in ("opp_cand", "certified_date", "canvass_url", "dem_votes_certified", "opp_votes_certified"))
-           or pd.Timestamp(r.certified_date).date() > today]
-    if missing or bad or len(c) != len(states):
+           if not all(r[k].strip() for k in fields) or pd.Timestamp(r.certified_date).date() > today]
+    if missing or bad or len(c) != len(states) or not c.state.is_unique:
         raise SystemExit(f"not every state is certified: missing {missing}, incomplete or future-dated {bad}")
     for k in ("dem_votes_certified", "opp_votes_certified"):
         c[k] = c[k].str.replace(",", "").astype(int)
+    nonpos = sorted(c[(c.dem_votes_certified <= 0) | (c.opp_votes_certified <= 0)].state)
+    if nonpos:
+        raise SystemExit(f"vote counts must be positive: {nonpos}")
     c["margin_certified"] = margin_2p(c.dem_votes_certified, c.opp_votes_certified)
     return c
 
 
 def reconcile(w, c):
-    """Scored margin per race: Wikipedia's unless it is more than CERT_TOL from the certified count."""
-    m = w.merge(c[["state", "opp_cand", "certified_date", "canvass_url", "margin_certified"]].rename(columns={"opp_cand": "opp_cert"}),
-                on="state", validate="1:1")
-    names = [s for s, a, b in zip(m.state, m.opp_cand, m.opp_cert) if not has_name(surname(b), a)]
+    """Scored margin per race: Wikipedia's, unless it is more than CERT_TOL from the certified count, or the two give
+    different winners (Wikipedia rounds shares to 0.1, so a close race can tie or flip there), or the state is in
+    ALWAYS_CERTIFIED. A gap over CERT_STOP is taken for a typing error in the table and stops the run, unless the row's
+    note says "gap checked"."""
+    m = w.merge(c[["state", "dem_cand", "opp_cand", "certified_date", "canvass_url", "margin_certified", "note"]]
+                .rename(columns={"dem_cand": "dem_cert", "opp_cand": "opp_cert"}), on="state", validate="1:1")
+    names = [s for s, d, a, dc, b in zip(m.state, m.dem_cand, m.opp_cand, m.dem_cert, m.opp_cert)
+             if not (has_name(dc, d) and has_name(b, a))]
     if names:
-        raise SystemExit(f"the certification table names another opponent than the page for {names}")
+        raise SystemExit(f"the certification table names other candidates than the page for {names}")
     m["gap"] = m.margin - m.margin_certified
-    m["source"] = np.where(m.gap.abs() > CERT_TOL, "certified", "wikipedia")
+    big = sorted(m[(m.gap.abs() > CERT_STOP) & ~m.note.fillna("").str.contains("gap checked", case=False)].state)
+    if big:
+        raise SystemExit(f"Wikipedia and the certified count differ by more than {CERT_STOP} points for {big}: check the "
+                         "typed votes, and if they are right add 'gap checked' to the row's note")
+    flip = np.sign(m.margin) != np.sign(m.margin_certified)
+    m["source"] = np.where((m.gap.abs() > CERT_TOL) | flip | m.state.isin(ALWAYS_CERTIFIED), "certified", "wikipedia")
     m["actual"] = np.where(m.source == "certified", m.margin_certified, m.margin)
     for _, r in m[m.source == "certified"].iterrows():
         print(f"  {r.state}: Wikipedia {r.margin:+.2f}, certified {r.margin_certified:+.2f}; the certified count is used")
-    return m
+    return m.drop(columns=["dem_cert", "opp_cert", "note"])
 
 
 OUT_COLS = ["state", "dem_cand", "opp_cand", "actual", "source", "margin", "margin_certified", "gap", "dem_pct", "opp_pct",
@@ -269,10 +313,19 @@ def dryrun(outdir):
     cp = outdir / "certification.csv"
     c.to_csv(cp, index=False)
     m = build(certification(cp, t.state), t, html, rev, 2022, ak_rows, None, outdir / "results.csv")
-    assert list(m[m.source == "certified"].state) == ["OH"], m[m.source == "certified"]
+    assert list(m[m.source == "certified"].state) == ["GA", "OH"], m[m.source == "certified"]
+    assert has_name("gara", m.set_index("state").dem_cand["AK"])
     assert (m.drop(columns="alaska_revision").set_index("state").actual.notna()).all() and len(m) == 36
     S = importlib.import_module("governor_2026_score")
     S.main(results=outdir / "results.csv", out=outdir / "score.json", out_races=outdir / "score_races.csv", cert=cp, states=t.state)
+    # an edit to the table after `collect`: the scorer refuses the stale results file
+    c.loc[c.state == "TX", "opp_votes_certified"] += 100
+    c.to_csv(cp, index=False)
+    try:
+        S.main(results=outdir / "results.csv", out=outdir / "score2.json", out_races=outdir / "score2_races.csv", cert=cp, states=t.state)
+        raise AssertionError("a results file older than the table should stop")
+    except SystemExit as e:
+        print(f"  stopped as it should: {e}")
     c.loc[c.state == "TX", "opp_cand"] = "someone"
     c.to_csv(cp, index=False)
     try:
@@ -319,6 +372,19 @@ def selftest():
     r = rcv_margin(rows, "smith")
     assert r["round"] == 2 and surname(r["opp_cand"]) == "jones" and abs(r["margin"] - 100 * (35 - 41) / 76) < 1e-12
     assert abs(r["margin_first_round"] - 100 * (30 - 40) / 70) < 1e-12
+    # reconciliation: a tie on Wikipedia's rounded shares, a winner flip within 0.5, Georgia, a typing error
+    w = pd.DataFrame({"state": ["AA", "BB", "GA", "CC"], "dem_cand": ["Ann Lee", "Bo Kreiss–Tomkins", "Cy Doe", "Di Fox"],
+                      "opp_cand": ["Al Roe", "Bea Ray", "Cal Poe", "Dan Cox"], "margin": [0.0, 0.2, 3.0, 10.0]})
+    c = pd.DataFrame({"state": w.state, "dem_cand": ["lee", "kreiss-tomkins", "doe", "fox"], "opp_cand": ["roe", "ray", "poe", "cox"],
+                      "certified_date": "2026-12-01", "canvass_url": "x", "margin_certified": [0.03, -0.2, 3.1, 10.3], "note": ""})
+    m = reconcile(w, c).set_index("state")
+    assert list(m.source) == ["certified"] * 3 + ["wikipedia"] and m.actual["AA"] == 0.03 and m.actual["CC"] == 10.0
+    try:
+        reconcile(w, c.assign(margin_certified=[0.03, -0.2, 3.1, -10.0]))
+        raise AssertionError("a gap over CERT_STOP should stop")
+    except SystemExit:
+        pass
+    assert reconcile(w, c.assign(margin_certified=[0.03, -0.2, 3.1, -10.0], note=["", "", "", "gap checked"])).actual.iloc[3] == -10.0
     print("selftest passed")
 
 
