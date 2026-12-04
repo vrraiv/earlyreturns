@@ -6,7 +6,7 @@
    A card that cannot go on for now carries `parked`: since when, why, what would unblock it, and when to look again
    (`revisit`, a month, every three months by default). The page's Parked list gathers them. */
 window.PLAN = {
-  version: "2026-12-02i",
+  version: "2026-12-03a",
 
   deadlines: [
     { id: "primaries", label: "Primaries model, first version", date: "2027-05-31", display: "May 2027", note: "Decided 2026-11-20 (PP-1): the track goes ahead, both parties." },
@@ -612,7 +612,8 @@ window.PLAN = {
             "Proposed: what moves up to the main page. The order of work (designed, tested on past elections, frozen, locked before the election, scored afterwards, never revised); the shape the models of the first kind share (a starting point, polls, a blend, a simulation) and what each puts out (a margin, a range, a chance); how to read a model page; the rules of testing; the status labels; the two kinds and their names; and the national environment, which the House and Senate pages now each describe in the same words. The governors page points to it with fewer inputs, and special elections and odd-year governor races estimate it another way, with no generic ballot; those pages keep their own account and link to the shared one.",
             "Proposed: the Joint model's page says what the model is, how it differs from the other electoral college model, how it was tested and where it stands. It carries the 2008 to 2020 backtest figures, copied from section 23 of `ELECTORAL_COLLEGE.md`, as the electoral college page already does for an unfrozen design; nothing from 2024 and no 2028 numbers; and it says plainly that which model the site publishes is not decided (EC-10). The electoral college page's line that a second model \"is to be built\" is brought up to date.",
             "Proposed: three pull requests. (1) The split with the copy unchanged: each new page's text is checked against its old section, and a rebuild gives the same bytes, so the daily scorecard job keeps leaving these pages alone; a scorecard pull request open across the merge is closed and rerun, as at SI-6. (2) The main page's copy and the new names, which move and reword copy the owner approved, so the owner reads it first. (3) The Joint model's page.",
-            "With this, item a of SI-10 (one page or separate pages) is decided ahead of the freeze. The Gallup discussion still waits for it."
+            "With this, item a of SI-10 (one page or separate pages) is decided ahead of the freeze. The Gallup discussion still waits for it.",
+            "Note, 2026-12-03 (the owner): the Joint model's page no longer draws a flow chart, because the model has no order of steps and the chart, the same kind as the Stepwise page's, misled. It draws the model as one box with the data beside the part it bears on, then how it is fitted (NumPyro, JAX, NUTS and the checks, with a sketch of the sampler, labelled as a sketch), then how it differs from the Stepwise model: both end in simulated elections, but the Stepwise model's draw only the errors around fixed numbers, while each Joint draw is a new setting of everything, the sizes of the errors included. The President Stepwise page carries that comparison in short, with a link. Reviewed by the Neon agent for accuracy and readability before the pull request; its findings were applied."
           ],
           checklist: [
             { id: "a", text: "Names of the two kinds of model settled" },
@@ -620,7 +621,7 @@ window.PLAN = {
             { id: "c", text: "The main page's copy and the new names approved and live" },
             { id: "d", text: "The Joint model's page live" }
           ],
-          refs: ["src/site/model.py", "src/site/model.json", "src/site/landing.py", "src/site/site.json", "site/assets/site.css", "ELECTORAL_COLLEGE.md"] },
+          refs: ["src/site/model.py", "src/site/model.json", "src/site/anatomy.py", "src/site/landing.py", "src/site/site.json", "site/assets/site.css", "ELECTORAL_COLLEGE.md"] },
         { id: "SI-12", title: "Fit charts on the model pages", kind: "story", phase: "p2", needs: ["SI-11"],
           why: "A model page says how a model was tested, but not what its forecasts looked like in the elections it was tested on. A chart of past runs set against the results shows that at a glance.",
           details: [

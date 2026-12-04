@@ -22,6 +22,11 @@ Each model in model.json has:
   flow      the flow chart: `steps` in order (title, text, `fit` = what is estimated or assumed, `reads` = the inputs
             that step takes; an input marked "past" is history used to set the model's numbers, drawn dashed) and
             `outputs`. Drawn as three columns: what goes in, what the model does, what comes out.
+  anatomy   in place of `flow`, for a model with no order of steps (President Joint): the model as one box with the data
+            on either side of the part it bears on, how it is fitted, and how it differs from the Stepwise model.
+            Drawn by src/site/anatomy.py; its `head` is the section's heading.
+  compare   optional: the comparison with another model in short, after the flow chart (President Stepwise): `with`
+            names the model whose page has it in full, and `head`, `text` and `link` are the words.
   timeline  the same model through a campaign: `stages` in date order (when, title, what the model `sees`, what it
             `does`). A stage may carry `mix`, the share of the forecast's weight on the polls (`polls`, or a span
             `polls` to `polls_hi`), drawn as a bar; `lock` marks the stages after the forecast is frozen.
@@ -46,6 +51,7 @@ import json
 import sys
 from pathlib import Path
 
+import anatomy
 import fit_charts
 import landing
 import shell
@@ -215,8 +221,22 @@ def links(m):
 def parts(m):
     """What is on a model's page, in order: (anchor, heading)."""
     H = M["heads"]
-    return ([("flow", H["flow"]), ("timeline", H["timeline"])] + ([("explorer", m["explorer"]["head"])] if m.get("explorer") else [])
+    return ([("flow", how_head(m)), ("timeline", H["timeline"])] + ([("explorer", m["explorer"]["head"])] if m.get("explorer") else [])
             + [("tested", H["tested"])] + ([("fit", m["fit"]["head"])] if m.get("fit") else []) + [("stands", H["stands"])])
+
+
+def how_head(m):
+    """The first section's heading: the flow chart's, or the model's own where it is drawn another way."""
+    return m["anatomy"]["head"] if m.get("anatomy") else M["heads"]["flow"]
+
+
+def compare_brief(m):
+    """The comparison with another model in short, linking to its full form on that model's page."""
+    B = m.get("compare")
+    if not B:
+        return ""
+    other = next(x for x in M["models"] if x["key"] == B["with"])
+    return anatomy.brief(B, other, f'{up(m)}{where(other)}/#compare')
 
 
 def onpage(m):
@@ -230,9 +250,9 @@ def section(m):
 <h2>{E(m["name"])} {kind_tag(m, up(m))}<span class="tag st-{E(m["status"]["kind"])}">{E(m["status"]["label"])}</span></h2>
 {switch(m)}<p class="lede">{E(m["summary"])}</p>
 {onpage(m)}
-<h3 id="flow">{E(H["flow"])}</h3>
-{flow(m)}
-<h3 id="timeline">{E(H["timeline"])}</h3>
+<h3 id="flow">{E(how_head(m))}</h3>
+{anatomy.section(m, H["out"]) if m.get("anatomy") else flow(m)}
+{compare_brief(m)}<h3 id="timeline">{E(H["timeline"])}</h3>
 {timeline(m)}
 {explorer(m).replace("<h3>", '<h3 id="explorer">', 1)}<h3 id="tested">{E(H["tested"])}</h3>
 {tested(m)}
