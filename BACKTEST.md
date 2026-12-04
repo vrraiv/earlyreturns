@@ -875,3 +875,35 @@ also reported on those 35. The result is recorded whichever way it goes, and not
 New Mexico, Oklahoma and Wyoming are within 15 points only in the baseline, and Oregon only in the design. The
 comparison of the two uses the baseline's competitive set, as `--compare` does. The design's own competitive set
 is reported beside it.
+
+*Added 2026-12-03, before any 2026 governor result was collected or looked at. These are your choices of that day.*
+How the results are collected and scored:
+
+- **Source.** The results come from Wikipedia's "2026 United States gubernatorial elections" page. It is read once,
+  at one revision fetched after the last state has certified, and its id is recorded. It is parsed by the code that
+  built the training target (`src/collect/governors.py`: `overview_rows`, `parse_candidates`, `outcome`).
+- **Margin.** The margin is defined as the training target is. It is two-party: the top Democrat's share minus the
+  top Republican's, divided by the two together. Fusion lines count for their candidate. Third candidates are left
+  out, not folded into either side.
+  - Rhode Island is Foulkes against Block.
+  - Georgia and Vermont are scored on the Nov 3 count, whatever happens later. Georgia holds a runoff if no one
+    has a majority, and Vermont's legislature picks the governor in that case.
+  - A race counts as a Democratic win when this margin is above zero, as in the harness, whoever takes office.
+- **Alaska.** Alaska is scored on the final ranked-choice round, Kreiss-Tomkins against the Republican left in it.
+  That is what six of the seven polls measured: two-way, against Wilson. The count comes from the "2026 Alaska
+  gubernatorial election" page at a recorded revision, and the first round is reported beside it.
+  - If Kreiss-Tomkins is eliminated before the final round, the race is scored on the last round in which he and a
+    Republican both remain, against the leading Republican in that round.
+- **Certified.** A table kept by hand, `data/raw/governors_2026/certification.csv`. Each state's row holds the date
+  it certified, a link to its official canvass, and the certified votes of the two candidates scored, typed from that
+  canvass. A state counts as certified once its row is complete.
+  - Each Wikipedia margin is checked against the certified one. Where they differ by more than 0.5 points, the
+    certified count is used, and the run says so.
+- **When.** The score runs once, after all 36 rows are complete. The scorer refuses to run if a row is incomplete,
+  or if any of the four forecast files differs from the tag `governor-design-2026`.
+- **The design on the baseline's 35.** The design's race scores are reported on the 35. Its count of wins is
+  reported on all 36 only, from the stored distribution. Nothing is rerun.
+- **The count's percentile.** It is defined as the harness's seat percentile: the share of simulations below the
+  result, plus half the share equal to it.
+- **Not run daily.** The collector is not part of the daily scorecard run, so no uncertified 2026 governor number is
+  committed before the score.
