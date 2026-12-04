@@ -878,7 +878,8 @@ is reported beside it.
 
 *Added 2026-12-03, before any 2026 governor result was collected or looked at.* How the results are collected and
 scored. You chose four points that day: the source and the certification check, Alaska's final round, and the
-design's count on 36 only. Four others were proposed with them and await your confirmation before any result exists:
+design's count on 36 only. Four others were proposed with them, and you confirmed them on 2026-12-03, before any
+result was looked at:
 
 - Georgia and Vermont on the Nov 3 count;
 - a win as the sign of the margin, whoever takes office;
