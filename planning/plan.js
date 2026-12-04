@@ -6,7 +6,7 @@
    A card that cannot go on for now carries `parked`: since when, why, what would unblock it, and when to look again
    (`revisit`, a month, every three months by default). The page's Parked list gathers them. */
 window.PLAN = {
-  version: "2026-12-03a",
+  version: "2026-12-04a",
 
   deadlines: [
     { id: "primaries", label: "Primaries model, first version", date: "2027-05-31", display: "May 2027", note: "Decided 2026-11-20 (PP-1): the track goes ahead, both parties." },
@@ -90,13 +90,20 @@ window.PLAN = {
             "The two can disagree. Brier only rewards flipped winners, so a large shared shift on races the forecast already had right adds little to it.",
             "Test whether House residuals cluster by state after the national, region and slope layers. Use a permutation test and name the outliers.",
             "Keep four explanations apart: a state shock, demographic swing, wrong lean on redrawn lines, and too much weight on a stale lean prior.",
-            "Same-state correlation changes seat ranges and joint outcomes. It does not change per-race Brier by itself."
+            "Same-state correlation changes seat ranges and joint outcomes. It does not change per-race Brier by itself.",
+            "Split the bias-adjusted version's gap from polls and fundamentals into its pieces; one bundled score hides which piece did what.",
+            "House, four pieces, in this order: the -2.55 shift on the generic ballot at the unadjusted weight on polls (56%); the higher weight on polls (75%); the same shift applied to district polls, times each district's weight on polls (`forecast.py:599`: 70 districts, weight 0.28 to 0.44); the narrower national spread (2.98 to 2.26). The order is fixed here, before any number is computed.",
+            "Senate, three pieces: the environment in the prior (-2.17, at about 15% weight in polled states); the lean term's tilt; the lean term's level. The term was applied without centring, so it also moved the 27 polled races by -0.57 on average.",
+            "The margin split is exact from the frozen tables. The Brier split needs counterfactual simulations: the frozen tables with one piece changed, through `forecast.simulate()`, written outside `data/final/` and labelled as built after the election.",
+            "The two pocket scenarios do not isolate one piece each: both also narrow the Senate's shared spread (3.29 to 2.17). Read them as bundles.",
+            "This card describes. Whether any piece is kept is CM-7's."
           ],
           checklist: [
             { id: "a", text: "Both splits computed on final counts, for all three versions" },
             { id: "b", text: "State-clustering test rerun on final counts" },
             { id: "c", text: "Largest district misses listed with poll count, prior and lean" },
-            { id: "d", text: "Written into the lessons list" }
+            { id: "d", text: "Written into the lessons list" },
+            { id: "e", text: "Bias-adjusted gap split into its pieces, House and Senate, in both scores" }
           ],
           refs: ["src/model/scorecard_margins.py", "data/scorecard/scorecard.json"] },
         { id: "SC-4", title: "Write the lessons list", kind: "story", phase: "p2", needs: ["SC-2", "SC-3"],
@@ -190,7 +197,8 @@ window.PLAN = {
           details: [
             "Two national factors: statewide polls (Senate, governor, president by state) and the generic ballot with district structure.",
             "Changes joint outcomes, such as the chance of winning both chambers, not single-race odds.",
-            "The governors model already uses this structure."
+            "The governors model already uses this structure.",
+            "The mean gap between the generic ballot and district results, and the spread around it, are CM-7's; this card takes the correlation between the two national factors."
           ],
           checklist: [
             { id: "a", text: "Correlation estimated with 2026 added" },
@@ -240,13 +248,24 @@ window.PLAN = {
             { id: "c", text: "Tail shape chosen by out-of-sample log score" }
           ],
           refs: ["src/model/error_structure.py", "src/model/calibrate.py"] },
-        { id: "CM-7", title: "Bias adjustment: keep, change or retire", kind: "decision", phase: "p4", needs: ["SC-1"],
+        { id: "CM-7", title: "Bias adjustment: keep, change or retire", kind: "decision", phase: "p4", needs: ["SC-1", "CM-1"],
           why: "2026 is one more cycle of evidence on whether adjusting the polls pays.",
           details: [
-            "Rerun the real-time tests with 2026 added.",
-            "Decide whether 2028 publishes a face-value version and an adjusted one, or a single version."
+            "The adjustment was four things, and each gets its own answer: a shift on the generic ballot; the same shift on district polls; a narrower national spread; a lean term on Senate polls.",
+            "First, a harness change, recorded before any candidate: the bias-adjusted version in `backtest_asof.py` is simpler than the published one (`BACKTEST.md`, \"What is tested\"). Build the published form as of each cycle and rerun the baseline.",
+            "Each piece is a candidate added alone to polls and fundamentals, which shifts nothing.",
+            "Shift on the generic ballot. The House prior was fitted on the actual House vote, so the gap between the generic ballot and that vote belongs in it. Test its size on 21-day polls: the published estimate used 60-day polls for 13 of 14 cycles, and the same decay-weighted mean is -3.02 on those and -2.57 on 21-day polls. On 21-day polls the real-time gain is 3.82 to 3.26 over ten cycles and nothing from 2010 on.",
+            "The same shift in the Senate prior. The prior was fitted within cycle, so no test covers it. Candidate: the shift in the House prior only.",
+            "Shift on district polls. Never tested in 2026. District polls missed by -0.3 on average (21 days, 1998 to 2022) against -2.8 for the generic ballot. Candidate: the generic-ballot shift with and without it.",
+            "Spread. The published 2.62 came from a different set of specifications than the shift (`forecast.py:48` to `53`), and the real-time error after the shift was 2.87 (3.26 on 21-day polls). Candidate: the as-of predictive spread, as the harness computes it.",
+            "Lean term. Its test centred lean within each cycle; the forecast did not (`forecast.py:289`). Candidates: centred, uncentred, none. If a mean slope is kept, its spread in the simulation is the spread around that mean (0.045 from 2010), not the all-cycle 0.078.",
+            "Likely-voter discount (+0.38): four cycles, one of which supplies most of it. `raw_polls.csv` has no population column, so it cannot be estimated as of each cycle before 2018. It is decided on its own evidence, not through the harness.",
+            "Not testable from this repo yet: whether the aggregators' own final averages missed by as much as a plain average of polls. Needs their final figures by cycle (DA).",
+            "Each candidate is judged by the adoption rule in `BACKTEST.md`, written down before its run, then scored on 2026 once.",
+            "Then decide whether 2028 computes an adjusted version at all. SI-11 settled how 2026's three versions are shown, not this.",
+            "The spread around a shift is decided here, with the shift. The House-Senate correlation is CM-3's and the other layers' spreads are CM-6's."
           ],
-          refs: ["src/model/bias_realtime.py", "src/model/bias_decay.py"] },
+          refs: ["src/model/bias_realtime.py", "src/model/bias_decay.py", "src/model/bias_confidence.py", "src/model/backtest_asof.py", "BACKTEST.md"] },
         { id: "CM-8", title: "One simulation for president, Senate, House and governors", kind: "story", phase: "p4", needs: ["CM-3", "EC-1"],
           why: "In 2028 every office shares a ballot, so the national and state errors have to be drawn together.",
           details: [
