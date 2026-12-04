@@ -263,17 +263,29 @@ function snapshotJSON() {
 }
 function exportJSON() {
   flushAll();
-  var json = snapshotJSON(), blob = new Blob([json], { type: "application/json" }), url = URL.createObjectURL(blob);
+  var json = snapshotJSON();
+  /* Hosted copy: the viewer blocks plain download links, so use the platform's downloads capability.
+     Opened from disk: there is no window.claude, and the download link works. */
+  if (window.claude && typeof window.claude.use === "function") {
+    window.claude.use("downloads").then(function (dl) {
+      if (!dl) { showCopyFallback(json, "Downloads are not available in this view. Copy the JSON below and save it to "); flashSync("warn", "Download unavailable; JSON shown"); return; }
+      return dl.save({ filename: "state.local.json", data: json }).then(
+        function () { flashSync("ok", "Exported state.local.json"); },
+        function () { flashSync("warn", "Export not saved"); });
+    }, function () { showCopyFallback(json, "Downloads are not available in this view. Copy the JSON below and save it to "); flashSync("warn", "Download unavailable; JSON shown"); });
+    return;
+  }
+  var blob = new Blob([json], { type: "application/json" }), url = URL.createObjectURL(blob);
   var a = document.createElement("a");
   a.href = url; a.download = "state.local.json"; document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   flashSync("ok", "Exported state.local.json");
 }
-function showCopyFallback(json) {
+function showCopyFallback(json, lead) {
   var old = document.getElementById("json-dump"); if (old) old.parentNode.removeChild(old);
   var box = document.createElement("div");
   box.id = "json-dump"; box.className = "banner";
-  box.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px"><span>Clipboard is blocked in this frame. Copy the JSON below and save it to <code>planning/state.local.json</code>:</span><button type="button" class="ghost" data-act="closedump">Close</button></div><textarea rows="6" readonly></textarea>';
+  box.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px"><span>' + (lead || "Clipboard is blocked in this frame. Copy the JSON below and save it to ") + '<code>planning/state.local.json</code>:</span><button type="button" class="ghost" data-act="closedump">Close</button></div><textarea rows="6" readonly></textarea>';
   var ta = box.querySelector("textarea"); ta.value = json;
   main.insertBefore(box, main.firstChild); ta.focus(); ta.select();
 }
@@ -597,7 +609,7 @@ function rulesView() {
     "<li>The cards themselves live in <code>planning/plan.js</code> in the repo. To add, split or reword cards, ask Claude or edit that file through a pull request.</li>" +
     "<li>Card IDs never change, so saved notes stay attached when the plan is edited.</li>" +
     "<li>Claude can read your notes and update statuses when you ask in a session.</li>" +
-    "<li><strong>Export</strong> downloads your saved state as <code>state.local.json</code> (and <strong>Copy</strong> copies the JSON) so local agents or an offline copy (<strong>Import</strong>) can read it. Keep snapshots gitignored.</li>" +
+    "<li><strong>Export</strong> saves your state as <code>state.local.json</code>, asking you to confirm in the hosted page, and shows the JSON to copy if downloads are unavailable (and <strong>Copy</strong> copies the JSON) so local agents or an offline copy (<strong>Import</strong>) can read it. Keep snapshots gitignored.</li>" +
     "<li>Opened as a file from the repo, the page still works, but changes stay in that browser.</li></ul>" +
     '<p class="tiny">Plan content version ' + esc(P.version) + ".</p>";
 }
