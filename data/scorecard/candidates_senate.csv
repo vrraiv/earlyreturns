@@ -27,9 +27,10 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|ID|S|regular,Independent,I,Todd Achilles,33.56,239422.0,239422.0
 2026|ID|S|regular,Independent,I,Natalie Fleming,7.03,50134.0,50134.0
 2026|ID|S|regular,Libertarian,O,Matt Loesby,2.91,20742.0,20742.0
-2026|IL|S|regular,Democratic,D,Juliana Stratton,62.07,2620386.0,2620386.0
-2026|IL|S|regular,Republican,R,Don Tracy,36.34,1534193.0,1534193.0
-2026|IL|S|regular,American Center,O,Whitfield Harrington Jr.,1.6,67369.0,67369.0
+2026|IL|S|regular,Democratic,D,Juliana Stratton,62.07,2627752.0,2627752.0
+2026|IL|S|regular,Republican,R,Don Tracy,36.33,1538203.0,1538203.0
+2026|IL|S|regular,American Center,O,Whitfield Harrington Jr.,1.6,67622.0,67622.0
+2026|IL|S|regular,Write-in,O,Write-in,0.0,7.0,7.0
 2026|IA|S|regular,Democratic,D,Josh Turek,50.51,688613.0,688613.0
 2026|IA|S|regular,Republican,R,Ashley Hinson,46.3,631276.0,631276.0
 2026|IA|S|regular,Libertarian,O,Thomas Laehn,3.07,41829.0,41829.0
@@ -80,10 +81,10 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|NH|S|regular,Republican,R,John E. Sununu,42.11,268682.0,268682.0
 2026|NH|S|regular,Constitution,O,Edmond J. LaPlante Jr.,1.89,12081.0,12081.0
 2026|NH|S|regular,Write-in,O,Write-in,0.12,792.0,792.0
-2026|NJ|S|regular,Democratic,D,Cory Booker,62.64,1873468.0,1873468.0
-2026|NJ|S|regular,Republican,R,Justin Murphy,34.73,1038585.0,1038585.0
+2026|NJ|S|regular,Democratic,D,Cory Booker,62.64,1873538.0,1873538.0
+2026|NJ|S|regular,Republican,R,Justin Murphy,34.73,1038633.0,1038633.0
 2026|NJ|S|regular,End the Corruption!,O,Veronica Fernandez,1.68,50185.0,50185.0
-2026|NJ|S|regular,Socialist Workers,O,Joanne Kuniansky,0.95,28484.0,28484.0
+2026|NJ|S|regular,Socialist Workers,O,Joanne Kuniansky,0.95,28485.0,28485.0
 2026|NM|S|regular,Democratic,D,Ben Ray Luján,63.27,459052.0,459052.0
 2026|NM|S|regular,Republican,R,Larry Marker,36.73,266524.0,266524.0
 2026|NC|S|regular,Democratic,D,Roy Cooper,58.75,2480649.0,2480649.0

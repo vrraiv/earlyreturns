@@ -3,14 +3,14 @@
  "provisional": true,
  "sources": {
   "senate": {
-   "revision": 1389344640.0,
-   "page_modified": "2026-12-03T04:52:01Z",
-   "snapshot": "data/raw/wikipedia_results/2026-12-03/2026_United_States_Senate_elections.html"
+   "revision": 1389608079.0,
+   "page_modified": "2026-12-04T18:22:04Z",
+   "snapshot": "data/raw/wikipedia_results/2026-12-04/2026_United_States_Senate_elections.html"
   },
   "house": {
-   "revision": 1389383390.0,
-   "page_modified": "2026-12-03T10:10:59Z",
-   "snapshot": "data/raw/wikipedia_results/2026-12-03/2026_United_States_House_of_Representatives_elections.html"
+   "revision": 1389605259.0,
+   "page_modified": "2026-12-04T18:05:01Z",
+   "snapshot": "data/raw/wikipedia_results/2026-12-04/2026_United_States_House_of_Representatives_elections.html"
   }
  },
  "contested_rule": "any published model gave the D side between 2% and 98% (fixed from data/final/)",
@@ -924,15 +924,15 @@
   "scores": {
    "polls_only": {
     "all": {
-     "n": 412,
-     "brier": 0.050373934393203874,
-     "brier_expected": 0.041498759781553395,
-     "log_loss": 0.16570271621987373,
-     "upsets": 29,
-     "upsets_expected": 23.448150000000002,
-     "upsets_to_d": 29,
+     "n": 413,
+     "brier": 0.0517243317433414,
+     "brier_expected": 0.04181404598062954,
+     "log_loss": 0.16896546764474946,
+     "upsets": 30,
+     "upsets_expected": 23.668350000000004,
+     "upsets_to_d": 30,
      "upsets_to_r": 0,
-     "upsets_to_d_expected": 14.57735,
+     "upsets_to_d_expected": 14.79755,
      "upsets_to_r_expected": 8.8708,
      "misses": [
       {
@@ -981,6 +981,12 @@
        "race": "2026|MI|H|4",
        "p_dside": 0.3714,
        "winner": "Sean McCann",
+       "winner_party": "D"
+      },
+      {
+       "race": "2026|MN|H|1",
+       "p_dside": 0.2202,
+       "winner": "Jake Johnson",
        "winner_party": "D"
       },
       {
@@ -1112,15 +1118,15 @@
      ]
     },
     "contested": {
-     "n": 161,
-     "brier": 0.12884974364130433,
-     "brier_expected": 0.10018441784937887,
-     "log_loss": 0.4179363572343051,
-     "upsets": 29,
-     "upsets_expected": 22.4711,
-     "upsets_to_d": 29,
+     "n": 162,
+     "brier": 0.13180800472993826,
+     "brier_expected": 0.10062594588734566,
+     "log_loss": 0.4246973615396092,
+     "upsets": 30,
+     "upsets_expected": 22.6913,
+     "upsets_to_d": 30,
      "upsets_to_r": 0,
-     "upsets_to_d_expected": 14.166325,
+     "upsets_to_d_expected": 14.386525,
      "upsets_to_r_expected": 8.304775000000001,
      "misses": [
       {
@@ -1169,6 +1175,12 @@
        "race": "2026|MI|H|4",
        "p_dside": 0.3714,
        "winner": "Sean McCann",
+       "winner_party": "D"
+      },
+      {
+       "race": "2026|MN|H|1",
+       "p_dside": 0.2202,
+       "winner": "Jake Johnson",
        "winner_party": "D"
       },
       {
@@ -1302,15 +1314,15 @@
    },
    "polls_fundamentals": {
     "all": {
-     "n": 412,
-     "brier": 0.04860010975273058,
-     "brier_expected": 0.0403906062666869,
-     "log_loss": 0.1612293046305628,
-     "upsets": 28,
-     "upsets_expected": 22.863825000000002,
-     "upsets_to_d": 28,
+     "n": 413,
+     "brier": 0.04996359499697337,
+     "brier_expected": 0.040705412266949154,
+     "log_loss": 0.16452858906279372,
+     "upsets": 29,
+     "upsets_expected": 23.0817,
+     "upsets_to_d": 29,
      "upsets_to_r": 0,
-     "upsets_to_d_expected": 14.482675,
+     "upsets_to_d_expected": 14.700550000000002,
      "upsets_to_r_expected": 8.381149999999998,
      "misses": [
       {
@@ -1353,6 +1365,12 @@
        "race": "2026|MI|H|4",
        "p_dside": 0.3922,
        "winner": "Sean McCann",
+       "winner_party": "D"
+      },
+      {
+       "race": "2026|MN|H|1",
+       "p_dside": 0.2179,
+       "winner": "Jake Johnson",
        "winner_party": "D"
       },
       {
@@ -1484,15 +1502,15 @@
      ]
     },
     "contested": {
-     "n": 161,
-     "brier": 0.12432447777562114,
-     "brier_expected": 0.09810983899456521,
-     "log_loss": 0.40727101154914913,
-     "upsets": 28,
-     "upsets_expected": 22.011575,
-     "upsets_to_d": 28,
+     "n": 162,
+     "brier": 0.12733308912037036,
+     "brier_expected": 0.09855610841049384,
+     "log_loss": 0.4141633742873764,
+     "upsets": 29,
+     "upsets_expected": 22.229449999999996,
+     "upsets_to_d": 29,
      "upsets_to_r": 0,
-     "upsets_to_d_expected": 14.103299999999999,
+     "upsets_to_d_expected": 14.321175000000002,
      "upsets_to_r_expected": 7.908275000000001,
      "misses": [
       {
@@ -1535,6 +1553,12 @@
        "race": "2026|MI|H|4",
        "p_dside": 0.3922,
        "winner": "Sean McCann",
+       "winner_party": "D"
+      },
+      {
+       "race": "2026|MN|H|1",
+       "p_dside": 0.2179,
+       "winner": "Jake Johnson",
        "winner_party": "D"
       },
       {
@@ -1668,15 +1692,15 @@
    },
    "polls_fundamentals_biasadj": {
     "all": {
-     "n": 412,
-     "brier": 0.06183057445540048,
-     "brier_expected": 0.03581220467081311,
-     "log_loss": 0.20031200932257084,
-     "upsets": 38,
-     "upsets_expected": 19.734875,
-     "upsets_to_d": 38,
+     "n": 413,
+     "brier": 0.06356467040708233,
+     "brier_expected": 0.03597739981083535,
+     "log_loss": 0.2050025237627788,
+     "upsets": 39,
+     "upsets_expected": 19.852825000000003,
+     "upsets_to_d": 39,
      "upsets_to_r": 0,
-     "upsets_to_d_expected": 13.49455,
+     "upsets_to_d_expected": 13.6125,
      "upsets_to_r_expected": 6.240325,
      "misses": [
       {
@@ -1749,6 +1773,12 @@
        "race": "2026|MI|H|10",
        "p_dside": 0.4239,
        "winner": "Christina Hines",
+       "winner_party": "D"
+      },
+      {
+       "race": "2026|MN|H|1",
+       "p_dside": 0.1179,
+       "winner": "Jake Johnson",
        "winner_party": "D"
       },
       {
@@ -1910,15 +1940,15 @@
      ]
     },
     "contested": {
-     "n": 161,
-     "brier": 0.15817480129658384,
-     "brier_expected": 0.08619165833074535,
-     "log_loss": 0.5070721982154823,
-     "upsets": 38,
-     "upsets_expected": 18.84905,
-     "upsets_to_d": 38,
+     "n": 162,
+     "brier": 0.16200095809413578,
+     "brier_expected": 0.08630181968364198,
+     "log_loss": 0.5171365332458093,
+     "upsets": 39,
+     "upsets_expected": 18.967,
+     "upsets_to_d": 39,
      "upsets_to_r": 0,
-     "upsets_to_d_expected": 13.217550000000001,
+     "upsets_to_d_expected": 13.3355,
      "upsets_to_r_expected": 5.631500000000001,
      "misses": [
       {
@@ -1991,6 +2021,12 @@
        "race": "2026|MI|H|10",
        "p_dside": 0.4239,
        "winner": "Christina Hines",
+       "winner_party": "D"
+      },
+      {
+       "race": "2026|MN|H|1",
+       "p_dside": 0.1179,
+       "winner": "Jake Johnson",
        "winner_party": "D"
       },
       {
@@ -2154,15 +2190,15 @@
    },
    "pocket_senate_wide_shift": {
     "all": {
-     "n": 412,
-     "brier": 0.06181314272754855,
-     "brier_expected": 0.0356794543598301,
-     "log_loss": 0.20016805595979306,
-     "upsets": 38,
-     "upsets_expected": 19.650599999999997,
-     "upsets_to_d": 38,
+     "n": 413,
+     "brier": 0.06354109240617434,
+     "brier_expected": 0.03584764851392252,
+     "log_loss": 0.20482933446357962,
+     "upsets": 39,
+     "upsets_expected": 19.77,
+     "upsets_to_d": 39,
      "upsets_to_r": 0,
-     "upsets_to_d_expected": 13.461525,
+     "upsets_to_d_expected": 13.580925,
      "upsets_to_r_expected": 6.189075,
      "misses": [
       {
@@ -2235,6 +2271,12 @@
        "race": "2026|MI|H|10",
        "p_dside": 0.4269,
        "winner": "Christina Hines",
+       "winner_party": "D"
+      },
+      {
+       "race": "2026|MN|H|1",
+       "p_dside": 0.1194,
+       "winner": "Jake Johnson",
        "winner_party": "D"
       },
       {
@@ -2396,15 +2438,15 @@
      ]
     },
     "contested": {
-     "n": 161,
-     "brier": 0.1581302726863354,
-     "brier_expected": 0.08589239812111801,
-     "log_loss": 0.5067443087691221,
-     "upsets": 38,
-     "upsets_expected": 18.771300000000004,
-     "upsets_to_d": 38,
+     "n": 162,
+     "brier": 0.1619409275462963,
+     "brier_expected": 0.08601123294753088,
+     "log_loss": 0.5167352456163722,
+     "upsets": 39,
+     "upsets_expected": 18.890700000000002,
+     "upsets_to_d": 39,
      "upsets_to_r": 0,
-     "upsets_to_d_expected": 13.183200000000001,
+     "upsets_to_d_expected": 13.302600000000002,
      "upsets_to_r_expected": 5.588099999999999,
      "misses": [
       {
@@ -2477,6 +2519,12 @@
        "race": "2026|MI|H|10",
        "p_dside": 0.4269,
        "winner": "Christina Hines",
+       "winner_party": "D"
+      },
+      {
+       "race": "2026|MN|H|1",
+       "p_dside": 0.1194,
+       "winner": "Jake Johnson",
        "winner_party": "D"
       },
       {
@@ -2640,15 +2688,15 @@
    },
    "pocket_full_historical_bias": {
     "all": {
-     "n": 412,
-     "brier": 0.06370649725424757,
-     "brier_expected": 0.035300177503033985,
-     "log_loss": 0.20597303142518694,
-     "upsets": 39,
-     "upsets_expected": 19.328049999999998,
-     "upsets_to_d": 39,
+     "n": 413,
+     "brier": 0.06547889944158596,
+     "brier_expected": 0.03544791653904359,
+     "log_loss": 0.21086378815329873,
+     "upsets": 40,
+     "upsets_expected": 19.436025,
+     "upsets_to_d": 40,
      "upsets_to_r": 0,
-     "upsets_to_d_expected": 13.26755,
+     "upsets_to_d_expected": 13.375525,
      "upsets_to_r_expected": 6.060500000000001,
      "misses": [
       {
@@ -2721,6 +2769,12 @@
        "race": "2026|MI|H|10",
        "p_dside": 0.4032,
        "winner": "Christina Hines",
+       "winner_party": "D"
+      },
+      {
+       "race": "2026|MN|H|1",
+       "p_dside": 0.108,
+       "winner": "Jake Johnson",
        "winner_party": "D"
       },
       {
@@ -2888,15 +2942,15 @@
      ]
     },
     "contested": {
-     "n": 161,
-     "brier": 0.16297291042313666,
-     "brier_expected": 0.0848145119371118,
-     "log_loss": 0.5214880873952041,
-     "upsets": 39,
-     "upsets_expected": 18.431075,
-     "upsets_to_d": 39,
+     "n": 162,
+     "brier": 0.16687868628858027,
+     "brier_expected": 0.08488551124228394,
+     "log_loss": 0.5320088742639707,
+     "upsets": 40,
+     "upsets_expected": 18.539050000000003,
+     "upsets_to_d": 40,
      "upsets_to_r": 0,
-     "upsets_to_d_expected": 12.998275,
+     "upsets_to_d_expected": 13.10625,
      "upsets_to_r_expected": 5.4328,
      "misses": [
       {
@@ -2969,6 +3023,12 @@
        "race": "2026|MI|H|10",
        "p_dside": 0.4032,
        "winner": "Christina Hines",
+       "winner_party": "D"
+      },
+      {
+       "race": "2026|MN|H|1",
+       "p_dside": 0.108,
+       "winner": "Jake Johnson",
        "winner_party": "D"
       },
       {
@@ -3138,10 +3198,10 @@
    }
   },
   "seats": {
-   "dem_seats_called": 258,
+   "dem_seats_called": 259,
    "rep_seats_called": 172,
-   "n_pending": 5,
-   "n_pending_contested": 1,
+   "n_pending": 4,
+   "n_pending_contested": 0,
    "control_decided": "D",
    "versions": {
     "polls_only": {
@@ -3149,11 +3209,11 @@
      "p10": 219.0,
      "p90": 253.0,
      "range": {
-      "lo": 258,
+      "lo": 259,
       "hi": 263,
       "p_at_or_below_hi": 0.96095,
-      "p_below_lo": 0.9322,
-      "p_in_range": 0.028749999999999942
+      "p_below_lo": 0.938325,
+      "p_in_range": 0.022625000000000006
      },
      "p_control_outcome": 0.92555
     },
@@ -3162,11 +3222,11 @@
      "p10": 224.0,
      "p90": 252.0,
      "range": {
-      "lo": 258,
+      "lo": 259,
       "hi": 263,
       "p_at_or_below_hi": 0.975475,
-      "p_below_lo": 0.950875,
-      "p_in_range": 0.024599999999999955
+      "p_below_lo": 0.9564,
+      "p_in_range": 0.019074999999999953
      },
      "p_control_outcome": 0.9677
     },
@@ -3175,11 +3235,11 @@
      "p10": 218.0,
      "p90": 239.0,
      "range": {
-      "lo": 258,
+      "lo": 259,
       "hi": 263,
       "p_at_or_below_hi": 0.996075,
-      "p_below_lo": 0.993,
-      "p_in_range": 0.00307500000000005
+      "p_below_lo": 0.9938,
+      "p_in_range": 0.002275000000000027
      },
      "p_control_outcome": 0.916
     },
@@ -3188,11 +3248,11 @@
      "p10": 218.0,
      "p90": 239.0,
      "range": {
-      "lo": 258,
+      "lo": 259,
       "hi": 263,
       "p_at_or_below_hi": 0.9967,
-      "p_below_lo": 0.993625,
-      "p_in_range": 0.00307500000000005
+      "p_below_lo": 0.99435,
+      "p_in_range": 0.0023500000000000743
      },
      "p_control_outcome": 0.921625
     },
@@ -3201,11 +3261,11 @@
      "p10": 217.0,
      "p90": 238.0,
      "range": {
-      "lo": 258,
+      "lo": 259,
       "hi": 263,
       "p_at_or_below_hi": 0.996925,
-      "p_below_lo": 0.994325,
-      "p_in_range": 0.0025999999999999357
+      "p_below_lo": 0.99485,
+      "p_in_range": 0.002074999999999938
      },
      "p_control_outcome": 0.8994
     }
@@ -5958,10 +6018,10 @@
    {
     "race_key": "2026|MN|H|1",
     "contested": true,
-    "called": false,
-    "winner": "",
-    "winner_party": "",
-    "y": null,
+    "called": true,
+    "winner": "Jake Johnson",
+    "winner_party": "D",
+    "y": 1.0,
     "polls_only": 0.2202,
     "polls_fundamentals": 0.217875,
     "polls_fundamentals_biasadj": 0.11795,
@@ -21405,16 +21465,16 @@
   "sources": {
    "senate_pages": [
     {
-     "revision": "1389397458.0",
-     "page_modified": "2026-12-03T12:47:46Z"
+     "revision": "1389478842.0",
+     "page_modified": "2026-12-03T23:15:36Z"
     },
     {
-     "revision": "1389170226.0",
-     "page_modified": "2026-12-02T04:38:33Z"
+     "revision": "1389468738.0",
+     "page_modified": "2026-12-03T22:08:44Z"
     },
     {
-     "revision": "1389126293.0",
-     "page_modified": "2026-12-01T23:19:18Z"
+     "revision": "1389431067.0",
+     "page_modified": "2026-12-03T17:46:22Z"
     }
    ],
    "n_pages_senate": 27,
@@ -21423,17 +21483,17 @@
   "completeness": {
    "senate": {
     "counted": 35,
-    "settled": 34,
+    "settled": 35,
     "of": 35
    },
    "house_contested": {
     "counted": 149,
-    "settled": 95,
+    "settled": 100,
     "of": 162
    },
    "house_all": {
     "counted": 390,
-    "settled": 240,
+    "settled": 249,
     "of": 435
    },
    "rule": "scores use settled counts: candidate votes moved less than 1% since an earlier day's snapshot, the source was updated in between (page edited or report re-issued), and nothing moved the way a count in progress can't (votes falling, a swing with no new votes); the count must also have held still for 5 days, or 7 in states that count mail ballots for weeks (CA, WA, OR, NV, AZ, UT, AK, NJ, NY, IL, MD, MS)"
@@ -21444,243 +21504,239 @@
    "2026|AL|H|1": "candidate votes 232,156 vs total 233,581; Clyde Jones: 41.02% listed vs 40.65% from votes",
    "2026|AL|H|5": "candidate votes 277,991 vs total 267,991; Dale Strong: 53.13% listed vs 56.86% from votes",
    "2026|FL|H|12": "caption says district 8, section says 12",
-   "2026|IL|H|8": "Melissa Bean: 66.43% listed vs 64.43% from votes",
+   "2026|IL|H|8": "Melissa Bean: 66.41% listed vs 64.41% from votes",
    "2026|MA|H|1": "candidate votes 277,621 vs total 219,664; Richard Neal: 65.03% listed vs 82.18% from votes; Nadia Milleron: 34.17% listed vs 43.19% from votes",
    "2026|MA|H|3": "candidate votes 267,909 vs total 219,664; Lori Trahan: 67.27% listed vs 82.05% from votes; Gary Grossi: 30.1% listed vs 36.71% from votes; Dennis R. Conlon: 2.51% listed vs 3.06% from votes",
    "2026|MO|H|3": "candidate votes 189,276 vs total 282,239; Bethany E. Mann: 44.39% listed vs 11.45% from votes",
-   "2026|MO|H|5": "candidate votes 217,692 vs total 257,956; Rick Brattin: 28.13% listed vs 12.52% from votes",
-   "2026|TN|H|2": "candidate votes 251,703 vs total 209,555; Tim Burchett: 57.73% listed vs 69.14% from votes; Michaela Barnett: 41.16% listed vs 49.30% from votes",
-   "2026|TN|H|6": "candidate votes 238,224 vs total 213,705; Johnny Garrett: 50.77% listed vs 56.60% from votes; Mike Croley: 47.51% listed vs 52.96% from votes"
+   "2026|MO|H|5": "candidate votes 217,692 vs total 257,956; Rick Brattin: 28.13% listed vs 12.52% from votes"
   },
   "errors": {
    "senate": {
     "polls_only": {
      "contested": {
       "n": 27,
-      "mean": 4.739114111774579,
-      "rmse": 7.15821994603088,
-      "mae": 6.301687968690503
+      "mean": 4.73943850518656,
+      "rmse": 7.158720161330333,
+      "mae": 6.3020123621024835
      },
      "all": {
-      "n": 34,
-      "mean": 5.219958566586489,
-      "rmse": 7.434116292433837,
-      "mae": 6.460826041196192
+      "n": 35,
+      "mean": 4.880768454999139,
+      "rmse": 7.413504859502836,
+      "mae": 6.4667799423968075
      }
     },
     "polls_fundamentals": {
      "contested": {
       "n": 27,
-      "mean": 4.5864836332117385,
-      "rmse": 7.016161247353329,
-      "mae": 6.177080354770736
+      "mean": 4.586808026623719,
+      "rmse": 7.016667606630648,
+      "mae": 6.177404748182716
      },
      "all": {
-      "n": 34,
-      "mean": 5.0171446053642885,
-      "rmse": 7.252030851971247,
-      "mae": 6.307858360592562
+      "n": 35,
+      "mean": 4.665705663458503,
+      "rmse": 7.253553082476153,
+      "mae": 6.336226281878064
      }
     },
     "polls_fundamentals_biasadj": {
      "contested": {
       "n": 27,
-      "mean": 5.624643859679592,
-      "rmse": 7.607138544388561,
-      "mae": 6.707012895734219
+      "mean": 5.624968253091573,
+      "rmse": 7.607581949068434,
+      "mae": 6.707337289146199
      },
      "all": {
-      "n": 34,
-      "mean": 6.09238477834347,
-      "rmse": 7.990453965678077,
-      "mae": 6.951913130504496
+      "n": 35,
+      "mean": 5.772348011829046,
+      "rmse": 7.923171543740574,
+      "mae": 6.899756163744605
      }
     },
     "pocket_senate_wide_shift": {
      "contested": {
       "n": 27,
-      "mean": 6.787724609648802,
-      "rmse": 8.410553872272391,
-      "mae": 7.628797269099054
+      "mean": 6.788049003060782,
+      "rmse": 8.41100600676843,
+      "mae": 7.629121662511033
      },
      "all": {
-      "n": 34,
-      "mean": 7.133585487784562,
-      "rmse": 8.71376607824928,
-      "mae": 7.801496129112701
+      "n": 35,
+      "mean": 6.78380012957182,
+      "rmse": 8.632176115662045,
+      "mae": 7.725065362392576
      }
     },
     "pocket_full_historical_bias": {
      "contested": {
       "n": 27,
-      "mean": 7.403876864603696,
-      "rmse": 9.088775666957126,
-      "mae": 8.383506434857237
+      "mean": 7.404201258015677,
+      "rmse": 9.089268899877403,
+      "mae": 8.383830828269218
      },
      "all": {
-      "n": 34,
-      "mean": 7.7967543068267045,
-      "rmse": 9.371540068814582,
-      "mae": 8.57469543614569
+      "n": 35,
+      "mean": 7.4360931263991334,
+      "rmse": 9.27315120799755,
+      "mae": 8.468101402323962
      }
     }
    },
    "house": {
     "polls_only": {
      "contested": {
-      "n": 95,
-      "mean": 8.140740434655084,
-      "rmse": 9.78007147789363,
-      "mae": 8.215905918152043
+      "n": 100,
+      "mean": 8.054100911093753,
+      "rmse": 9.661202679502148,
+      "mae": 8.125508120415866
      },
      "all": {
-      "n": 240,
-      "mean": 6.413369534549119,
-      "rmse": 9.146083008788102,
-      "mae": 7.549596869570598
+      "n": 249,
+      "mean": 6.376506931649752,
+      "rmse": 9.054566406780838,
+      "mae": 7.471670272070457
      }
     },
     "polls_fundamentals": {
      "contested": {
-      "n": 95,
-      "mean": 7.714233454553957,
-      "rmse": 9.433708988348416,
-      "mae": 7.801510783773842
+      "n": 100,
+      "mean": 7.63235774998412,
+      "rmse": 9.317070288967722,
+      "mae": 7.715271212743009
      },
      "all": {
-      "n": 240,
-      "mean": 5.950685726581738,
-      "rmse": 8.832598725715991,
-      "mae": 7.223043224809335
+      "n": 249,
+      "mean": 5.915954015731468,
+      "rmse": 8.741131306393939,
+      "mae": 7.14478128417906
      }
     },
     "polls_fundamentals_biasadj": {
      "contested": {
-      "n": 95,
-      "mean": 9.533211294856963,
-      "rmse": 10.981677570709348,
-      "mae": 9.554752075523691
+      "n": 100,
+      "mean": 9.459546396748028,
+      "rmse": 10.873353243170726,
+      "mae": 9.480010138381417
      },
      "all": {
-      "n": 240,
-      "mean": 7.707310036553343,
-      "rmse": 10.10834073569657,
-      "mae": 8.507670338571835
+      "n": 249,
+      "mean": 7.676251081161557,
+      "rmse": 10.025217725634759,
+      "mae": 8.447687160856491
      }
     },
     "pocket_senate_wide_shift": {
      "contested": {
-      "n": 95,
-      "mean": 9.533211294856963,
-      "rmse": 10.981677570709348,
-      "mae": 9.554752075523691
+      "n": 100,
+      "mean": 9.459546396748028,
+      "rmse": 10.873353243170726,
+      "mae": 9.480010138381417
      },
      "all": {
-      "n": 240,
-      "mean": 7.707310036553343,
-      "rmse": 10.10834073569657,
-      "mae": 8.507670338571835
+      "n": 249,
+      "mean": 7.676251081161557,
+      "rmse": 10.025217725634759,
+      "mae": 8.447687160856491
      }
     },
     "pocket_full_historical_bias": {
      "contested": {
-      "n": 95,
-      "mean": 9.775917848767461,
-      "rmse": 11.195186495565174,
-      "mae": 9.791459657685786
+      "n": 100,
+      "mean": 9.703766492157419,
+      "rmse": 11.0883545513842,
+      "mae": 9.718531210629829
      },
      "all": {
-      "n": 240,
-      "mean": 7.938522633541522,
-      "rmse": 10.28743489294307,
-      "mae": 8.686574687927418
+      "n": 249,
+      "mean": 7.908140696640939,
+      "rmse": 10.205596472666677,
+      "mae": 8.629159188256262
      }
     }
    }
   },
   "national": {
    "districts_with_counts": 406,
-   "districts_count_stable": 251,
+   "districts_count_stable": 260,
    "of": 435,
    "ready": false,
-   "dem_votes": 62908503.0,
-   "rep_votes": 47594191.0,
-   "house_vote_margin": 13.858768004334808,
+   "dem_votes": 62916195.0,
+   "rep_votes": 47598695.0,
+   "house_vote_margin": 13.860123282934996,
    "note": "sum of reported district votes; uncontested races not on the ballot add nothing (as in the calibration's national House vote)",
    "versions": {
     "polls_only": {
      "G_polls": 8.989638452842437,
      "G_used": 8.989638452842437,
      "bias_shift_assumed": 0.0,
-     "polling_miss": 4.869129551492371,
-     "G_error": 4.869129551492371
+     "polling_miss": 4.870484830092559,
+     "G_error": 4.870484830092559
     },
     "polls_fundamentals": {
      "G_polls": 8.989638452842437,
      "G_used": 9.621161475209849,
      "bias_shift_assumed": 0.0,
-     "polling_miss": 4.869129551492371,
-     "G_error": 4.2376065291249585
+     "polling_miss": 4.870484830092559,
+     "G_error": 4.238961807725147
     },
     "polls_fundamentals_biasadj": {
      "G_polls": 8.989638452842437,
      "G_used": 7.446845163533031,
      "bias_shift_assumed": -2.5540952480150283,
-     "polling_miss": 4.869129551492371,
-     "G_error": 6.411922840801776
+     "polling_miss": 4.870484830092559,
+     "G_error": 6.413278119401965
     },
     "pocket_senate_wide_shift": {
      "G_polls": 8.989638452842437,
      "G_used": 7.446845163533031,
      "bias_shift_assumed": -2.5540952480150283,
-     "polling_miss": 4.869129551492371,
-     "G_error": 6.411922840801776
+     "polling_miss": 4.870484830092559,
+     "G_error": 6.413278119401965
     },
     "pocket_full_historical_bias": {
      "G_polls": 8.989638452842437,
      "G_used": 7.164330122009899,
      "bias_shift_assumed": -2.932309892200151,
-     "polling_miss": 4.869129551492371,
-     "G_error": 6.694437882324909
+     "polling_miss": 4.870484830092559,
+     "G_error": 6.695793160925097
     }
    }
   },
   "ordering": {
-   "n_with_margins": 34,
+   "n_with_margins": 35,
    "of": 35,
-   "pending": [
-    "2026|OR|S|regular"
-   ],
+   "pending": [],
    "all": {
-    "n": 34,
+    "n": 35,
     "polls_only": {
-     "tau_b": 0.8752228163992871,
-     "pairs_right": 0.9376114081996435
+     "tau_b": 0.864592399982936,
+     "pairs_right": 0.9319327731092437
     },
     "polls_fundamentals": {
-     "tau_b": 0.8787878787878789,
-     "pairs_right": 0.9393939393939394
+     "tau_b": 0.864592399982936,
+     "pairs_right": 0.9319327731092437
     },
     "polls_fundamentals_biasadj": {
-     "tau_b": 0.8645276292335118,
-     "pairs_right": 0.9322638146167558
+     "tau_b": 0.8544998816951975,
+     "pairs_right": 0.926890756302521
     },
     "pocket_senate_wide_shift": {
-     "tau_b": 0.8680926916221036,
-     "pairs_right": 0.9340463458110517
+     "tau_b": 0.857864054457777,
+     "pairs_right": 0.9285714285714286
     },
     "pocket_full_historical_bias": {
-     "tau_b": 0.8787878787878789,
-     "pairs_right": 0.9393939393939394
+     "tau_b": 0.864592399982936,
+     "pairs_right": 0.9319327731092437
     },
     "baseline_pvi": {
-     "tau_b": 0.8222769926176304,
-     "pairs_right": 0.9037433155080213
+     "tau_b": 0.8135004842177161,
+     "pairs_right": 0.8991596638655462
     },
     "baseline_cook": {
-     "n": 34,
-     "tau_b": 0.8709617024215445,
-     "pairs_right": 0.893048128342246
+     "n": 35,
+     "tau_b": 0.871133735069627,
+     "pairs_right": 0.892436974789916
     }
    },
    "contested": {
@@ -21743,7 +21799,7 @@
     {
      "race": "2026|IL|S|regular",
      "mu": 15.28,
-     "actual": 26.14,
+     "actual": 26.15,
      "rank_forecast": 5,
      "rank_actual": 4,
      "displacement": -1
@@ -21934,59 +21990,86 @@
     }
    ],
    "mean_abs_displacement": 1.4074074074074074,
-   "tipping_point": null,
-   "tipping_point_pending": [
-    "2026|OR|S|regular"
-   ]
+   "tipping_point": {
+    "race": "2026|KS|S|regular",
+    "actual": 5.532519778094481,
+    "versions": {
+     "polls_only": {
+      "p_tipping_point": 0.097325,
+      "forecast_position": 17,
+      "needed_position": 17
+     },
+     "polls_fundamentals": {
+      "p_tipping_point": 0.09675,
+      "forecast_position": 17,
+      "needed_position": 17
+     },
+     "polls_fundamentals_biasadj": {
+      "p_tipping_point": 0.11165,
+      "forecast_position": 17,
+      "needed_position": 17
+     },
+     "pocket_senate_wide_shift": {
+      "p_tipping_point": 0.112275,
+      "forecast_position": 17,
+      "needed_position": 17
+     },
+     "pocket_full_historical_bias": {
+      "p_tipping_point": 0.09825,
+      "forecast_position": 17,
+      "needed_position": 17
+     }
+    }
+   }
   },
   "layers": {
    "reference_version": "polls_fundamentals",
    "df_t_used": 3.9,
    "national_senate": {
     "n": 27,
-    "miss": 4.5864836332117385,
+    "miss": 4.586808026623719,
     "sd_assumed": 3.2922356210659323,
-    "z": 1.393121319708814,
-    "p": 0.11846518738005388
+    "z": 1.3932198525750235,
+    "p": 0.11844634218451226
    },
    "national_house": {
-    "n": 95,
-    "miss": 7.714233454553957,
+    "n": 100,
+    "miss": 7.63235774998412,
     "sd_assumed": 2.3306142350553474,
-    "z": 3.309957237247699,
-    "p": 0.009599423348847053
+    "z": 3.2748267109948666,
+    "p": 0.00995551472663697
    },
-   "n_races": 122,
+   "n_races": 127,
    "region": {
     "sigma_assumed": 0.47638341360970904,
     "by_region": {
      "Midwest": {
-      "n": 30,
-      "mean": -2.459213849815428,
-      "se": 0.6981488712567712,
-      "z": -2.909644020319844,
-      "p": 0.0036184063138910098
+      "n": 35,
+      "mean": -2.2784792060027406,
+      "se": 0.6276470784065875,
+      "z": -2.891615410716242,
+      "p": 0.003832667950782186
      },
      "Northeast": {
       "n": 7,
-      "mean": 0.7322668515455659,
-      "se": 1.3866799338198883,
-      "z": 0.499422475980242,
-      "p": 0.6174817885133531
+      "mean": 0.7788559079606783,
+      "se": 1.3872486238715802,
+      "z": 0.5310024762972131,
+      "p": 0.5954170631711084
      },
      "South": {
       "n": 65,
-      "mean": 0.9635588121678735,
-      "se": 0.6722460289386354,
-      "z": 1.1694709424914136,
-      "p": 0.24221394181137423
+      "mean": 1.0315237309254033,
+      "se": 0.6716577042368862,
+      "z": 1.2526896425982634,
+      "p": 0.21031867678957417
      },
      "West": {
       "n": 20,
-      "mean": 0.30096123713661754,
-      "se": 1.5645306823637974,
-      "z": 0.1840234780478971,
-      "p": 0.853995036629391
+      "mean": 0.3622869172110004,
+      "se": 1.5666953342194343,
+      "z": 0.2212410650503856,
+      "p": 0.8249047360992421
      }
     }
    },
@@ -21994,51 +22077,51 @@
     "sd_assumed": 0.07836006383184495,
     "bias_adjusted_lean_correction": 0.0820784840431592,
     "pooled": {
-     "n": 122,
-     "slope": 0.06192082606748069,
-     "se": 0.047125592760064575,
-     "z_vs_assumed_sd": 0.677180563972342,
-     "p": 0.4982913978661724
+     "n": 127,
+     "slope": 0.057797889018862986,
+     "se": 0.04633372449796499,
+     "z_vs_assumed_sd": 0.6349073136969804,
+     "p": 0.525488866793749
     },
     "senate": {
      "n": 27,
-     "slope": 0.1547498686370796,
-     "se": 0.06658254380225961,
-     "z_vs_assumed_sd": 1.5049434832385653,
-     "p": 0.13233860761607386
+     "slope": 0.15478404663623813,
+     "se": 0.06658529690078535,
+     "z_vs_assumed_sd": 1.5052497683966517,
+     "p": 0.13225987423015714
     },
     "house": {
-     "n": 95,
-     "slope": -0.007844983582446112,
-     "se": 0.063831173884821,
-     "z_vs_assumed_sd": -0.07762092977657012,
-     "p": 0.9381295930554179
+     "n": 100,
+     "slope": -0.013887200740831407,
+     "se": 0.062143453267520576,
+     "z_vs_assumed_sd": -0.13885736992097028,
+     "p": 0.8895628584085974
     }
    },
    "coverage": {
-    "n": 122,
+    "n": 127,
     "expected": {
      "50": 0.5,
      "80": 0.8,
      "95": 0.95
     },
     "t_used": {
-     "50": 0.5163934426229508,
-     "80": 0.9098360655737705,
-     "95": 0.9672131147540983
+     "50": 0.5118110236220472,
+     "80": 0.9133858267716536,
+     "95": 0.968503937007874
     },
     "t6": {
-     "50": 0.6147540983606558,
-     "80": 0.9344262295081968,
-     "95": 0.9672131147540983
+     "50": 0.6062992125984252,
+     "80": 0.937007874015748,
+     "95": 0.968503937007874
     },
     "normal": {
-     "50": 0.7213114754098361,
-     "80": 0.9344262295081968,
-     "95": 0.9672131147540983
+     "50": 0.7244094488188977,
+     "80": 0.937007874015748,
+     "95": 0.968503937007874
     },
     "by_chamber_t_used": {
-     "house": 0.9052631578947369,
+     "house": 0.91,
      "senate": 0.9259259259259259
     },
     "note": "share of races whose error, after removing the chamber's realized national miss, falls inside the central interval of the race-level error (region, slope and race-specific layers)"
@@ -22056,29 +22139,29 @@
       "error": -12.323466517446555,
       "layers": {
        "national": {
-        "value": 4.5864836332117385,
+        "value": 4.586808026623719,
         "sd": 3.2922356210659323,
-        "z": 1.393121319708814,
-        "p": 0.11846518738005388
+        "z": 1.3932198525750235,
+        "p": 0.11844634218451226
        },
        "region": {
-        "value": 0.30096123713661754,
+        "value": 0.3622869172110004,
         "sd": 0.47638341360970904,
-        "z": 0.1840234780478971,
-        "p": 0.853995036629391,
+        "z": 0.2212410650503856,
+        "p": 0.8249047360992421,
         "n": 20
        },
        "slope": {
-        "value": -2.229149738429305,
+        "value": -2.0807240046790674,
         "sd": 2.820962297946418,
-        "z": 0.677180563972342,
-        "p": 0.4982913978661724
+        "z": 0.6349073136969804,
+        "p": 0.525488866793749
        },
        "race": {
-        "value": -14.981761649365607,
+        "value": -15.191837456602206,
         "sd": 10.01408617466379,
-        "z": -1.4960687763273217,
-        "p": 0.1004692931463087
+        "z": -1.517046807030523,
+        "p": 0.09718821441425661
        }
       },
       "total": {
@@ -22092,39 +22175,39 @@
       "region": "Midwest",
       "lean": 12.0,
       "mu": 15.281227472959172,
-      "actual": 26.14447817697052,
-      "error": 10.863250704011348,
+      "actual": 26.15364304223161,
+      "error": 10.87241556927244,
       "layers": {
        "national": {
-        "value": 4.5864836332117385,
+        "value": 4.586808026623719,
         "sd": 3.2922356210659323,
-        "z": 1.393121319708814,
-        "p": 0.11846518738005388
+        "z": 1.3932198525750235,
+        "p": 0.11844634218451226
        },
        "region": {
-        "value": -2.459213849815428,
+        "value": -2.2784792060027406,
         "sd": 0.47638341360970904,
-        "z": -2.909644020319844,
-        "p": 0.0036184063138910098,
-        "n": 30
+        "z": -2.891615410716242,
+        "p": 0.003832667950782186,
+        "n": 35
        },
        "slope": {
-        "value": 0.7430499128097683,
+        "value": 0.6935746682263558,
         "sd": 0.9403207659821393,
-        "z": 0.677180563972342,
-        "p": 0.4982913978661724
+        "z": 0.6349073136969804,
+        "p": 0.525488866793749
        },
        "race": {
-        "value": 7.99293100780527,
+        "value": 7.8705120804251045,
         "sd": 7.731511183272043,
-        "z": 1.0338122545950443,
-        "p": 0.21445612528006514
+        "z": 1.0179784900853284,
+        "p": 0.22022552927446684
        }
       },
       "total": {
-       "value": 10.863250704011348,
+       "value": 10.87241556927244,
        "sd": 8.469133654712017,
-       "z": 1.282687361766608
+       "z": 1.2837695108546663
       }
      },
      {
@@ -22136,29 +22219,29 @@
       "error": 10.60990066461191,
       "layers": {
        "national": {
-        "value": 4.5864836332117385,
+        "value": 4.586808026623719,
         "sd": 3.2922356210659323,
-        "z": 1.393121319708814,
-        "p": 0.11846518738005388
+        "z": 1.3932198525750235,
+        "p": 0.11844634218451226
        },
        "region": {
-        "value": 0.9635588121678735,
+        "value": 1.0315237309254033,
         "sd": 0.47638341360970904,
-        "z": 1.1694709424914136,
-        "p": 0.24221394181137423,
+        "z": 1.2526896425982634,
+        "p": 0.21031867678957417,
         "n": 65
        },
        "slope": {
-        "value": -1.3622581734845753,
+        "value": -1.2715535584149857,
         "sd": 1.7239214043005888,
-        "z": 0.677180563972342,
-        "p": 0.4982913978661724
+        "z": 0.6349073136969804,
+        "p": 0.525488866793749
        },
        "race": {
-        "value": 6.422116392716873,
+        "value": 6.263122465477775,
         "sd": 9.502556817351627,
-        "z": 0.6758303597817081,
-        "p": 0.38904982434484514
+        "z": 0.6590986600618205,
+        "p": 0.39976377424083515
        }
       },
       "total": {
@@ -22176,29 +22259,29 @@
       "error": 10.432297014009356,
       "layers": {
        "national": {
-        "value": 4.5864836332117385,
+        "value": 4.586808026623719,
         "sd": 3.2922356210659323,
-        "z": 1.393121319708814,
-        "p": 0.11846518738005388
+        "z": 1.3932198525750235,
+        "p": 0.11844634218451226
        },
        "region": {
-        "value": 0.9635588121678735,
+        "value": 1.0315237309254033,
         "sd": 0.47638341360970904,
-        "z": 1.1694709424914136,
-        "p": 0.24221394181137423,
+        "z": 1.2526896425982634,
+        "p": 0.21031867678957417,
         "n": 65
        },
        "slope": {
-        "value": -1.7337831298894595,
+        "value": -1.6183408925281637,
         "sd": 2.1940817872916587,
-        "z": 0.677180563972342,
-        "p": 0.4982913978661724
+        "z": 0.6349073136969804,
+        "p": 0.525488866793749
        },
        "race": {
-        "value": 6.616037698519204,
+        "value": 6.432306148988397,
         "sd": 10.169845392664662,
-        "z": 0.6505544030483728,
-        "p": 0.4053316470266661
+        "z": 0.6324880959968094,
+        "p": 0.4173210212125767
        }
       },
       "total": {
@@ -22216,29 +22299,29 @@
       "error": 9.50271835775985,
       "layers": {
        "national": {
-        "value": 4.5864836332117385,
+        "value": 4.586808026623719,
         "sd": 3.2922356210659323,
-        "z": 1.393121319708814,
-        "p": 0.11846518738005388
+        "z": 1.3932198525750235,
+        "p": 0.11844634218451226
        },
        "region": {
-        "value": 0.9635588121678735,
+        "value": 1.0315237309254033,
         "sd": 0.47638341360970904,
-        "z": 1.1694709424914136,
-        "p": 0.24221394181137423,
+        "z": 1.2526896425982634,
+        "p": 0.21031867678957417,
         "n": 65
        },
        "slope": {
-        "value": -0.7430499128097683,
+        "value": -0.6935746682263558,
         "sd": 0.9403207659821393,
-        "z": 0.677180563972342,
-        "p": 0.4982913978661724
+        "z": 0.6349073136969804,
+        "p": 0.525488866793749
        },
        "race": {
-        "value": 4.6957258251900065,
+        "value": 4.577961268437083,
         "sd": 4.511152692378601,
-        "z": 1.0409148493517486,
-        "p": 0.21191830013770252
+        "z": 1.0148096463618606,
+        "p": 0.22139894841466606
        }
       },
       "total": {
@@ -22256,29 +22339,29 @@
       "error": 9.11208738804502,
       "layers": {
        "national": {
-        "value": 4.5864836332117385,
+        "value": 4.586808026623719,
         "sd": 3.2922356210659323,
-        "z": 1.393121319708814,
-        "p": 0.11846518738005388
+        "z": 1.3932198525750235,
+        "p": 0.11844634218451226
        },
        "region": {
-        "value": 0.9635588121678735,
+        "value": 1.0315237309254033,
         "sd": 0.47638341360970904,
-        "z": 1.1694709424914136,
-        "p": 0.24221394181137423,
+        "z": 1.2526896425982634,
+        "p": 0.21031867678957417,
         "n": 65
        },
        "slope": {
-        "value": -0.12384165213496139,
+        "value": -0.11559577803772597,
         "sd": 0.1567201276636899,
-        "z": 0.677180563972342,
-        "p": 0.4982913978661724
+        "z": 0.6349073136969804,
+        "p": 0.525488866793749
        },
        "race": {
-        "value": 3.6858865948003703,
+        "value": 3.609351408533625,
         "sd": 4.954136194654946,
-        "z": 0.7440018703517075,
-        "p": 0.3479456930982072
+        "z": 0.7285531254525827,
+        "p": 0.3569068172945361
        }
       },
       "total": {
@@ -22292,39 +22375,39 @@
       "region": "Northeast",
       "lean": 8.0,
       "mu": 19.62116147520985,
-      "actual": 28.6699108841769,
-      "error": 9.048749408967051,
+      "actual": 28.66950464103928,
+      "error": 9.04834316582943,
       "layers": {
        "national": {
-        "value": 4.5864836332117385,
+        "value": 4.586808026623719,
         "sd": 3.2922356210659323,
-        "z": 1.393121319708814,
-        "p": 0.11846518738005388
+        "z": 1.3932198525750235,
+        "p": 0.11844634218451226
        },
        "region": {
-        "value": 0.7322668515455659,
+        "value": 0.7788559079606783,
         "sd": 0.47638341360970904,
-        "z": 0.499422475980242,
-        "p": 0.6174817885133531,
+        "z": 0.5310024762972131,
+        "p": 0.5954170631711084,
         "n": 7
        },
        "slope": {
-        "value": 0.49536660853984554,
+        "value": 0.4623831121509039,
         "sd": 0.6268805106547596,
-        "z": 0.677180563972342,
-        "p": 0.4982913978661724
+        "z": 0.6349073136969804,
+        "p": 0.525488866793749
        },
        "race": {
-        "value": 3.2346323156699017,
+        "value": 3.2202961190941286,
         "sd": 9.637297956406806,
-        "z": 0.33563684865834637,
-        "p": 0.6563395734946913
+        "z": 0.33414927437760694,
+        "p": 0.6577263167642284
        }
       },
       "total": {
-       "value": 9.048749408967051,
+       "value": 9.04834316582943,
        "sd": 10.214511619092683,
-       "z": 0.8858719580927764
+       "z": 0.8858321869169463
       }
      },
      {
@@ -22336,29 +22419,29 @@
       "error": 8.77020500851378,
       "layers": {
        "national": {
-        "value": 4.5864836332117385,
+        "value": 4.586808026623719,
         "sd": 3.2922356210659323,
-        "z": 1.393121319708814,
-        "p": 0.11846518738005388
+        "z": 1.3932198525750235,
+        "p": 0.11844634218451226
        },
        "region": {
-        "value": 0.9635588121678735,
+        "value": 1.0315237309254033,
         "sd": 0.47638341360970904,
-        "z": 1.1694709424914136,
-        "p": 0.24221394181137423,
+        "z": 1.2526896425982634,
+        "p": 0.21031867678957417,
         "n": 65
        },
        "slope": {
-        "value": -0.12384165213496139,
+        "value": -0.11559577803772597,
         "sd": 0.1567201276636899,
-        "z": 0.677180563972342,
-        "p": 0.4982913978661724
+        "z": 0.6349073136969804,
+        "p": 0.525488866793749
        },
        "race": {
-        "value": 3.34400421526913,
+        "value": 3.2674690290023847,
         "sd": 5.572038921784275,
-        "z": 0.6001401394013083,
-        "p": 0.4395271521509481
+        "z": 0.586404559420428,
+        "p": 0.44924466981088373
        }
       },
       "total": {
@@ -22376,29 +22459,29 @@
       "error": 8.617570397506157,
       "layers": {
        "national": {
-        "value": 4.5864836332117385,
+        "value": 4.586808026623719,
         "sd": 3.2922356210659323,
-        "z": 1.393121319708814,
-        "p": 0.11846518738005388
+        "z": 1.3932198525750235,
+        "p": 0.11844634218451226
        },
        "region": {
-        "value": 0.9635588121678735,
+        "value": 1.0315237309254033,
         "sd": 0.47638341360970904,
-        "z": 1.1694709424914136,
-        "p": 0.24221394181137423,
+        "z": 1.2526896425982634,
+        "p": 0.21031867678957417,
         "n": 65
        },
        "slope": {
-        "value": -1.3622581734845753,
+        "value": -1.2715535584149857,
         "sd": 1.7239214043005888,
-        "z": 0.677180563972342,
-        "p": 0.4982913978661724
+        "z": 0.6349073136969804,
+        "p": 0.525488866793749
        },
        "race": {
-        "value": 4.42978612561112,
+        "value": 4.27079219837202,
         "sd": 8.99861158141525,
-        "z": 0.49227440094868813,
-        "p": 0.5204752593091537
+        "z": 0.4746056833025717,
+        "p": 0.5347413548229406
        }
       },
       "total": {
@@ -22416,29 +22499,29 @@
       "error": 8.354699164613521,
       "layers": {
        "national": {
-        "value": 4.5864836332117385,
+        "value": 4.586808026623719,
         "sd": 3.2922356210659323,
-        "z": 1.393121319708814,
-        "p": 0.11846518738005388
+        "z": 1.3932198525750235,
+        "p": 0.11844634218451226
        },
        "region": {
-        "value": 0.30096123713661754,
+        "value": 0.3622869172110004,
         "sd": 0.47638341360970904,
-        "z": 0.1840234780478971,
-        "p": 0.853995036629391,
+        "z": 0.2212410650503856,
+        "p": 0.8249047360992421,
         "n": 20
        },
        "slope": {
-        "value": 0.7430499128097683,
+        "value": 0.6935746682263558,
         "sd": 0.9403207659821393,
-        "z": 0.677180563972342,
-        "p": 0.4982913978661724
+        "z": 0.6349073136969804,
+        "p": 0.525488866793749
        },
        "race": {
-        "value": 2.724204381455397,
+        "value": 2.712029552552446,
         "sd": 10.36125219541974,
-        "z": 0.2629223119054712,
-        "p": 0.7260000990993848
+        "z": 0.26174727739484194,
+        "p": 0.7271555013234126
        }
       },
       "total": {
@@ -22456,29 +22539,29 @@
       "error": 8.032088607453943,
       "layers": {
        "national": {
-        "value": 4.5864836332117385,
+        "value": 4.586808026623719,
         "sd": 3.2922356210659323,
-        "z": 1.393121319708814,
-        "p": 0.11846518738005388
+        "z": 1.3932198525750235,
+        "p": 0.11844634218451226
        },
        "region": {
-        "value": 0.9635588121678735,
+        "value": 1.0315237309254033,
         "sd": 0.47638341360970904,
-        "z": 1.1694709424914136,
-        "p": 0.24221394181137423,
+        "z": 1.2526896425982634,
+        "p": 0.21031867678957417,
         "n": 65
        },
        "slope": {
-        "value": -1.8576247820244207,
+        "value": -1.7339366705658896,
         "sd": 2.3508019149553485,
-        "z": 0.677180563972342,
-        "p": 0.4982913978661724
+        "z": 0.6349073136969804,
+        "p": 0.525488866793749
        },
        "race": {
-        "value": 4.339670944098752,
+        "value": 4.14769352047071,
         "sd": 9.36718855536942,
-        "z": 0.46328425209410184,
-        "p": 0.5440290839125094
+        "z": 0.44278958365722093,
+        "p": 0.5611304980671273
        }
       },
       "total": {
@@ -22496,29 +22579,29 @@
       "error": 7.60339758678548,
       "layers": {
        "national": {
-        "value": 4.5864836332117385,
+        "value": 4.586808026623719,
         "sd": 3.2922356210659323,
-        "z": 1.393121319708814,
-        "p": 0.11846518738005388
+        "z": 1.3932198525750235,
+        "p": 0.11844634218451226
        },
        "region": {
-        "value": 0.30096123713661754,
+        "value": 0.3622869172110004,
         "sd": 0.47638341360970904,
-        "z": 0.1840234780478971,
-        "p": 0.853995036629391,
+        "z": 0.2212410650503856,
+        "p": 0.8249047360992421,
         "n": 20
        },
        "slope": {
-        "value": 0.49536660853984554,
+        "value": 0.4623831121509039,
         "sd": 0.6268805106547596,
-        "z": 0.677180563972342,
-        "p": 0.4982913978661724
+        "z": 0.6349073136969804,
+        "p": 0.525488866793749
        },
        "race": {
-        "value": 2.2205861078972786,
+        "value": 2.191919530799857,
         "sd": 10.3849299961718,
-        "z": 0.21382773968778354,
-        "p": 0.7749928889055241
+        "z": 0.21106733811473594,
+        "p": 0.7777888605980442
        }
       },
       "total": {
@@ -22536,29 +22619,29 @@
       "error": 6.885425769095116,
       "layers": {
        "national": {
-        "value": 4.5864836332117385,
+        "value": 4.586808026623719,
         "sd": 3.2922356210659323,
-        "z": 1.393121319708814,
-        "p": 0.11846518738005388
+        "z": 1.3932198525750235,
+        "p": 0.11844634218451226
        },
        "region": {
-        "value": 0.9635588121678735,
+        "value": 1.0315237309254033,
         "sd": 0.47638341360970904,
-        "z": 1.1694709424914136,
-        "p": 0.24221394181137423,
+        "z": 1.2526896425982634,
+        "p": 0.21031867678957417,
         "n": 65
        },
        "slope": {
-        "value": -0.9907332170796911,
+        "value": -0.9247662243018078,
         "sd": 1.2537610213095192,
-        "z": 0.677180563972342,
-        "p": 0.4982913978661724
+        "z": 0.6349073136969804,
+        "p": 0.525488866793749
        },
        "race": {
-        "value": 2.326116540795195,
+        "value": 2.191860235847802,
         "sd": 6.640248155609064,
-        "z": 0.350305664228875,
-        "p": 0.6427559654224987
+        "z": 0.330087096819766,
+        "p": 0.6615216953545273
        }
       },
       "total": {
@@ -22576,29 +22659,29 @@
       "error": -6.555555080415395,
       "layers": {
        "national": {
-        "value": 4.5864836332117385,
+        "value": 4.586808026623719,
         "sd": 3.2922356210659323,
-        "z": 1.393121319708814,
-        "p": 0.11846518738005388
+        "z": 1.3932198525750235,
+        "p": 0.11844634218451226
        },
        "region": {
-        "value": -2.459213849815428,
+        "value": -2.2784792060027406,
         "sd": 0.47638341360970904,
-        "z": -2.909644020319844,
-        "p": 0.0036184063138910098,
-        "n": 30
+        "z": -2.891615410716242,
+        "p": 0.003832667950782186,
+        "n": 35
        },
        "slope": {
-        "value": -1.8576247820244207,
+        "value": -1.7339366705658896,
         "sd": 2.3508019149553485,
-        "z": 0.677180563972342,
-        "p": 0.4982913978661724
+        "z": 0.6349073136969804,
+        "p": 0.525488866793749
        },
        "race": {
-        "value": -6.825200081787286,
+        "value": -7.129947230470482,
         "sd": 6.335498608891562,
-        "z": -1.0772948591936318,
-        "p": 0.1993928406186736
+        "z": -1.1253963848187023,
+        "p": 0.18399423847065607
        }
       },
       "total": {
@@ -22616,29 +22699,29 @@
       "error": 5.679521413686361,
       "layers": {
        "national": {
-        "value": 4.5864836332117385,
+        "value": 4.586808026623719,
         "sd": 3.2922356210659323,
-        "z": 1.393121319708814,
-        "p": 0.11846518738005388
+        "z": 1.3932198525750235,
+        "p": 0.11844634218451226
        },
        "region": {
-        "value": -2.459213849815428,
+        "value": -2.2784792060027406,
         "sd": 0.47638341360970904,
-        "z": -2.909644020319844,
-        "p": 0.0036184063138910098,
-        "n": 30
+        "z": -2.891615410716242,
+        "p": 0.003832667950782186,
+        "n": 35
        },
        "slope": {
-        "value": 0.37152495640488414,
+        "value": 0.3467873341131779,
         "sd": 0.47016038299106966,
-        "z": 0.677180563972342,
-        "p": 0.4982913978661724
+        "z": 0.6349073136969804,
+        "p": 0.525488866793749
        },
        "race": {
-        "value": 3.1807266738851663,
+        "value": 3.024405258952205,
         "sd": 6.331791254486533,
-        "z": 0.502342314527724,
-        "p": 0.5124717432080061
+        "z": 0.47765397458565845,
+        "p": 0.5322601455395949
        }
       },
       "total": {
@@ -22656,29 +22739,29 @@
       "error": 5.467066221900129,
       "layers": {
        "national": {
-        "value": 4.5864836332117385,
+        "value": 4.586808026623719,
         "sd": 3.2922356210659323,
-        "z": 1.393121319708814,
-        "p": 0.11846518738005388
+        "z": 1.3932198525750235,
+        "p": 0.11844634218451226
        },
        "region": {
-        "value": 0.7322668515455659,
+        "value": 0.7788559079606783,
         "sd": 0.47638341360970904,
-        "z": 0.499422475980242,
-        "p": 0.6174817885133531,
+        "z": 0.5310024762972131,
+        "p": 0.5954170631711084,
         "n": 7
        },
        "slope": {
-        "value": 0.24768330426992277,
+        "value": 0.23119155607545194,
         "sd": 0.3134402553273798,
-        "z": 0.677180563972342,
-        "p": 0.4982913978661724
+        "z": 0.6349073136969804,
+        "p": 0.525488866793749
        },
        "race": {
-        "value": -0.0993675671270978,
+        "value": -0.12978926875971963,
         "sd": 5.565423088196808,
-        "z": -0.01785444979696823,
-        "p": 0.9808473991843276
+        "z": -0.02332064727207851,
+        "p": 0.9749861878750661
        }
       },
       "total": {
@@ -22696,29 +22779,29 @@
       "error": 4.40395944360039,
       "layers": {
        "national": {
-        "value": 4.5864836332117385,
+        "value": 4.586808026623719,
         "sd": 3.2922356210659323,
-        "z": 1.393121319708814,
-        "p": 0.11846518738005388
+        "z": 1.3932198525750235,
+        "p": 0.11844634218451226
        },
        "region": {
-        "value": -2.459213849815428,
+        "value": -2.2784792060027406,
         "sd": 0.47638341360970904,
-        "z": -2.909644020319844,
-        "p": 0.0036184063138910098,
-        "n": 30
+        "z": -2.891615410716242,
+        "p": 0.003832667950782186,
+        "n": 35
        },
        "slope": {
-        "value": -0.7430499128097683,
+        "value": -0.6935746682263558,
         "sd": 0.9403207659821393,
-        "z": 0.677180563972342,
-        "p": 0.4982913978661724
+        "z": 0.6349073136969804,
+        "p": 0.525488866793749
        },
        "race": {
-        "value": 3.0197395730138474,
+        "value": 2.7892052912057674,
         "sd": 4.866602869627628,
-        "z": 0.6205025669671923,
-        "p": 0.42543790076318105
+        "z": 0.5731318880801107,
+        "p": 0.4587984968156112
        }
       },
       "total": {
@@ -22736,29 +22819,29 @@
       "error": 3.9501232593803763,
       "layers": {
        "national": {
-        "value": 4.5864836332117385,
+        "value": 4.586808026623719,
         "sd": 3.2922356210659323,
-        "z": 1.393121319708814,
-        "p": 0.11846518738005388
+        "z": 1.3932198525750235,
+        "p": 0.11844634218451226
        },
        "region": {
-        "value": 0.9635588121678735,
+        "value": 1.0315237309254033,
         "sd": 0.47638341360970904,
-        "z": 1.1694709424914136,
-        "p": 0.24221394181137423,
+        "z": 1.2526896425982634,
+        "p": 0.21031867678957417,
         "n": 65
        },
        "slope": {
-        "value": 0.37152495640488414,
+        "value": 0.3467873341131779,
         "sd": 0.47016038299106966,
-        "z": 0.677180563972342,
-        "p": 0.4982913978661724
+        "z": 0.6349073136969804,
+        "p": 0.525488866793749
        },
        "race": {
-        "value": -1.9714441424041198,
+        "value": -2.0149958322819237,
         "sd": 10.393204482463206,
-        "z": -0.18968588039719625,
-        "p": 0.7995814870272437
+        "z": -0.1938762809566474,
+        "p": 0.7952920999030224
        }
       },
       "total": {
@@ -22776,29 +22859,29 @@
       "error": 3.3593033160354926,
       "layers": {
        "national": {
-        "value": 4.5864836332117385,
+        "value": 4.586808026623719,
         "sd": 3.2922356210659323,
-        "z": 1.393121319708814,
-        "p": 0.11846518738005388
+        "z": 1.3932198525750235,
+        "p": 0.11844634218451226
        },
        "region": {
-        "value": 0.9635588121678735,
+        "value": 1.0315237309254033,
         "sd": 0.47638341360970904,
-        "z": 1.1694709424914136,
-        "p": 0.24221394181137423,
+        "z": 1.2526896425982634,
+        "p": 0.21031867678957417,
         "n": 65
        },
        "slope": {
-        "value": -0.6192082606748069,
+        "value": -0.5779788901886298,
         "sd": 0.7836006383184495,
-        "z": 0.677180563972342,
-        "p": 0.4982913978661724
+        "z": 0.6349073136969804,
+        "p": 0.525488866793749
        },
        "race": {
-        "value": -1.5715308686693121,
+        "value": -1.6810495513249997,
         "sd": 5.277023447039061,
-        "z": -0.2978063077493238,
-        "p": 0.6921161196438833
+        "z": -0.3185601823066064,
+        "p": 0.6723589081184703
        }
       },
       "total": {
@@ -22816,29 +22899,29 @@
       "error": 3.2976007611894693,
       "layers": {
        "national": {
-        "value": 4.5864836332117385,
+        "value": 4.586808026623719,
         "sd": 3.2922356210659323,
-        "z": 1.393121319708814,
-        "p": 0.11846518738005388
+        "z": 1.3932198525750235,
+        "p": 0.11844634218451226
        },
        "region": {
-        "value": 0.30096123713661754,
+        "value": 0.3622869172110004,
         "sd": 0.47638341360970904,
-        "z": 0.1840234780478971,
-        "p": 0.853995036629391,
+        "z": 0.2212410650503856,
+        "p": 0.8249047360992421,
         "n": 20
        },
        "slope": {
-        "value": -0.7430499128097683,
+        "value": -0.6935746682263558,
         "sd": 0.9403207659821393,
-        "z": 0.677180563972342,
-        "p": 0.4982913978661724
+        "z": 0.6349073136969804,
+        "p": 0.525488866793749
        },
        "race": {
-        "value": -0.8467941963491183,
+        "value": -0.957919514418894,
         "sd": 5.751090559709207,
-        "z": -0.14724062985228578,
-        "p": 0.8434870903031385
+        "z": -0.16656310737477406,
+        "p": 0.8234012503584625
        }
       },
       "total": {
@@ -22856,29 +22939,29 @@
       "error": 2.73889019212628,
       "layers": {
        "national": {
-        "value": 4.5864836332117385,
+        "value": 4.586808026623719,
         "sd": 3.2922356210659323,
-        "z": 1.393121319708814,
-        "p": 0.11846518738005388
+        "z": 1.3932198525750235,
+        "p": 0.11844634218451226
        },
        "region": {
-        "value": -2.459213849815428,
+        "value": -2.2784792060027406,
         "sd": 0.47638341360970904,
-        "z": -2.909644020319844,
-        "p": 0.0036184063138910098,
-        "n": 30
+        "z": -2.891615410716242,
+        "p": 0.003832667950782186,
+        "n": 35
        },
        "slope": {
         "value": 0.0,
         "sd": 0.0,
-        "z": 0.677180563972342,
-        "p": 0.4982913978661724
+        "z": 0.6349073136969804,
+        "p": 0.525488866793749
        },
        "race": {
-        "value": 0.6116204087299693,
+        "value": 0.4305613715053016,
         "sd": 4.694778484538311,
-        "z": 0.13027673419401312,
-        "p": 0.8612423009486133
+        "z": 0.09171068942300553,
+        "p": 0.901961867837568
        }
       },
       "total": {
@@ -22896,29 +22979,29 @@
       "error": -2.5940341431845066,
       "layers": {
        "national": {
-        "value": 4.5864836332117385,
+        "value": 4.586808026623719,
         "sd": 3.2922356210659323,
-        "z": 1.393121319708814,
-        "p": 0.11846518738005388
+        "z": 1.3932198525750235,
+        "p": 0.11844634218451226
        },
        "region": {
-        "value": -2.459213849815428,
+        "value": -2.2784792060027406,
         "sd": 0.47638341360970904,
-        "z": -2.909644020319844,
-        "p": 0.0036184063138910098,
-        "n": 30
+        "z": -2.891615410716242,
+        "p": 0.003832667950782186,
+        "n": 35
        },
        "slope": {
-        "value": -1.2384165213496139,
+        "value": -1.1559577803772596,
         "sd": 1.567201276636899,
-        "z": 0.677180563972342,
-        "p": 0.4982913978661724
+        "z": 0.6349073136969804,
+        "p": 0.525488866793749
        },
        "race": {
-        "value": -3.482887405231203,
+        "value": -3.7464051834282257,
         "sd": 7.192164099123138,
-        "z": -0.48426139298682486,
-        "p": 0.5269104496250715
+        "z": -0.520900959960714,
+        "p": 0.4979588377743227
        }
       },
       "total": {
@@ -22936,29 +23019,29 @@
       "error": 2.1610744254705008,
       "layers": {
        "national": {
-        "value": 4.5864836332117385,
+        "value": 4.586808026623719,
         "sd": 3.2922356210659323,
-        "z": 1.393121319708814,
-        "p": 0.11846518738005388
+        "z": 1.3932198525750235,
+        "p": 0.11844634218451226
        },
        "region": {
-        "value": 0.9635588121678735,
+        "value": 1.0315237309254033,
         "sd": 0.47638341360970904,
-        "z": 1.1694709424914136,
-        "p": 0.24221394181137423,
+        "z": 1.2526896425982634,
+        "p": 0.21031867678957417,
         "n": 65
        },
        "slope": {
-        "value": -1.8576247820244207,
+        "value": -1.7339366705658896,
         "sd": 2.3508019149553485,
-        "z": 0.677180563972342,
-        "p": 0.4982913978661724
+        "z": 0.6349073136969804,
+        "p": 0.525488866793749
        },
        "race": {
-        "value": -1.5313432378846903,
+        "value": -1.7233206615127317,
         "sd": 6.975462323520236,
-        "z": -0.2195328663336372,
-        "p": 0.7692274587797981
+        "z": -0.24705468707098413,
+        "p": 0.7416763297508681
        }
       },
       "total": {
@@ -22976,29 +23059,29 @@
       "error": 1.992194400444621,
       "layers": {
        "national": {
-        "value": 4.5864836332117385,
+        "value": 4.586808026623719,
         "sd": 3.2922356210659323,
-        "z": 1.393121319708814,
-        "p": 0.11846518738005388
+        "z": 1.3932198525750235,
+        "p": 0.11844634218451226
        },
        "region": {
-        "value": 0.30096123713661754,
+        "value": 0.3622869172110004,
         "sd": 0.47638341360970904,
-        "z": 0.1840234780478971,
-        "p": 0.853995036629391,
+        "z": 0.2212410650503856,
+        "p": 0.8249047360992421,
         "n": 20
        },
        "slope": {
-        "value": -1.2384165213496139,
+        "value": -1.1559577803772596,
         "sd": 1.567201276636899,
-        "z": 0.677180563972342,
-        "p": 0.4982913978661724
+        "z": 0.6349073136969804,
+        "p": 0.525488866793749
        },
        "race": {
-        "value": -1.656833948554121,
+        "value": -1.8009427630128387,
         "sd": 7.435934728208843,
-        "z": -0.22281448252481054,
-        "p": 0.7659193455719602
+        "z": -0.24219453624045556,
+        "p": 0.7465090855247153
        }
       },
       "total": {
@@ -23016,29 +23099,29 @@
       "error": 1.7285057986063252,
       "layers": {
        "national": {
-        "value": 4.5864836332117385,
+        "value": 4.586808026623719,
         "sd": 3.2922356210659323,
-        "z": 1.393121319708814,
-        "p": 0.11846518738005388
+        "z": 1.3932198525750235,
+        "p": 0.11844634218451226
        },
        "region": {
-        "value": -2.459213849815428,
+        "value": -2.2784792060027406,
         "sd": 0.47638341360970904,
-        "z": -2.909644020319844,
-        "p": 0.0036184063138910098,
-        "n": 30
+        "z": -2.891615410716242,
+        "p": 0.003832667950782186,
+        "n": 35
        },
        "slope": {
-        "value": -0.9907332170796911,
+        "value": -0.9247662243018078,
         "sd": 1.2537610213095192,
-        "z": 0.677180563972342,
-        "p": 0.4982913978661724
+        "z": 0.6349073136969804,
+        "p": 0.525488866793749
        },
        "race": {
-        "value": 0.5919692322897058,
+        "value": 0.3449432022871548,
         "sd": 5.508882586463384,
-        "z": 0.1074572244005187,
-        "p": 0.8852826561427983
+        "z": 0.0626158203361896,
+        "p": 0.9329353102854567
        }
       },
       "total": {
@@ -23056,29 +23139,29 @@
       "error": 1.607804497029675,
       "layers": {
        "national": {
-        "value": 4.5864836332117385,
+        "value": 4.586808026623719,
         "sd": 3.2922356210659323,
-        "z": 1.393121319708814,
-        "p": 0.11846518738005388
+        "z": 1.3932198525750235,
+        "p": 0.11844634218451226
        },
        "region": {
-        "value": -2.459213849815428,
+        "value": -2.2784792060027406,
         "sd": 0.47638341360970904,
-        "z": -2.909644020319844,
-        "p": 0.0036184063138910098,
-        "n": 30
+        "z": -2.891615410716242,
+        "p": 0.003832667950782186,
+        "n": 35
        },
        "slope": {
-        "value": -0.6192082606748069,
+        "value": -0.5779788901886298,
         "sd": 0.7836006383184495,
-        "z": 0.677180563972342,
-        "p": 0.4982913978661724
+        "z": 0.6349073136969804,
+        "p": 0.525488866793749
        },
        "race": {
-        "value": 0.09974297430817136,
+        "value": -0.12254543340267343,
         "sd": 4.827827918384079,
-        "z": 0.020660010256031723,
-        "p": 0.9778388826903379
+        "z": -0.025383140301258,
+        "p": 0.9727751252953984
        }
       },
       "total": {
@@ -23096,29 +23179,29 @@
       "error": 1.0896800369212611,
       "layers": {
        "national": {
-        "value": 4.5864836332117385,
+        "value": 4.586808026623719,
         "sd": 3.2922356210659323,
-        "z": 1.393121319708814,
-        "p": 0.11846518738005388
+        "z": 1.3932198525750235,
+        "p": 0.11844634218451226
        },
        "region": {
-        "value": 0.7322668515455659,
+        "value": 0.7788559079606783,
         "sd": 0.47638341360970904,
-        "z": 0.499422475980242,
-        "p": 0.6174817885133531,
+        "z": 0.5310024762972131,
+        "p": 0.5954170631711084,
         "n": 7
        },
        "slope": {
-        "value": 0.49536660853984554,
+        "value": 0.4623831121509039,
         "sd": 0.6268805106547596,
-        "z": 0.677180563972342,
-        "p": 0.4982913978661724
+        "z": 0.6349073136969804,
+        "p": 0.525488866793749
        },
        "race": {
-        "value": -4.724437056375889,
+        "value": -4.73836700981404,
         "sd": 4.941409475179411,
-        "z": -0.9560909858020532,
-        "p": 0.2443172409755904
+        "z": -0.9589100101124489,
+        "p": 0.24316463387475443
        }
       },
       "total": {
@@ -23144,62 +23227,62 @@
       "mc_gap": 0.00038740061944445014,
       "layers": {
        "national": {
-        "contribution": 0.04603198411358024,
-        "brier_alone": 0.04200983453981482,
-        "value": 4.739114111774579
+        "contribution": 0.04450502133055556,
+        "brier_alone": 0.04201117097592593,
+        "value": 4.73943850518656
        },
        "region": {
-        "contribution": -0.005909594216049388,
-        "brier_alone": 0.08776364501018519,
+        "contribution": -0.004449329330092584,
+        "brier_alone": 0.08530660865185184,
         "values": {
-         "Midwest": -2.502206727852789,
-         "Northeast": 0.7509782680844809,
-         "South": 0.9862180481198887,
-         "West": 0.28525904155997456
+         "Midwest": -2.3252662096455876,
+         "Northeast": 0.8002895067804464,
+         "South": 1.0581406011165055,
+         "West": 0.35015758587797774
         }
        },
        "slope": {
-        "contribution": -0.005457366830864203,
-        "brier_alone": 0.08330212628425926,
-        "value": 0.05950253677560646
+        "contribution": -0.004823819718981492,
+        "brier_alone": 0.08253594151666668,
+        "value": 0.055192711455454735
        }
       },
       "race": {
-       "contribution": 0.038988219485185195,
-       "expected_if_right": 0.07769511384814817
+       "contribution": 0.03842137027037036,
+       "expected_if_right": 0.07731677787777774
       }
      },
      "house": {
-      "n": 161,
-      "n_settled_for_layers": 95,
-      "reported": 0.12884974364130433,
-      "reconstructed": 0.12860625371552775,
-      "mc_gap": 0.0002434899257765799,
+      "n": 162,
+      "n_settled_for_layers": 100,
+      "reported": 0.13180800472993826,
+      "reconstructed": 0.13158336671728374,
+      "mc_gap": 0.00022463801265451555,
       "layers": {
        "national": {
-        "contribution": 0.019243326131858123,
-        "brier_alone": 0.11757545665931672,
-        "value": 8.140740434655084
+        "contribution": 0.022168175431224173,
+        "brier_alone": 0.11602958233672842,
+        "value": 8.054100911093753
        },
        "region": {
-        "contribution": -0.00969199817365433,
-        "brier_alone": 0.13815742883555893,
+        "contribution": -0.00995847555203196,
+        "brier_alone": 0.14045819826774675,
         "values": {
-         "Midwest": -2.502206727852789,
-         "Northeast": 0.7509782680844809,
-         "South": 0.9862180481198887,
-         "West": 0.28525904155997456
+         "Midwest": -2.3252662096455876,
+         "Northeast": 0.8002895067804464,
+         "South": 1.0581406011165055,
+         "West": 0.35015758587797774
         }
        },
        "slope": {
-        "contribution": 0.0013854938641561674,
-        "brier_alone": 0.1361768583864907,
-        "value": 0.05950253677560646
+        "contribution": 0.0010237740096964523,
+        "brier_alone": 0.1389380748854938,
+        "value": 0.055192711455454735
        }
       },
       "race": {
-       "contribution": 0.1176694318931678,
-       "expected_if_right": 0.1123270898459627
+       "contribution": 0.11834989282839507,
+       "expected_if_right": 0.11348307013456785
       }
      }
     },
@@ -23212,62 +23295,62 @@
       "mc_gap": -0.00014907289166668503,
       "layers": {
        "national": {
-        "contribution": 0.04488196771929013,
-        "brier_alone": 0.041952797260185186,
-        "value": 4.5864836332117385
+        "contribution": 0.04340685340679013,
+        "brier_alone": 0.041953438379629615,
+        "value": 4.586808026623719
        },
        "region": {
-        "contribution": -0.0057089397617283945,
-        "brier_alone": 0.08624364239351852,
+        "contribution": -0.004248063470061726,
+        "brier_alone": 0.08381758670833334,
         "values": {
-         "Midwest": -2.459213849815428,
-         "Northeast": 0.7322668515455659,
-         "South": 0.9635588121678735,
-         "West": 0.30096123713661754
+         "Midwest": -2.2784792060027406,
+         "Northeast": 0.7788559079606783,
+         "South": 1.0315237309254033,
+         "West": 0.3622869172110004
         }
        },
        "slope": {
-        "contribution": -0.005731216776080245,
-        "brier_alone": 0.0827580827037037,
-        "value": 0.06192082606748069
+        "contribution": -0.005098531117283947,
+        "brier_alone": 0.08201957561018519,
+        "value": 0.057797889018862986
        }
       },
       "race": {
-       "contribution": 0.03934859235833333,
-       "expected_if_right": 0.0782508520861111
+       "contribution": 0.03873014472037036,
+       "expected_if_right": 0.07787170713148146
       }
      },
      "house": {
-      "n": 161,
-      "n_settled_for_layers": 95,
-      "reported": 0.12432447777562114,
-      "reconstructed": 0.12438161722158385,
-      "mc_gap": -5.7139445962708924e-05,
+      "n": 162,
+      "n_settled_for_layers": 100,
+      "reported": 0.12733308912037036,
+      "reconstructed": 0.1273829268314815,
+      "mc_gap": -4.9837711111139216e-05,
       "layers": {
        "national": {
-        "contribution": 0.015644347248654267,
-        "brier_alone": 0.11774350909177005,
-        "value": 7.714233454553957
+        "contribution": 0.018558199453986658,
+        "brier_alone": 0.1162643546430556,
+        "value": 7.63235774998412
        },
        "region": {
-        "contribution": -0.009887336144824146,
-        "brier_alone": 0.13447454412298146,
+        "contribution": -0.010145627558050443,
+        "brier_alone": 0.13681021165709883,
         "values": {
-         "Midwest": -2.459213849815428,
-         "Northeast": 0.7322668515455659,
-         "South": 0.9635588121678735,
-         "West": 0.30096123713661754
+         "Midwest": -2.2784792060027406,
+         "Northeast": 0.7788559079606783,
+         "South": 1.0315237309254033,
+         "West": 0.3622869172110004
         }
        },
        "slope": {
-        "contribution": 0.0014197570658902958,
-        "brier_alone": 0.13238198132950307,
-        "value": 0.06192082606748069
+        "contribution": 0.0010429616608539846,
+        "brier_alone": 0.13520833992731474,
+        "value": 0.057797889018862986
        }
       },
       "race": {
-       "contribution": 0.11720484905186343,
-       "expected_if_right": 0.11295807020279497
+       "contribution": 0.1179273932746913,
+       "expected_if_right": 0.11409643388580241
       }
      }
     },
@@ -23280,62 +23363,62 @@
       "mc_gap": 0.0003022179824074406,
       "layers": {
        "national": {
-        "contribution": 0.060309733358487654,
-        "brier_alone": 0.042419835489814824,
-        "value": 5.624643859679592
+        "contribution": 0.058623948914043184,
+        "brier_alone": 0.04242024695555555,
+        "value": 5.624968253091573
        },
        "region": {
-        "contribution": -0.0073988807706790284,
-        "brier_alone": 0.10528571192222225,
+        "contribution": -0.005739572783179032,
+        "brier_alone": 0.10235717649444445,
         "values": {
-         "Midwest": -2.4653555646477354,
-         "Northeast": 0.5540533243536566,
-         "South": 0.9979776547247039,
-         "West": 0.2606873055925384
+         "Midwest": -2.26661813666912,
+         "Northeast": 0.5959504913625394,
+         "South": 1.0591212881147154,
+         "West": 0.3158548808212448
         }
        },
        "slope": {
-        "contribution": -0.004646583216512357,
-        "brier_alone": 0.09644073590555556,
-        "value": 0.04133123434902248
+        "contribution": -0.004109377028086418,
+        "brier_alone": 0.09571086163888885,
+        "value": 0.03778073071755872
        }
       },
       "race": {
-       "contribution": 0.03992672081759259,
-       "expected_if_right": 0.0751330939972222
+       "contribution": 0.03941599108611112,
+       "expected_if_right": 0.07471604595092593
       }
      },
      "house": {
-      "n": 161,
-      "n_settled_for_layers": 95,
-      "reported": 0.15817480129658384,
-      "reconstructed": 0.1580959789541925,
-      "mc_gap": 7.882234239134367e-05,
+      "n": 162,
+      "n_settled_for_layers": 100,
+      "reported": 0.16200095809413578,
+      "reconstructed": 0.1619384250717592,
+      "mc_gap": 6.253302237657632e-05,
       "layers": {
        "national": {
-        "contribution": 0.04577515409526397,
-        "brier_alone": 0.11809764798571422,
-        "value": 9.533211294856963
+        "contribution": 0.04916399235010292,
+        "brier_alone": 0.11672486350293211,
+        "value": 9.459546396748028
        },
        "region": {
-        "contribution": -0.009379783487422385,
-        "brier_alone": 0.1665914769552795,
+        "contribution": -0.009329282709387864,
+        "brier_alone": 0.16913967947175923,
         "values": {
-         "Midwest": -2.4653555646477354,
-         "Northeast": 0.5540533243536566,
-         "South": 0.9979776547247039,
-         "West": 0.2606873055925384
+         "Midwest": -2.26661813666912,
+         "Northeast": 0.5959504913625394,
+         "South": 1.0591212881147154,
+         "West": 0.3158548808212448
         }
        },
        "slope": {
-        "contribution": 0.0006650879165372898,
-        "brier_alone": 0.16458232061940992,
-        "value": 0.04133123434902248
+        "contribution": 0.00041759082934659836,
+        "brier_alone": 0.16808713504984574,
+        "value": 0.03778073071755872
        }
       },
       "race": {
-       "contribution": 0.12103552042981362,
-       "expected_if_right": 0.11703696404223604
+       "contribution": 0.12168612460169755,
+       "expected_if_right": 0.11806921490447524
       }
      }
     }
@@ -23360,11 +23443,11 @@
         "brier": 0.002630978229166667,
         "brier_expected": 0.04208152177083333,
         "brier_share": 0.007896498512999985,
-        "mean_error": 6.1064155169122,
-        "rmse": 10.233065925683302,
-        "rmse_after_national": 8.324472410110198,
+        "mean_error": 6.106347809722596,
+        "rmse": 10.233001877201254,
+        "rmse_after_national": 8.32437894934677,
         "sd_forecast": 10.048983122404826,
-        "sq_error_share": 0.5350525002679909
+        "sq_error_share": 0.5349645232294532
        },
        "polls_fundamentals": {
         "n": 6,
@@ -23373,11 +23456,11 @@
         "brier": 0.002995066458333333,
         "brier_expected": 0.043746600208333326,
         "brier_share": 0.009162419219684841,
-        "mean_error": 5.692378057034872,
-        "rmse": 9.911827543424522,
-        "rmse_after_national": 8.18927101658139,
+        "mean_error": 5.692310349845267,
+        "rmse": 9.911765733072526,
+        "rmse_after_national": 8.189190327193735,
         "sd_forecast": 10.048983122404826,
-        "sq_error_share": 0.5286549726976223
+        "sq_error_share": 0.5285671206365264
        },
        "polls_fundamentals_biasadj": {
         "n": 6,
@@ -23386,11 +23469,11 @@
         "brier": 0.0016786042708333343,
         "brier_expected": 0.035417229062500014,
         "brier_share": 0.004215274584397884,
-        "mean_error": 7.607848601259488,
-        "rmse": 10.930116091426724,
-        "rmse_after_national": 8.094515333199663,
+        "mean_error": 7.607780894069884,
+        "rmse": 10.930046570582105,
+        "rmse_after_national": 8.094389036372187,
         "sd_forecast": 10.048983122404826,
-        "sq_error_share": 0.5550585597586809
+        "sq_error_share": 0.5549757178103438
        }
       }
      },
@@ -23409,11 +23492,11 @@
         "brier": 0.11386717937500003,
         "brier_expected": 0.07137210633928573,
         "brier_share": 0.398715074778663,
-        "mean_error": 3.568878432230872,
-        "rmse": 6.85141880901942,
-        "rmse_after_national": 5.964436098930017,
+        "mean_error": 3.5701876986967425,
+        "rmse": 6.8535163520695725,
+        "rmse_after_national": 5.96586905929359,
         "sd_forecast": 8.591582034807736,
-        "sq_error_share": 0.3204560912153583
+        "sq_error_share": 0.320564570489211
        },
        "polls_fundamentals": {
         "n": 7,
@@ -23422,11 +23505,11 @@
         "brier": 0.11212280249999997,
         "brier_expected": 0.07195576892857143,
         "brier_share": 0.400169909648582,
-        "mean_error": 3.4351181642219943,
-        "rmse": 6.761893461175337,
-        "rmse_after_national": 5.937070727328406,
+        "mean_error": 3.4364274306878646,
+        "rmse": 6.763997409760793,
+        "rmse_after_national": 5.938518585335272,
         "sd_forecast": 8.591582034807736,
-        "sq_error_share": 0.32417018488306953
+        "sq_error_share": 0.32428080654031066
        },
        "polls_fundamentals_biasadj": {
         "n": 7,
@@ -23435,11 +23518,11 @@
         "brier": 0.11731133223214286,
         "brier_expected": 0.05880652491071429,
         "brier_share": 0.3436879476484766,
-        "mean_error": 4.662304762258228,
-        "rmse": 6.946148112944059,
-        "rmse_after_national": 5.238127952733336,
+        "mean_error": 4.663614028724099,
+        "rmse": 6.948114679370725,
+        "rmse_after_national": 5.2393896336771855,
         "sd_forecast": 8.591582034807736,
-        "sq_error_share": 0.27117902788972104
+        "sq_error_share": 0.271277651210885
        }
       }
      },
@@ -23460,9 +23543,9 @@
         "brier_share": 0.3582856620398134,
         "mean_error": 4.887253770822875,
         "rmse": 5.4580563255402925,
-        "rmse_after_national": 2.4345584385943417,
+        "rmse_after_national": 2.434538721216631,
         "sd_forecast": 6.248869434560127,
-        "sq_error_share": 0.05339125856408982
+        "sq_error_share": 0.053382813597956214
        },
        "polls_fundamentals": {
         "n": 7,
@@ -23473,9 +23556,9 @@
         "brier_share": 0.35582618101692864,
         "mean_error": 4.831502767633686,
         "rmse": 5.402408220697487,
-        "rmse_after_national": 2.4295328698415872,
+        "rmse_after_national": 2.4295001761032564,
         "sd_forecast": 6.248869434560127,
-        "sq_error_share": 0.05428429246953289
+        "sq_error_share": 0.054274880296577406
        },
        "polls_fundamentals_biasadj": {
         "n": 7,
@@ -23486,9 +23569,9 @@
         "brier_share": 0.3905613772342566,
         "mean_error": 5.4000474750358425,
         "rmse": 5.906686976040235,
-        "rmse_after_national": 2.403930497389096,
+        "rmse_after_national": 2.4039608267780777,
         "sd_forecast": 6.248869434560127,
-        "sq_error_share": 0.05711467478787779
+        "sq_error_share": 0.05710937357095227
        }
       }
      },
@@ -23509,9 +23592,9 @@
         "brier_share": 0.23510276466852364,
         "mean_error": 4.589237499294887,
         "rmse": 5.5813847002282655,
-        "rmse_after_national": 3.1801285109215573,
+        "rmse_after_national": 3.1801438158012045,
         "sd_forecast": 4.9453261297516296,
-        "sq_error_share": 0.09110014995256109
+        "sq_error_share": 0.09108809268337952
        },
        "polls_fundamentals": {
         "n": 7,
@@ -23522,9 +23605,9 @@
         "brier_share": 0.2348414901148046,
         "mean_error": 4.544920461645424,
         "rmse": 5.545725866084856,
-        "rmse_after_national": 3.1781285179032683,
+        "rmse_after_national": 3.1781327768328347,
         "sd_forecast": 4.9453261297516296,
-        "sq_error_share": 0.0928905499497751
+        "sq_error_share": 0.0928771925265857
        },
        "polls_fundamentals_biasadj": {
         "n": 7,
@@ -23535,18 +23618,18 @@
         "brier_share": 0.2615354005328688,
         "mean_error": 5.111689563247651,
         "rmse": 6.137483609446221,
-        "rmse_after_national": 3.4354704154502667,
+        "rmse_after_national": 3.4355188660017477,
         "sd_forecast": 4.9453261297516296,
-        "sq_error_share": 0.11664773756372021
+        "sq_error_share": 0.11663725740781883
        }
       }
      }
     ],
     "n": 27,
     "national_miss": {
-     "polls_only": 4.739114111774579,
-     "polls_fundamentals": 4.5864836332117385,
-     "polls_fundamentals_biasadj": 5.624643859679592
+     "polls_only": 4.73943850518656,
+     "polls_fundamentals": 4.586808026623719,
+     "polls_fundamentals_biasadj": 5.624968253091573
     }
    },
    "house": {
@@ -23563,41 +23646,41 @@
        "polls_only": {
         "n": 107,
         "called": 107,
-        "settled": 64,
+        "settled": 65,
         "brier": 0.08938485672897196,
         "brier_expected": 0.06693897504672897,
-        "brier_share": 0.4610396652102031,
-        "mean_error": 7.795409492613103,
-        "rmse": 8.875017218920418,
-        "rmse_after_national": 4.256380497340792,
+        "brier_share": 0.4479101723152134,
+        "mean_error": 7.7883199331920965,
+        "rmse": 8.853348557078398,
+        "rmse_after_national": 4.218351907982452,
         "sd_forecast": 7.441072580549008,
-        "sq_error_share": 0.4154444037433345
+        "sq_error_share": 0.40626273935095414
        },
        "polls_fundamentals": {
         "n": 107,
         "called": 107,
-        "settled": 64,
+        "settled": 65,
         "brier": 0.08748935968457942,
         "brier_expected": 0.0665059674182243,
-        "brier_share": 0.4676882898636235,
-        "mean_error": 7.3010572050820315,
-        "rmse": 8.444107874162414,
-        "rmse_after_national": 4.262421388335405,
+        "brier_share": 0.45381905373600506,
+        "mean_error": 7.293967645661025,
+        "rmse": 8.421746689809346,
+        "rmse_after_national": 4.223548407922966,
         "sd_forecast": 7.441072580549008,
-        "sq_error_share": 0.4151080119093853
+        "sq_error_share": 0.40605742227568253
        },
        "polls_fundamentals_biasadj": {
         "n": 107,
         "called": 107,
-        "settled": 64,
+        "settled": 65,
         "brier": 0.09621839015186917,
         "brier_expected": 0.05405964723130841,
-        "brier_share": 0.40427667993196226,
-        "mean_error": 9.003098467907446,
-        "rmse": 9.952552612342666,
-        "rmse_after_national": 4.275341049309149,
+        "brier_share": 0.3922918327291678,
+        "mean_error": 8.99600890848644,
+        "rmse": 9.932372806783492,
+        "rmse_after_national": 4.235412647474705,
         "sd_forecast": 7.441072580549008,
-        "sq_error_share": 0.4144005672940148
+        "sq_error_share": 0.4056163171146185
        }
       }
      },
@@ -23612,41 +23695,41 @@
        "polls_only": {
         "n": 28,
         "called": 28,
-        "settled": 13,
+        "settled": 16,
         "brier": 0.23133975145089286,
         "brier_expected": 0.1662254271205357,
-        "brier_share": 0.31224742180575066,
-        "mean_error": 9.308837759435812,
-        "rmse": 11.857252662637498,
-        "rmse_after_national": 7.43669494024637,
+        "brier_share": 0.3033552361318601,
+        "mean_error": 8.378493343146479,
+        "rmse": 10.854238342910675,
+        "rmse_after_national": 6.908007654420737,
         "sd_forecast": 5.733945336200788,
-        "sq_error_share": 0.25760562132723847
+        "sq_error_share": 0.26818446964587705
        },
        "polls_fundamentals": {
         "n": 28,
         "called": 28,
-        "settled": 13,
+        "settled": 16,
         "brier": 0.22310662792410715,
         "brier_expected": 0.16142283636160717,
-        "brier_share": 0.31209584288366066,
-        "mean_error": 9.015294195025865,
-        "rmse": 11.628220401118698,
-        "rmse_after_national": 7.458735772537017,
+        "brier_share": 0.30284068077416293,
+        "mean_error": 8.08494977873653,
+        "rmse": 10.629287475097014,
+        "rmse_after_national": 6.915213579351879,
         "sd_forecast": 5.733945336200788,
-        "sq_error_share": 0.2581916387953353
+        "sq_error_share": 0.26794787861049696
        },
        "polls_fundamentals_biasadj": {
         "n": 28,
         "called": 28,
-        "settled": 13,
+        "settled": 16,
         "brier": 0.29665927863839286,
         "brier_expected": 0.14744161421875,
-        "brier_share": 0.3261765945090686,
-        "mean_error": 11.063444653887792,
-        "rmse": 13.2792992241219,
-        "rmse_after_national": 7.5021059981325795,
+        "brier_share": 0.3165070369007076,
+        "mean_error": 10.133100237598457,
+        "rmse": 12.25948855902155,
+        "rmse_after_national": 6.93318210348515,
         "sd_forecast": 5.733945336200788,
-        "sq_error_share": 0.25918423532059465
+        "sq_error_share": 0.26754435975227486
        }
       }
      },
@@ -23660,91 +23743,91 @@
       "versions": {
        "polls_only": {
         "n": 27,
-        "called": 26,
-        "settled": 18,
-        "brier": 0.1808890775240385,
-        "brier_expected": 0.16588111478365383,
-        "brier_share": 0.2267129129840463,
-        "mean_error": 8.524957938462713,
-        "rmse": 11.100509324705246,
-        "rmse_after_national": 7.119973490508362,
-        "sd_forecast": 5.613174987884567,
-        "sq_error_share": 0.326949974929427
+        "called": 27,
+        "settled": 19,
+        "brier": 0.19671126131944447,
+        "brier_expected": 0.1660970720138889,
+        "brier_share": 0.2487345915529266,
+        "mean_error": 8.690179050607654,
+        "rmse": 11.130886704201473,
+        "rmse_after_national": 6.984412809228592,
+        "sd_forecast": 5.613102348537442,
+        "sq_error_share": 0.325552791003169
        },
        "polls_fundamentals": {
         "n": 27,
-        "called": 26,
-        "settled": 18,
-        "brier": 0.1695343789903846,
-        "brier_expected": 0.15998869793269233,
-        "brier_share": 0.22021586725271558,
-        "mean_error": 8.24364958455777,
-        "rmse": 10.88659031573544,
-        "rmse_after_national": 7.130243450850281,
-        "sd_forecast": 5.613174987884567,
-        "sq_error_share": 0.3267003492952796
+        "called": 27,
+        "settled": 19,
+        "brier": 0.1859116062731481,
+        "brier_expected": 0.16037450483796298,
+        "brier_share": 0.24334026548983187,
+        "mean_error": 8.408877977403206,
+        "rmse": 10.913279492456569,
+        "rmse_after_national": 6.99953027746916,
+        "sd_forecast": 5.613102348537442,
+        "sq_error_share": 0.3259946991138204
        },
        "polls_fundamentals_biasadj": {
         "n": 27,
-        "called": 26,
-        "settled": 18,
-        "brier": 0.2640121331009615,
-        "brier_expected": 0.15246575151442304,
-        "brier_share": 0.26954672555896925,
-        "mean_error": 10.31288836471076,
-        "rmse": 12.527545979394782,
-        "rmse_after_national": 7.154833203934218,
-        "sd_forecast": 5.613174987884567,
-        "sq_error_share": 0.3264151973853904
+        "called": 27,
+        "settled": 19,
+        "brier": 0.28304917270833335,
+        "brier_expected": 0.15067212358796295,
+        "brier_share": 0.2912011303701248,
+        "mean_error": 10.478129306400463,
+        "rmse": 12.577921753646152,
+        "rmse_after_national": 7.032100185793204,
+        "sd_forecast": 5.613102348537442,
+        "sq_error_share": 0.32683932313310654
        }
       }
      }
     ],
     "n": 162,
     "national_miss": {
-     "polls_only": 8.140740434655084,
-     "polls_fundamentals": 7.714233454553957,
-     "polls_fundamentals_biasadj": 9.533211294856963
+     "polls_only": 8.054100911093753,
+     "polls_fundamentals": 7.63235774998412,
+     "polls_fundamentals_biasadj": 9.459546396748028
     }
    }
   },
   "poll_audit_scores": {
    "senate": {
-    "n": 34,
+    "n": 35,
     "as_frozen": {
-     "rmse": 7.252030851971247,
-     "mean": 5.017144605364288
+     "rmse": 7.253553082476152,
+     "mean": 4.665705663458503
     },
     "without_blocklisted": {
-     "rmse": 7.340704487461831,
-     "mean": 5.080429826618993
+     "rmse": 7.339690187343754,
+     "mean": 4.727182735534503
     },
     "plus_probable_gaps": {
-     "rmse": 6.484467718206644,
-     "mean": 4.881520503729914
+     "rmse": 6.509350889227849,
+     "mean": 4.533956536156539
     },
     "plus_all_missing": {
-     "rmse": 6.7371601607545,
-     "mean": 4.6622072417172
+     "rmse": 6.754073095560927,
+     "mean": 4.320909367344188
     }
    },
    "house": {
-    "n": 95,
+    "n": 100,
     "as_frozen": {
-     "rmse": 9.433708988348416,
-     "mean": 7.714233454553957
+     "rmse": 9.317070288967722,
+     "mean": 7.63235774998412
     },
     "without_blocklisted": {
-     "rmse": 9.433708988348416,
-     "mean": 7.714233454553957
+     "rmse": 9.317070288967722,
+     "mean": 7.63235774998412
     },
     "plus_probable_gaps": {
-     "rmse": 9.428115288864818,
-     "mean": 7.700823653548664
+     "rmse": 9.32569588301408,
+     "mean": 7.636837679733457
     },
     "plus_all_missing": {
-     "rmse": 9.498268722017963,
-     "mean": 7.685026064949302
+     "rmse": 9.391831444212775,
+     "mean": 7.616439445919169
     }
    }
   },
@@ -23824,7 +23907,7 @@
     },
     {
      "race": "2026|IL|S|regular",
-     "count": 26.14,
+     "count": 26.15,
      "settled": true,
      "status": "Wikipedia count",
      "poll_avg": 13.94,
@@ -24080,9 +24163,9 @@
    "mean_miss": 3.9761904761904754,
    "median_miss": 3.71,
    "mean_error_vs_mu": {
-    "polls_only": 4.3480952380952385,
-    "polls_fundamentals": 4.270476190476191,
-    "polls_fundamentals_biasadj": 5.058095238095238
+    "polls_only": 4.348571428571428,
+    "polls_fundamentals": 4.270952380952381,
+    "polls_fundamentals_biasadj": 5.058571428571429
    }
   },
   "senate_margins": [
@@ -24168,8 +24251,8 @@
    },
    {
     "race": "2026|IL|S|regular",
-    "actual": 26.14,
-    "counted": 26.14,
+    "actual": 26.15,
+    "counted": 26.15,
     "settled": true,
     "source": "wikipedia",
     "mu_polls_only": 15.17,
@@ -24348,9 +24431,9 @@
    },
    {
     "race": "2026|OR|S|regular",
-    "actual": null,
+    "actual": 20.33,
     "counted": 20.33,
-    "settled": false,
+    "settled": true,
     "source": "wikipedia",
     "mu_polls_only": 26.99,
     "mu_polls_fundamentals": 27.62,
@@ -24881,7 +24964,7 @@
    {
     "race": "2026|IL|H|16",
     "actual": null,
-    "counted": -17.39,
+    "counted": -17.28,
     "settled": false,
     "source": "wikipedia",
     "mu_polls_only": -16.68,
@@ -25440,9 +25523,9 @@
    },
    {
     "race": "2026|OH|H|1",
-    "actual": null,
+    "actual": 12.55,
     "counted": 12.55,
-    "settled": false,
+    "settled": true,
     "source": "wikipedia",
     "mu_polls_only": 7.67,
     "mu_polls_fundamentals": 7.97,
@@ -25460,9 +25543,9 @@
    },
    {
     "race": "2026|OH|H|8",
-    "actual": null,
+    "actual": -3.9,
     "counted": -3.9,
-    "settled": false,
+    "settled": true,
     "source": "wikipedia",
     "mu_polls_only": -11.24,
     "mu_polls_fundamentals": -10.74,
@@ -25470,9 +25553,9 @@
    },
    {
     "race": "2026|OH|H|9",
-    "actual": null,
+    "actual": 5.8,
     "counted": 5.8,
-    "settled": false,
+    "settled": true,
     "source": "wikipedia",
     "mu_polls_only": 1.42,
     "mu_polls_fundamentals": 1.71,
@@ -25480,9 +25563,9 @@
    },
    {
     "race": "2026|OH|H|10",
-    "actual": null,
+    "actual": 2.26,
     "counted": 2.26,
-    "settled": false,
+    "settled": true,
     "source": "wikipedia",
     "mu_polls_only": -1.52,
     "mu_polls_fundamentals": -1.23,
@@ -25510,9 +25593,9 @@
    },
    {
     "race": "2026|OH|H|15",
-    "actual": null,
+    "actual": 7.52,
     "counted": 7.52,
-    "settled": false,
+    "settled": true,
     "source": "wikipedia",
     "mu_polls_only": -4.15,
     "mu_polls_fundamentals": -3.87,
@@ -25641,7 +25724,7 @@
    {
     "race": "2026|TN|H|4",
     "actual": null,
-    "counted": 0.15,
+    "counted": 0.19,
     "settled": false,
     "source": "wikipedia",
     "mu_polls_only": -16.68,
@@ -25651,7 +25734,7 @@
    {
     "race": "2026|TN|H|5",
     "actual": null,
-    "counted": -5.03,
+    "counted": -5.02,
     "settled": false,
     "source": "wikipedia",
     "mu_polls_only": -10.36,
@@ -25661,7 +25744,7 @@
    {
     "race": "2026|TN|H|6",
     "actual": null,
-    "counted": -3.32,
+    "counted": -3.29,
     "settled": false,
     "source": "wikipedia",
     "mu_polls_only": -15.8,
@@ -25671,7 +25754,7 @@
    {
     "race": "2026|TN|H|7",
     "actual": null,
-    "counted": -2.21,
+    "counted": -2.2,
     "settled": false,
     "source": "wikipedia",
     "mu_polls_only": -16.68,
@@ -25681,7 +25764,7 @@
    {
     "race": "2026|TN|H|8",
     "actual": null,
-    "counted": -5.38,
+    "counted": -5.37,
     "settled": false,
     "source": "wikipedia",
     "mu_polls_only": -14.87,
@@ -25691,7 +25774,7 @@
    {
     "race": "2026|TN|H|9",
     "actual": null,
-    "counted": -1.15,
+    "counted": -1.13,
     "settled": false,
     "source": "wikipedia",
     "mu_polls_only": -8.57,
@@ -25991,7 +26074,7 @@
    {
     "race": "2026|WA|H|5",
     "actual": null,
-    "counted": -4.63,
+    "counted": -4.62,
     "settled": false,
     "source": "wikipedia",
     "mu_polls_only": -5.79,
