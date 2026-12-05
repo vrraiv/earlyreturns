@@ -626,7 +626,7 @@
           "head": "The fit",
           "text": "Fitting means finding the settings of the unknowns that agree with the polls and the past, and how likely each is. It runs in four stages, on two open libraries, NumPyro and JAX.",
           "stages": [
-            {"tag": "NumPyro", "title": "The model as a program", "text": "The picture above, written in NumPyro, a library for probability models: each unknown, and how every poll and result arises from them. The backtest's fit of 2020 a week out had 14,040 unknowns.", "to": "the model"},
+            {"tag": "NumPyro", "title": "The model as a program", "text": "The picture under One model, written in NumPyro, a library for probability models: each unknown, and how every poll and result arises from them. The backtest's fit of 2020 a week out had 14,040 unknowns.", "to": "the model"},
             {"tag": "JAX", "title": "Compiled, with its gradient", "text": "JAX turns the program into one fast function. For any setting of the unknowns it returns how well that setting fits, and which way each unknown should move to fit better.", "to": "fit and gradient"},
             {"tag": "NUTS", "title": "Four chains explore", "text": "The No-U-Turn Sampler, part of NumPyro, uses the gradient to steer long moves across the settings that fit. Four chains, separate runs started apart, each make 1,000 warm-up moves and then keep 2,000 draws. A draw is one plausible setting of every unknown.", "to": "8,000 draws"},
             {"tag": "Checks", "title": "Read before any forecast", "text": "The four chains must agree, there must be enough independent draws, and the sampler must not have lost its way. A fit that fails is not read."}
