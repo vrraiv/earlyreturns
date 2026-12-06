@@ -91,6 +91,7 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|NC|S|regular,Republican,R,Michael Whatley,39.05,1648867.0,1648867.0
 2026|NC|S|regular,Libertarian,O,Shannon W. Bray,1.33,56085.0,56085.0
 2026|NC|S|regular,Green,O,Michael Dublin,0.87,36713.0,36713.0
+2026|NC|S|regular,Margin of victory,O,Margin of victory,19.7,831782.0,831782.0
 2026|OK|S|regular,Republican,R,Kevin Hern,57.2,639860.0,639860.0
 2026|OK|S|regular,Democratic,D,N'Kiyla Jasmine Thomas,39.29,439522.0,439522.0
 2026|OK|S|regular,Independent,I,Curtis Stinnett,1.31,14635.0,14635.0
