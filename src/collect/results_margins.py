@@ -52,7 +52,9 @@ WRITE_IN = re.compile(r"^\s*(write-?ins?|scattering|others?|all others)\b", re.I
 # Margin definition written into margins_history_*.csv. Bump it when the definition changes: the "margin swung with no
 # new votes" tripwire (settledness) only compares margins computed under the same rule.
 MARGIN_RULE = "fold-third"
-SKIP_ROW = re.compile(r"^(total|turnout|registered|majority|plurality|blank|void|invalid|rejected|over ?votes|under ?votes|"
+# Summary lines in a result box, not candidates. "margin": NC-S's box gained a "Margin of victory" row (831,782 votes,
+# 19.7%) on Dec 6, 2026; at over THIRD_SIG it was folded into Whatley's side and the margin read 0.0 instead of +20.1.
+SKIP_ROW = re.compile(r"^(total|turnout|registered|majority|plurality|margin|blank|void|invalid|rejected|over ?votes|under ?votes|"
                       r"inactive|exhausted|.*\b(hold|gain)\b)", re.I)
 ORD = re.compile(r"(\d+)(?:st|nd|rd|th)\s+congressional district", re.I)
 
