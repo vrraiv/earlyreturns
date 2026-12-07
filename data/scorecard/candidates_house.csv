@@ -691,54 +691,54 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|NM|H|2,Republican,R,Greg Cunningham,41.24,86875.0,86875.0
 2026|NM|H|3,Democratic,D,Teresa Leger Fernández,61.67,141512.0,141512.0
 2026|NM|H|3,Republican,R,Martin Zamora,38.33,87969.0,87969.0
-2026|NY|H|1,Republican,R,Nick LaLota,,,
-2026|NY|H|1,Conservative,O,Nick LaLota,,,
-2026|NY|H|1,Total,O,Nick LaLota,,,
-2026|NY|H|1,Democratic,D,Chris Gallant,,,
-2026|NY|H|2,Republican,R,Andrew Garbarino,,,
-2026|NY|H|2,Conservative,O,Andrew Garbarino,,,
-2026|NY|H|2,Total,O,Andrew Garbarino,,,
-2026|NY|H|2,Democratic,D,Patrick Halpin,,,
-2026|NY|H|2,Working Families,O,Patrick Halpin,,,
-2026|NY|H|2,Total,O,Patrick Halpin,,,
-2026|NY|H|3,Democratic,D,Tom Suozzi,,,
-2026|NY|H|3,Republican,R,Mike LiPetri,,,
-2026|NY|H|3,Conservative,O,Mike LiPetri,,,
-2026|NY|H|3,Total,O,Mike LiPetri,,,
-2026|NY|H|4,Democratic,D,Laura Gillen,,,
-2026|NY|H|4,Republican,R,Jeanine Driscoll,,,
-2026|NY|H|4,Conservative,O,Jeanine Driscoll,,,
-2026|NY|H|4,Total,O,Jeanine Driscoll,,,
-2026|NY|H|4,Libertarian,O,Blay Tarnoff,,,
-2026|NY|H|5,Democratic,D,Gregory Meeks,,,
-2026|NY|H|5,Republican,R,George Marsh,,,
-2026|NY|H|5,Queens United,O,George Marsh,,,
-2026|NY|H|5,Total,O,George Marsh,,,
-2026|NY|H|6,Democratic,D,Grace Meng,,,
-2026|NY|H|6,Republican,R,Joseph Chou,,,
-2026|NY|H|6,Conservative,O,Joseph Chou,,,
-2026|NY|H|6,Total,O,Joseph Chou,,,
-2026|NY|H|7,Democratic,D,Claire Valdez,,,
-2026|NY|H|7,Working Families,O,Claire Valdez,,,
-2026|NY|H|7,Total,O,Claire Valdez,,,
-2026|NY|H|7,Republican,R,Melvin Rivera,,,
-2026|NY|H|7,Conservative,O,Melvin Rivera,,,
-2026|NY|H|7,Total,O,Melvin Rivera,,,
-2026|NY|H|7,Our Future,O,Priscilla Ghaznavi,,,
-2026|NY|H|8,Democratic,D,Hakeem Jeffries,,,
-2026|NY|H|8,Republican,R,Lewis Mizrahi,,,
-2026|NY|H|8,Conservative,O,Lewis Mizrahi,,,
-2026|NY|H|8,Total,O,Lewis Mizrahi,,,
-2026|NY|H|9,Democratic,D,Yvette Clarke,,,
-2026|NY|H|9,Republican,R,Joel Anabilah-Azumah,,,
-2026|NY|H|9,Conservative,O,Joel Anabilah-Azumah,,,
-2026|NY|H|9,Total,O,Joel Anabilah-Azumah,,,
-2026|NY|H|10,Democratic,D,Brad Lander,,,
-2026|NY|H|10,Working Families,O,Brad Lander,,,
-2026|NY|H|10,Total,O,Brad Lander,,,
-2026|NY|H|10,Republican,R,Jennifer Moore,,,
-2026|NY|H|10,Conservative,O,Jennifer Moore,,,
-2026|NY|H|10,Total,O,Jennifer Moore,,,
+2026|NY|H|1,Republican,R,Nick LaLota,43.6,133087.0,133087.0
+2026|NY|H|1,Conservative,O,Nick LaLota,6.4,19459.0,19459.0
+2026|NY|H|1,Total,O,Nick LaLota,50.0,152546.0,152546.0
+2026|NY|H|1,Democratic,D,Chris Gallant,47.8,145869.0,145869.0
+2026|NY|H|2,Republican,R,Andrew Garbarino,43.5,111173.0,111173.0
+2026|NY|H|2,Conservative,O,Andrew Garbarino,6.2,15457.0,15457.0
+2026|NY|H|2,Total,O,Andrew Garbarino,49.7,124271.0,124271.0
+2026|NY|H|2,Democratic,D,Patrick Halpin,44.4,111173.0,111173.0
+2026|NY|H|2,Working Families,O,Patrick Halpin,3.0,7507.0,7507.0
+2026|NY|H|2,Total,O,Patrick Halpin,47.4,118680.0,118680.0
+2026|NY|H|3,Democratic,D,Tom Suozzi,53.9,141870.0,141870.0
+2026|NY|H|3,Republican,R,Mike LiPetri,40.4,106411.0,106411.0
+2026|NY|H|3,Conservative,O,Mike LiPetri,3.4,8919.0,8919.0
+2026|NY|H|3,Total,O,Mike LiPetri,43.8,115330.0,115330.0
+2026|NY|H|4,Democratic,D,Laura Gillen,55.3,146755.0,146755.0
+2026|NY|H|4,Republican,R,Jeanine Driscoll,39.0,103359.0,103359.0
+2026|NY|H|4,Conservative,O,Jeanine Driscoll,3.2,8519.0,8519.0
+2026|NY|H|4,Total,O,Jeanine Driscoll,42.2,111878.0,111878.0
+2026|NY|H|4,Libertarian,O,Blay Tarnoff,0.2,637.0,637.0
+2026|NY|H|5,Democratic,D,Gregory Meeks,77.9,129931.0,129931.0
+2026|NY|H|5,Republican,R,George Marsh,18.1,30197.0,30197.0
+2026|NY|H|5,Queens United,O,George Marsh,0.5,885.0,885.0
+2026|NY|H|5,Total,O,George Marsh,18.6,31082.0,31082.0
+2026|NY|H|6,Democratic,D,Grace Meng,66.3,92474.0,92474.0
+2026|NY|H|6,Republican,R,Joseph Chou,27.5,38376.0,38376.0
+2026|NY|H|6,Conservative,O,Joseph Chou,2.0,2849.0,2849.0
+2026|NY|H|6,Total,O,Joseph Chou,29.5,41225.0,41225.0
+2026|NY|H|7,Democratic,D,Claire Valdez,59.8,100539.0,100539.0
+2026|NY|H|7,Working Families,O,Claire Valdez,20.6,34640.0,34640.0
+2026|NY|H|7,Total,O,Claire Valdez,80.4,135179.0,135179.0
+2026|NY|H|7,Republican,R,Melvin Rivera,13.3,22411.0,22411.0
+2026|NY|H|7,Conservative,O,Melvin Rivera,1.2,1959.0,1959.0
+2026|NY|H|7,Total,O,Melvin Rivera,14.5,24370.0,24370.0
+2026|NY|H|7,Our Future,O,Priscilla Ghaznavi,1.3,2155.0,2155.0
+2026|NY|H|8,Democratic,D,Hakeem Jeffries,74.5,128197.0,128197.0
+2026|NY|H|8,Republican,R,Lewis Mizrahi,17.3,29744.0,29744.0
+2026|NY|H|8,Conservative,O,Lewis Mizrahi,1.3,2225.0,2225.0
+2026|NY|H|8,Total,O,Lewis Mizrahi,18.6,31969.0,31969.0
+2026|NY|H|9,Democratic,D,Yvette Clarke,77.1,146503.0,146503.0
+2026|NY|H|9,Republican,R,Joel Anabilah-Azumah,14.7,27900.0,27900.0
+2026|NY|H|9,Conservative,O,Joel Anabilah-Azumah,1.3,2478.0,2478.0
+2026|NY|H|9,Total,O,Joel Anabilah-Azumah,16.0,30378.0,30378.0
+2026|NY|H|10,Democratic,D,Brad Lander,61.0,127030.0,127030.0
+2026|NY|H|10,Working Families,O,Brad Lander,19.4,40313.0,40313.0
+2026|NY|H|10,Total,O,Brad Lander,80.4,167343.0,167343.0
+2026|NY|H|10,Republican,R,Jennifer Moore,14.2,29485.0,29485.0
+2026|NY|H|10,Conservative,O,Jennifer Moore,1.2,2427.0,2427.0
+2026|NY|H|10,Total,O,Jennifer Moore,15.3,31912.0,31912.0
 2026|NY|H|11,Republican,R,Nicole Malliotakis,51.9,97420.0,97420.0
 2026|NY|H|11,Conservative,O,Nicole Malliotakis,3.7,6980.0,6980.0
 2026|NY|H|11,Total,O,Nicole Malliotakis,55.6,104400.0,104400.0
@@ -773,12 +773,12 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|NY|H|17,Democratic,D,Cait Conley,,,
 2026|NY|H|17,Working Families,O,Cait Conley,,,
 2026|NY|H|17,Total,O,Cait Conley,,,
-2026|NY|H|18,Democratic,D,Pat Ryan,,,
-2026|NY|H|18,Working Families,O,Pat Ryan,,,
-2026|NY|H|18,Total,O,Pat Ryan,,,
-2026|NY|H|18,Republican,R,Jacqueline Auringer,,,
-2026|NY|H|18,Conservative,O,Jacqueline Auringer,,,
-2026|NY|H|18,Total,O,Jacqueline Auringer,,,
+2026|NY|H|18,Democratic,D,Pat Ryan,55.0,149633.0,149633.0
+2026|NY|H|18,Working Families,O,Pat Ryan,7.1,19368.0,19368.0
+2026|NY|H|18,Total,O,Pat Ryan,62.2,169001.0,169001.0
+2026|NY|H|18,Republican,R,Jacqueline Auringer,32.3,87936.0,87936.0
+2026|NY|H|18,Conservative,O,Jacqueline Auringer,4.3,11685.0,11685.0
+2026|NY|H|18,Total,O,Jacqueline Auringer,36.6,99621.0,99621.0
 2026|NY|H|19,Democratic,D,Josh Riley,,,
 2026|NY|H|19,Working Families,O,Josh Riley,,,
 2026|NY|H|19,Total,O,Josh Riley,,,
