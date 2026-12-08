@@ -143,4 +143,4 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|OH|S|special,Republican,R,Jon Husted,44.9,2104029.0,2104029.0
 2026|OH|S|special,Libertarian,O,Bill Redpath,2.79,130892.0,130892.0
 2026|OH|S|special,Independent,I,Greg Levy,2.06,96506.0,96506.0
-2026|OH|S|special,Write-in,O,Write-in,0.0,372.0,372.0
+2026|OH|S|special,Write-in,O,Write-in,0.01,372.0,372.0

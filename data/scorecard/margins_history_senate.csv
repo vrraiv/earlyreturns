@@ -171,6 +171,7 @@ race_key,day,cand_sum,margin,evidence,source,rule
 2026|GA|S|regular,2026-12-05,4182732.0,18.059631838712114,2026-11-20T15:50:56.8414116Z,official,fold-third
 2026|GA|S|regular,2026-12-06,4182732.0,18.059631838712114,2026-11-20T15:50:56.8414116Z,official,fold-third
 2026|GA|S|regular,2026-12-07,4182732.0,18.059631838712114,2026-11-20T15:50:56.8414116Z,official,fold-third
+2026|GA|S|regular,2026-12-08,4182732.0,18.059631838712114,2026-11-20T15:50:56.8414116Z,official,fold-third
 2026|GA|S|regular,2026-11-09,4178866.0,18.04264601927892,1384676005,wikipedia,two-party
 2026|GA|S|regular,2026-11-10,4178866.0,18.04264601927892,1384676005,wikipedia,two-party
 2026|GA|S|regular,2026-11-15,4178866.0,18.04264601927892,1385775078,wikipedia,two-party
@@ -192,7 +193,7 @@ race_key,day,cand_sum,margin,evidence,source,rule
 2026|GA|S|regular,2026-12-04,4183363.0,18.059631838712114,1389430103,wikipedia,fold-third
 2026|GA|S|regular,2026-12-05,4183363.0,18.059631838712114,1389430103,wikipedia,fold-third
 2026|GA|S|regular,2026-12-06,4183363.0,18.059631838712114,1389430103,wikipedia,fold-third
-2026|GA|S|regular,2026-12-07,4183363.0,18.059631838712114,1389430103,wikipedia,fold-third
+2026|GA|S|regular,2026-12-07,4183363.0,18.059631838712114,1390169235,wikipedia,fold-third
 2026|IA|S|regular,2026-11-04,1360839.0,4.241967776199395,11/4/2026 6:42:20 AM CST,official,two-party
 2026|IA|S|regular,2026-11-05,1360839.0,4.241967776199395,11/4/2026 12:25:40 PM CST,official,two-party
 2026|IA|S|regular,2026-11-06,1360839.0,4.241967776199395,11/4/2026 12:25:40 PM CST,official,two-party
@@ -357,6 +358,7 @@ race_key,day,cand_sum,margin,evidence,source,rule
 2026|LA|S|regular,2026-12-05,1466982.0,-1.7689378601782435,2026-12-02T21:01:05.310 (Louisiana time),official,fold-third
 2026|LA|S|regular,2026-12-06,1466982.0,-1.7689378601782435,2026-12-02T21:01:05.310 (Louisiana time),official,fold-third
 2026|LA|S|regular,2026-12-07,1466982.0,-1.7689378601782435,2026-12-02T21:01:05.310 (Louisiana time),official,fold-third
+2026|LA|S|regular,2026-12-08,1466982.0,-1.7689378601782435,2026-12-02T21:01:05.310 (Louisiana time),official,fold-third
 2026|LA|S|regular,2026-11-04,1466069.0,-1.7636959788386497,1383723503,wikipedia,two-party
 2026|LA|S|regular,2026-11-05,1466069.0,-1.7636959788386497,1383935834,wikipedia,two-party
 2026|LA|S|regular,2026-11-06,1466069.0,-1.7636959788386497,1383935834,wikipedia,two-party
@@ -480,6 +482,7 @@ race_key,day,cand_sum,margin,evidence,source,rule
 2026|MN|S|regular,2026-12-05,2832868.0,10.460919487251886,"Tue, 24 Nov 2026 18:48:22 GMT",official,fold-third
 2026|MN|S|regular,2026-12-06,2832868.0,10.460919487251886,"Tue, 24 Nov 2026 18:48:22 GMT",official,fold-third
 2026|MN|S|regular,2026-12-07,2832868.0,10.460919487251886,"Tue, 24 Nov 2026 18:48:22 GMT",official,fold-third
+2026|MN|S|regular,2026-12-08,2832868.0,10.460919487251886,"Tue, 24 Nov 2026 18:48:22 GMT",official,fold-third
 2026|MN|S|regular,2026-11-09,2831795.0,10.43423359511347,1384722730,wikipedia,two-party
 2026|MN|S|regular,2026-11-10,2831795.0,10.43423359511347,1384722730,wikipedia,two-party
 2026|MN|S|regular,2026-11-15,2831795.0,10.43423359511347,1385759856,wikipedia,two-party
@@ -527,7 +530,7 @@ race_key,day,cand_sum,margin,evidence,source,rule
 2026|MS|S|regular,2026-12-04,972744.0,0.8433488225565094,1389517902,wikipedia,fold-third
 2026|MS|S|regular,2026-12-05,972744.0,0.8433488225565094,1389517902,wikipedia,fold-third
 2026|MS|S|regular,2026-12-06,972744.0,0.8433488225565094,1389801473,wikipedia,fold-third
-2026|MS|S|regular,2026-12-07,972744.0,0.8433488225565094,1390078737,wikipedia,fold-third
+2026|MS|S|regular,2026-12-07,972744.0,0.8433488225565094,1390172614,wikipedia,fold-third
 2026|MT|S|regular,2026-11-04,453460.0,-11.713050765227363,11/4/2026 8:40:25 AM MT (Montana time),official,two-party
 2026|MT|S|regular,2026-11-05,482014.0,-10.630811553191402,11/5/2026 7:05:26 PM MT (Montana time),official,two-party
 2026|MT|S|regular,2026-11-06,482014.0,-10.630811553191402,11/6/2026 6:15:25 PM MT (Montana time),official,two-party
@@ -555,6 +558,7 @@ race_key,day,cand_sum,margin,evidence,source,rule
 2026|MT|S|regular,2026-12-05,489269.0,-10.448035743118815,11/20/2026 9:40:17 AM MT (Montana time),official,fold-third
 2026|MT|S|regular,2026-12-06,489269.0,-10.448035743118815,11/20/2026 9:40:17 AM MT (Montana time),official,fold-third
 2026|MT|S|regular,2026-12-07,489269.0,-10.448035743118815,11/20/2026 9:40:17 AM MT (Montana time),official,fold-third
+2026|MT|S|regular,2026-12-08,489269.0,-10.448035743118815,11/20/2026 9:40:17 AM MT (Montana time),official,fold-third
 2026|MT|S|regular,2026-11-04,394068.0,-9.07406843488941,1383741306,wikipedia,two-party
 2026|MT|S|regular,2026-11-05,394068.0,-9.07406843488941,1383937620,wikipedia,two-party
 2026|MT|S|regular,2026-11-06,394068.0,-9.07406843488941,1384108188,wikipedia,two-party
@@ -635,7 +639,8 @@ race_key,day,cand_sum,margin,evidence,source,rule
 2026|NE|S|regular,2026-12-04,767202.0,-6.054286118406639,,official,fold-third
 2026|NE|S|regular,2026-12-05,767202.0,-6.054286118406639,,official,fold-third
 2026|NE|S|regular,2026-12-06,767202.0,-6.054286118406639,,official,fold-third
-2026|NE|S|regular,2026-12-07,767202.0,-6.0542861184066386,nan,official,fold-third
+2026|NE|S|regular,2026-12-07,767202.0,-6.054286118406639,,official,fold-third
+2026|NE|S|regular,2026-12-08,767202.0,-6.0542861184066386,nan,official,fold-third
 2026|NE|S|regular,2026-11-16,763405.0,-6.258681777080526,1386059868,wikipedia,two-party
 2026|NE|S|regular,2026-11-17,763405.0,-6.258681777080526,1386156161,wikipedia,two-party
 2026|NE|S|regular,2026-11-18,766701.0,-6.05844480213132,1386425452,wikipedia,fold-third
@@ -744,7 +749,7 @@ race_key,day,cand_sum,margin,evidence,source,rule
 2026|OH|S|special,2026-12-04,4656742.0,5.45576487064496,1389447762,wikipedia,fold-third
 2026|OH|S|special,2026-12-05,4686101.0,5.613602937960416,1389752828,wikipedia,fold-third
 2026|OH|S|special,2026-12-06,4686101.0,5.613602937960416,1389994866,wikipedia,fold-third
-2026|OH|S|special,2026-12-07,4686101.0,5.613602937960416,1390044257,wikipedia,fold-third
+2026|OH|S|special,2026-12-07,4686101.0,5.613602937960416,1390169188,wikipedia,fold-third
 2026|OK|S|regular,2026-11-04,1097618.0,-18.739897273207948,1383705939,wikipedia,two-party
 2026|OK|S|regular,2026-11-05,1113879.0,-18.74920327121718,1383937171,wikipedia,two-party
 2026|OK|S|regular,2026-11-06,1113879.0,-18.74920327121718,1384005473,wikipedia,two-party
@@ -910,7 +915,8 @@ race_key,day,cand_sum,margin,evidence,source,rule
 2026|TX|S|regular,2026-12-04,9889704.0,12.333043302004103,Senate numbers 060638fa7772,official,fold-third
 2026|TX|S|regular,2026-12-05,9889704.0,12.333043302004103,Senate numbers 060638fa7772,official,fold-third
 2026|TX|S|regular,2026-12-06,9889704.0,12.333043302004103,Senate numbers 060638fa7772,official,fold-third
-2026|TX|S|regular,2026-12-07,9889704.0,12.333043302004105,Senate numbers 060638fa7772,official,fold-third
+2026|TX|S|regular,2026-12-07,9889704.0,12.333043302004103,Senate numbers 060638fa7772,official,fold-third
+2026|TX|S|regular,2026-12-08,9889704.0,12.333043302004105,Senate numbers 060638fa7772,official,fold-third
 2026|TX|S|regular,2026-11-05,9890243.0,12.329908808501154,1383995742,wikipedia,two-party
 2026|TX|S|regular,2026-11-06,9890290.0,12.330097858476178,1384156135,wikipedia,two-party
 2026|TX|S|regular,2026-11-07,9890290.0,12.330097858476178,1384267775,wikipedia,two-party
