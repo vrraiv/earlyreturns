@@ -12,14 +12,14 @@ congress,chamber,state,seat,vacated_by,party,reason,vacancy_date,successor,seate
 119,House,Texas,23,Tony Gonzales,R,resigned,2026-04-14,,,,no_special,,special date TBD,Clerk: special date TBD; Wikipedia: vacant until the next Congress
 119,House,Florida,20,Sheila Cherfilus-McCormick,D,resigned,2026-04-21,,,,no_special,,special date TBD,Clerk: special date TBD; Wikipedia: vacant until the next Congress
 119,House,Georgia,13,David Scott,D,died,2026-04-22,Everton Blair,2026-09-01,2026-07-28; runoff 2026-08-25,filled,,"filled: elected 2026-08-25, sworn 2026-09-01",
-119,House,Oklahoma,1,Kevin Hern,R,resigned,2026-11-27,Mark Tedford,2026-11-30,2026-11-03,filled,,,
-119,House,California,34,Jimmy Gomez,D,resigned,2026-12-01,,,,no_special,,,
+119,House,Oklahoma,1,Kevin Hern,R,resigned,2026-11-27,Mark Tedford,2026-11-30,2026-11-03; 2026-11-28,filled,,listed,"vacancy date: Clerk 2026-11-27, Wikipedia 2026-11-28"
+119,House,California,34,Jimmy Gomez,D,resigned,2026-12-03,,,,no_special,,listed,
 119,Senate,West Virginia,class 1,Vacant,,seat not taken up,,Jim Justice,2025-01-14,,filled,,,
 119,Senate,Ohio,class 3,JD Vance,R,resigned,2025-01-10,Jon Husted,2025-01-21,,filled,,,
 119,Senate,Florida,class 3,Marco Rubio,R,resigned,2025-01-20,Ashley Moody,2025-01-21,,filled,,,
 119,Senate,Oklahoma,class 2,Markwayne Mullin,R,resigned,2026-03-23,Alan Armstrong,2026-03-24,,filled,,,
 119,Senate,South Carolina,class 2,Lindsey Graham,R,died,2026-07-11,Darline Graham,2026-07-14,,filled,,,
 119,Senate,Ohio,class 3,Jon Husted,R,appointee lost special,2026-11-03,Sherrod Brown,2026-12-15,2026-11-03,held,,,
-119,Senate,Oklahoma,class 2,Alan Armstrong,R,resigned,2026-11-30,Kevin Hern,2026-11-30,,filled,,,
+119,Senate,Oklahoma,class 2,Alan Armstrong,R,other,2026-11-03,Kevin Hern,2026-11-30,2026-11-03,filled,,,
 120,Senate,Minnesota,class 1,Amy Klobuchar,DFL,resigned,2027-01,,,2027-11,announced,yes,,
 120,Senate,Tennessee,class 1,Marsha Blackburn,R,resigned,2027-01,,,2028-11,announced,,,
