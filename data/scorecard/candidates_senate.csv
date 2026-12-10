@@ -38,10 +38,10 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|KS|S|regular,Democratic,D,Adam Hamilton,51.17,572401.0,572401.0
 2026|KS|S|regular,Republican,R,Roger Marshall,45.8,512385.0,512385.0
 2026|KS|S|regular,Libertarian,O,David Graham,3.03,33947.0,33947.0
-2026|KY|S|regular,Republican,R,Andy Barr,54.99,784869.0,784869.0
+2026|KY|S|regular,Republican,R,Andy Barr,54.99,784870.0,784870.0
 2026|KY|S|regular,Democratic,D,Charles Booker,42.9,612357.0,612357.0
 2026|KY|S|regular,Kentucky,O,Christopher Campbell,2.09,29892.0,29892.0
-2026|KY|S|regular,Write-in,O,Write-in,0.01,158.0,158.0
+2026|KY|S|regular,Write-in,O,Write-in,0.02,261.0,261.0
 2026|LA|S|regular,Republican,R,Julia Letlow,50.88,746466.0,746466.0
 2026|LA|S|regular,Democratic,D,Jamie Davis,49.12,720516.0,720516.0
 2026|ME|S|regular,Democratic,D,Troy Jackson,52.82,379629.0,379629.0
@@ -123,10 +123,10 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|TN|S|regular,Independent,I,Yoshi D. Matthews,0.15,3034.0,3034.0
 2026|TN|S|regular,Independent,I,James William Macon III,0.12,2579.0,2579.0
 2026|TN|S|regular,Write-in,O,Write-in,0.0,1.0,1.0
-2026|TX|S|regular,Democratic,D,James Talarico,55.06,5447080.0,5447080.0
-2026|TX|S|regular,Republican,R,Ken Paxton,42.97,4250704.0,4250704.0
-2026|TX|S|regular,Libertarian,O,Ted Brown,1.92,190293.0,190293.0
-2026|TX|S|regular,Write-in,O,Write-in,0.05,5112.0,5112.0
+2026|TX|S|regular,Democratic,D,James Talarico,55.08,5469631.0,5469631.0
+2026|TX|S|regular,Republican,R,Ken Paxton,42.94,4264317.0,4264317.0
+2026|TX|S|regular,Libertarian,O,Ted Brown,1.92,190985.0,190985.0
+2026|TX|S|regular,Write-in,O,Write-in,0.06,5620.0,5620.0
 2026|VA|S|regular,Democratic,D,Mark Warner,61.6,2251718.0,2251718.0
 2026|VA|S|regular,Republican,R,Bert Mizusawa,38.13,1393864.0,1393864.0
 2026|VA|S|regular,Write-in,O,Write-in,0.27,9801.0,9801.0
