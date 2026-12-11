@@ -22,7 +22,9 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|DE|S|regular,Write-in,O,Write-in,0.35,1330.0,1330.0
 2026|GA|S|regular,Democratic,D,Jon Ossoff,59.02,2469059.0,2469059.0
 2026|GA|S|regular,Republican,R,Mike Collins,40.96,1713673.0,1713673.0
-2026|GA|S|regular,Write-in,O,Write-in,0.02,631.0,631.0
+2026|GA|S|regular,Independent,I,Cassandra Easton (write-in),0.01,297.0,297.0
+2026|GA|S|regular,Independent,I,Elbert Arthur Bartell (write-in),0.01,234.0,234.0
+2026|GA|S|regular,Independent,I,Christina Clement (write-in),0.01,100.0,100.0
 2026|ID|S|regular,Republican,R,Jim Risch,56.5,402983.0,402983.0
 2026|ID|S|regular,Independent,I,Todd Achilles,33.56,239422.0,239422.0
 2026|ID|S|regular,Independent,I,Natalie Fleming,7.03,50134.0,50134.0
@@ -97,7 +99,7 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|OK|S|regular,Independent,I,Ron Meinhardt,1.3,14504.0,14504.0
 2026|OK|S|regular,Libertarian,O,Sevier White,0.91,10209.0,10209.0
 2026|OR|S|regular,Democratic,D,Jeff Merkley,58.14,1151954.0,1151954.0
-2026|OR|S|regular,Republican,R,David Brock Smith,38.5,762717.0,762717.0
+2026|OR|S|regular,Republican,R,David Brock Smith,38.49,762718.0,762718.0
 2026|OR|S|regular,Progressive,O,Chris Henry,2.27,44946.0,44946.0
 2026|OR|S|regular,Libertarian,O,Gary Dye,1.03,20351.0,20351.0
 2026|OR|S|regular,Write-in,O,Write-in,0.07,1366.0,1366.0
