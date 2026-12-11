@@ -23,6 +23,11 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     timeout-minutes: 240
+    # Snapshot folders and margins_history rows are dated with the local date (common.TODAY), which is UTC on the
+    # runner. A run started after 7 pm Toronto was dated the next day (run 39, Dec 9 → "2026-12-10"), one day ahead
+    # of its branch name, which counted an extra held day and settled NY-11 early.
+    env:
+      TZ: America/Toronto
     steps:
       - uses: actions/checkout@v4
 
