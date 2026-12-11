@@ -362,9 +362,9 @@ class Minnesota:
 # States read only for the districts listed in ONLY: there the official count replaces a Wikipedia box that can never
 # settle (box_error: its own numbers don't add up). Settledness is judged per source, so switching a whole state would
 # restart every district's clock and un-settle races Wikipedia had already settled. Both files below are final counts
-# that no longer change, so the races settle SETTLED_DAYS after their first official day. MA-1's box is broken too, but
-# with no Republican on the ballot it has no margin, and merge_into_margins only takes official rows that have one.
-ONLY = {"AL": {5}, "MA": {3}}
+# that no longer change, so the races settle SETTLED_DAYS after their first official day. MA-1 has no Republican on the
+# ballot, so no margin and no score, but its stable count still counts toward the national House vote's readiness.
+ONLY = {"AL": {5}, "MA": {1, 3}}
 
 
 @house("AL")
@@ -535,7 +535,9 @@ def merge_into_margins(off):
     m["revision"] = pd.Series([int(x) if pd.notna(x) else None for x in pd.to_numeric(m.revision, errors="coerce")], index=m.index, dtype=object)
     for c in ("source", "revision", "page_modified", "snapshot", "caption", "dside_candidate", "issues", "reporting", "box_error"):
         m[c] = m[c].astype(object) if c in m else None
-    ok = off[(off.status == "ok") & off.margin.notna()] if len(off) else off
+    # rows without a margin (no Republican on the ballot) are taken too: they are never scored, but their count settles,
+    # and the national House vote's readiness counts settled districts
+    ok = off[off.status == "ok"] if len(off) else off
     for _, o in ok.iterrows():
         i = m.index[m.race_key == o.race_key]
         diff = o.margin_diff_vs_wiki

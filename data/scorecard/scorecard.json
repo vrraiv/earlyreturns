@@ -9197,8 +9197,8 @@
    "state": "MA",
    "source": "Massachusetts Secretary of the Commonwealth (certified)",
    "url": "https://electionstats.state.ma.us/",
-   "ok": 1,
-   "of": 1,
+   "ok": 2,
+   "of": 2,
    "not_ok": []
   }
  ],
@@ -21520,7 +21520,6 @@
    "2026|AL|H|5": "official margin differs from Wikipedia by +3.37",
    "2026|FL|H|12": "caption says district 8, section says 12",
    "2026|IL|H|8": "Melissa Bean: 66.41% listed vs 64.41% from votes",
-   "2026|MA|H|1": "candidate votes 277,621 vs total 219,664; Richard Neal: 65.03% listed vs 82.18% from votes; Nadia Milleron: 34.17% listed vs 43.19% from votes",
    "2026|NY|H|4": "candidate votes 278,301 vs total 293,199; Jeanine Driscoll: 39.95% listed vs 35.25% from votes; Jeanine Driscoll: 3.29% listed vs 2.91% from votes",
    "2026|NY|H|5": "candidate votes 166,969 vs total 167,972; George Marsh: 18.57% listed vs 17.98% from votes"
   },

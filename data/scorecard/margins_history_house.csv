@@ -4272,6 +4272,7 @@ race_key,day,cand_sum,margin,evidence,source,rule
 2026|LA|H|6,2026-12-09,261963.0,0.6607580913191422,1390499501,wikipedia,fold-third
 2026|LA|H|6,2026-12-10,261963.0,0.6607580913191422,1390762419,wikipedia,fold-third
 2026|LA|H|6,2026-12-11,261963.0,0.6607580913191422,1390879417,wikipedia,fold-third
+2026|MA|H|1,2026-12-11,277621.0,,certified,official,fold-third
 2026|MA|H|1,2026-12-01,277621.0,,1388688786,wikipedia,fold-third
 2026|MA|H|1,2026-12-02,277621.0,,1388688786,wikipedia,fold-third
 2026|MA|H|1,2026-12-03,277621.0,,1388688786,wikipedia,fold-third
