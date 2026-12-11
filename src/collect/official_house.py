@@ -359,6 +359,352 @@ class Minnesota:
         return {"as_of": h.get("Last-Modified"), "url": cls.URL, "contests": out}
 
 
+# States read only for the districts listed in ONLY: there the official count replaces a Wikipedia box that can never
+# settle (box_error: its own numbers don't add up). Settledness is judged per source, so switching a whole state would
+# restart every district's clock and un-settle races Wikipedia had already settled. The files below are final counts
+# that no longer change, so the races settle SETTLED_DAYS (SLOW_COUNT_DAYS in NY and UT) after their first official day.
+# Utah's Wikipedia counts are right but can't settle: they reached the final figures in an edit, and the page has not
+# been edited since, so there is no newer evidence to judge them by. MA-1 has no Republican on the
+# ballot, so no margin and no score, but its stable count still counts toward the national House vote's readiness.
+ONLY = {"AL": {5}, "MA": {1, 3}, "UT": {1, 2, 3}, "IL": {8},
+        "NY": set(range(1, 27)) - {11}}   # NY-11 settled from Wikipedia on 2026-12-10
+
+
+@house("AL")
+class Alabama:
+    """Alabama Secretary of State: the general election's precinct results, one .xls per county in a zip (columns:
+    Contest Title, Party, Candidate, then ABSENTEE and one column per precinct). Over and under votes are dropped,
+    write-ins kept. The file is the counties' canvassed count (posted 2026-11-16 and unchanged since; its district
+    totals match AP's, e.g. AL-7's 249,076), so it is marked complete."""
+    URL = "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip"
+    TITLE = re.compile(r"^UNITED STATES REPRESENTATIVE,? " + ORDINAL + r" CONGRESSIONAL DISTRICT$")
+
+    @classmethod
+    def files_on(cls, day_dir):
+        return [day_dir / "2026GeneralElectionPrecinctResults.zip", day_dir / "precinct_results.headers.json"]
+
+    @classmethod
+    def fetch(cls, st):
+        r = SESSION.get(cls.URL, timeout=120)
+        r.raise_for_status()
+        d = raw_dir(f"official/{st}")
+        (d / "2026GeneralElectionPrecinctResults.zip").write_bytes(r.content)
+        (d / "precinct_results.headers.json").write_text(json.dumps({"Last-Modified": r.headers.get("Last-Modified"), "url": cls.URL}))
+
+    @classmethod
+    def source(cls, st):
+        return "Alabama Secretary of State (precinct results)"
+
+    @classmethod
+    def parse(cls, paths, st):
+        import zipfile
+        import xlrd
+        votes, party = {}, {}
+        with zipfile.ZipFile(paths[0]) as z:
+            for n in z.namelist():
+                s = xlrd.open_workbook(file_contents=z.read(n)).sheet_by_index(0)
+                for i in range(1, s.nrows):
+                    m = cls.TITLE.match(norm_title(s.cell_value(i, 0)))
+                    name = " ".join(str(s.cell_value(i, 2)).split())
+                    if not m or name in ("Over Votes", "Under Votes"):
+                        continue
+                    key = (int(m.group(1)), name)
+                    party[key] = str(s.cell_value(i, 1)).strip()
+                    votes[key] = votes.get(key, 0) + sum(int(float(s.cell_value(i, j) or 0)) for j in range(3, s.ncols))
+        out = {}
+        for (k, name), v in votes.items():
+            out.setdefault(k, {"candidates": [], "reporting": "all counties (canvassed precinct results)", "complete": True})
+            out[k]["candidates"].append({"name": name, "party": party[(k, name)], "votes": v})
+        h = json.loads(Path(paths[1]).read_text())
+        return {"as_of": h.get("Last-Modified"), "url": "https://www.sos.alabama.gov/alabama-votes/voter/election-data",
+                "contests": out, "certified": True}
+
+
+@house("MA")
+class Massachusetts:
+    """Massachusetts Secretary of the Commonwealth, electionstats.state.ma.us ('Certified Election Results'): one CSV per
+    contest, a row per city or town, the party under each candidate's name in the second row, and a TOTALS row.
+    'All Others' (write-ins) kept; Blanks and Total Votes Cast dropped. Election ids for the 2026 general, by district."""
+    IDS = {1: 173553, 2: 173571, 3: 173537, 4: 173600, 5: 173582, 6: 173565, 7: 173639, 8: 173528, 9: 173546}
+    URL = "https://electionstats.state.ma.us/elections/download/{id}/precincts_include:0/"
+
+    @classmethod
+    def files_on(cls, day_dir):
+        return sorted(day_dir.glob("ushouse_*.csv"))
+
+    @classmethod
+    def fetch(cls, st):
+        d = raw_dir(f"official/{st}")
+        for k in sorted(ONLY.get(st, cls.IDS)):
+            r = SESSION.get(cls.URL.format(id=cls.IDS[k]), timeout=60)
+            r.raise_for_status()
+            if not r.content.startswith(b"City/Town"):
+                raise RuntimeError(f"district {k}: not a results CSV")
+            (d / f"ushouse_{k}.csv").write_bytes(r.content)
+
+    @classmethod
+    def source(cls, st):
+        return "Massachusetts Secretary of the Commonwealth (certified)"
+
+    @classmethod
+    def parse(cls, paths, st):
+        import csv
+        import io
+        out = {}
+        for p in paths:
+            k = int(re.search(r"ushouse_(\d+)\.csv$", str(p)).group(1))
+            rows = list(csv.reader(io.StringIO(Path(p).read_text(encoding="utf-8-sig"))))
+            head, parties = rows[0], rows[1]
+            tot = next(r for r in rows if r and r[0].strip().upper() == "TOTALS")
+            num = lambda x: int(str(x).replace(",", "") or 0)
+            cands = [{"name": head[j].strip(), "party": parties[j].strip() if j < len(parties) else "", "votes": num(tot[j])}
+                     for j in range(3, len(head)) if head[j].strip() not in ("Blanks", "Total Votes Cast")]
+            blanks = num(tot[head.index("Blanks")]) if "Blanks" in head else 0
+            if sum(c["votes"] for c in cands) + blanks != num(tot[head.index("Total Votes Cast")]):
+                raise ValueError(f"district {k}: candidate votes and blanks don't add up to Total Votes Cast")
+            out[k] = {"candidates": cands, "reporting": "certified", "complete": True}
+        return {"as_of": "certified", "url": "https://electionstats.state.ma.us/", "contests": out, "certified": True}
+
+
+class EnhancedVoting:
+    """Enhanced Voting results sites (the platform Georgia's Senate adapter reads too): one JSON for the whole election.
+    House ballot items carry summaryResults.ballotOptions (name, party, voteCount) and voteTotal; the election carries
+    isOfficialResults, true once the state has canvassed. Subclasses give URL, PAGE, TITLE and NAME."""
+    URL = PAGE = NAME = ""
+    TITLE = None
+
+    @classmethod
+    def files_on(cls, day_dir):
+        return [day_dir / "election_data.json"]
+
+    @classmethod
+    def fetch(cls, st):
+        r = SESSION.get(cls.URL, timeout=120)
+        r.raise_for_status()
+        if not r.content.lstrip().startswith(b"{"):
+            raise RuntimeError("not a JSON response")
+        (raw_dir(f"official/{st}") / "election_data.json").write_bytes(r.content)
+
+    @classmethod
+    def source(cls, st):
+        return cls.NAME
+
+    @classmethod
+    def parse(cls, paths, st):
+        d = json.loads(Path(paths[0]).read_text(encoding="utf-8"))
+        el = d.get("election", {})
+        official = bool(el.get("isOfficialResults"))
+        text = lambda names: (names or [{}])[0].get("text", "") if isinstance(names, list) else str(names or "")
+        out = {}
+        for b in d["ballotItems"]:
+            m = cls.TITLE.match(norm_title(text(b["name"])))
+            if not m:
+                continue
+            k = int(m.group(1))
+            if k in out:
+                raise ValueError(f"two ballot items for district {k}")
+            cands = []
+            for o in b["summaryResults"]["ballotOptions"]:
+                party = o.get("party") or {}
+                cands.append({"name": strip_suffix(" ".join(text(o["name"]).split())).title(),
+                              "party": party.get("abbreviation") or text(party.get("name")), "votes": int(o["voteCount"])})
+            if not cands_total_ok(cands, b.get("voteTotal")):
+                raise ValueError(f"district {k}: candidate votes don't add up to the contest total")
+            rs = b.get("reportingStatus") or {}
+            out[k] = {"candidates": cands, "reporting": f"units reporting {rs.get('reportingUnits')}/{rs.get('totalUnits')}",
+                      "complete": official and bool(rs.get("totalUnits")) and rs.get("reportingUnits") == rs.get("totalUnits")}
+        # lastUpdated moves only when the counts do (asOf and publishDate move on republishing); RI's has none
+        return {"as_of": el.get("lastUpdated") or el.get("asOf"), "url": cls.PAGE, "contests": out, "certified": official}
+
+
+@house("UT")
+class Utah(EnhancedVoting):
+    """Utah Lieutenant Governor. Official ('FINAL RESULTS') since the state canvass of 2026-11-23."""
+    URL = "https://electionresults.utah.gov/results/public/api/elections/Utah/General11032026/data"
+    PAGE = "https://electionresults.utah.gov/results/public/Utah/elections/General11032026"
+    NAME = "Utah Lieutenant Governor (election results)"
+    TITLE = re.compile(r"^U S HOUSE DISTRICT (\d+)$")
+
+
+@house("RI")
+class RhodeIsland(EnhancedVoting):
+    """Rhode Island Board of Elections (electionresults.ri.gov). Official since 2026-11-25. Names carry '(DEM)'."""
+    URL = "https://electionresults.ri.gov/results/public/api/elections/rhodeisland/2026StatewideGeneralElection/data"
+    PAGE = "https://electionresults.ri.gov/results/public/rhodeisland/elections/2026StatewideGeneralElection"
+    NAME = "Rhode Island Board of Elections"
+    TITLE = re.compile(r"^REPRESENTATIVE IN CONGRESS DISTRICT (\d+)$")
+
+
+@house("ND")
+class NorthDakota:
+    """North Dakota Secretary of State (resultsnd.sos.nd.gov, election 348): the statewide-contest results API (votes
+    by choice id, isOfficial) and its contest list (choice names). The at-large seat is 'Representative in Congress',
+    district 0 here. Official since 2026-11-27."""
+    API = "https://api.resultsnd.sos.nd.gov"
+    RESULTS = API + "/Contest/GetContestResults?cId=north-dakota&electionID=348&contestType=SW"
+    NAMES = API + "/Contest/GetContestSearchList?cid=north-dakota&electionID=348"
+
+    @classmethod
+    def files_on(cls, day_dir):
+        return [day_dir / "contest_results_sw.json", day_dir / "contest_list.json"]
+
+    @classmethod
+    def fetch(cls, st):
+        d = raw_dir(f"official/{st}")
+        for name, url in (("contest_results_sw.json", cls.RESULTS), ("contest_list.json", cls.NAMES)):
+            r = SESSION.get(url, timeout=120)
+            r.raise_for_status()
+            if not r.content.lstrip().startswith(b"{"):
+                raise RuntimeError(f"{name}: not a JSON response")
+            (d / name).write_bytes(r.content)
+
+    @classmethod
+    def source(cls, st):
+        return "North Dakota Secretary of State"
+
+    @classmethod
+    def parse(cls, paths, st):
+        res = json.loads(Path(paths[0]).read_text(encoding="utf-8"))
+        lst = json.loads(Path(paths[1]).read_text(encoding="utf-8"))["response"]["contests"]
+        out = {}
+        for cid, c in res["response"]["contests"].items():
+            meta = lst.get(cid, {})
+            if norm_title(meta.get("contestName")) != "REPRESENTATIVE IN CONGRESS":
+                continue
+            if 0 in out:
+                raise ValueError("two at-large House contests")
+            names = meta.get("choices", {})
+            cands = [{"name": " ".join(str(names.get(ch["choiceID"], {}).get("name", ch["choiceID"])).split()),
+                      "party": ch.get("partyID", ""), "votes": int(ch["totalVotes"])} for ch in c["choices"]]
+            if not cands_total_ok(cands, c.get("totalVotes")):
+                raise ValueError("candidate votes don't add up to the contest total")
+            out[0] = {"candidates": cands, "reporting": f"precincts {c.get('precinctsReporting')}/{c.get('totalPrecincts')}",
+                      "complete": bool(res.get("isOfficial")) and c.get("precinctsReporting") == c.get("totalPrecincts")}
+        return {"as_of": res.get("lastUpdated"), "url": "https://resultsnd.sos.nd.gov/", "contests": out,
+                "certified": bool(res.get("isOfficial"))}
+
+
+@house("IL")
+class Illinois:
+    """Illinois State Board of Elections: the vote totals page for the 2026 general's federal offices (HTML; the board
+    publishes no CSV for 2026). One table per office, headed 'NTH CONGRESS': candidate, party (blank for write-ins),
+    total votes, then a 'Vote Totals' row. The figures are the official canvass of 2026-12-02 (its PDF,
+    2026GEOfficialVote.pdf, gives the same counts), so they are marked complete. A bad request answers 200 with an
+    error page, so the fetch checks the content."""
+    URL = ("https://www.elections.il.gov/ElectionOperations/ElectionVoteTotals.aspx"
+           "?ID=sejIrI%2bQmww%3d&OfficeType=LpWf6lpbWOfBN3kEuxRi3A%3d%3d")
+
+    @classmethod
+    def files_on(cls, day_dir):
+        return [day_dir / "vote_totals_federal.html"]
+
+    @classmethod
+    def fetch(cls, st):
+        r = SESSION.get(cls.URL, timeout=120)
+        r.raise_for_status()
+        if b"SearchListTable" not in r.content or b"CONGRESS" not in r.content:
+            raise RuntimeError("not the vote totals page")
+        (raw_dir(f"official/{st}") / "vote_totals_federal.html").write_bytes(r.content)
+
+    @classmethod
+    def source(cls, st):
+        return "Illinois State Board of Elections (official canvass)"
+
+    @classmethod
+    def parse(cls, paths, st):
+        import html as H
+        t = Path(paths[0]).read_text(encoding="utf-8", errors="replace")
+        cell = lambda x: H.unescape(re.sub(r"<[^>]+>", " ", x)).replace("\xa0", " ").strip()
+        out = {}
+        for m in re.finditer(r">(\d+)(?:ST|ND|RD|TH) CONGRESS</asp:Label>.*?<table[^>]*>(.*?)</table>", t, re.S):
+            k = int(m.group(1))
+            if k in out:
+                raise ValueError(f"two tables for district {k}")
+            cands, total = [], None
+            for row in re.findall(r"<tr[^>]*>(.*?)</tr>", m.group(2), re.S):
+                tds = [cell(x) for x in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
+                if len(tds) < 3:
+                    continue
+                if tds[0] == "Vote Totals":
+                    total = int(tds[2].replace(",", ""))
+                else:
+                    cands.append({"name": " ".join(tds[0].split()), "party": tds[1], "votes": int(tds[2].replace(",", ""))})
+            if not cands_total_ok(cands, total):
+                raise ValueError(f"district {k}: candidate votes don't add up to the vote totals row")
+            out[k] = {"candidates": cands, "reporting": "official canvass", "complete": True}
+        return {"as_of": "official canvass 2026-12-02", "url": cls.URL, "contests": out, "certified": True}
+
+
+@house("NY")
+class NewYork:
+    """New York State Board of Elections, certified results workbook (posted 2026-12-10; the filename carries
+    'CERTIFIED 12092026'). One sheet per district, 'CD 1' to 'CD 26': row 2 the header (candidate, one column per
+    county, then 'Total Votes by Party' and 'Total Votes by Candidate'), then a row per candidate per party line,
+    'Name (CODE)'. Fusion lines are summed per candidate; a candidate with a DEM line is the Democrat, with a REP line the
+    Republican. Scattering (write-ins) kept, Blank and Void dropped. The county columns are summed here rather than
+    trusting the stored totals, which are formulas. The site sits behind a Cloudflare check that refuses some requests
+    and not others, so the fetch retries and keeps only a real workbook; a day it fails falls back to the last copy."""
+    URL = "https://elections.ny.gov/certified-november-3-2026-general-election-results"
+    LINE = re.compile(r"^(.*?)\s*\(([A-Z]+)\)\s*$")
+
+    @classmethod
+    def files_on(cls, day_dir):
+        return [day_dir / "general_certified.xlsx", day_dir / "general_certified.headers.json"]
+
+    @classmethod
+    def fetch(cls, st):
+        last = None
+        for i in range(6):
+            r = SESSION.get(cls.URL, timeout=120)
+            if r.ok and r.content[:2] == b"PK":
+                d = raw_dir(f"official/{st}")
+                (d / "general_certified.xlsx").write_bytes(r.content)
+                (d / "general_certified.headers.json").write_text(json.dumps({"Last-Modified": r.headers.get("Last-Modified"), "url": r.url}))
+                return
+            last = f"HTTP {r.status_code}, {len(r.content)} bytes"
+            time.sleep(10 * (i + 1))
+        raise RuntimeError(f"no workbook after 6 tries ({last})")
+
+    @classmethod
+    def source(cls, st):
+        return "New York State Board of Elections (certified)"
+
+    @classmethod
+    def parse(cls, paths, st):
+        import openpyxl
+        wb = openpyxl.load_workbook(paths[0], read_only=True, data_only=True)
+        out = {}
+        for name in wb.sheetnames:
+            m = re.match(r"^CD (\d+)$", name.strip())
+            if not m:
+                continue
+            rows = list(wb[name].iter_rows(values_only=True))
+            head = [str(h or "").strip() for h in rows[1]]
+            end = head.index("Total Votes by Party")
+            cands, order = {}, []
+            for r in rows[2:]:
+                label = str(r[0] or "").strip()
+                v = sum(int(x or 0) for x in r[1:end])
+                ln = cls.LINE.match(label)
+                if ln:
+                    nm, code = ln.group(1), ln.group(2)
+                elif label == "Scattering":
+                    nm, code = "Scattering", ""
+                else:
+                    continue   # Blank, Void, Total Votes by County
+                if nm not in cands:
+                    cands[nm] = {"votes": 0, "codes": []}
+                    order.append(nm)
+                cands[nm]["votes"] += v
+                cands[nm]["codes"].append(code)
+            pick = lambda codes: "DEM" if "DEM" in codes else "REP" if "REP" in codes else (codes[0] if codes else "")
+            out[int(m.group(1))] = {"candidates": [{"name": nm, "party": pick(cands[nm]["codes"]), "votes": cands[nm]["votes"],
+                                                    "lines": "+".join(c for c in cands[nm]["codes"] if c)} for nm in order],
+                                    "reporting": "certified", "complete": True}
+        h = json.loads(Path(paths[1]).read_text())
+        return {"as_of": h.get("Last-Modified"), "url": "https://elections.ny.gov/election-results", "contests": out, "certified": True}
+
+
 def files_on(cls, st, day_dir):
     return cls.files_on(day_dir) if hasattr(cls, "files_on") else [day_dir / n for n in cls.files]
 
@@ -401,7 +747,7 @@ def backfill_history(frozen_keys):
                 continue
             for k, c in (res or {}).get("contests", {}).items():
                 key = f"2026|{st}|H|{k}"
-                if key in frozen_keys and c["candidates"] and not runoff(st, c):
+                if key in frozen_keys and c["candidates"] and not runoff(st, c) and (st not in ONLY or k in ONLY[st]):
                     r = race_row(key, res, c)
                     rows.append({"race_key": key, "day": dd.name, "cand_sum": r["cand_sum"], "margin": r["margin"],
                                  "evidence": r["as_of"], "source": "official", "rule": RM.MARGIN_RULE})
@@ -431,7 +777,9 @@ def merge_into_margins(off):
     m["revision"] = pd.Series([int(x) if pd.notna(x) else None for x in pd.to_numeric(m.revision, errors="coerce")], index=m.index, dtype=object)
     for c in ("source", "revision", "page_modified", "snapshot", "caption", "dside_candidate", "issues", "reporting", "box_error"):
         m[c] = m[c].astype(object) if c in m else None
-    ok = off[(off.status == "ok") & off.margin.notna()] if len(off) else off
+    # rows without a margin (no Republican on the ballot) are taken too: they are never scored, but their count settles,
+    # and the national House vote's readiness counts settled districts
+    ok = off[off.status == "ok"] if len(off) else off
     for _, o in ok.iterrows():
         i = m.index[m.race_key == o.race_key]
         diff = o.margin_diff_vs_wiki
@@ -475,7 +823,8 @@ def main(parse_only=False):
                 res = parse_day(cls, st, dd[-1])
             except Exception as e:  # noqa: BLE001
                 err = f"error: {type(e).__name__}: {str(e)[:160]}"
-        st_keys = sorted((k for k in keys if k.split("|")[1] == st), key=lambda k: int(k.split("|")[3]))
+        st_keys = sorted((k for k in keys if k.split("|")[1] == st and (st not in ONLY or int(k.split("|")[3]) in ONLY[st])),
+                         key=lambda k: int(k.split("|")[3]))
         for key in st_keys:
             dist = int(key.split("|")[3])
             c = (res or {}).get("contests", {}).get(dist)
