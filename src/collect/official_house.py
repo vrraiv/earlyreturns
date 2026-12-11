@@ -359,6 +359,110 @@ class Minnesota:
         return {"as_of": h.get("Last-Modified"), "url": cls.URL, "contests": out}
 
 
+# States read only for the districts listed in ONLY: there the official count replaces a Wikipedia box that can never
+# settle (box_error: its own numbers don't add up). Settledness is judged per source, so switching a whole state would
+# restart every district's clock and un-settle races Wikipedia had already settled. Both files below are final counts
+# that no longer change, so the races settle SETTLED_DAYS after their first official day. MA-1's box is broken too, but
+# with no Republican on the ballot it has no margin, and merge_into_margins only takes official rows that have one.
+ONLY = {"AL": {5}, "MA": {3}}
+
+
+@house("AL")
+class Alabama:
+    """Alabama Secretary of State: the general election's precinct results, one .xls per county in a zip (columns:
+    Contest Title, Party, Candidate, then ABSENTEE and one column per precinct). Over and under votes are dropped,
+    write-ins kept. The file is the counties' canvassed count (posted 2026-11-16 and unchanged since; its district
+    totals match AP's, e.g. AL-7's 249,076), so it is marked complete."""
+    URL = "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip"
+    TITLE = re.compile(r"^UNITED STATES REPRESENTATIVE,? " + ORDINAL + r" CONGRESSIONAL DISTRICT$")
+
+    @classmethod
+    def files_on(cls, day_dir):
+        return [day_dir / "2026GeneralElectionPrecinctResults.zip", day_dir / "precinct_results.headers.json"]
+
+    @classmethod
+    def fetch(cls, st):
+        r = SESSION.get(cls.URL, timeout=120)
+        r.raise_for_status()
+        d = raw_dir(f"official/{st}")
+        (d / "2026GeneralElectionPrecinctResults.zip").write_bytes(r.content)
+        (d / "precinct_results.headers.json").write_text(json.dumps({"Last-Modified": r.headers.get("Last-Modified"), "url": cls.URL}))
+
+    @classmethod
+    def source(cls, st):
+        return "Alabama Secretary of State (precinct results)"
+
+    @classmethod
+    def parse(cls, paths, st):
+        import zipfile
+        import xlrd
+        votes, party = {}, {}
+        with zipfile.ZipFile(paths[0]) as z:
+            for n in z.namelist():
+                s = xlrd.open_workbook(file_contents=z.read(n)).sheet_by_index(0)
+                for i in range(1, s.nrows):
+                    m = cls.TITLE.match(norm_title(s.cell_value(i, 0)))
+                    name = " ".join(str(s.cell_value(i, 2)).split())
+                    if not m or name in ("Over Votes", "Under Votes"):
+                        continue
+                    key = (int(m.group(1)), name)
+                    party[key] = str(s.cell_value(i, 1)).strip()
+                    votes[key] = votes.get(key, 0) + sum(int(float(s.cell_value(i, j) or 0)) for j in range(3, s.ncols))
+        out = {}
+        for (k, name), v in votes.items():
+            out.setdefault(k, {"candidates": [], "reporting": "all counties (canvassed precinct results)", "complete": True})
+            out[k]["candidates"].append({"name": name, "party": party[(k, name)], "votes": v})
+        h = json.loads(Path(paths[1]).read_text())
+        return {"as_of": h.get("Last-Modified"), "url": "https://www.sos.alabama.gov/alabama-votes/voter/election-data",
+                "contests": out, "certified": True}
+
+
+@house("MA")
+class Massachusetts:
+    """Massachusetts Secretary of the Commonwealth, electionstats.state.ma.us ('Certified Election Results'): one CSV per
+    contest, a row per city or town, the party under each candidate's name in the second row, and a TOTALS row.
+    'All Others' (write-ins) kept; Blanks and Total Votes Cast dropped. Election ids for the 2026 general, by district."""
+    IDS = {1: 173553, 2: 173571, 3: 173537, 4: 173600, 5: 173582, 6: 173565, 7: 173639, 8: 173528, 9: 173546}
+    URL = "https://electionstats.state.ma.us/elections/download/{id}/precincts_include:0/"
+
+    @classmethod
+    def files_on(cls, day_dir):
+        return sorted(day_dir.glob("ushouse_*.csv"))
+
+    @classmethod
+    def fetch(cls, st):
+        d = raw_dir(f"official/{st}")
+        for k in sorted(ONLY.get(st, cls.IDS)):
+            r = SESSION.get(cls.URL.format(id=cls.IDS[k]), timeout=60)
+            r.raise_for_status()
+            if not r.content.startswith(b"City/Town"):
+                raise RuntimeError(f"district {k}: not a results CSV")
+            (d / f"ushouse_{k}.csv").write_bytes(r.content)
+
+    @classmethod
+    def source(cls, st):
+        return "Massachusetts Secretary of the Commonwealth (certified)"
+
+    @classmethod
+    def parse(cls, paths, st):
+        import csv
+        import io
+        out = {}
+        for p in paths:
+            k = int(re.search(r"ushouse_(\d+)\.csv$", str(p)).group(1))
+            rows = list(csv.reader(io.StringIO(Path(p).read_text(encoding="utf-8-sig"))))
+            head, parties = rows[0], rows[1]
+            tot = next(r for r in rows if r and r[0].strip().upper() == "TOTALS")
+            num = lambda x: int(str(x).replace(",", "") or 0)
+            cands = [{"name": head[j].strip(), "party": parties[j].strip() if j < len(parties) else "", "votes": num(tot[j])}
+                     for j in range(3, len(head)) if head[j].strip() not in ("Blanks", "Total Votes Cast")]
+            blanks = num(tot[head.index("Blanks")]) if "Blanks" in head else 0
+            if sum(c["votes"] for c in cands) + blanks != num(tot[head.index("Total Votes Cast")]):
+                raise ValueError(f"district {k}: candidate votes and blanks don't add up to Total Votes Cast")
+            out[k] = {"candidates": cands, "reporting": "certified", "complete": True}
+        return {"as_of": "certified", "url": "https://electionstats.state.ma.us/", "contests": out, "certified": True}
+
+
 def files_on(cls, st, day_dir):
     return cls.files_on(day_dir) if hasattr(cls, "files_on") else [day_dir / n for n in cls.files]
 
@@ -401,7 +505,7 @@ def backfill_history(frozen_keys):
                 continue
             for k, c in (res or {}).get("contests", {}).items():
                 key = f"2026|{st}|H|{k}"
-                if key in frozen_keys and c["candidates"] and not runoff(st, c):
+                if key in frozen_keys and c["candidates"] and not runoff(st, c) and (st not in ONLY or k in ONLY[st]):
                     r = race_row(key, res, c)
                     rows.append({"race_key": key, "day": dd.name, "cand_sum": r["cand_sum"], "margin": r["margin"],
                                  "evidence": r["as_of"], "source": "official", "rule": RM.MARGIN_RULE})
@@ -475,7 +579,8 @@ def main(parse_only=False):
                 res = parse_day(cls, st, dd[-1])
             except Exception as e:  # noqa: BLE001
                 err = f"error: {type(e).__name__}: {str(e)[:160]}"
-        st_keys = sorted((k for k in keys if k.split("|")[1] == st), key=lambda k: int(k.split("|")[3]))
+        st_keys = sorted((k for k in keys if k.split("|")[1] == st and (st not in ONLY or int(k.split("|")[3]) in ONLY[st])),
+                         key=lambda k: int(k.split("|")[3]))
         for key in st_keys:
             dist = int(key.split("|")[3])
             c = (res or {}).get("contests", {}).get(dist)
