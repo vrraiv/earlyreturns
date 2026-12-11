@@ -361,10 +361,13 @@ class Minnesota:
 
 # States read only for the districts listed in ONLY: there the official count replaces a Wikipedia box that can never
 # settle (box_error: its own numbers don't add up). Settledness is judged per source, so switching a whole state would
-# restart every district's clock and un-settle races Wikipedia had already settled. Both files below are final counts
-# that no longer change, so the races settle SETTLED_DAYS after their first official day. MA-1 has no Republican on the
+# restart every district's clock and un-settle races Wikipedia had already settled. The files below are final counts
+# that no longer change, so the races settle SETTLED_DAYS (SLOW_COUNT_DAYS in NY and UT) after their first official day.
+# Utah's Wikipedia counts are right but can't settle: they reached the final figures in an edit, and the page has not
+# been edited since, so there is no newer evidence to judge them by. MA-1 has no Republican on the
 # ballot, so no margin and no score, but its stable count still counts toward the national House vote's readiness.
-ONLY = {"AL": {5}, "MA": {1, 3}}
+ONLY = {"AL": {5}, "MA": {1, 3}, "UT": {1, 2, 3}, "IL": {8},
+        "NY": set(range(1, 27)) - {11}}   # NY-11 settled from Wikipedia on 2026-12-10
 
 
 @house("AL")
@@ -461,6 +464,245 @@ class Massachusetts:
                 raise ValueError(f"district {k}: candidate votes and blanks don't add up to Total Votes Cast")
             out[k] = {"candidates": cands, "reporting": "certified", "complete": True}
         return {"as_of": "certified", "url": "https://electionstats.state.ma.us/", "contests": out, "certified": True}
+
+
+class EnhancedVoting:
+    """Enhanced Voting results sites (the platform Georgia's Senate adapter reads too): one JSON for the whole election.
+    House ballot items carry summaryResults.ballotOptions (name, party, voteCount) and voteTotal; the election carries
+    isOfficialResults, true once the state has canvassed. Subclasses give URL, PAGE, TITLE and NAME."""
+    URL = PAGE = NAME = ""
+    TITLE = None
+
+    @classmethod
+    def files_on(cls, day_dir):
+        return [day_dir / "election_data.json"]
+
+    @classmethod
+    def fetch(cls, st):
+        r = SESSION.get(cls.URL, timeout=120)
+        r.raise_for_status()
+        if not r.content.lstrip().startswith(b"{"):
+            raise RuntimeError("not a JSON response")
+        (raw_dir(f"official/{st}") / "election_data.json").write_bytes(r.content)
+
+    @classmethod
+    def source(cls, st):
+        return cls.NAME
+
+    @classmethod
+    def parse(cls, paths, st):
+        d = json.loads(Path(paths[0]).read_text(encoding="utf-8"))
+        el = d.get("election", {})
+        official = bool(el.get("isOfficialResults"))
+        text = lambda names: (names or [{}])[0].get("text", "") if isinstance(names, list) else str(names or "")
+        out = {}
+        for b in d["ballotItems"]:
+            m = cls.TITLE.match(norm_title(text(b["name"])))
+            if not m:
+                continue
+            k = int(m.group(1))
+            if k in out:
+                raise ValueError(f"two ballot items for district {k}")
+            cands = []
+            for o in b["summaryResults"]["ballotOptions"]:
+                party = o.get("party") or {}
+                cands.append({"name": strip_suffix(" ".join(text(o["name"]).split())).title(),
+                              "party": party.get("abbreviation") or text(party.get("name")), "votes": int(o["voteCount"])})
+            if not cands_total_ok(cands, b.get("voteTotal")):
+                raise ValueError(f"district {k}: candidate votes don't add up to the contest total")
+            rs = b.get("reportingStatus") or {}
+            out[k] = {"candidates": cands, "reporting": f"units reporting {rs.get('reportingUnits')}/{rs.get('totalUnits')}",
+                      "complete": official and bool(rs.get("totalUnits")) and rs.get("reportingUnits") == rs.get("totalUnits")}
+        # lastUpdated moves only when the counts do (asOf and publishDate move on republishing); RI's has none
+        return {"as_of": el.get("lastUpdated") or el.get("asOf"), "url": cls.PAGE, "contests": out, "certified": official}
+
+
+@house("UT")
+class Utah(EnhancedVoting):
+    """Utah Lieutenant Governor. Official ('FINAL RESULTS') since the state canvass of 2026-11-23."""
+    URL = "https://electionresults.utah.gov/results/public/api/elections/Utah/General11032026/data"
+    PAGE = "https://electionresults.utah.gov/results/public/Utah/elections/General11032026"
+    NAME = "Utah Lieutenant Governor (election results)"
+    TITLE = re.compile(r"^U S HOUSE DISTRICT (\d+)$")
+
+
+@house("RI")
+class RhodeIsland(EnhancedVoting):
+    """Rhode Island Board of Elections (electionresults.ri.gov). Official since 2026-11-25. Names carry '(DEM)'."""
+    URL = "https://electionresults.ri.gov/results/public/api/elections/rhodeisland/2026StatewideGeneralElection/data"
+    PAGE = "https://electionresults.ri.gov/results/public/rhodeisland/elections/2026StatewideGeneralElection"
+    NAME = "Rhode Island Board of Elections"
+    TITLE = re.compile(r"^REPRESENTATIVE IN CONGRESS DISTRICT (\d+)$")
+
+
+@house("ND")
+class NorthDakota:
+    """North Dakota Secretary of State (resultsnd.sos.nd.gov, election 348): the statewide-contest results API (votes
+    by choice id, isOfficial) and its contest list (choice names). The at-large seat is 'Representative in Congress',
+    district 0 here. Official since 2026-11-27."""
+    API = "https://api.resultsnd.sos.nd.gov"
+    RESULTS = API + "/Contest/GetContestResults?cId=north-dakota&electionID=348&contestType=SW"
+    NAMES = API + "/Contest/GetContestSearchList?cid=north-dakota&electionID=348"
+
+    @classmethod
+    def files_on(cls, day_dir):
+        return [day_dir / "contest_results_sw.json", day_dir / "contest_list.json"]
+
+    @classmethod
+    def fetch(cls, st):
+        d = raw_dir(f"official/{st}")
+        for name, url in (("contest_results_sw.json", cls.RESULTS), ("contest_list.json", cls.NAMES)):
+            r = SESSION.get(url, timeout=120)
+            r.raise_for_status()
+            if not r.content.lstrip().startswith(b"{"):
+                raise RuntimeError(f"{name}: not a JSON response")
+            (d / name).write_bytes(r.content)
+
+    @classmethod
+    def source(cls, st):
+        return "North Dakota Secretary of State"
+
+    @classmethod
+    def parse(cls, paths, st):
+        res = json.loads(Path(paths[0]).read_text(encoding="utf-8"))
+        lst = json.loads(Path(paths[1]).read_text(encoding="utf-8"))["response"]["contests"]
+        out = {}
+        for cid, c in res["response"]["contests"].items():
+            meta = lst.get(cid, {})
+            if norm_title(meta.get("contestName")) != "REPRESENTATIVE IN CONGRESS":
+                continue
+            if 0 in out:
+                raise ValueError("two at-large House contests")
+            names = meta.get("choices", {})
+            cands = [{"name": " ".join(str(names.get(ch["choiceID"], {}).get("name", ch["choiceID"])).split()),
+                      "party": ch.get("partyID", ""), "votes": int(ch["totalVotes"])} for ch in c["choices"]]
+            if not cands_total_ok(cands, c.get("totalVotes")):
+                raise ValueError("candidate votes don't add up to the contest total")
+            out[0] = {"candidates": cands, "reporting": f"precincts {c.get('precinctsReporting')}/{c.get('totalPrecincts')}",
+                      "complete": bool(res.get("isOfficial")) and c.get("precinctsReporting") == c.get("totalPrecincts")}
+        return {"as_of": res.get("lastUpdated"), "url": "https://resultsnd.sos.nd.gov/", "contests": out,
+                "certified": bool(res.get("isOfficial"))}
+
+
+@house("IL")
+class Illinois:
+    """Illinois State Board of Elections: the vote totals page for the 2026 general's federal offices (HTML; the board
+    publishes no CSV for 2026). One table per office, headed 'NTH CONGRESS': candidate, party (blank for write-ins),
+    total votes, then a 'Vote Totals' row. The figures are the official canvass of 2026-12-02 (its PDF,
+    2026GEOfficialVote.pdf, gives the same counts), so they are marked complete. A bad request answers 200 with an
+    error page, so the fetch checks the content."""
+    URL = ("https://www.elections.il.gov/ElectionOperations/ElectionVoteTotals.aspx"
+           "?ID=sejIrI%2bQmww%3d&OfficeType=LpWf6lpbWOfBN3kEuxRi3A%3d%3d")
+
+    @classmethod
+    def files_on(cls, day_dir):
+        return [day_dir / "vote_totals_federal.html"]
+
+    @classmethod
+    def fetch(cls, st):
+        r = SESSION.get(cls.URL, timeout=120)
+        r.raise_for_status()
+        if b"SearchListTable" not in r.content or b"CONGRESS" not in r.content:
+            raise RuntimeError("not the vote totals page")
+        (raw_dir(f"official/{st}") / "vote_totals_federal.html").write_bytes(r.content)
+
+    @classmethod
+    def source(cls, st):
+        return "Illinois State Board of Elections (official canvass)"
+
+    @classmethod
+    def parse(cls, paths, st):
+        import html as H
+        t = Path(paths[0]).read_text(encoding="utf-8", errors="replace")
+        cell = lambda x: H.unescape(re.sub(r"<[^>]+>", " ", x)).replace("\xa0", " ").strip()
+        out = {}
+        for m in re.finditer(r">(\d+)(?:ST|ND|RD|TH) CONGRESS</asp:Label>.*?<table[^>]*>(.*?)</table>", t, re.S):
+            k = int(m.group(1))
+            if k in out:
+                raise ValueError(f"two tables for district {k}")
+            cands, total = [], None
+            for row in re.findall(r"<tr[^>]*>(.*?)</tr>", m.group(2), re.S):
+                tds = [cell(x) for x in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
+                if len(tds) < 3:
+                    continue
+                if tds[0] == "Vote Totals":
+                    total = int(tds[2].replace(",", ""))
+                else:
+                    cands.append({"name": " ".join(tds[0].split()), "party": tds[1], "votes": int(tds[2].replace(",", ""))})
+            if not cands_total_ok(cands, total):
+                raise ValueError(f"district {k}: candidate votes don't add up to the vote totals row")
+            out[k] = {"candidates": cands, "reporting": "official canvass", "complete": True}
+        return {"as_of": "official canvass 2026-12-02", "url": cls.URL, "contests": out, "certified": True}
+
+
+@house("NY")
+class NewYork:
+    """New York State Board of Elections, certified results workbook (posted 2026-12-10; the filename carries
+    'CERTIFIED 12092026'). One sheet per district, 'CD 1' to 'CD 26': row 2 the header (candidate, one column per
+    county, then 'Total Votes by Party' and 'Total Votes by Candidate'), then a row per candidate per party line,
+    'Name (CODE)'. Fusion lines are summed per candidate; a candidate with a DEM line is the Democrat, with a REP line the
+    Republican. Scattering (write-ins) kept, Blank and Void dropped. The county columns are summed here rather than
+    trusting the stored totals, which are formulas. The site sits behind a Cloudflare check that refuses some requests
+    and not others, so the fetch retries and keeps only a real workbook; a day it fails falls back to the last copy."""
+    URL = "https://elections.ny.gov/certified-november-3-2026-general-election-results"
+    LINE = re.compile(r"^(.*?)\s*\(([A-Z]+)\)\s*$")
+
+    @classmethod
+    def files_on(cls, day_dir):
+        return [day_dir / "general_certified.xlsx", day_dir / "general_certified.headers.json"]
+
+    @classmethod
+    def fetch(cls, st):
+        last = None
+        for i in range(6):
+            r = SESSION.get(cls.URL, timeout=120)
+            if r.ok and r.content[:2] == b"PK":
+                d = raw_dir(f"official/{st}")
+                (d / "general_certified.xlsx").write_bytes(r.content)
+                (d / "general_certified.headers.json").write_text(json.dumps({"Last-Modified": r.headers.get("Last-Modified"), "url": r.url}))
+                return
+            last = f"HTTP {r.status_code}, {len(r.content)} bytes"
+            time.sleep(10 * (i + 1))
+        raise RuntimeError(f"no workbook after 6 tries ({last})")
+
+    @classmethod
+    def source(cls, st):
+        return "New York State Board of Elections (certified)"
+
+    @classmethod
+    def parse(cls, paths, st):
+        import openpyxl
+        wb = openpyxl.load_workbook(paths[0], read_only=True, data_only=True)
+        out = {}
+        for name in wb.sheetnames:
+            m = re.match(r"^CD (\d+)$", name.strip())
+            if not m:
+                continue
+            rows = list(wb[name].iter_rows(values_only=True))
+            head = [str(h or "").strip() for h in rows[1]]
+            end = head.index("Total Votes by Party")
+            cands, order = {}, []
+            for r in rows[2:]:
+                label = str(r[0] or "").strip()
+                v = sum(int(x or 0) for x in r[1:end])
+                ln = cls.LINE.match(label)
+                if ln:
+                    nm, code = ln.group(1), ln.group(2)
+                elif label == "Scattering":
+                    nm, code = "Scattering", ""
+                else:
+                    continue   # Blank, Void, Total Votes by County
+                if nm not in cands:
+                    cands[nm] = {"votes": 0, "codes": []}
+                    order.append(nm)
+                cands[nm]["votes"] += v
+                cands[nm]["codes"].append(code)
+            pick = lambda codes: "DEM" if "DEM" in codes else "REP" if "REP" in codes else (codes[0] if codes else "")
+            out[int(m.group(1))] = {"candidates": [{"name": nm, "party": pick(cands[nm]["codes"]), "votes": cands[nm]["votes"],
+                                                    "lines": "+".join(c for c in cands[nm]["codes"] if c)} for nm in order],
+                                    "reporting": "certified", "complete": True}
+        h = json.loads(Path(paths[1]).read_text())
+        return {"as_of": h.get("Last-Modified"), "url": "https://elections.ny.gov/election-results", "contests": out, "certified": True}
 
 
 def files_on(cls, st, day_dir):

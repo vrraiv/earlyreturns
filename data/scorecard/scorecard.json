@@ -9200,6 +9200,46 @@
    "ok": 2,
    "of": 2,
    "not_ok": []
+  },
+  {
+   "state": "UT",
+   "source": "Utah Lieutenant Governor (election results)",
+   "url": "https://electionresults.utah.gov/results/public/Utah/elections/General11032026",
+   "ok": 3,
+   "of": 3,
+   "not_ok": []
+  },
+  {
+   "state": "RI",
+   "source": "Rhode Island Board of Elections",
+   "url": "https://electionresults.ri.gov/results/public/rhodeisland/elections/2026StatewideGeneralElection",
+   "ok": 2,
+   "of": 2,
+   "not_ok": []
+  },
+  {
+   "state": "ND",
+   "source": "North Dakota Secretary of State",
+   "url": "https://resultsnd.sos.nd.gov/",
+   "ok": 1,
+   "of": 1,
+   "not_ok": []
+  },
+  {
+   "state": "IL",
+   "source": "Illinois State Board of Elections (official canvass)",
+   "url": "https://www.elections.il.gov/ElectionOperations/ElectionVoteTotals.aspx?ID=sejIrI%2bQmww%3d&OfficeType=LpWf6lpbWOfBN3kEuxRi3A%3d%3d",
+   "ok": 1,
+   "of": 1,
+   "not_ok": []
+  },
+  {
+   "state": "NY",
+   "source": "New York State Board of Elections (certified)",
+   "url": "https://elections.ny.gov/election-results",
+   "ok": 25,
+   "of": 25,
+   "not_ok": []
   }
  ],
  "poll_audit": {
@@ -21494,7 +21534,7 @@
     }
    ],
    "n_pages_senate": 27,
-   "n_pages_house": 42
+   "n_pages_house": 40
   },
   "completeness": {
    "senate": {
@@ -21519,9 +21559,8 @@
    "2026|AL|H|1": "candidate votes 232,156 vs total 233,581; Clyde Jones: 41.02% listed vs 40.65% from votes",
    "2026|AL|H|5": "official margin differs from Wikipedia by +3.37",
    "2026|FL|H|12": "caption says district 8, section says 12",
-   "2026|IL|H|8": "Melissa Bean: 66.41% listed vs 64.41% from votes",
-   "2026|NY|H|4": "candidate votes 278,301 vs total 293,199; Jeanine Driscoll: 39.95% listed vs 35.25% from votes; Jeanine Driscoll: 3.29% listed vs 2.91% from votes",
-   "2026|NY|H|5": "candidate votes 166,969 vs total 167,972; George Marsh: 18.57% listed vs 17.98% from votes"
+   "2026|NY|H|4": "official margin differs from Wikipedia by -6.08",
+   "2026|NY|H|5": "official margin differs from Wikipedia by -0.97"
   },
   "errors": {
    "senate": {
@@ -21674,45 +21713,45 @@
    "districts_count_stable": 391,
    "of": 435,
    "ready": false,
-   "dem_votes": 66585469.0,
-   "rep_votes": 49619629.0,
-   "house_vote_margin": 14.599910238017268,
+   "dem_votes": 66852919.0,
+   "rep_votes": 49862658.0,
+   "house_vote_margin": 14.556978114412269,
    "note": "sum of reported district votes; uncontested races not on the ballot add nothing (as in the calibration's national House vote)",
    "versions": {
     "polls_only": {
      "G_polls": 8.989638452842437,
      "G_used": 8.989638452842437,
      "bias_shift_assumed": 0.0,
-     "polling_miss": 5.610271785174831,
-     "G_error": 5.610271785174831
+     "polling_miss": 5.567339661569832,
+     "G_error": 5.567339661569832
     },
     "polls_fundamentals": {
      "G_polls": 8.989638452842437,
      "G_used": 9.621161475209849,
      "bias_shift_assumed": 0.0,
-     "polling_miss": 5.610271785174831,
-     "G_error": 4.9787487628074185
+     "polling_miss": 5.567339661569832,
+     "G_error": 4.93581663920242
     },
     "polls_fundamentals_biasadj": {
      "G_polls": 8.989638452842437,
      "G_used": 7.446845163533031,
      "bias_shift_assumed": -2.5540952480150283,
-     "polling_miss": 5.610271785174831,
-     "G_error": 7.153065074484236
+     "polling_miss": 5.567339661569832,
+     "G_error": 7.110132950879238
     },
     "pocket_senate_wide_shift": {
      "G_polls": 8.989638452842437,
      "G_used": 7.446845163533031,
      "bias_shift_assumed": -2.5540952480150283,
-     "polling_miss": 5.610271785174831,
-     "G_error": 7.153065074484236
+     "polling_miss": 5.567339661569832,
+     "G_error": 7.110132950879238
     },
     "pocket_full_historical_bias": {
      "G_polls": 8.989638452842437,
      "G_used": 7.164330122009899,
      "bias_shift_assumed": -2.932309892200151,
-     "polling_miss": 5.610271785174831,
-     "G_error": 7.435580116007369
+     "polling_miss": 5.567339661569832,
+     "G_error": 7.39264799240237
     }
    }
   },
@@ -24969,7 +25008,7 @@
     "actual": null,
     "counted": 28.86,
     "settled": false,
-    "source": "wikipedia",
+    "source": "official (Illinois State Board of Elections (official canvass))",
     "mu_polls_only": 16.86,
     "mu_polls_fundamentals": 17.35,
     "mu_polls_fundamentals_biasadj": 15.65
@@ -25319,7 +25358,7 @@
     "actual": null,
     "counted": -1.31,
     "settled": false,
-    "source": "wikipedia",
+    "source": "official (New York State Board of Elections (certified))",
     "mu_polls_only": -3.98,
     "mu_polls_fundamentals": -3.48,
     "mu_polls_fundamentals_biasadj": -5.19
@@ -25329,7 +25368,7 @@
     "actual": null,
     "counted": -2.35,
     "settled": false,
-    "source": "wikipedia",
+    "source": "official (New York State Board of Elections (certified))",
     "mu_polls_only": -7.61,
     "mu_polls_fundamentals": -7.11,
     "mu_polls_fundamentals_biasadj": -8.81
@@ -25339,7 +25378,7 @@
     "actual": null,
     "counted": 10.53,
     "settled": false,
-    "source": "wikipedia",
+    "source": "official (New York State Board of Elections (certified))",
     "mu_polls_only": 12.29,
     "mu_polls_fundamentals": 12.79,
     "mu_polls_fundamentals_biasadj": 11.09
@@ -25347,9 +25386,9 @@
    {
     "race": "2026|NY|H|4",
     "actual": null,
-    "counted": 19.3,
+    "counted": 13.22,
     "settled": false,
-    "source": "wikipedia",
+    "source": "official (New York State Board of Elections (certified))",
     "mu_polls_only": 15.92,
     "mu_polls_fundamentals": 16.42,
     "mu_polls_fundamentals_biasadj": 14.72
@@ -25369,7 +25408,7 @@
     "actual": null,
     "counted": 6.17,
     "settled": false,
-    "source": "wikipedia",
+    "source": "official (New York State Board of Elections (certified))",
     "mu_polls_only": 2.84,
     "mu_polls_fundamentals": 3.12,
     "mu_polls_fundamentals_biasadj": 1.04
@@ -25379,7 +25418,7 @@
     "actual": null,
     "counted": 26.58,
     "settled": false,
-    "source": "wikipedia",
+    "source": "official (New York State Board of Elections (certified))",
     "mu_polls_only": 15.92,
     "mu_polls_fundamentals": 16.42,
     "mu_polls_fundamentals_biasadj": 14.72
@@ -25389,7 +25428,7 @@
     "actual": null,
     "counted": 15.85,
     "settled": false,
-    "source": "wikipedia",
+    "source": "official (New York State Board of Elections (certified))",
     "mu_polls_only": 14.11,
     "mu_polls_fundamentals": 14.6,
     "mu_polls_fundamentals_biasadj": 12.9
@@ -25399,7 +25438,7 @@
     "actual": null,
     "counted": -1.37,
     "settled": false,
-    "source": "wikipedia",
+    "source": "official (New York State Board of Elections (certified))",
     "mu_polls_only": -6.86,
     "mu_polls_fundamentals": -6.57,
     "mu_polls_fundamentals_biasadj": -8.62
@@ -25409,7 +25448,7 @@
     "actual": null,
     "counted": -20.17,
     "settled": false,
-    "source": "wikipedia",
+    "source": "official (New York State Board of Elections (certified))",
     "mu_polls_only": -14.87,
     "mu_polls_fundamentals": -14.37,
     "mu_polls_fundamentals_biasadj": -16.07
@@ -25419,7 +25458,7 @@
     "actual": null,
     "counted": -20.31,
     "settled": false,
-    "source": "wikipedia",
+    "source": "official (New York State Board of Elections (certified))",
     "mu_polls_only": -16.68,
     "mu_polls_fundamentals": -16.19,
     "mu_polls_fundamentals_biasadj": -17.89
