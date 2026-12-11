@@ -125,7 +125,7 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|CT|H|1,Republican,R,Amy Chai,30.96,78461.0,78461.0
 2026|CT|H|1,Green,O,Mary L. Sanders,1.75,4435.0,4435.0
 2026|CT|H|1,Write-in,O,Mark Stewart Greenstein,0.01,16.0,16.0
-2026|CT|H|2,Democratic,D,Joe Courtney,62.45,180834.0,180834.0
+2026|CT|H|2,Democratic,D,Joe Courtney,62.34,180834.0,180834.0
 2026|CT|H|2,Republican,R,George Austin,35.56,103157.0,103157.0
 2026|CT|H|2,Independent Party,I,George Austin,2.08,6045.0,6045.0
 2026|CT|H|2,Total,O,George Austin,37.64,109202.0,109202.0
@@ -467,7 +467,7 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|MA|H|5,Democratic,D,Katherine Clark,97.78,233768.0,233768.0
 2026|MA|H|5,Write-in,O,Write-in,2.22,5309.0,5309.0
 2026|MA|H|6,Democratic,D,Dan Koh,63.39,211483.0,211483.0
-2026|MA|H|6,Republican,R,Tom Stalcup,36.47,121683.0,121683.0
+2026|MA|H|6,Republican,R,Micah Jones,36.47,121683.0,121683.0
 2026|MA|H|6,Write-in,O,Write-in,0.14,452.0,452.0
 2026|MA|H|7,Democratic,D,Ayanna Pressley,97.26,185849.0,185849.0
 2026|MA|H|7,Write-in,O,Write-in,2.74,5245.0,5245.0
@@ -478,7 +478,7 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|MA|H|9,Democratic,D,Bill Keating,60.92,218204.0,218204.0
 2026|MA|H|9,Republican,R,Tyler MacAllister,38.99,139667.0,139667.0
 2026|MA|H|9,Write-in,O,Write-in,0.09,315.0,315.0
-2026|MI|H|1,Republican,R,Jack Bergman,53.78,217741.0,217741.0
+2026|MI|H|1,Republican,R,Jack Bergman,53.77,217741.0,217741.0
 2026|MI|H|1,Democratic,D,Callie Barr,44.23,179114.0,179114.0
 2026|MI|H|1,Libertarian,O,Arnett Satterla,0.68,2765.0,2765.0
 2026|MI|H|1,Working Class,O,Liz Hakola,0.59,2391.0,2391.0
@@ -491,7 +491,7 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|MI|H|2,Natural Law,O,Richard Sills,0.49,1764.0,1764.0
 2026|MI|H|3,Democratic,D,Hillary Scholten,57.17,211664.0,211664.0
 2026|MI|H|3,Republican,R,Terri DeBoer,41.39,153247.0,153247.0
-2026|MI|H|3,Independent,I,Joe Jock,1.44,5344.0,5344.0
+2026|MI|H|3,Green,O,Joe Jock,1.44,5344.0,5344.0
 2026|MI|H|4,Democratic,D,Sean McCann,50.12,184338.0,184338.0
 2026|MI|H|4,Republican,R,Bill Huizenga,48.34,177785.0,177785.0
 2026|MI|H|4,Green,O,Shafina Che Barnett,1.54,5655.0,5655.0
@@ -551,9 +551,9 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|MN|H|2,Democratic (DFL),D,Matt Little,57.1,214282.0,214282.0
 2026|MN|H|2,Republican,R,Eric Pratt,42.81,160646.0,160646.0
 2026|MN|H|2,Write-in,O,Write-in,0.08,315.0,315.0
-2026|MN|H|3,Democratic (DFL),D,Kelly Morrison,64.0,242087.0,242087.0
-2026|MN|H|3,Republican,R,Tyler Bass,35.9,135511.0,135511.0
-2026|MN|H|3,Write-in,O,Write-in,0.1,412.0,412.0
+2026|MN|H|3,Democratic (DFL),D,Kelly Morrison,64.04,242087.0,242087.0
+2026|MN|H|3,Republican,R,Tyler Bass,35.85,135511.0,135511.0
+2026|MN|H|3,Write-in,O,Write-in,0.11,412.0,412.0
 2026|MN|H|4,Democratic (DFL),D,Betty McCollum,73.07,245700.0,245700.0
 2026|MN|H|4,Republican,R,Paul Wikstrom,26.79,90067.0,90067.0
 2026|MN|H|4,Write-in,O,Write-in,0.14,477.0,477.0
@@ -718,7 +718,7 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|NY|H|5,Republican,R,George Marsh,18.57,30197.0,30197.0
 2026|NY|H|5,Queens United,O,George Marsh,0.55,917.0,917.0
 2026|NY|H|5,Total,O,George Marsh,19.12,32117.0,32117.0
-2026|NY|H|5,Write-in,O,Write-in,0.1,409.0,409.0
+2026|NY|H|5,Write-in,O,Write-in,0.24,409.0,409.0
 2026|NY|H|6,Democratic,D,Grace Meng,68.9,98200.0,98200.0
 2026|NY|H|6,Republican,R,Joseph Chou,28.22,40217.0,40217.0
 2026|NY|H|6,Conservative,O,Joseph Chou,2.11,3002.0,3002.0
@@ -726,7 +726,7 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|NY|H|6,Write-in,O,Write-in,0.78,1113.0,1113.0
 2026|NY|H|7,Democratic,D,Claire Valdez,62.08,112297.0,112297.0
 2026|NY|H|7,Working Families,O,Claire Valdez,21.64,39140.0,39140.0
-2026|NY|H|7,Total,O,Claire Valdez,83.72,135179.0,135179.0
+2026|NY|H|7,Total,O,Claire Valdez,83.72,151437.0,151437.0
 2026|NY|H|7,Republican,R,Melvin Rivera,13.44,24308.0,24308.0
 2026|NY|H|7,Conservative,O,Melvin Rivera,1.19,2144.0,2144.0
 2026|NY|H|7,Total,O,Melvin Rivera,14.63,26452.0,26452.0
@@ -741,7 +741,7 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|NY|H|9,Republican,R,Joel Anabilah-Azumah,15.57,29275.0,29275.0
 2026|NY|H|9,Conservative,O,Joel Anabilah-Azumah,1.41,2660.0,2660.0
 2026|NY|H|9,Total,O,Joel Anabilah-Azumah,16.98,31935.0,31935.0
-2026|NY|H|9,Write-in,O,Write-in,0.85,1645.0,1645.0
+2026|NY|H|9,Write-in,O,Write-in,0.87,1645.0,1645.0
 2026|NY|H|10,Democratic,D,Brad Lander,63.71,138126.0,138126.0
 2026|NY|H|10,Working Families,O,Brad Lander,19.71,42731.0,42731.0
 2026|NY|H|10,Total,O,Brad Lander,83.42,180857.0,180857.0
@@ -749,90 +749,105 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|NY|H|10,Conservative,O,Jennifer Moore,1.2,2597.0,2597.0
 2026|NY|H|10,Total,O,Jennifer Moore,15.67,33969.0,33969.0
 2026|NY|H|10,Write-in,O,Write-in,0.91,1981.0,1981.0
-2026|NY|H|11,Republican,R,Nicole Malliotakis,51.9,97420.0,97420.0
-2026|NY|H|11,Conservative,O,Nicole Malliotakis,3.7,6980.0,6980.0
-2026|NY|H|11,Total,O,Nicole Malliotakis,55.6,104400.0,104400.0
-2026|NY|H|11,Democratic,D,Michael DeCillis,44.3,83201.0,83201.0
-2026|NY|H|11,Write-in,O,Write-in,0.1,234.0,234.0
-2026|NY|H|12,Democratic,D,Micah Lasher,,,
-2026|NY|H|12,Republican,R,Caroline Shinkle,,,
-2026|NY|H|12,Conservative,O,Caroline Shinkle,,,
-2026|NY|H|12,Total,O,Caroline Shinkle,,,
-2026|NY|H|12,For All of Us,O,Wilneida Negron,,,
-2026|NY|H|12,Karen Ortiz,O,Karen Ortiz,,,
-2026|NY|H|13,Democratic,D,Darializa Avila Chevalier,,,
-2026|NY|H|13,Working Families,O,Darializa Avila Chevalier,,,
-2026|NY|H|13,Total,O,Darializa Avila Chevalier,,,
-2026|NY|H|13,Republican,R,Jomo Williams,,,
-2026|NY|H|14,Democratic,D,Alexandria Ocasio-Cortez,,,
-2026|NY|H|14,Working Families,O,Alexandria Ocasio-Cortez,,,
-2026|NY|H|14,Total,O,Alexandria Ocasio-Cortez,,,
-2026|NY|H|14,Republican,R,Diamant Hysenaj,,,
-2026|NY|H|14,Conservative,O,Diamant Hysenaj,,,
-2026|NY|H|14,Total,O,Diamant Hysenaj,,,
-2026|NY|H|15,Democratic,D,Ritchie Torres,,,
-2026|NY|H|15,Republican,R,Stylo Sapaskis,,,
-2026|NY|H|15,Conservative,O,Gonzalo Duran,,,
-2026|NY|H|15,Socialism and Liberation,O,Andre Easton,,,
-2026|NY|H|15,Speak The Truth,O,Jose Vega,,,
-2026|NY|H|16,Democratic,D,George Latimer,,,
-2026|NY|H|16,Republican,R,Joseph Cinquemani,,,
-2026|NY|H|17,Republican,R,Mike Lawler,,,
-2026|NY|H|17,Conservative,O,Mike Lawler,,,
-2026|NY|H|17,Total,O,Mike Lawler,,,
-2026|NY|H|17,Democratic,D,Cait Conley,,,
-2026|NY|H|17,Working Families,O,Cait Conley,,,
-2026|NY|H|17,Total,O,Cait Conley,,,
-2026|NY|H|18,Democratic,D,Pat Ryan,55.0,149633.0,149633.0
-2026|NY|H|18,Working Families,O,Pat Ryan,7.1,19368.0,19368.0
-2026|NY|H|18,Total,O,Pat Ryan,62.2,169001.0,169001.0
-2026|NY|H|18,Republican,R,Jacqueline Auringer,32.3,87936.0,87936.0
-2026|NY|H|18,Conservative,O,Jacqueline Auringer,4.3,11685.0,11685.0
-2026|NY|H|18,Total,O,Jacqueline Auringer,36.6,99621.0,99621.0
-2026|NY|H|19,Democratic,D,Josh Riley,,,
-2026|NY|H|19,Working Families,O,Josh Riley,,,
-2026|NY|H|19,Total,O,Josh Riley,,,
-2026|NY|H|19,Republican,R,Peter Oberacker,,,
-2026|NY|H|19,Conservative,O,Peter Oberacker,,,
-2026|NY|H|19,Total,O,Peter Oberacker,,,
-2026|NY|H|20,Democratic,D,Paul Tonko,,,
-2026|NY|H|20,Working Families,O,Paul Tonko,,,
-2026|NY|H|20,Total,O,Paul Tonko,,,
-2026|NY|H|20,Republican,R,Ralph Ambrosio,,,
-2026|NY|H|20,Conservative,O,Ralph Ambrosio,,,
-2026|NY|H|20,Total,O,Ralph Ambrosio,,,
-2026|NY|H|21,Republican,R,Anthony Constantino,,,
-2026|NY|H|21,Taxpayer Rights,O,Anthony Constantino,,,
-2026|NY|H|21,Total,O,Anthony Constantino,,,
-2026|NY|H|21,Democratic,D,Blake Gendebien,,,
-2026|NY|H|22,Democratic,D,John Mannion,,,
-2026|NY|H|22,Working Families,O,John Mannion,,,
-2026|NY|H|22,Total,O,John Mannion,,,
-2026|NY|H|22,Republican,R,Kailee Buller,,,
-2026|NY|H|22,Conservative,O,Kailee Buller,,,
-2026|NY|H|22,Total,O,Kailee Buller,,,
-2026|NY|H|23,Republican,R,Nick Langworthy,,,
-2026|NY|H|23,Conservative,O,Nick Langworthy,,,
-2026|NY|H|23,Total,O,Nick Langworthy,,,
-2026|NY|H|23,Democratic,D,Aaron Gies,,,
-2026|NY|H|23,Working Families,O,Aaron Gies,,,
-2026|NY|H|23,Total,O,Aaron Gies,,,
-2026|NY|H|24,Republican,R,Claudia Tenney,,,
-2026|NY|H|24,Conservative,O,Claudia Tenney,,,
-2026|NY|H|24,Total,O,Claudia Tenney,,,
-2026|NY|H|24,Democratic,D,Alissa Ellman,,,
-2026|NY|H|24,Working Families,O,Alissa Ellman,,,
-2026|NY|H|24,Total,O,Alissa Ellman,,,
-2026|NY|H|25,Democratic,D,Joseph Morelle,,,
-2026|NY|H|25,Working Families,O,Joseph Morelle,,,
-2026|NY|H|25,Total,O,Joseph Morelle,,,
-2026|NY|H|25,Republican,R,Virginia McIntyre,,,
-2026|NY|H|25,Conservative,O,Virginia McIntyre,,,
-2026|NY|H|25,Total,O,Virginia McIntyre,,,
-2026|NY|H|26,Democratic,D,Tim Kennedy,,,
-2026|NY|H|26,Republican,R,Dennis Hannon,,,
-2026|NY|H|26,Conservative,O,Dennis Hannon,,,
-2026|NY|H|26,Total,O,Dennis Hannon,,,
+2026|NY|H|11,Republican,R,Nicole Malliotakis,51.86,97420.0,97420.0
+2026|NY|H|11,Conservative,O,Nicole Malliotakis,3.72,6980.0,6980.0
+2026|NY|H|11,Total,O,Nicole Malliotakis,55.58,104400.0,104400.0
+2026|NY|H|11,Democratic,D,Michael DeCillis,44.29,83201.0,83201.0
+2026|NY|H|11,Write-in,O,Write-in,0.12,234.0,234.0
+2026|NY|H|12,Democratic,D,Micah Lasher,77.14,209715.0,209715.0
+2026|NY|H|12,Republican,R,Caroline Shinkle,18.93,51473.0,51473.0
+2026|NY|H|12,Conservative,O,Caroline Shinkle,1.11,3022.0,3022.0
+2026|NY|H|12,Total,O,Caroline Shinkle,20.04,54495.0,54495.0
+2026|NY|H|12,Karen Ortiz,O,Karen Ortiz,1.42,3857.0,3857.0
+2026|NY|H|12,For All of Us,O,Wilneida Negron,1.15,3124.0,3124.0
+2026|NY|H|12,Write-in,O,Write-in,0.25,672.0,672.0
+2026|NY|H|13,Democratic,D,Darializa Avila Chevalier,72.13,122234.0,122234.0
+2026|NY|H|13,Working Families,O,Darializa Avila Chevalier,15.46,26194.0,26194.0
+2026|NY|H|13,Total,O,Darializa Avila Chevalier,87.58,148428.0,148428.0
+2026|NY|H|13,Republican,R,Jomo Williams,11.32,19181.0,19181.0
+2026|NY|H|13,Write-in,O,Write-in,1.1,1866.0,1866.0
+2026|NY|H|14,Democratic,D,Alexandria Ocasio-Cortez,66.32,94979.0,94979.0
+2026|NY|H|14,Working Families,O,Alexandria Ocasio-Cortez,12.11,17339.0,17339.0
+2026|NY|H|14,Total,O,Alexandria Ocasio-Cortez,78.43,112318.0,112318.0
+2026|NY|H|14,Republican,R,Diamant Hysenaj,19.51,27938.0,27938.0
+2026|NY|H|14,Conservative,O,Diamant Hysenaj,1.85,2644.0,2644.0
+2026|NY|H|14,Total,O,Diamant Hysenaj,21.36,30582.0,30582.0
+2026|NY|H|14,Write-in,O,Write-in,0.22,312.0,312.0
+2026|NY|H|15,Democratic,D,Ritchie Torres,76.71,98462.0,98462.0
+2026|NY|H|15,Republican,R,Stylo Sapaskis,10.58,13580.0,13580.0
+2026|NY|H|15,Socialism and Liberation,O,Andre Easton,8.87,11380.0,11380.0
+2026|NY|H|15,Speak The Truth,O,Jose Vega,1.92,2466.0,2466.0
+2026|NY|H|15,Conservative,O,Gonzalo Duran,1.69,2175.0,2175.0
+2026|NY|H|15,Write-in,O,Write-in,0.23,294.0,294.0
+2026|NY|H|16,Democratic,D,George Latimer,75.82,176568.0,176568.0
+2026|NY|H|16,Republican,R,Joseph Cinquemani,23.87,55591.0,55591.0
+2026|NY|H|16,Write-in,O,Write-in,0.32,734.0,734.0
+2026|NY|H|17,Democratic,D,Cait Conley,48.92,155386.0,155386.0
+2026|NY|H|17,Working Families,O,Cait Conley,4.11,13071.0,13071.0
+2026|NY|H|17,Total,O,Cait Conley,53.03,168457.0,168457.0
+2026|NY|H|17,Republican,R,Mike Lawler,42.73,135740.0,135740.0
+2026|NY|H|17,Conservative,O,Mike Lawler,4.13,13127.0,13127.0
+2026|NY|H|17,Total,O,Mike Lawler,46.86,148867.0,148867.0
+2026|NY|H|17,Write-in,O,Write-in,0.11,334.0,334.0
+2026|NY|H|18,Democratic,D,Pat Ryan,56.01,154461.0,154461.0
+2026|NY|H|18,Working Families,O,Pat Ryan,7.23,19946.0,19946.0
+2026|NY|H|18,Total,O,Pat Ryan,63.24,174407.0,174407.0
+2026|NY|H|18,Republican,R,Jacqueline Auringer,32.38,89281.0,89281.0
+2026|NY|H|18,Conservative,O,Jacqueline Auringer,4.3,11870.0,11870.0
+2026|NY|H|18,Total,O,Jacqueline Auringer,36.68,101151.0,101151.0
+2026|NY|H|18,Write-in,O,Write-in,0.07,199.0,199.0
+2026|NY|H|19,Democratic,D,Josh Riley,49.68,149984.0,149984.0
+2026|NY|H|19,Working Families,O,Josh Riley,8.18,24684.0,24684.0
+2026|NY|H|19,Total,O,Josh Riley,57.86,174668.0,174668.0
+2026|NY|H|19,Republican,R,Peter Oberacker,37.27,112520.0,112520.0
+2026|NY|H|19,Conservative,O,Peter Oberacker,4.75,14348.0,14348.0
+2026|NY|H|19,Total,O,Peter Oberacker,42.02,126868.0,126868.0
+2026|NY|H|19,Write-in,O,Write-in,0.11,341.0,341.0
+2026|NY|H|20,Democratic,D,Paul Tonko,56.87,166646.0,166646.0
+2026|NY|H|20,Working Families,O,Paul Tonko,6.98,20447.0,20447.0
+2026|NY|H|20,Total,O,Paul Tonko,63.85,187093.0,187093.0
+2026|NY|H|20,Republican,R,Ralph Ambrosio,30.51,89396.0,89396.0
+2026|NY|H|20,Conservative,O,Ralph Ambrosio,5.55,16271.0,16271.0
+2026|NY|H|20,Total,O,Ralph Ambrosio,36.06,105667.0,105667.0
+2026|NY|H|20,Write-in,O,Write-in,0.09,256.0,256.0
+2026|NY|H|21,Republican,R,Anthony Constantino,49.99,141245.0,141245.0
+2026|NY|H|21,Taxpayer Rights,O,Anthony Constantino,0.57,1613.0,1613.0
+2026|NY|H|21,Total,O,Anthony Constantino,50.56,142858.0,142858.0
+2026|NY|H|21,Democratic,D,Blake Gendebien,49.19,139002.0,139002.0
+2026|NY|H|21,Write-in,O,Write-in,0.25,713.0,713.0
+2026|NY|H|22,Democratic,D,John Mannion,53.11,149217.0,149217.0
+2026|NY|H|22,Working Families,O,John Mannion,5.57,15643.0,15643.0
+2026|NY|H|22,Total,O,John Mannion,58.68,164860.0,164860.0
+2026|NY|H|22,Republican,R,Kailee Buller,35.95,100996.0,100996.0
+2026|NY|H|22,Conservative,O,Kailee Buller,5.3,14888.0,14888.0
+2026|NY|H|22,Total,O,Kailee Buller,41.25,115884.0,115884.0
+2026|NY|H|22,Write-in,O,Write-in,0.08,228.0,228.0
+2026|NY|H|23,Republican,R,Nick Langworthy,51.43,158302.0,158302.0
+2026|NY|H|23,Conservative,O,Nick Langworthy,8.62,26539.0,26539.0
+2026|NY|H|23,Total,O,Nick Langworthy,60.05,184841.0,184841.0
+2026|NY|H|23,Democratic,D,Aaron Gies,36.15,111280.0,111280.0
+2026|NY|H|23,Working Families,O,Aaron Gies,3.74,11516.0,11516.0
+2026|NY|H|23,Total,O,Aaron Gies,39.89,122796.0,122796.0
+2026|NY|H|23,Write-in,O,Write-in,0.05,154.0,154.0
+2026|NY|H|24,Republican,R,Claudia Tenney,52.79,154065.0,154065.0
+2026|NY|H|24,Conservative,O,Claudia Tenney,7.33,21402.0,21402.0
+2026|NY|H|24,Total,O,Claudia Tenney,60.12,175467.0,175467.0
+2026|NY|H|24,Democratic,D,Alissa Ellman,35.95,104900.0,104900.0
+2026|NY|H|24,Working Families,O,Alissa Ellman,3.88,11320.0,11320.0
+2026|NY|H|24,Total,O,Alissa Ellman,39.83,116220.0,116220.0
+2026|NY|H|24,Write-in,O,Write-in,0.05,143.0,143.0
+2026|NY|H|25,Democratic,D,Joseph Morelle,57.15,165135.0,165135.0
+2026|NY|H|25,Working Families,O,Joseph Morelle,6.07,17538.0,17538.0
+2026|NY|H|25,Total,O,Joseph Morelle,63.22,182673.0,182673.0
+2026|NY|H|25,Republican,R,Virginia McIntyre,30.32,87629.0,87629.0
+2026|NY|H|25,Conservative,O,Virginia McIntyre,6.19,17879.0,17879.0
+2026|NY|H|25,Total,O,Virginia McIntyre,36.51,105508.0,105508.0
+2026|NY|H|25,Write-in,O,Write-in,0.27,786.0,786.0
+2026|NY|H|26,Democratic,D,Tim Kennedy,66.16,168398.0,168398.0
+2026|NY|H|26,Republican,R,Dennis Hannon,27.52,70046.0,70046.0
+2026|NY|H|26,Conservative,O,Dennis Hannon,6.18,15720.0,15720.0
+2026|NY|H|26,Total,O,Dennis Hannon,33.7,85766.0,85766.0
+2026|NY|H|26,Write-in,O,Write-in,0.15,384.0,384.0
 2026|NC|H|1,Democratic,D,Don Davis,50.14,157485.0,157485.0
 2026|NC|H|1,Republican,R,Laurie Buckhout,46.7,146685.0,146685.0
 2026|NC|H|1,Libertarian,O,Tom Bailey,3.17,9944.0,9944.0
