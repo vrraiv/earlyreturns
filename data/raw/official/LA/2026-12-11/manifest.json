@@ -1,12 +1,12 @@
 {
   "RacesCandidates_Multiparish.json": {
     "url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261103/RacesCandidates_Multiparish.htm",
-    "retrieved": "2026-12-11T17:33:59",
+    "retrieved": "2026-12-11T22:41:09",
     "bytes": 51488
   },
   "Votes_Multiparish.json": {
     "url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261103/Votes_Multiparish.htm",
-    "retrieved": "2026-12-11T17:34:00",
+    "retrieved": "2026-12-11T22:41:10",
     "bytes": 33155
   }
 }
