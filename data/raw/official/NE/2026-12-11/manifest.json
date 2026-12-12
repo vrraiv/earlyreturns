@@ -1,17 +1,17 @@
 {
   "statewide.csv": {
     "url": "https://electionresults.nebraska.gov/resultsCSV.aspx?text=All&type=SW&map=CTY",
-    "retrieved": "2026-12-11T17:34:05",
+    "retrieved": "2026-12-11T22:41:14",
     "bytes": 2945
   },
   "index.html": {
     "url": "https://electionresults.nebraska.gov/",
-    "retrieved": "2026-12-11T17:34:06",
+    "retrieved": "2026-12-11T22:41:15",
     "bytes": 54768
   },
   "congress.csv": {
     "url": "https://electionresults.nebraska.gov/resultsCSV.aspx?text=All&type=CG&map=DIST",
-    "retrieved": "2026-12-11T17:34:18",
+    "retrieved": "2026-12-11T22:41:36",
     "bytes": 2193
   }
 }
