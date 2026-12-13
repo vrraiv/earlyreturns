@@ -1,0 +1,853 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head><title>
+	Montana Secretary of State
+</title><meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" /><meta content="text/html; charset=windows-1252" http-equiv="Content-Type" /><meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0" /><link href="/Styles/styles.css" rel="stylesheet" /><link href="/Styles/stylesmobile.css" rel="stylesheet" /><link href="/Styles/sidemenu.css" rel="stylesheet" /><link href="/Styles/font_PT_Sans.css" rel="stylesheet" />
+    
+    <script src="/Scripts/jquery/jquery-3.6.0.min.js"></script>
+
+    <script src="/Scripts/Chart.min.js"></script>
+    <script src="/Scripts/utils.js"></script>
+    <!-- Twitter Widget -->
+    
+    <script>
+        (function (i, s, o, g, r, a, m) {
+            i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function ()
+            { (i[r].q = i[r].q || []).push(arguments) }
+
+            , i[r].l = 1 * new Date(); a = s.createElement(o),
+            m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
+        })(window, document, 'script', 'https://www.google-analytics.com/analytics.js', 'ga');
+
+        ga('create', 'UA-31899828-1', 'auto');
+        ga('send', 'pageview');
+
+    </script>
+    <script>
+        var ServiceRoot = 'https://esersws.mt.gov/';
+        var Maps = {};
+        var Bound = {};
+        var mapBuilt = [];
+
+        window.onload = function () {
+            //WatchList = document.getElementById("hidWatchedRaces");
+            //var temp = document.cookie;
+            var WatchList = getCookie("MTTracked");
+            if (WatchList === undefined) { WatchList = ""; }
+
+            var checked = WatchList.split("_");
+            for (var i = 0; i < checked.length; i++) {
+                var checkbox = document.getElementById("chk-" + checked[i]);
+                if (checkbox !== null) { checkbox.checked = true; }
+            };
+        };
+    </script>
+    
+    <!--Animated Graphs-->
+    
+    <link href="/Scripts/animated-horizontal-charts/jqbar.css" rel="stylesheet" />
+    <script src="/Scripts/animated-horizontal-charts/jqbar.js"></script>
+    <!--Animated Graphs-->
+    <script src="/Scripts/jquery-jtemplates.js"></script>
+    <!--Maps-->
+    <link href="/maps/static/css/0_7_7_leaflet.css" rel="stylesheet" />
+    <script src="/maps/static/js/0_7_7_leaflet.js"></script>
+    
+    <link href="/maps/static/css/mt-maps.css" rel="stylesheet" />
+    <script src="/maps/static/js/CreateMap.js"></script>
+    <script src="/maps/static/js/BuildCountyMap.js"></script>
+    <script src="/maps/static/js/BuildDistrictMap.js"></script>
+    <script src="/Maps/static/js/BuildSWLegMap.js"></script>
+    <script src="/maps/static/js/underscore-umd-min.js"></script>
+    <!-- Leaflet Label -->
+    <script src="/maps/static/js/Leaflet.Label/BaseMarkerMethods.min.js"></script>
+    
+    <script src="/maps/static/js/Leaflet.Label/Label.min.js"></script>
+    <script src="/maps/static/js/Leaflet.Label/Map.Label.js"></script>
+    <script src="/maps/static/js/Leaflet.Label/Marker.Label.min.js"></script>
+    
+    <link href="/Maps/static/js/Leaflet.Zoom/L.Control.ZoomMin.css" rel="stylesheet" />
+    <script src="/Maps/static/js/Leaflet.Zoom/L.Control.ZoomMin.js"></script>
+    <!--[if lte IE 9]>
+        <script src="/maps/static/js/es5-shim.min.js"></script>
+    <![endif]-->
+    <!--[if lte IE 8]>
+        <link rel="stylesheet" href="http://cdn.leafletjs.com/leaflet-0.6.4/leaflet.ie.css" />
+    <![endif]-->
+    <!--Maps-->
+    <script src="Scripts/BuildCounties.js"></script>
+    <script src="Scripts/BuildPrecincts.js"></script>
+</head>
+<body>
+    <form method="post" action="./resultsSW.aspx?type=FED&amp;map=CTY" id="ctl01">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+
+<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="3D528200" />
+<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="87yTFsWMG9cHdLdWC8skO7V/3/Z1lfM+4ZG3xGEaPFlzd/lA9HyDlVxIdadnc0JdyhvXUaZ73/3zu/7n5xYZ74YFE5bLt7cdcamMKioveUjiCd7//Pblx+NPHMUoX1BJe2cjf0sJyP5TsCzM4B+F35wPS9DsakWkfGOXglQEshgYBsgDOiYzHnOxkhwrJMxfLACtSO+unl4Wjuorstw+lPaM1jSpKHRsd8O1Zo4cKOLw0HnvLkSEKwdxa1tmlJ4LBxGzfRuNhfBuautyPOTogQ0IB6QXnTTO9Ogkut0oZUk=" />
+        
+        <input type="hidden" name="ctl00$hidElectionType" id="hidElectionType" value="General" />
+        <input type="hidden" name="ctl00$hidElectionDate" id="hidElectionDate" value="11/3/2026" />
+        <div id="fader"><h1>Preparing Export...</h1></div>
+        <div class="outside-wrapper">
+            <div class="top-bluebar">
+                <div>
+                    
+                    
+                </div>
+                <div>
+                    
+                </div>
+                <div class="last-updated">
+                    Results last updated: 12/10/2026 12:06:14 PM MT
+                </div>
+            </div>
+            <!--End Top Blue Bar-->
+            <div class="top-header">
+                <div id="pnlHeader" class="section group">
+	
+                    <div class="col desktop" style="padding: 3px 0 0 8px;">
+                        <img alt="Montana State Seal" src="/Images/State-Seal.png" style="height: 78px;" title="Montana State Seal"/>
+                    </div>
+                    <div class="col mobile" style="padding: 3px 0 0 8px;">
+                        <img alt="Montana State Seal" src="/Images/State-Seal.png" style="height: 59px;" title="Montana State Seal"/>
+                    </div>
+                    <div class="header-banner">TEST</div>
+                    <div class="col top-header-box2">
+                        
+    <div class="dropdown mtc-icon-position">
+        <img class="share-icon dropbtn" alt="" title="Share" src="Images/my-tracked-contests-icon.png">
+        <div class="dropdown-content">
+            <div class="share-header">SHARE ON</div>
+            <div class="facebook">
+                <a href="https://www.facebook.com/sharer/sharer.php?u=https://electionresults.mt.gov/resultsSW.aspx?type=FED&map=CTY" target="_blank"><img alt="Share on Facebook" title="Facebook" src="Images/facebook-icon.png" /></a>
+            </div>
+            <div class="twitter">
+                <a href="https://twitter.com/intent/tweet?text=https://electionresults.mt.gov/resultsSW.aspx?type=FED&map=CTY&hashtags=Vote" target="_blank"><img alt="Share on Twitter" title="Twitter" src="Images/twitter-icon.png" /></a>
+            </div>
+        </div>
+    </div>
+    <h3><a onclick="DownloadFile();" id="NavLinks_lnkbtnSWExport" href="javascript:__doPostBack(&#39;ctl00$NavLinks$lnkbtnSWExport&#39;,&#39;&#39;)">Export</a></h3>
+    <h2><a id="NavLinks_lnkTracked" href="MyTrackedContests.aspx">My Tracked Contests</a></h2>
+    <h3><a id="NavLinks_lnkHome" href="Default.aspx">Home</a></h3>
+
+                    </div>
+                    <!--End top-header-box2-->
+                
+</div>
+                <!--End Section Group-->
+            </div>
+            <!--End Top Header-->
+            <div class="header-box-wrapper">
+                <div class="section group">
+                    <div class="col header-box1">
+                        <h1>2026</h1>
+                        <h2>General Election - November 3, 2026</h2>
+                    </div>
+                    <!--End Header Box 1-->
+                    <div class="col header-box2">
+                        <div class="header-box-content-top">
+                            <h1>
+                                <a id="lnkVoterTurnout" class="button" href="VoterTurnoutDetails.aspx?map=TURN">Statewide Voter Turnout</a>
+                            </h1>
+                        </div>
+                        <!--End header-box2-content-top-->
+                        <div class="header-box-content-bottom">
+                            
+                            <div class="animate-position desktop">
+                                <div style="height: 150px"><canvas id="voter-turnout" voterturnout='494042' votertotal='314897'></canvas><div class="dough-percent"><span class="int">61</span><span class="dec">.07%</span></div></div>
+                            </div>
+                            <!--End Animate Position-->
+                            <div class="animate-position mobile" style="margin-top: -6px;">
+                                <div><canvas id="voter-turnout-mobile" voterturnout='494042' votertotal='314897'></canvas><div class="dough-percent"><span class="int">61</span><span class="dec">.07%</span></div></div>
+                            </div>
+                            <!--End Animate Position-->
+                        </div>
+                        <!--End header-box-content-bottom-->
+                        <div class="header-box-content-reg">
+                            <h2>Total Turnout <span>494,042</span><br />Registered Voters <span style='color: white;'>808,939</span></h2>
+                        </div>
+                    </div>
+                    <!--End Header Box 2-->
+                    <div class="col header-box3">
+                        <div class="header-box-content-top">
+                            <h1>
+                                <a id="lnkPrecinctsReporting" class="button" href="VoterTurnoutDetails.aspx?map=PREC">Precincts Fully Reported</a>
+                            </h1>
+                        </div>
+                        <!--End header-box2-content-top-->
+                        <div class="header-box-content-bottom">
+                            
+                            <div class="animate-position desktop">
+                                <div style="height: 150px"><canvas id="precinct-reported" precinctsreported='728' precinctspartial='0' precinctsnotreported='0'></canvas><div class="dough-percent"><span class="int">100</span><span class="dec">.0%</span></div></div>
+                            </div>
+                            <!--End Animate Position-->
+                            <div class="animate-position mobile">
+                                <div><canvas id="precinct-reported-mobile" precinctsreported='728' precinctspartial='0' precinctsnotreported='0'></canvas><div class="dough-percent"><span class="int">100</span><span class="dec">.0%</span></div></div>
+                            </div>
+                            <!--End Animate Position-->
+                        </div>
+                        <!--End header-box-content-bottom-->
+                        <div class="header-box-content-reg header-box-content-prec">
+                            <h2><div class='colordisc-yellow'></div>Partially <span style='color: #FFFF00;'>0</span><br/><div class='colordisc-orange'></div>Fully <span>728</span></h2>
+                        </div>
+                    </div>
+                    <div id="chartjs-tooltip"></div>
+                    <!--End Header Box 3-->
+                </div>
+                <!--End Section Group-->
+                
+            </div>
+            <!--End Header Box Wrapper-->
+            <!--Main Content-->
+            
+    
+    
+    
+    
+            <div class="wrapper-inside wrapper-border">
+                <div>
+                    <div class="display-results-box-wrapper">
+                        <div class="display-results-box-a">
+                            <h1>UNITED STATES SENATOR</h1>
+                        </div>
+                        <div class="wrapper-mobile">
+                            <div class="section group">
+                                <div class="col display-results-box-b">
+                                    <div class="col follow-checkbox">
+                                        <input class="css-checkbox" type="checkbox" onclick="CheckboxChecked(this);" id="chk-595">
+                                        <label class="css-label" for="chk-595">Follow This Contest</label>
+                                    </div>
+                                    <div class="recount" style="display: none;"><img class="recount-flag" alt="Race recount indicator" title="Recount Flag" src="Images/recount-icon.png" /></div>
+                                </div>
+                                <div class="display-results-box-g">
+                                    <div class="export-box dropdown" >
+                                        <div class="export dropbtn">Export</div>
+                                        <div id="export-595" class="dropdown-content export-container">
+                                            <div class="export-header">EXPORT:</div>
+                                            <input onclick="DownloadFile(); __doPostBack('ctl00$MainContent$rptRace$ctl00$ctl00','')" name="ctl00$MainContent$rptRace$ctl00$ctl00" type="button" class="export-button" value="Precinct Level" raceid="450000000004069" party="" countyid="" />
+                                            <input onclick="DownloadFile(); __doPostBack('ctl00$MainContent$rptRace$ctl00$ctl01','')" name="ctl00$MainContent$rptRace$ctl00$ctl01" type="button" class="export-button" value="County Level" raceid="450000000004069" party="" />
+                                        </div>
+                                    </div>
+                                    <div class="share-box dropdown">
+                                        <img class="mtc-icon-inline-position dropbtn" alt="" title="Share" src="Images/my-tracked-contests-icon.png">
+                                        <div class="dropdown-content">
+                                            <div class="share-header">SHARE ON</div>
+                                            <div class="facebook">
+                                                <a href="https://www.facebook.com/sharer/sharer.php?u=mtresults.totalvote.com/SearchResults.aspx?ID=595" target="_blank">
+                                                    <img alt="Share on Facebook" title="Facebook" src="Images/facebook-icon.png" /></a>
+                                            </div>
+                                            <div class="twitter">
+                                                <a href="https://twitter.com/intent/tweet?text=electionresults.mt.gov/SearchResults.aspx?ID=595&hashtags=Vote" target="_blank">
+                                                    <img alt="Share on Twitter" title="Twitter" src="Images/twitter-icon.png" /></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col display-results-box-c">
+                                    <div class="precinct-fully">
+                                        Precincts Fully: 728 / 728
+                                    </div>
+                                    <div class="precinct-separator">|</div>
+                                    <div class="precinct-partial">
+                                        Partially: 0 / 728
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    
+                            <div class="section group">
+                                <img src="\Images\27099.png" class="photo-display"  />
+                                <div class="col display-results-box-d wide-28">
+                                    <h1>KURT ALME</h1>
+                                    <h2 class="Republican">Republican</h2>
+                                </div>
+                                <div class="col display-results-box-e">
+                                    <div class="wrapper-mobile">
+                                        <div class="bar-graph-wrap">
+                                            <div id="bar45000000000406927099"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col display-results-box-f">
+                                    <h1>235,693</h1>
+                                </div>
+                            </div>
+                            <hr />
+                        
+                            <div class="section group">
+                                <img src="\Images\27101.png" class="photo-display"  />
+                                <div class="col display-results-box-d wide-28">
+                                    <h1>ALANI BANKHEAD</h1>
+                                    <h2 class="Democrat">Democrat</h2>
+                                </div>
+                                <div class="col display-results-box-e">
+                                    <div class="wrapper-mobile">
+                                        <div class="bar-graph-wrap">
+                                            <div id="bar45000000000406927101"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col display-results-box-f">
+                                    <h1>59,984</h1>
+                                </div>
+                            </div>
+                            <hr />
+                        
+                            <div class="section group">
+                                <img src="\Images\27100.png" class="photo-display"  />
+                                <div class="col display-results-box-d wide-28">
+                                    <h1>KYLE AUSTIN</h1>
+                                    <h2 class="Libertarian">Libertarian</h2>
+                                </div>
+                                <div class="col display-results-box-e">
+                                    <div class="wrapper-mobile">
+                                        <div class="bar-graph-wrap">
+                                            <div id="bar45000000000406927100"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col display-results-box-f">
+                                    <h1>9,018</h1>
+                                </div>
+                            </div>
+                            <hr />
+                        
+                            <div class="section group">
+                                <img src="\Images\27249.png" class="photo-display"  />
+                                <div class="col display-results-box-d wide-28">
+                                    <h1>SETH BODNAR</h1>
+                                    <h2 class="Independent">Independent</h2>
+                                </div>
+                                <div class="col display-results-box-e">
+                                    <div class="wrapper-mobile">
+                                        <div class="bar-graph-wrap">
+                                            <div id="bar45000000000406927249"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col display-results-box-f">
+                                    <h1>184,574</h1>
+                                </div>
+                            </div>
+                            <hr />
+                        
+                            <div class="section group">
+                                <div class="col display-results-box-totalvotes">
+                                    <h2>total votes</h2>
+                                </div>
+                                <div class="col display-results-box-total">
+                                    <h2>489,269</h2>
+                                </div>
+                            </div>
+                        
+                </div>
+
+                <input class="button-maps" type="button" onclick="CreateMap('FED', '450000000004069', '1000', '');" value="Map" />
+                <input class="button-county" type="button" onclick="BuildCounty('FED', '450000000004069', '1000', '');" value="County Results" />
+
+                <div id="Map450000000004069" style="display: none;" class="slidingDiv-maps">
+                    <div class="section group">
+                        <div class="col map-col1" id="Mapinfo450000000004069">
+                            <div id="countyInfoBox450000000004069"></div>
+                        </div>
+                        <div class="col map-col2">
+                            <h1>Click on County Below</h1>
+                            <div class="map" id="Mapmap450000000004069">
+                            </div>
+                        </div>
+                        <div class="col map-col3">
+                            <div id="legendInfoBox450000000004069"></div>
+                        </div>
+                        <div class="modal"></div>
+                    </div>
+                </div>
+                <div id="County450000000004069" style="display: none" class="slidingDiv-maps"></div>
+            </div>
+        
+            <div class="wrapper-inside wrapper-border">
+                <div>
+                    <div class="display-results-box-wrapper">
+                        <div class="display-results-box-a">
+                            <h1>UNITED STATES REPRESENTATIVE 1ST CONGRESSIONAL</h1>
+                        </div>
+                        <div class="wrapper-mobile">
+                            <div class="section group">
+                                <div class="col display-results-box-b">
+                                    <div class="col follow-checkbox">
+                                        <input class="css-checkbox" type="checkbox" onclick="CheckboxChecked(this);" id="chk-593">
+                                        <label class="css-label" for="chk-593">Follow This Contest</label>
+                                    </div>
+                                    <div class="recount" style="display: none;"><img class="recount-flag" alt="Race recount indicator" title="Recount Flag" src="Images/recount-icon.png" /></div>
+                                </div>
+                                <div class="display-results-box-g">
+                                    <div class="export-box dropdown" >
+                                        <div class="export dropbtn">Export</div>
+                                        <div id="export-593" class="dropdown-content export-container">
+                                            <div class="export-header">EXPORT:</div>
+                                            <input onclick="DownloadFile(); __doPostBack('ctl00$MainContent$rptRace$ctl01$ctl00','')" name="ctl00$MainContent$rptRace$ctl01$ctl00" type="button" class="export-button" value="Precinct Level" raceid="450000000004067" party="" countyid="" />
+                                            <input onclick="DownloadFile(); __doPostBack('ctl00$MainContent$rptRace$ctl01$ctl01','')" name="ctl00$MainContent$rptRace$ctl01$ctl01" type="button" class="export-button" value="County Level" raceid="450000000004067" party="" />
+                                        </div>
+                                    </div>
+                                    <div class="share-box dropdown">
+                                        <img class="mtc-icon-inline-position dropbtn" alt="" title="Share" src="Images/my-tracked-contests-icon.png">
+                                        <div class="dropdown-content">
+                                            <div class="share-header">SHARE ON</div>
+                                            <div class="facebook">
+                                                <a href="https://www.facebook.com/sharer/sharer.php?u=mtresults.totalvote.com/SearchResults.aspx?ID=593" target="_blank">
+                                                    <img alt="Share on Facebook" title="Facebook" src="Images/facebook-icon.png" /></a>
+                                            </div>
+                                            <div class="twitter">
+                                                <a href="https://twitter.com/intent/tweet?text=electionresults.mt.gov/SearchResults.aspx?ID=593&hashtags=Vote" target="_blank">
+                                                    <img alt="Share on Twitter" title="Twitter" src="Images/twitter-icon.png" /></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col display-results-box-c">
+                                    <div class="precinct-fully">
+                                        Precincts Fully: 346 / 346
+                                    </div>
+                                    <div class="precinct-separator">|</div>
+                                    <div class="precinct-partial">
+                                        Partially: 0 / 346
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    
+                            <div class="section group">
+                                <img src="\Images\27093.png" class="photo-display"  />
+                                <div class="col display-results-box-d wide-28">
+                                    <h1>AARON FLINT</h1>
+                                    <h2 class="Republican">Republican</h2>
+                                </div>
+                                <div class="col display-results-box-e">
+                                    <div class="wrapper-mobile">
+                                        <div class="bar-graph-wrap">
+                                            <div id="bar45000000000406727093"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col display-results-box-f">
+                                    <h1>124,854</h1>
+                                </div>
+                            </div>
+                            <hr />
+                        
+                            <div class="section group">
+                                <img src="\Images\27094.png" class="photo-display"  />
+                                <div class="col display-results-box-d wide-28">
+                                    <h1>SAM FORSTAG</h1>
+                                    <h2 class="Democrat">Democrat</h2>
+                                </div>
+                                <div class="col display-results-box-e">
+                                    <div class="wrapper-mobile">
+                                        <div class="bar-graph-wrap">
+                                            <div id="bar45000000000406727094"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col display-results-box-f">
+                                    <h1>135,132</h1>
+                                </div>
+                            </div>
+                            <hr />
+                        
+                            <div class="section group">
+                                <img src="" class="photo-display" style="display: none;" />
+                                <div class="col display-results-box-d">
+                                    <h1>NICK SHEEDY</h1>
+                                    <h2 class="Libertarian">Libertarian</h2>
+                                </div>
+                                <div class="col display-results-box-e">
+                                    <div class="wrapper-mobile">
+                                        <div class="bar-graph-wrap">
+                                            <div id="bar45000000000406727095"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col display-results-box-f">
+                                    <h1>7,721</h1>
+                                </div>
+                            </div>
+                            <hr />
+                        
+                            <div class="section group">
+                                <div class="col display-results-box-totalvotes">
+                                    <h2>total votes</h2>
+                                </div>
+                                <div class="col display-results-box-total">
+                                    <h2>267,707</h2>
+                                </div>
+                            </div>
+                        
+                </div>
+
+                <input class="button-maps" type="button" onclick="CreateMap('FED', '450000000004067', '2001', '');" value="Map" />
+                <input class="button-county" type="button" onclick="BuildCounty('FED', '450000000004067', '2001', '');" value="County Results" />
+
+                <div id="Map450000000004067" style="display: none;" class="slidingDiv-maps">
+                    <div class="section group">
+                        <div class="col map-col1" id="Mapinfo450000000004067">
+                            <div id="countyInfoBox450000000004067"></div>
+                        </div>
+                        <div class="col map-col2">
+                            <h1>Click on County Below</h1>
+                            <div class="map" id="Mapmap450000000004067">
+                            </div>
+                        </div>
+                        <div class="col map-col3">
+                            <div id="legendInfoBox450000000004067"></div>
+                        </div>
+                        <div class="modal"></div>
+                    </div>
+                </div>
+                <div id="County450000000004067" style="display: none" class="slidingDiv-maps"></div>
+            </div>
+        
+            <div class="wrapper-inside wrapper-border">
+                <div>
+                    <div class="display-results-box-wrapper">
+                        <div class="display-results-box-a">
+                            <h1>UNITED STATES REPRESENTATIVE 2ND CONGRESSIONAL</h1>
+                        </div>
+                        <div class="wrapper-mobile">
+                            <div class="section group">
+                                <div class="col display-results-box-b">
+                                    <div class="col follow-checkbox">
+                                        <input class="css-checkbox" type="checkbox" onclick="CheckboxChecked(this);" id="chk-594">
+                                        <label class="css-label" for="chk-594">Follow This Contest</label>
+                                    </div>
+                                    <div class="recount" style="display: none;"><img class="recount-flag" alt="Race recount indicator" title="Recount Flag" src="Images/recount-icon.png" /></div>
+                                </div>
+                                <div class="display-results-box-g">
+                                    <div class="export-box dropdown" >
+                                        <div class="export dropbtn">Export</div>
+                                        <div id="export-594" class="dropdown-content export-container">
+                                            <div class="export-header">EXPORT:</div>
+                                            <input onclick="DownloadFile(); __doPostBack('ctl00$MainContent$rptRace$ctl02$ctl00','')" name="ctl00$MainContent$rptRace$ctl02$ctl00" type="button" class="export-button" value="Precinct Level" raceid="450000000004068" party="" countyid="" />
+                                            <input onclick="DownloadFile(); __doPostBack('ctl00$MainContent$rptRace$ctl02$ctl01','')" name="ctl00$MainContent$rptRace$ctl02$ctl01" type="button" class="export-button" value="County Level" raceid="450000000004068" party="" />
+                                        </div>
+                                    </div>
+                                    <div class="share-box dropdown">
+                                        <img class="mtc-icon-inline-position dropbtn" alt="" title="Share" src="Images/my-tracked-contests-icon.png">
+                                        <div class="dropdown-content">
+                                            <div class="share-header">SHARE ON</div>
+                                            <div class="facebook">
+                                                <a href="https://www.facebook.com/sharer/sharer.php?u=mtresults.totalvote.com/SearchResults.aspx?ID=594" target="_blank">
+                                                    <img alt="Share on Facebook" title="Facebook" src="Images/facebook-icon.png" /></a>
+                                            </div>
+                                            <div class="twitter">
+                                                <a href="https://twitter.com/intent/tweet?text=electionresults.mt.gov/SearchResults.aspx?ID=594&hashtags=Vote" target="_blank">
+                                                    <img alt="Share on Twitter" title="Twitter" src="Images/twitter-icon.png" /></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col display-results-box-c">
+                                    <div class="precinct-fully">
+                                        Precincts Fully: 383 / 383
+                                    </div>
+                                    <div class="precinct-separator">|</div>
+                                    <div class="precinct-partial">
+                                        Partially: 0 / 383
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    
+                            <div class="section group">
+                                <img src="\Images\27096.png" class="photo-display"  />
+                                <div class="col display-results-box-d wide-28">
+                                    <h1>TROY DOWNING</h1>
+                                    <h2 class="Republican">Republican</h2>
+                                </div>
+                                <div class="col display-results-box-e">
+                                    <div class="wrapper-mobile">
+                                        <div class="bar-graph-wrap">
+                                            <div id="bar45000000000406827096"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col display-results-box-f">
+                                    <h1>128,172</h1>
+                                </div>
+                            </div>
+                            <hr />
+                        
+                            <div class="section group">
+                                <img src="\Images\27098.png" class="photo-display"  />
+                                <div class="col display-results-box-d wide-28">
+                                    <h1>BRIAN J MILLER</h1>
+                                    <h2 class="Democrat">Democrat</h2>
+                                </div>
+                                <div class="col display-results-box-e">
+                                    <div class="wrapper-mobile">
+                                        <div class="bar-graph-wrap">
+                                            <div id="bar45000000000406827098"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col display-results-box-f">
+                                    <h1>71,179</h1>
+                                </div>
+                            </div>
+                            <hr />
+                        
+                            <div class="section group">
+                                <img src="\Images\27097.png" class="photo-display"  />
+                                <div class="col display-results-box-d wide-28">
+                                    <h1>PATRICK MCCRACKEN</h1>
+                                    <h2 class="Libertarian">Libertarian</h2>
+                                </div>
+                                <div class="col display-results-box-e">
+                                    <div class="wrapper-mobile">
+                                        <div class="bar-graph-wrap">
+                                            <div id="bar45000000000406827097"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col display-results-box-f">
+                                    <h1>4,046</h1>
+                                </div>
+                            </div>
+                            <hr />
+                        
+                            <div class="section group">
+                                <img src="\Images\27252.png" class="photo-display"  />
+                                <div class="col display-results-box-d wide-28">
+                                    <h1>MICHAEL D EISENHAUER</h1>
+                                    <h2 class="Independent">Independent</h2>
+                                </div>
+                                <div class="col display-results-box-e">
+                                    <div class="wrapper-mobile">
+                                        <div class="bar-graph-wrap">
+                                            <div id="bar45000000000406827252"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col display-results-box-f">
+                                    <h1>17,199</h1>
+                                </div>
+                            </div>
+                            <hr />
+                        
+                            <div class="section group">
+                                <div class="col display-results-box-totalvotes">
+                                    <h2>total votes</h2>
+                                </div>
+                                <div class="col display-results-box-total">
+                                    <h2>220,596</h2>
+                                </div>
+                            </div>
+                        
+                </div>
+
+                <input class="button-maps" type="button" onclick="CreateMap('FED', '450000000004068', '2002', '');" value="Map" />
+                <input class="button-county" type="button" onclick="BuildCounty('FED', '450000000004068', '2002', '');" value="County Results" />
+
+                <div id="Map450000000004068" style="display: none;" class="slidingDiv-maps">
+                    <div class="section group">
+                        <div class="col map-col1" id="Mapinfo450000000004068">
+                            <div id="countyInfoBox450000000004068"></div>
+                        </div>
+                        <div class="col map-col2">
+                            <h1>Click on County Below</h1>
+                            <div class="map" id="Mapmap450000000004068">
+                            </div>
+                        </div>
+                        <div class="col map-col3">
+                            <div id="legendInfoBox450000000004068"></div>
+                        </div>
+                        <div class="modal"></div>
+                    </div>
+                </div>
+                <div id="County450000000004068" style="display: none" class="slidingDiv-maps"></div>
+            </div>
+        
+    
+    <script src="/Scripts/CountyTurnoutChart.js"></script>
+
+            
+            <input type="button" class="button" value="Election Resources" onclick="Show_Div(Div_1)" />
+            <div id="Div_1" style="display: none;" class="slidingDiv">
+                <ul style="margin: 16px 15% 16px 15%; padding: 0;">
+                    <li>
+                        <a id="lnkCountyList" href="ResultsList.aspx">Results By County</a>
+                    </li>
+                    <li>
+                        <a id="lnkERVoterTurnout" href="VoterTurnoutDetails.aspx">Voter Turnout</a>
+                    </li>
+                    <li>
+                        <a id="lnkRecount" href="ResultsSW.aspx?type=RECOUNT">Potential Recount Races</a>
+                    </li>
+                    <li>
+                        <a id="lnkResultsExport" href="ResultsExport.aspx">Statewide and County Exports</a>
+                    </li>
+                </ul>
+                <div class="disclaimer">
+                    Write-in results are not reported on this site. Unofficial write-in results for statewide or state district offices may be obtained from <a href="mailto:soselections@mt.gov" style="font-weight:bold;">soselections@mt.gov</a> after election day as counties finalize write-in totals. Unofficial write-in results for county and precinct offices may be obtained from the county election office.  Please note write-in votes are not considered in whether a precinct is marked as complete.                      
+                </div>
+                <div class="disclaimer">
+                    Election Night Results Reporting is a free service provided by the Office of Montana Secretary of State Christi Jacobsen in cooperation with Montana's Clerks & Recorders and Election Administrators.
+                </div>
+                <div class="contact-info">Montana Secretary of State<br />P.O. Box 202801<br />Helena, MT 59620-2801<br /><div class="contact-phone-number">406-444-9608 | <a href="http://sosmt.gov" style="font-weight:bold;">sosmt.gov</a> | Fax 406-444-2023</div></div>
+                <div class="resource-links">
+                    <a href="http://sosmt.gov/" target="_blank">Montana Secretary of State</a> | <a href="http://sosmt.gov/Elections/index.asp" target="_blank">Elections & Government Services</a> | <a href="http://mt.gov/1240-X06.pdf" target="_blank">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+        
+        <!--End Bottom Bluebar-->
+        
+        <!--End Outside Wrapper-->
+        <nav>
+            <a href="" id="menuToggle" title="show menu"><span class="navClosed"><em>show menu</em></span></a><h1>Election Results</h1><a href="/Default.aspx" title="Home">Home</a><a href="/resultsSW.aspx?type=FED&map=CTY" title="Federal">Federal</a><a href="/resultsSW.aspx?type=PSC&map=CTY" title="Public Service Commissioner">Public Service Commissioner</a><a href="/resultsSW.aspx?type=SCJ&map=CTY" title="State Supreme Court">State Supreme Court</a><a href="/resultsSW.aspx?type=JUD&map=CTY" title="District Court Judge">District Court Judge</a><a href="/resultsSW.aspx?type=SENATE&map=DIST" title="State Senate">State Senate</a><a href="/resultsSW.aspx?type=HOUSE&map=DIST" title="State House">State House</a><a href="/resultsSW.aspx?type=BQ&map=CTY" title="Ballot Issues">Ballot Issues</a><a href="/VoterTurnoutDetails.aspx?map=TURN" title="Voter Turnout">Voter Turnout</a><a href="/VoterTurnoutDetails.aspx?map=PREC" title="Precincts Reporting">Precincts Reporting</a><a href="/ResultsSW.aspx?type=RECOUNT" title="Potential Recount Races">Potential Recount Races</a><a href="/ResultsList.aspx" title="Results By County">Results By County</a><a href="/ResultsExport.aspx" title="Statewide and County Exports">Statewide and County Exports</a>
+        </nav>
+    
+
+<script type="text/javascript">
+//<![CDATA[
+$(document).ready(function() {
+$('#bar45000000000406927099').jqbar({ label: '', value: 48, barColor: '#9C4A3D', barWidth: 25 });
+$('#bar45000000000406827096').jqbar({ label: '', value: 58, barColor: '#9C4A3D', barWidth: 25 });
+$('#bar45000000000406727093').jqbar({ label: '', value: 47, barColor: '#9C4A3D', barWidth: 25 });
+$('#bar45000000000406927101').jqbar({ label: '', value: 12, barColor: '#424B5B', barWidth: 25 });
+$('#bar45000000000406727094').jqbar({ label: '', value: 50, barColor: '#424B5B', barWidth: 25 });
+$('#bar45000000000406827098').jqbar({ label: '', value: 32, barColor: '#424B5B', barWidth: 25 });
+$('#bar45000000000406927100').jqbar({ label: '', value: 2, barColor: '#E6d605', barWidth: 25 });
+$('#bar45000000000406827097').jqbar({ label: '', value: 2, barColor: '#E6d605', barWidth: 25 });
+$('#bar45000000000406727095').jqbar({ label: '', value: 3, barColor: '#E6d605', barWidth: 25 });
+$('#bar45000000000406927249').jqbar({ label: '', value: 38, barColor: '#006699', barWidth: 25 });
+$('#bar45000000000406827252').jqbar({ label: '', value: 8, barColor: '#006699', barWidth: 25 });
+});//]]>
+</script>
+</form>
+    <script type="text/javascript">
+        function Show_Div(Div_id) {
+            if (false == $(Div_id).is(':visible')) {
+                $(Div_id).show(650);
+            }
+            else {
+                $(Div_id).hide(650);
+            }
+            return false;
+        }
+    </script>
+    <script>
+        (function ($) {
+            $(document).ready(function () {
+                $('#menuToggle').click(function (e) {
+                    var $parent = $(this).parent('nav');
+                    $parent.toggleClass('open');
+                    var navState = $parent.hasClass('open') ? 'hide' : 'show';
+                    $(this).attr('title', navState + ' navigation');
+                    setTimeout(function () {
+                        console.log('timeout set');
+                        $('#menuToggle > span').toggleClass('navClosed').toggleClass('navOpen');
+                    }, 200);
+                    e.preventDefault();
+                });
+            });
+        }(jQuery));
+        //@ sourceURL=pen.js
+    </script>
+    <script>
+        Chart.defaults.responsive = false;
+        //Chart.defaults.Doughnut.segmentShowStroke = false;
+        var chOptions = {
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            layout: {
+                padding: {
+                    top: 0,
+                    right: 0,
+                    left: 0,
+                    bottom: 0
+                }
+            }
+        };
+
+        var turnout = document.getElementById("voter-turnout");
+        const turnoutChart = turnout.getContext("2d");
+
+        var voterTurnout = turnout.attributes["voterturnout"].value;
+        var totalVoters = turnout.attributes["votertotal"].value;
+        turnoutChart.canvas.width = 125;
+        turnoutChart.canvas.height = 150;
+
+        var turnoutdata = {
+            labels: ['Votes Cast', 'Votes Not Cast'],
+            datasets: [{
+                data: [voterTurnout, totalVoters],
+                backgroundColor: ['#FAA437', '#F2F2F2'],
+                cutout: '80%',
+                borderWidth: 0
+            }]
+        };
+
+        var turnoutDough = new Chart(turnoutChart, {
+            type: 'doughnut',
+            data: turnoutdata,
+            options: chOptions
+        });
+
+        var mobileTurnout = document.getElementById("voter-turnout-mobile");
+        const mobileTurnoutChart = mobileTurnout.getContext("2d");
+        mobileTurnoutChart.canvas.width = 55;
+        mobileTurnoutChart.canvas.height = 75;
+
+        var mobileTurnoutDough = new Chart(mobileTurnoutChart, {
+            type: 'doughnut',
+            data: turnoutdata,
+            options: chOptions
+        });
+
+        var prec = document.getElementById("precinct-reported"); //$('#precinct-reported');
+        var precinctsReported = prec.attributes["precinctsreported"].value;
+        var precinctsPartial = prec.attributes["precinctspartial"].value;
+        var precinctsTotal = prec.attributes["precinctsnotreported"].value;
+        const precChart = prec.getContext("2d");
+        precChart.canvas.width = 125;
+        precChart.canvas.height = 150;
+
+        var precinctData = {
+            labels: ["Precincts Reported", "Precincts Partially Reported", "Precincts Not Reported"],
+            datasets: [{
+                data: [precinctsReported, precinctsPartial, precinctsTotal],
+                backgroundColor: ["#FAA437", "#FFFF00", "#F2F2F2"],
+                cutout: '80%',
+                borderWidth: 0
+            }]
+        };           
+
+        var precDough = new Chart(precChart, {
+            type: 'doughnut',
+            data: precinctData,
+            options: chOptions
+        });
+
+        var mobilePrec = document.getElementById("precinct-reported-mobile");
+        const mobilePrecChart = mobilePrec.getContext("2d");
+        mobilePrecChart.canvas.width = 55;
+        mobilePrecChart.canvas.height = 75;
+
+        var mobilePrecDough = new Chart(mobilePrecChart, {
+            type: 'doughnut',
+            data: precinctData,
+            options: chOptions
+        });
+    </script>
+</body>
+</html>
