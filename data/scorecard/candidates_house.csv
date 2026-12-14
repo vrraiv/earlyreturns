@@ -243,16 +243,20 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|GA|H|8,Democratic,D,Kelly Esti,39.6,105008.0,105008.0
 2026|GA|H|9,Republican,R,Andrew Clyde,59.29,182986.0,182986.0
 2026|GA|H|9,Democratic,D,Caitlyn Gegan,40.71,125653.0,125653.0
-2026|GA|H|10,Republican,R,Houston Gaines,53.64,174845.0,174845.0
+2026|GA|H|10,Republican,R,Houston Gaines,53.63,174845.0,174845.0
 2026|GA|H|10,Democratic,D,Pamela DeLancy,46.36,151125.0,151125.0
-2026|GA|H|11,Republican,R,John Cowan,55.36,182230.0,182230.0
-2026|GA|H|11,Democratic,D,Chris Harden,44.64,146967.0,146967.0
+2026|GA|H|10,Write-in,O,Write-in,0.01,32.0,32.0
+2026|GA|H|11,Republican,R,John Cowan,55.32,182230.0,182230.0
+2026|GA|H|11,Democratic,D,Chris Harden,44.62,146967.0,146967.0
+2026|GA|H|11,Write-in,O,Write-in,0.06,208.0,208.0
 2026|GA|H|12,Republican,R,Rick Allen,52.08,140905.0,140905.0
 2026|GA|H|12,Democratic,D,Ceretta Smith,47.92,129637.0,129637.0
-2026|GA|H|13,Democratic,D,Jasmine Clark,79.83,248094.0,248094.0
-2026|GA|H|13,Republican,R,Jonathan Chavez,20.17,62680.0,62680.0
-2026|GA|H|14,Republican,R,Clay Fuller,58.77,168830.0,168830.0
+2026|GA|H|13,Democratic,D,Jasmine Clark,79.81,248094.0,248094.0
+2026|GA|H|13,Republican,R,Jonathan Chavez,20.16,62680.0,62680.0
+2026|GA|H|13,Write-in,O,Write-in,0.02,65.0,65.0
+2026|GA|H|14,Republican,R,Clay Fuller,58.76,168830.0,168830.0
 2026|GA|H|14,Democratic,D,Shawn Harris,41.23,118446.0,118446.0
+2026|GA|H|14,Write-in,O,Write-in,0.01,33.0,33.0
 2026|HI|H|1,Democratic,D,Ed Case,71.78,126337.0,126337.0
 2026|HI|H|1,Republican,R,Adriel Lam,22.9,40308.0,40308.0
 2026|HI|H|1,Green,O,Jordan Conley,3.98,7011.0,7011.0
@@ -668,7 +672,7 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|NJ|H|6,Republican,R,Hillary Herzig,30.34,66278.0,66278.0
 2026|NJ|H|7,Democratic,D,Rebecca Bennett,57.57,194292.0,194292.0
 2026|NJ|H|7,Republican,R,Thomas Kean Jr.,40.86,137903.0,137903.0
-2026|NJ|H|7,Stop Israel's Genocide,O,Seamus Patrick O'Toole,1.56,5269.0,5269.0
+2026|NJ|H|7,Stop Israel's Genocide,O,Seamus Patrick O'Toole,1.57,5269.0,5269.0
 2026|NJ|H|8,Democratic,D,Rob Menendez,88.58,112422.0,112422.0
 2026|NJ|H|8,Socialist Workers,O,Craig Honts,4.27,5417.0,5417.0
 2026|NJ|H|8,Independent,I,Aristotle Eliopoulos,4.22,5359.0,5359.0
