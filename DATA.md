@@ -1,6 +1,6 @@
 # Data
 
-The sources this project collects, the datasets built from them, and how to credit them. The licence for derived
+This page lists the sources this project collects, the datasets built from them and how to credit them. The licence for derived
 data is in `LICENSE-DATA.md`. The public version of this page is the Election data site's
 [Sources and downloads](https://earlyreturns.vikramrai.com/history/sources.html) page.
 
@@ -33,14 +33,14 @@ Raw copies live in `data/raw/<source>/<date>/`, each with a `manifest.json` of U
 | **AtlasIntel** poll reports | Toplines of 8 Senate polls missing from VoteHub (`data/supplement/polls_supplement.json`) | 2026 | not in git (checksums kept) | AtlasIntel |
 | **U.S. Census Bureau** Data API | State demographics by year: education of adults 25 and over (all, and white non-Hispanic), race and ethnicity, age and median household income; and the rural share of each state's population at the 2000, 2010 and 2020 censuses. From the 2000 census (long form, and the full count for rural share), the 2010 and 2020 censuses (rural share only), the American Community Survey's one-year tables, its 2015-19 five-year tables (for a check only), and its 2004 and 2005 microdata. The microdata is tabulated by state as it is read and never stored; only three sets of state totals are kept (by age group, by race and ethnicity, and by degree for adults 25 and over) | 2000, 2004-2025 (no survey tables for 2020); censuses of 2000, 2010 and 2020 | `census/` | U.S. Census Bureau (public domain). This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau. Figures for 2004 are this project's own tabulation, not Census Bureau estimates |
 
-University of Michigan consumer sentiment (`UMCSENT`) is in the raw FRED folder but isn't used in any output.
+University of Michigan consumer sentiment (`UMCSENT`) is in the raw FRED folder but is not used in any output.
 
 ### Linked sources
 
 Some sources are free to use with credit but ask that their tables not be reproduced whole. Their raw copies are not
-committed: they live in `data/linked/<source>/<date>/`, which is gitignored, and `data/linked/manifest.json` (committed)
+committed; they live in `data/linked/<source>/<date>/`, which is gitignored, while the committed file `data/linked/manifest.json`
 records every fetch with its URL, the source's page, the sheet and tab, the retrieval time and a checksum. Running the
-collector rebuilds the store. Only tables derived from them are committed, and the site links to the source's own page
+collector rebuilds the store. Only tables derived from them are committed. The site links to the source's own page
 wherever it would otherwise link to a copy of the data.
 
 One linked source was not fetched but sent by its author: Gary Jacobson's House elections file sits in
@@ -49,9 +49,9 @@ One linked source was not fetched but sent by its author: Gary Jacobson's House 
 him, not to pass the file on. **Wherever this file is used, the credit is
 to Gary Jacobson by name.**
 
-**Backup.** Files kept out of git exist only on the machine that fetched them, and some of their sources are live pages
+**Backup.** Files kept out of git exist only on the machine that fetched them. Some of their sources are live pages
 that can change. `python src/backup_offrepo.py` copies every git-ignored file under `data/` to the folder named by
-`backup_dir` in `.env`, with a manifest of checksums. It never deletes from the backup. Run it after fetching a new
+`backup_dir` in `.env`, with a manifest of checksums, and never deletes from the backup. Run it after fetching a new
 off-repo source.
 
 | Source | What we take | Years | Collector | Credit and link |
@@ -65,7 +65,7 @@ off-repo source.
 
 ## Derived datasets
 
-All in git, under the licence in `LICENSE-DATA.md`.
+All of these files are in git, under the licence in `LICENSE-DATA.md`.
 
 | File | Built by | Years | Contents |
 |---|---|---|---|
@@ -147,13 +147,13 @@ All in git, under the licence in `LICENSE-DATA.md`.
 ## Election data pages
 
 `src/site/history.py` builds `site/history/` from the files above: six sections and a Sources and downloads page,
-with a CSV of every chart's numbers in `site/history/data/`. 2026 figures are marked provisional until the results are
-certified; rerun the script to refresh them.
+with a CSV of every chart's numbers in `site/history/data/`. The 2026 figures are marked provisional until the results are
+certified. Rerunning the script refreshes them.
 
 Gaps that would extend the pages:
 
 - **Senate results history** (every race with incumbency, as for governors), for Senate incumbency and
   Senate-vs-presidential lean. The MIT Election Lab's Senate returns (1976-2024, specials flagged) are now in `data/raw/medsl/`; they carry no incumbency, which the yearly Senate pages (the governor pages' table format) would add.
 - **Presidential state results before 1992** are now in `state_presidential_history.csv` (from The Downballot, 1828 on); the lean and polarization charts can be extended with them, linking to The Downballot's page.
-- **House district results before 2006**: the MIT Election Lab's House returns (1976-2018) are now in `data/raw/medsl/`. District lean and results by labelled district are in Gary Jacobson's file for 1946-2024 (Linked sources; not in the repo). The Broockman file in `data/raw/broockman_2009/` has the presidential vote by district for 1952-2004 but no district labels.
+- **House district results before 2006:** The MIT Election Lab's House returns (1976-2018) are now in `data/raw/medsl/`. District lean and results by labelled district are in Gary Jacobson's file for 1946-2024 (Linked sources; not in the repo). The Broockman file in `data/raw/broockman_2009/` has the presidential vote by district for 1952-2004 but no district labels.
 - **Special-election polls for 2025-26**, which have to be gathered by hand.
