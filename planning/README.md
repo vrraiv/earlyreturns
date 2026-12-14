@@ -1,7 +1,7 @@
 # Work plan for 2028
 
-The plan for taking this project from the 2026 midterm forecast to 2028: nine parallel tracks, each a set of story
-cards with dependencies, steps and pointers into the repo.
+This folder holds the plan for taking this project from the 2026 midterm forecast to 2028. It has nine parallel
+tracks, each a set of story cards with dependencies, steps and pointers into the repo.
 
 | File | What it is |
 |---|---|
@@ -13,14 +13,14 @@ Nothing here is part of the public site. The site is built from `site/`, and thi
 ## Using it
 
 The working copy is a private hosted page, where statuses, ticked steps, notes and ideas are saved to a database and
-follow you across devices. Those are not stored in this repo.
+carry over across devices. Those are not stored in this repo.
 
-`workplan.html` also opens straight from disk. It is a page fragment (no doctype), so open it in a browser from this
-folder with `plan.js` beside it. In that mode changes are kept in that browser only.
+`workplan.html` also opens straight from disk. It is a page fragment, without a doctype, so open it in a browser from
+this folder with `plan.js` beside it. In that mode, changes are kept in that browser only.
 
-Use **Export** or **Copy** in the header to save a snapshot of statuses, ticked steps, notes and ideas to
-`planning/state.local.json` (gitignored), so local agents or an offline browser copy (**Import**) can read them without
-putting private notes in git.
+Use "Export" or "Copy" in the header to save a snapshot of statuses, ticked steps, notes and ideas to
+`planning/state.local.json`, which is gitignored. Local agents, or an offline browser copy through "Import", can then
+read them without putting private notes in git.
 
 ## Editing the plan
 
@@ -37,7 +37,7 @@ node -e "global.window={}; require('./planning/plan.js'); console.log(window.PLA
 
 ## Fixed dates
 
-- May 2027: a first presidential primaries model (both parties, decided 2026-11-20).
+- May 2027: a first presidential primaries model (both parties, decided on November 20, 2026).
 - May 2028: the electoral college model and every other model frozen.
 - November 7, 2028: Election Day.
 
