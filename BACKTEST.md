@@ -1,7 +1,7 @@
 # Backtest
 
-The out-of-sample test every change to the House, Senate and governor models has to pass (work plan card CM-1). Each
-past cycle is forecast with every parameter fitted on earlier cycles only, then scored against the result.
+This is the out-of-sample test that every change to the House, Senate and governor models has to pass (work plan card
+CM-1). Each past cycle is forecast with every parameter fitted on earlier cycles only, then scored against the result.
 
 ```powershell
 python src/model/backtest_asof.py                  # the baseline: data/processed/backtest_asof*.{json,csv}
@@ -9,15 +9,15 @@ python src/model/backtest_asof.py --tag NAME       # a candidate change: backtes
 python src/model/backtest_asof.py --compare NAME   # the candidate against the baseline, cycle by cycle
 ```
 
-It fetches nothing and touches no file the forecast or `check_frozen.py` uses. It reads files already in the repo,
-plus one that is not: Gary Jacobson's House elections file, which supplies the House districts for 1998 to 2004 and
-is used with his permission but is not ours to redistribute (DATA.md, "Linked sources"). Without that file the
+The script fetches nothing and touches no file that the forecast or `check_frozen.py` uses. It reads files already in
+the repo, plus one that is not: Gary Jacobson's House elections file, which supplies the House districts for 1998 to 2004 and
+is used with his permission but is not ours to redistribute (DATA.md, "Linked sources"). Without that file, the
 script still runs, says so, and scores the House from 2012 only; its House numbers then differ from the ones below.
 
 ## What can be scored, and from when
 
 Two dates matter for each part of the model: the first cycle with data, and the first cycle that can be scored.
-A cycle is scored only when the part has **three earlier cycles** to fit on (`MIN_PRIOR`).
+A cycle is scored only when the part has three earlier cycles to fit on (`MIN_PRIOR`).
 
 | Part | Data from | Scored | What sets the start |
 |---|---|---|---|
@@ -29,126 +29,127 @@ A cycle is scored only when the part has **three earlier cycles** to fit on (`MI
 
 So both chambers, governors and the national environment are scored on the same 11 cycles.
 
-**Where the House districts come from.** Two sources, joined at 2006:
+The House districts come from two sources, joined at 2006:
 
 - *2006 to 2024*: `house_history.csv`, with Cook PVI as the lean, as in the published model.
-- *1998 to 2004*: Gary Jacobson's House elections file (1946 to 2024: House vote, incumbency and district
-  presidential vote, with labelled districts). It arrived on 2026-11-20, after the first version of this test, which
-  scored the House from 2012 only.
+- *1998 to 2004*: Gary Jacobson's House elections file, which covers 1946 to 2024 and gives the House vote, incumbency
+  and district presidential vote, with labelled districts. It arrived on November 20, 2026, after the first version
+  of this test, which scored the House from 2012 only.
 
 Three points about how his file is used:
 
 - *The lean is one known before the election.* His presidential vote is the previous election's in a midterm row,
   recalculated for new lines after a redistricting, but that year's own vote in a presidential-year row. So for 2000
   and 2004 the lean is taken from the row two years earlier, and only for districts not redrawn in between. That drops
-  the redrawn Texas districts in 2004: 404 of 435 seats are in that year's test.
+  the redrawn Texas districts in 2004, leaving 404 of 435 seats in that year's test.
 - *It is one election's vote, where Cook PVI averages two.* On 2006 to 2024, where both exist, the two leans correlate
-  at 0.994. Putting his lean on every cycle moved pooled log loss by 0.007 (better, nearly all of it in 2018) and
-  improved 5 of 11 cycles, which is short of the adoption rule below, so the join costs little and 2006 on stays on
-  Cook PVI.
-- *It agrees with our own history.* On 2006 to 2024 his margins match `house_history.csv` to a median of 0.04 points
-  (3 of 3,331 races differ by more than 5), and incumbency matches in 97% of districts.
+  at 0.994. Putting his lean on every cycle moved pooled log loss by 0.007 in the better direction, nearly all of it in
+  2018, and improved 5 of 11 cycles. That is short of the adoption rule below, so the join costs little and the years
+  from 2006 on stay on Cook PVI.
+- *It agrees with our own history.* On 2006 to 2024, his margins match `house_history.csv` to a median of 0.04
+  points; 3 of 3,331 races differ by more than 5 points. Incumbency matches in 97% of districts.
 - *Seats with one major party on the ballot are fixed only where his codes say so* (unopposed, or two candidates of
   one party). A race with no vote share and no such code, mostly Louisiana runoffs, is left out of the test.
 
-The file's history before 1998 is not used here: the polls set the start. Fitting the district model on earlier
-decades is DA-2 and CM-4's question, and needs coefficients that are allowed to drift.
+The file's history before 1998 is not used here, because the polls set the start. Fitting the district model on
+earlier decades is DA-2 and CM-4's question, and needs coefficients that are allowed to drift.
 
-**What is committed.** The scores, the parameters by cycle and every Senate forecast. District forecasts for 2004
-are scored in the totals but written beside Jacobson's file, outside the repo, because his lean could be worked back
-out of them. District forecasts for 2006 on are in the repo as before (a run with `--house-lean jacobson` keeps all
-its district forecasts out of the repo, for the same reason).
+The scores, the parameters by cycle and every Senate forecast are committed. District forecasts for 2004 are scored in
+the totals but written beside Jacobson's file, outside the repo, because his lean could be worked back out of them.
+District forecasts for 2006 on are in the repo as before, although a run with `--house-lean jacobson` keeps all its
+district forecasts out of the repo, for the same reason.
 
-**2024** is in the test. 538's `raw_polls.csv` stops in 2022, so the 2024 late polls are rebuilt from the archived
-538 poll files. On 2018 to 2022, where both exist, the rebuilt race averages differ from `raw_polls` by 0.7 points
-for Senate races, 0.3 for House districts and 0.2 for the generic ballot (mean absolute difference).
+The 2024 cycle is in the test. 538's `raw_polls.csv` stops in 2022, so the 2024 late polls are rebuilt from the
+archived 538 poll files. On 2018 to 2022, where both exist, the rebuilt race averages differ from `raw_polls` by a mean
+absolute difference of 0.7 points for Senate races, 0.3 for House districts and 0.2 for the generic ballot.
 
-**2026** is in no fit (`HELD_OUT`) and is not scored here yet. That is work still to do, not a switch: the 2026 polls
-come from VoteHub and the results from the scorecard, and both have to be put in this script's shape (late polls per
-race, a district table like `house_history.csv`, Senate results). It waits for the final scorecard (SC-1). Until then
-the 2026 step of the adoption rule cannot be run.
+The 2026 cycle is in no fit (`HELD_OUT`) and is not scored here yet. Scoring it is work still to do, not a switch,
+because the 2026 polls come from VoteHub and the results from the scorecard. Both have to be put in this script's shape: late
+polls per race, a district table like `house_history.csv` and Senate results. That work waits for the final scorecard
+(SC-1). Until then, the 2026 step of the adoption rule cannot be run.
 
-**Two checks on the test itself.** Scrambling every result at or after the target cycle leaves that cycle's forecasts
-unchanged to the last digit (2004, 2006, 2008, 2012, 2018, 2024), so no fit sees its own or a later result. The
-scramble includes Jacobson's presidential vote in presidential-year rows, which is a result of that year. And the
-district lean
-on each Wikipedia page is the Cook PVI published before that election: it repeats the previous cycle's value where
-Cook had not yet updated (2008, 2016, 2020, 2024) and changes where it had.
+There are two checks on the test itself. First, scrambling every result at or after the target cycle leaves that
+cycle's forecasts unchanged to the last digit in 2004, 2006, 2008, 2012, 2018 and 2024, so no fit sees its own or a
+later result. The scramble includes Jacobson's presidential vote in presidential-year rows, which is a result of that
+year. Second, the district lean on each Wikipedia page is the Cook PVI published before that election. It repeats the
+previous cycle's value where Cook had not yet updated, as in 2008, 2016, 2020 and 2024, and changes where it had.
 
 ## What is tested
 
-The published model's structure, with each estimated number re-estimated as of each cycle:
+The test keeps the published model's structure, with each estimated number re-estimated as of each cycle:
 
-- **National environment.** Generic-ballot average; in the fundamentals versions, blended by precision with
+- **National environment:** The generic-ballot average. In the fundamentals versions, it is blended by precision with
   fundamentals chosen and fitted by the same search as `fundamentals.py` on elections before the target year.
-- **Senate.** Prior = state lean at the previous presidential election + environment + incumbency (2 points, as
-  published); blended with the poll average by precision. Poll-average error by number of polls, the prior's error,
+- **Senate:** Prior = state lean at the previous presidential election + environment + incumbency (2 points, as
+  published), blended with the poll average by precision. Poll-average error by number of polls, the prior's error,
   the shared Senate miss and the tail weight are all fitted on earlier cycles.
-- **House.** Prior = constant + slope x lean + slope x environment + incumbency; blended with district polls. Lean
+- **House:** Prior = constant + slope x lean + slope x environment + incumbency, blended with district polls. Lean
   is twice the Cook PVI from 2006, and the same quantity from one presidential election before that. The
   hand-picked windows in `house_structure.py` become a rule: national slope from every earlier cycle; constant, lean
   slope and incumbency from the latest four; district error from the latest five. Seats with one major party on the
   ballot are fixed.
-- **Governors.** The first governor model (`governor_model.py`), re-estimated as of each cycle: prior = constant +
-  slope x lean (the state's presidential lean, averaged over two elections) + slope x environment + incumbency,
-  blended with the poll average; a polled race carries the statewide polls' shared miss in proportion to its weight
-  on polls, and the environment's error in proportion to the rest. Run on that model's own sample, the harness's
-  estimator returns its ten published parameters exactly (`parity_governor` in `backtest_asof.json`). The lean
-  measure was chosen there with every cycle in view; it is fixed here, not re-chosen each cycle.
-- **Simulation.** As `forecast.simulate`: one national draw shared by both chambers, a region shock, a random slope on
-  lean, a race draw. 20,000 draws per cycle.
-- **The three versions**: polls only, polls and fundamentals, and bias-adjusted. The bias-adjusted version here is
+- **Governors:** The first governor model (`governor_model.py`), re-estimated as of each cycle. Prior = constant +
+  slope x lean + slope x environment + incumbency, blended with the poll average, where lean is the state's
+  presidential lean averaged over two elections. A polled race carries the statewide polls' shared miss in proportion
+  to its weight on polls, and the environment's error in proportion to the rest. Run on that model's own sample, the
+  harness's estimator returns its ten published parameters exactly (`parity_governor` in `backtest_asof.json`). The
+  lean measure was chosen there with every cycle in view; it is fixed here, not re-chosen each cycle.
+- **Simulation:** The same as `forecast.simulate`, with one national draw shared by both chambers, a region shock, a
+  random slope on lean and a race draw, with 20,000 draws per cycle.
+- **The three versions:** Polls only, polls and fundamentals, and bias-adjusted. The bias-adjusted version here is
   simpler than the published one: the generic-ballot shift is the decay-weighted mean of earlier misses, without the
-  likely-voter discount or the averaged specifications of `bias_decay.py`; the state-lean term uses earlier cycles
+  likely-voter discount or the averaged specifications of `bias_decay.py`. The state-lean term uses earlier cycles
   since 2010, so it is zero before 2012.
 
 Run on everything the frozen forecast had, the harness's estimators return the frozen values (`parity` in
-`backtest_asof.json`): identical for the national and Senate miss, the poll-average error curve, the sponsor shifts
-and all five House district numbers (the parity run uses the 2006 to 2024 districts only, as the frozen model did).
-The rest differ for known reasons:
+`backtest_asof.json`). They are identical for the national and Senate miss, the poll-average error curve, the sponsor
+shifts and all five House district numbers, where the parity run uses the 2006 to 2024 districts only, as the frozen
+model did. The rest differ for known reasons:
 
 - State lean is now available for every state and for 1998 and 2000, which adds 20 races the frozen fit dropped and
-  two cycles. That moves the weight on Senate polls from 0.865 to 0.833 (and with it the two prior errors), the
-  lean-slope error from 0.078 to 0.062, and the regional shock from 0.48 points to zero.
+  two cycles. That moves the weight on Senate polls from 0.865 to 0.833, and with it the two prior errors. It also
+  moves the lean-slope error from 0.078 to 0.062 and the regional shock from 0.48 points to zero.
 - The tail weight is not rounded (3.95 against 3.9).
 - The weight on district polls is fitted on every earlier cycle with polls and lean, about 0.65. The frozen model
   fitted it on 2018 and 2022 only and got 0.46.
 
 ### Where the test differs from the published model
 
-- **One poll window.** Final 21 days, equal weights, sponsored polls shifted by a flat as-of amount. Before 2018 only
-  late polls exist, so the time decay, population weights and pollster-level sponsor rule cannot be tested further back;
-  `backtest.py` still tests those on 2018 and 2022.
+- **One poll window:** The final 21 days, with equal weights and sponsored polls shifted by a flat as-of amount.
+  Before 2018, only late polls exist, so the time decay, population weights and pollster-level sponsor rule cannot be
+  tested further back; `backtest.py` still tests those on 2018 and 2022.
 - **Senate races are Democrat against Republican only.** Races with an independent in the top two, all-party November
   rounds and a same-day special with the same two candidates are left out, from both the forecast and the seat count.
 - **Governors are even years only, two-way races, 21-day polls.** Odd years (New Jersey, Virginia, Kentucky,
   Louisiana, Mississippi) and 2025 have no House vote to stand for the environment. `governor_inputs.py` now builds
-  an environment for each as of its election day and tests it on the prior alone (results below); the odd-year
-  races themselves stay in `governor_model.py`'s own backtest. That backtest scores 353 races at log loss 0.244, against 0.212 on 239 races
-  here, and the two are not comparable: it leaves one cycle out at a time (so each fit sees later cycles), includes
-  odd years, and uses 538's 60-day averages. Nothing from 2026 is in either (GV-4).
+  an environment for each as of its election day and tests it on the prior alone (results below). The odd-year
+  races themselves stay in `governor_model.py`'s own backtest. That backtest scores 353 races at log loss 0.244,
+  against 0.212 on 239 races here. But the two are not comparable, because that backtest leaves one
+  cycle out at a time, so each fit sees later cycles. It also includes odd years and uses 538's 60-day averages. Nothing
+  from 2026 is in either (GV-4).
 - **Appointed senators are not counted as incumbents.** The returns carry no incumbency; the flag is a name match to
   earlier winners.
-- **Economic inputs are today's revised figures**, not what was published at the time.
-- **The seat count covers modeled and fixed seats**: 418 to 432 of the 435 House seats from 2006, and 404 in 2004. The
-  rest are all-party or three-way contests, rows the page parser skips (ranked-choice seats), or, in 2004, redrawn
+- **Economic inputs:** These are today's revised figures, not what was published at the time.
+- **The seat count covers modelled and fixed seats:** 418 to 432 of the 435 House seats from 2006, and 404 in 2004.
+  The rest are all-party or three-way contests, rows the page parser skips (ranked-choice seats), or, in 2004, redrawn
   districts with no lean known beforehand.
 
 ### Found on the way
 
-No number is changed for any of these: they are in frozen code or belong to other cards.
+No number is changed for any of these, because they are in frozen code or belong to other cards.
 
 1. **`raw_polls.csv` is not a 21-day file.** It runs to 60 days before the election, and about half its polls are
    older than 21 days. The frozen model's calibrations (`calibrate.py`, `prior_weight.py`, `bias_analysis.py`) read
    every row, so "final three weeks" in their docstrings, in FORECAST.md and on the site described a 60-day window.
-   The wording was corrected on 2026-11-20 (a correction note in FORECAST.md; the frozen `data/final/FORECAST.md` and
-   `report.py` keep the original). No number changed. The harness filters to 21 days for fits and targets alike.
-2. **Some results in `raw_polls.csv` are wrong or leave out fusion lines**: New Jersey 2006 is off by 7 points, New
+   The wording was corrected on November 20, 2026, with a correction note in FORECAST.md, while the
+   frozen `data/final/FORECAST.md` and `report.py` keep the original. No number changed. The harness filters to 21 days for
+   fits and targets alike.
+2. **Some results in `raw_polls.csv` are wrong or leave out fusion lines:** New Jersey 2006 is off by 7 points, New
    York 2010 by 7.5. The harness scores against the MIT Election Lab returns, summing a candidate's lines.
 3. **Minnesota is missing from the House district fit.** `house_history.csv` counts candidates labelled
    "Democratic", and Minnesota's are DFL, so its eight seats are never `contested`. The harness forecasts and scores
    them but leaves the fit sample as the frozen model had it.
-4. **The MIT Senate file has gaps**: Connecticut 2022 is absent, party is blank for six candidates (Wyoming 2020,
+4. **The MIT Senate file has gaps:** Connecticut 2022 is absent, party is blank for six candidates (Wyoming 2020,
    Mississippi and Nevada 2024), and Georgia 2008 labels November "pre" and the runoff "gen". Each is handled in
    `senate_universe()`.
 

@@ -1,9 +1,9 @@
 # Presidential primaries: design note
 
-The note for the primaries track (work plan cards PP-1 to PP-14 in `planning/plan.js`). Started 2026-11-24 with PP-3.
-Rules are written here before anything they govern is built or run, agreed with the project owner, and every run is
-reported. PP-2 kept no holdout (too few open contests), so nothing is tuned against results unless it is declared as
-such.
+This is the note for the primaries track (work plan cards PP-1 to PP-14 in `planning/plan.js`). It was started on
+November 24, 2026, with PP-3. Rules are written here before anything they govern is built or run, and they are agreed
+with the project owner. Every run is reported. PP-2 kept no holdout, since there are too few open contests, so nothing
+is tuned against results unless it is declared as such.
 
 ## 1. Polling averages (PP-3)
 
