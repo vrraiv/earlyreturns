@@ -106,7 +106,7 @@ def seat_lines(sc, version):
         v = s["versions"][version]
         rows.append(f'<div class="seatline"><span class="ch">{lab}</span><span class="res">{E(res)}</span>'
                     f'<span class="fc">Forecast: {v["mean"]:.1f} on average, 80% range {v["p10"]:.0f}–{v["p90"]:.0f}</span></div>')
-    label = ("Provisional: counting continues, and races still being counted are left out." if sc.get("provisional")
+    label = ("Provisional while counting continues; races still being counted are left out." if sc.get("provisional")
              else "Final.")
     return (f'<div class="seatlines">{"".join(rows)}</div>'
             f'<p class="tiny">{E(label)}</p>')

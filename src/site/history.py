@@ -237,7 +237,7 @@ def page_votes(D):
                  "legend": [{"name": "Democratic president", "color": "dem", "dot": True}, {"name": "Republican president", "color": "rep", "dot": True},
                             {"name": "Hollow: presidential year", "color": "text-3", "hollow": True}]},
                 csv, [SRC["wiki"]],
-                f"Two-party margin of the national House vote. The widest margins: {', '.join(f'{r.year} ({dr(r.two_party_margin_D)})' for r in big.itertuples())}. "
+                f"Two-party margin of the national House vote. The widest margins were in {', '.join(f'{r.year} ({dr(r.two_party_margin_D)})' for r in big.itertuples())}. "
                 f"*2026 is the partial count ({dr(D['nat2026'])}), not yet final.", prov=D["prov"])
     pg.add(f1)
 
@@ -262,7 +262,7 @@ def page_votes(D):
                 csv, [SRC["wiki"], SRC["gallup"]],
                 f"Change in the president's party's House margin from the previous election, in every midterm since 1950. "
                 f"The president's party lost ground in {int((mt.change < 0).sum())} of {len(mt)}. "
-                f"2026's {sg(c26)} (partial count) is {'the largest' if worse == 0 else f'larger than all but {worse}'}. Approval figures: Gallup.", prov=D["prov"])
+                f"2026's {sg(c26)} (partial count) is {'the largest' if worse == 0 else f'larger than all but {worse}'}. Approval figures are from Gallup.", prov=D["prov"])
     pg.add(f2)
 
     sp = pd.read_csv(I / "state_presidential.csv")
@@ -318,10 +318,10 @@ def page_approval(D):
                    "refs": [{"y": 0}], "legend": [{"name": "Democratic president", "color": "dem", "dot": True}, {"name": "Republican president", "color": "rep", "dot": True},
                                                   {"name": f"Fit: {b:.2f} pts per point of approval", "color": "text", "line": True}]},
                   csv, [SRC["gallup"], SRC["wiki"]],
-                  f"Midterms 1950-2022: each point of approval is worth about {b:.2f} points of House margin to the president's party "
-                  f"(correlation {r:.2f}). 2026 (hollow, partial count): approval {a26:.0f}%, the lowest at a midterm since 1946 "
-                  f"({fd[fd.year == 1946].approval.iloc[0]:.0f}%, not shown: no previous House margin). "
-                  "Approval: Gallup, averaged over mid-July to October.", prov=D["prov"]))
+                  f"In the midterms of 1950-2022, each point of approval is worth about {b:.2f} points of House margin to the president's party "
+                  f"(correlation {r:.2f}). The hollow point is 2026 (partial count), with approval at {a26:.0f}%, the lowest at a midterm since 1946, "
+                  f"when it was {fd[fd.year == 1946].approval.iloc[0]:.0f}%. The 1946 midterm is not shown because it has no previous House margin. "
+                  "Approval is Gallup's, averaged over mid-July to October.", prov=D["prov"]))
 
     gm, se = J(P / "governor_model.json"), J(P / "specials_environment.json")
     om, hv = gm["offcycle_m"], se["prospective"]["m_by_half_all_data"]
@@ -334,7 +334,7 @@ def page_approval(D):
                   pd.DataFrame({"group": cats, "m": vals}).round(3), [SRC["wiki"], SRC["gallup"], SRC["model"]],
                   "How strongly off-cycle electorates swing against the president, on a scale where 1 is a midterm's swing and 0 a presidential "
                   "year's. Two independent sets of races agree: the first half of a term behaves like a midterm or stronger, the second half barely "
-                  "at all. Governors: 35 odd-year races 1999-2025; specials: 77 House specials 2007-2026."))
+                  "at all. The governor estimate draws on 35 odd-year races in 1999-2025, the specials estimate on 77 House specials in 2007-2026."))
 
     hs = J(F / "house_structure.json")["chosen"]["inc_by_year"]
     hc = pd.DataFrame(J(PM / "history_context.json")["approval_effects"]["house_incumbency"]["cycles"])
@@ -351,7 +351,7 @@ def page_approval(D):
                    "legend": [{"name": s["name"], "color": s["color"], "line": True} for s in ser]},
                   csv, [SRC["wiki"], SRC["cook"], SRC["model"]],
                   f"Incumbent's margin over an open seat with the same lean and environment: {hs['2006']:.0f} points in 2006, "
-                  f"{hs['2022']:.0f} in 2022. Split by party it is noisier, and in this period every midterm had an unpopular president."))
+                  f"{hs['2022']:.0f} in 2022. Split by party it is noisier; in this period every midterm had an unpopular president."))
 
     pg.stats([(f"{gm['prior_coef']['inc']:.0f} pts", "Governor incumbency premium, 1998-2025"),
               (f"{J(F / 'house_structure.json')['chosen']['inc']:.1f} pts", "House incumbency premium, 2018-2024"),
@@ -418,7 +418,7 @@ def page_states(D):
                   {"type": "heatmap", "labels": REGIONS, "matrix": M, "vmin": -0.4, "vmax": 0.4, "cell": 76, "margin": 100,
                    "tipNote": "mean correlation of state swings"},
                   pd.DataFrame(M, index=REGIONS, columns=REGIONS).reset_index().rename(columns={"index": "region"}), [SRC["wiki"], SRC["model"]],
-                  f"Each state's change in presidential lean (relative to the nation) over the 8 elections from 1996 to 2024, correlated with every other "
+                  f"Each state's change in presidential lean relative to the nation over the 8 elections from 1996 to 2024, correlated with every other "
                   f"state's, then averaged by Census region. States in the same region correlate {within:.2f} on average; states in different regions "
                   f"{between:.2f}. Eight swings per state make any one pair noisy; the regional averages are steadier.", heat=True))
     top = []
@@ -445,8 +445,8 @@ def page_states(D):
                   {"type": "xy", "height": 280, "series": ser, "x": {"ticks": yrs.year.tolist(), "fmt": "year"}, "y": {"fmt": "int", "zero": True, "label": "SD of the surprise (pts)"},
                    "legend": [{"name": s["name"], "color": s["color"], "line": True} for s in ser]},
                   yrs[["year", "sd_state_reml", "sd_idio_reml", "share_of_variance"]].round(3), [SRC["wiki"], SRC["cook"], SRC["model"]],
-                  f"House results 2006-2024 after the national and regional environment, lean and incumbency: the part every district in a state "
-                  f"shares (about {allc.sd_state_reml:.1f} points) has held steady, while each district's own surprise fell from "
+                  f"Once the national and regional environment, lean and incumbency are accounted for in House results of 2006-2024, the part every "
+                  f"district in a state shares has held steady at about {allc.sd_state_reml:.1f} points, while each district's own surprise fell from "
                   f"{yrs.sd_idio_reml.iloc[0]:.0f} to {yrs.sd_idio_reml.iloc[-1]:.1f} points."))
 
     pm = []
@@ -473,8 +473,8 @@ def page_states(D):
                    "legend": [{"name": r, "color": REGION_COLOR[r]} for r in present]},
                   pm[["race_key", "race", "chamber", "region", "poll", "n_polls", "result", "miss", "after_chamber_miss"]].round(2),
                   [SRC["wiki"]],
-                  f"Every settled 2026 race with polls in the final three weeks: the count minus the average of those polls (Wikipedia's tables as of "
-                  f"election eve). Senate results ran {more(cm.loc['senate', 'mean'])} than their polls on average ({int(cm.loc['senate', 'size'])} races), "
+                  f"Every settled 2026 race with polls in the final three weeks has a bar showing the count minus the average of those polls in Wikipedia's tables as of "
+                  f"election eve. Senate results ran {more(cm.loc['senate', 'mean'])} than their polls on average ({int(cm.loc['senate', 'size'])} races), "
                   f"House districts {more(cm.loc['house', 'mean'])} ({int(cm.loc['house', 'size'])}). Beyond each chamber's average "
                   "(+ = more Democratic): " + ", ".join(f"{r} {sg(rm.loc[r, 'mean'])} ({int(rm.loc[r, 'size'])} races)" for r in present)
                   + (". No Northeastern race with final polls has settled yet." if "Northeast" not in present else "."), prov=D["prov"]))
@@ -497,8 +497,8 @@ def page_states(D):
                    "x": {"fmt": "dr0", "label": "State's presidential lean (last election before the race)"}, "y": {"fmt": "dr0", "label": "Result (two-party)"},
                    "refs": [{"y": 0}], "legend": [{"name": "Senate (polled races, 2002-2022)", "color": "tint", "dot": True}, {"name": "Governor (1998-2025)", "color": "ochre", "dot": True}]},
                   csv, [SRC["538"], SRC["wiki"], SRC["model"]],
-                  f"Senate results follow presidential lean almost point for point ({s_sen:.2f} per point within a year); governors far less "
-                  f"({s_gov:.2f}). Furthest from their state's lean: " + "; ".join(
+                  f"Senate results follow presidential lean almost point for point, at {s_sen:.2f} per point within a year, while governors' results follow it far less "
+                  f"({s_gov:.2f}). The governor races furthest from their state's lean were " + ", ".join(
                       f"{NAME[x.state]} {x.year} ({dr(x.margin_2p)} in a {dr(x.lean_prev, 0)} state)" for x in
                       g.assign(res=(g.margin_2p - (a2 + b2 * g.lean_prev)).abs()).nlargest(4, "res").itertuples()) + "."))
 
@@ -513,9 +513,9 @@ def page_states(D):
                    "legend": [{"name": s["name"], "color": s["color"], "line": True} for s in ser]},
                   pd.DataFrame({"year": sorted(set(yrs_s.index) | set(yrs_g.index))}).assign(
                       senate=lambda d: d.year.map(yrs_s), governor=lambda d: d.year.map(yrs_g)).round(3), [SRC["538"], SRC["wiki"], SRC["model"]],
-                  f"Slope of results on presidential lean in each election year (Senate: polled races, years with 8 or more; governors: midterm "
-                  f"years, 20 or more races). The Senate has averaged {yrs_s[yrs_s.index >= 2008].mean():.2f} since 2008 (against "
-                  f"{yrs_s[yrs_s.index < 2008].mean():.2f} in 2002-2006); governors {yrs_g.mean():.2f}, ranging from {yrs_g.min():.2f} to {yrs_g.max():.2f}."))
+                  f"Slope of results on presidential lean in each election year. The Senate slopes use polled races in years with 8 or more; the governor slopes use midterm "
+                  f"years with 20 or more races. The Senate has averaged {yrs_s[yrs_s.index >= 2008].mean():.2f} since 2008, against "
+                  f"{yrs_s[yrs_s.index < 2008].mean():.2f} in 2002-2006. Governors have averaged {yrs_g.mean():.2f}, ranging from {yrs_g.min():.2f} to {yrs_g.max():.2f}."))
 
     pairs = b.pivot_table(index=["cycle", "location"], columns="type_simple", values="err").dropna()
     pairs = pairs - pairs.groupby(level=0).transform("mean")
@@ -526,7 +526,7 @@ def page_states(D):
               (f"{to['Sen-G']['corr_house_shock_vs_result_resid']:.2f}", "House state shock vs the same state's Senate result"),
               (f"{to['Gov-G']['corr_house_shock_vs_result_resid']:.2f}", "House state shock vs the governor's result"),
               (f"{se['test_persist']['corr_all']:.2f}", "A state's House shock vs its shock the next cycle")])
-    pg.p("Statewide polls of the same state miss together moderately; the House districts' shared surprise barely shows in the statewide "
+    pg.p("Statewide polls of the same state miss together moderately. The House districts' shared surprise barely shows in the statewide "
          "races, so a state's Senate polls say little about its House seats. The House shock does carry partly into the next election.")
     return pg
 
@@ -548,7 +548,7 @@ def page_polling(D):
                   {"type": "xy", "height": 290, "series": ser, "x": {"fmt": "year", "ticks": yrs[::2]}, "y": {"fmt": "dr0", "label": "Result minus final polls"},
                    "refs": [{"y": 0, "label": "polls exactly right"}], "legend": [{"name": s["name"], "color": s["color"], "line": True} for s in ser]},
                   csv, [SRC["538"], SRC["model"]],
-                  f"Average miss of the final two months' polls in each election; below zero, the result was more Republican than the polls. "
+                  f"Average miss of the final two months' polls in each election. Below zero, the result was more Republican than the polls. "
                   f"The generic ballot overstated Democrats in {over} of {len(yrs)} elections."))
 
     S = np.array([cy["Sen-G"][y] for y in yrs]); G = np.array([cy["Gov-G"][y] for y in yrs]); H = np.array([cy["House-G-US"][y] for y in yrs])
@@ -581,8 +581,8 @@ def page_polling(D):
                    "x": {"fmt": "dr0", "label": "State's presidential lean"}, "y": {"fmt": "signed0", "label": "Result minus polls, after the year's average miss"},
                    "refs": [{"y": 0}], "legend": [{"name": "Senate", "color": "tint", "dot": True}, {"name": "Governor", "color": "teal", "dot": True}]},
                   b10[["cycle", "type_simple", "location", "lean", "poll", "act", "resid"]].round(3), [SRC["538"], SRC["model"]],
-                  f"Senate and governor races 2010-2022: in Republican-leaning states results ran more Republican than the polls, in Democratic-leaning "
-                  f"states more Democratic, about {bb:.2f} points per point of lean (correlation {r:.2f})."))
+                  f"In Senate and governor races of 2010-2022, results in Republican-leaning states ran more Republican than the polls and results in Democratic-leaning "
+                  f"states more Democratic, by about {bb:.2f} points per point of lean (correlation {r:.2f})."))
 
     pe = J(F / "pollster_effects.json")
     t = pd.DataFrame({"pollster": [pe["display"][k] for k in pe["alpha"]], "house_effect": list(pe["alpha"].values()),
@@ -595,8 +595,8 @@ def page_polling(D):
                                "tips": [f"<b>{html.escape(p)}</b>: {sg(v, 2)} pts vs other polls of the same race ({n} polls)" for p, v, n in zip(show.pollster, show.house_effect, show.polls)]}],
                    "x": {"fmt": "signed1", "label": "vs other polls of the race (+ = more Democratic)"}},
                   t.sort_values("polls", ascending=False).round(3), [SRC["538"], SRC["model"]],
-                  f"Each pollster's average lean against other polls of the same races, 2010-2022, shrunk toward zero for thin records. Pollsters with 60 "
-                  f"or more polls shown ({len(show)}); all {len(t)} in the download. Polls paid for by a party or campaign lean about "
+                  f"Each pollster's average lean against other polls of the same races, 2010-2022, shrunk toward zero for thin records. The chart shows the {len(show)} "
+                  f"pollsters with 60 or more polls; the download has all {len(t)}. Polls paid for by a party or campaign lean about "
                   f"{pe['beta']:.1f} points toward their sponsor beyond the pollster's own effect."))
     return pg
 
@@ -628,9 +628,10 @@ def page_offcycle(D):
                                                                              "result_minus_polls", "against_president_party", "poll_source"]].round(2),
                   [SRC["538"], SRC["vh"], SRC["wiki"]],
                   f"Each odd-year governor race's result minus the average of its late polls, signed so that above zero means the "
-                  f"result ran against the president's party. New Jersey and Virginia, the year after each presidential election: {int((nj.against > 0).sum())} "
-                  f"of {len(nj)} races (average {sg(nj.against.mean())} points). The other odd-year races: {int((rest.against > 0).sum())} of {len(rest)} "
-                  f"({sg(rest.against.mean())}). Polls: FiveThirtyEight to 2023 (the final two months), VoteHub for 2025 (the final three weeks); races without final polls are left out."))
+                  f"result ran against the president's party. In New Jersey and Virginia, which vote the year after each presidential election, {int((nj.against > 0).sum())} "
+                  f"of {len(nj)} races ran against the president's party (average {sg(nj.against.mean())} points). In the other odd-year races, {int((rest.against > 0).sum())} of {len(rest)} "
+                  f"did ({sg(rest.against.mean())}). The polls are FiveThirtyEight's from the final two months up to 2023 and VoteHub's from the final three weeks for 2025. "
+                  "Races without final polls are left out."))
 
     gb = pd.read_csv(I / "generic_ballot_daily.csv", parse_dates=["date"])
     gbs = gb.set_index("date").margin_2p
@@ -670,10 +671,10 @@ def page_offcycle(D):
                   [SRC["wiki"], SRC["cook"], SRC["538"], SRC["vh"]],
                   f"Each House special's Democratic margin minus its district's presidential lean (twice the Cook PVI), against the national "
                   f"generic-ballot polling average of the day. Before 2017, specials ran {more(pre.vs_generic.mean())} than the generic ballot on "
-                  f"average ({len(pre)} races); since, {more(post.vs_generic.mean())} ({len(post)}): "
-                  + "; ".join(f"{more(by_pres.loc[p, 'mean'])} under {'Democratic' if p == 'D' else 'Republican'} presidents ({int(by_pres.loc[p, 'size'])})"
+                  f"average ({len(pre)} races). Since 2017 they have run {more(post.vs_generic.mean())} ({len(post)} races): "
+                  + " and ".join(f"{more(by_pres.loc[p, 'mean'])} under {'Democratic' if p == 'D' else 'Republican'} presidents ({int(by_pres.loc[p, 'size'])})"
                               for p in ("R", "D") if p in by_pres.index)
-                  + ". Generic ballot: FiveThirtyEight's average to 2016, then a plain average of recent polls (FiveThirtyEight's and VoteHub's poll files)."))
+                  + ". The generic ballot is FiveThirtyEight's average to 2016, then a plain average of recent polls from FiveThirtyEight's and VoteHub's poll files."))
     DL.mkdir(parents=True, exist_ok=True)
     gb.to_csv(DL / "generic_ballot_daily.csv", index=False)
     DOWNLOADS.append({"file": "data/generic_ballot_daily.csv", "title": "Generic-ballot polling average by day, 1995-2026", "page": "offcycle",
@@ -700,8 +701,8 @@ def page_index(D, pages):
     if D["prov"]:
         pg.add('<p class="note">2026 counts are still being finalized. Charts that use them are marked <span class="prov">provisional</span> '
                "and will be updated when the results are certified.</p>")
-    pg.p("Every chart has a download of the numbers it shows. Where the data comes from, how to credit it, and every file: "
-         "<a href='sources.html'>Sources and downloads</a>.")
+    pg.p("Every chart has a download of the numbers it shows. <a href='sources.html'>Sources and downloads</a> sets out where the data "
+         "comes from, how to credit it, and every file.")
     return pg
 
 
@@ -732,7 +733,7 @@ def page_sources(D):
     pg.p(f"The derived data on these pages and in the downloads is licensed "
          f"<a href='https://creativecommons.org/licenses/by-sa/4.0/'>{LICENCE}</a>. Share-alike follows from the tables adapted from Wikipedia, "
          "which is itself CC BY-SA 4.0. Please credit this site (Early Returns, earlyreturns.vikramrai.com) and the original sources named on each chart.")
-    pg.p("Some figures aren't this project's to license: Gallup's approval numbers (via the American Presidency Project) and Cook PVI are "
+    pg.p("Some figures are not this project's to license: Gallup's approval numbers (via the American Presidency Project) and Cook PVI are "
          "their publishers' figures, shown here with credit. Polls belong to the pollsters that conducted them.")
     pg.h2("Downloads", "downloads")
     rows = [[f"<a href='{d['file']}' download>{d['file'].split('/')[-1]}</a>", d["title"], f"<a href='{d['page']}.html'>{dict(PAGES)[d['page']]}</a>",
