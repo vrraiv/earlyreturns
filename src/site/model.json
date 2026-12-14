@@ -13,8 +13,8 @@
       "head": "Two kinds of model",
       "text": [
         "Every race on this site has a Stepwise model. It is built in steps: an average of the polls, a starting point for each race, a blend of the two, and a simulation. Each step is tested on its own before it is kept. The House, the Senate and governors have only this kind.",
-        "The presidential forecast also has a Joint model, in development: one probability model of every poll and every result, fitted in a single pass, so that the steps above come out of the fit instead of being set one at a time. Both presidential models are tested on the same past elections, and both meet the 2024 election, held back until then, at the same time. Which one the site publishes is not decided.",
-        "The 2026 House and Senate forecasts were published in three versions: polls only, polls and fundamentals, and bias-adjusted. The Stepwise model carried forward is the polls and fundamentals version, and it is the forecast. The other two are kept as footnotes, reported beside it but not forecasts of their own."
+        "The presidential forecast also has a Joint model, in development. It is one probability model of every poll and every result, fitted in a single pass, so that the steps above come out of the fit instead of being set one at a time. Both presidential models are tested on the same past elections and meet the 2024 election, held back until then, at the same time. Which one the site publishes is not decided.",
+        "The 2026 House and Senate forecasts were published in three versions: polls only, polls and fundamentals, and bias-adjusted. The Stepwise model carried forward is the polls and fundamentals version, which is the forecast. The other two are kept as footnotes, reported beside it but not forecasts of their own."
       ]
     },
     {
@@ -24,12 +24,12 @@
         "Each model's page draws its own steps. Most share this shape."
       ],
       "list": [
-        {"t": "The national environment", "d": "How the country as a whole is leaning. For the House and Senate it is the mean of five generic-ballot averages, blended with an estimate from the fundamentals (presidential approval, the last House result and gas prices) fitted on elections from 1962 to 2022; in 2026 the polls got 56% of the weight. The governors model uses the same blend. A special election has no generic ballot to lean on, so its model estimates the environment from approval and the last House vote. The presidential model reads national polls of the two nominees, and the primaries each candidate's national share."},
+        {"t": "The national environment", "d": "How the country as a whole is leaning. For the House and Senate it is the mean of five generic-ballot averages, blended with an estimate from the fundamentals – presidential approval, the last House result and gas prices – fitted on elections from 1962 to 2022. In 2026 the polls got 56% of the weight. The governors model uses the same blend. A special election has no generic ballot to lean on, so its model estimates the environment from approval and the last House vote. The presidential model reads national polls of the two nominees; the primaries model reads each candidate's national share."},
         {"t": "A starting point for each race", "d": "The seat's lean against the country, plus the national environment, plus something for an incumbent who runs. A race with no polls rests here."},
-        {"t": "The polls", "d": "Each race's polls, averaged. How differs by model: the House and Senate count recent polls more and shift a poll paid for by a party against its sponsor; governors and special elections take a plain average of the late polls."},
+        {"t": "The polls", "d": "Each race's polls, averaged. How they are averaged differs by model. The House and Senate count recent polls more and shift a poll paid for by a party against its sponsor, while governors and special elections take a plain average of the late polls."},
         {"t": "The blend", "d": "The poll average and the starting point are weighed by how reliable each is. A race with many good polls rests mostly on them; a race with one or two stays near its starting point. The bar on each timeline shows the split."},
         {"t": "The simulation", "d": "Thousands of simulated elections, drawn with errors the size of past misses. Where races are forecast together, each simulation draws one miss shared by all of them, as happens in real elections, and an error for each race on top."},
-        {"t": "What comes out", "d": "For each race, the margin, its range and each side's chance of winning; for a chamber, the spread of seats and the chance of control; for the presidency, the spread of electoral votes, the chance of reaching 270, and the popular vote."}
+        {"t": "What comes out", "d": "For each race, the margin, its range and each side's chance of winning. For a chamber, the spread of seats and the chance of control. For the presidency, the spread of electoral votes, the chance of reaching 270, and the popular vote."}
       ]
     },
     {
@@ -47,8 +47,8 @@
       "head": "How a model is tested",
       "list": [
         {"t": "As if at the time", "d": "Each past election is forecast again with the model's numbers fitted without it, for most models on earlier elections only, so the test is a forecast the model could have made then."},
-        {"t": "Written down first", "d": "A change is written into the model's design note before it runs, with the test it must pass. It is kept only if it beats the design before it, and every run is reported, the ones that fail included."},
-        {"t": "Against the plain average", "d": "Where it makes sense, the model is set against a plain average of the polls. A model should tell you more than the polls alone, and where it does not, that is said."},
+        {"t": "Written down first", "d": "A change is written into the model's design note before it runs, with the test it must pass. It is kept only if it beats the design before it. Every run is reported, the ones that fail included."},
+        {"t": "Against the plain average", "d": "Where it makes sense, the model is set against a plain average of the polls. A model should tell you more than the polls alone. Where it does not, that is said."},
         {"t": "Held back", "d": "Some elections are kept out of a model's development and scored once, at the end. The presidential models meet 2024 only when their design is frozen. The governors model's 2026 forecast was written at its freeze, before any 2026 result was collected."}
       ]
     },
@@ -56,7 +56,7 @@
       "id": "status",
       "head": "Where each model stands",
       "list": [
-        {"t": "In design", "d": "Being built and tested. It can still change, and it gives no forecast for a coming election."},
+        {"t": "In design", "d": "Being built and tested. It can still change and gives no forecast for a coming election."},
         {"t": "Design frozen, or settled", "d": "Nothing more changes. From here on, only new data moves its forecasts."},
         {"t": "Used in 2026, locked", "d": "Its 2026 forecast was published, frozen with its time before the election, and scored against the results; that forecast is kept as a record and never revised. The model goes on to 2028 with only the changes that pass its tests."}
       ]
@@ -78,7 +78,7 @@
   "models": [
     {
       "key": "house",
-      "fit": {"draw": "calibration", "data": "house", "head": "Its forecasts against the results", "text": "One forecast per race, made at the end of the campaign: a snapshot, not a path through the campaign. Races are grouped by the chance the model gave the Democrat; a group on the dashed line won exactly as often as it was given.", "label_head": "How these were fitted:", "label": "Fitted as of each election on earlier elections only (polls and fundamentals).", "words": {"xlab": "Forecast chance of a Democratic win", "ylab": "Share the Democrat won", "series": "A group of races (larger: more races)", "diag": "Won exactly as often as forecast", "caption": "{n} races, {span}", "alt": "{n} races, {span}: the forecast chance of a Democratic win against the share the Democrat won, in tenths.", "table": "The numbers"}, "notes": ["The 2004 districts are scored with a file that is not in the repository, so the chart starts in 2006. Seats with only one major party on the ballot are fixed, and sit at 0% and 100%."]},
+      "fit": {"draw": "calibration", "data": "house", "head": "Its forecasts against the results", "text": "One forecast per race, made at the end of the campaign – a snapshot, not a path through the campaign. Races are grouped by the chance the model gave the Democrat; a group on the dashed line won exactly as often as it was given.", "label_head": "How these were fitted:", "label": "Fitted as of each election on earlier elections only (polls and fundamentals).", "words": {"xlab": "Forecast chance of a Democratic win", "ylab": "Share the Democrat won", "series": "A group of races (larger: more races)", "diag": "Won exactly as often as forecast", "caption": "{n} races, {span}", "alt": "{n} races, {span}: the forecast chance of a Democratic win against the share the Democrat won, in tenths.", "table": "The numbers"}, "notes": ["The 2004 districts are scored with a file that is not in the repository, so the chart starts in 2006. Seats with only one major party on the ballot are fixed, and sit at 0% and 100%."]},
       "kind": "stepwise",
       "name": "House",
       "status": {"kind": "locked", "label": "Used in 2026, locked"},
@@ -96,7 +96,7 @@
           },
           {
             "title": "A starting point for each district",
-            "text": "The district's lean on its current lines, the national environment (a district moves about 0.8 points for each national point), and about 4.5 points for an incumbent.",
+            "text": "The district's lean on its current lines, the national environment – a district moves about 0.8 points for each national point – and about 4.5 points for an incumbent.",
             "fit": "Estimated on 3,752 contested races, 2006 to 2024.",
             "reads": [
               {"t": "The district's lean (Cook PVI, on the lines in force)"},
@@ -105,7 +105,7 @@
           },
           {
             "title": "District polls",
-            "text": "District polls are few and often paid for by a party. A sponsored poll is shifted against its sponsor (by about 6 points in 2026) before the polls are averaged.",
+            "text": "District polls are few and often paid for by a party. A sponsored poll is shifted against its sponsor, by about 6 points in 2026, before the polls are averaged.",
             "fit": "The shift is estimated from past sponsored polls.",
             "reads": [
               {"t": "Polls of the district"}
@@ -119,7 +119,7 @@
           },
           {
             "title": "Simulation",
-            "text": "40,000 simulated elections, the same ones as the Senate: each draws one national polling miss for both chambers, then an error for each district. A seat with only one major party on the ballot is fixed.",
+            "text": "40,000 simulated elections, the same ones as the Senate. Each draws one national polling miss for both chambers, then an error for each district. A seat with only one major party on the ballot is fixed.",
             "fit": "",
             "reads": [
               {"t": "How far polls and district forecasts missed in past elections", "past": true}
@@ -188,7 +188,7 @@
     },
     {
       "key": "senate",
-      "fit": {"draw": "calibration", "data": "senate", "head": "Its forecasts against the results", "text": "One forecast per race, made at the end of the campaign: a snapshot, not a path through the campaign. Races are grouped by the chance the model gave the Democrat; a group on the dashed line won exactly as often as it was given.", "label_head": "How these were fitted:", "label": "Fitted as of each election on earlier elections only (polls and fundamentals).", "words": {"xlab": "Forecast chance of a Democratic win", "ylab": "Share the Democrat won", "series": "A group of races (larger: more races)", "diag": "Won exactly as often as forecast", "caption": "{n} races, {span}", "alt": "{n} races, {span}: the forecast chance of a Democratic win against the share the Democrat won, in tenths.", "table": "The numbers"}},
+      "fit": {"draw": "calibration", "data": "senate", "head": "Its forecasts against the results", "text": "One forecast per race, made at the end of the campaign – a snapshot, not a path through the campaign. Races are grouped by the chance the model gave the Democrat; a group on the dashed line won exactly as often as it was given.", "label_head": "How these were fitted:", "label": "Fitted as of each election on earlier elections only (polls and fundamentals).", "words": {"xlab": "Forecast chance of a Democratic win", "ylab": "Share the Democrat won", "series": "A group of races (larger: more races)", "diag": "Won exactly as often as forecast", "caption": "{n} races, {span}", "alt": "{n} races, {span}: the forecast chance of a Democratic win against the share the Democrat won, in tenths.", "table": "The numbers"}},
       "kind": "stepwise",
       "name": "Senate",
       "status": {"kind": "locked", "label": "Used in 2026, locked"},
@@ -297,7 +297,7 @@
     },
     {
       "key": "governors",
-      "fit": {"draw": "calibration", "data": "governors", "head": "Its forecasts against the results", "text": "One forecast per race, made at the end of the campaign: a snapshot, not a path through the campaign. Races are grouped by the chance the model gave the Democrat; a group on the dashed line won exactly as often as it was given.", "label_head": "How these were fitted:", "label": "Fitted as of each election on earlier elections only, with the frozen design (GV-4).", "words": {"xlab": "Forecast chance of a Democratic win", "ylab": "Share the Democrat won", "series": "A group of races (larger: more races)", "diag": "Won exactly as often as forecast", "caption": "{n} races, {span}", "alt": "{n} races, {span}: the forecast chance of a Democratic win against the share the Democrat won, in tenths.", "table": "The numbers"}, "notes": ["Even-year races only, as tested. No 2026 governor figures appear here."]},
+      "fit": {"draw": "calibration", "data": "governors", "head": "Its forecasts against the results", "text": "One forecast per race, made at the end of the campaign – a snapshot, not a path through the campaign. Races are grouped by the chance the model gave the Democrat; a group on the dashed line won exactly as often as it was given.", "label_head": "How these were fitted:", "label": "Fitted as of each election on earlier elections only, with the frozen design (GV-4).", "words": {"xlab": "Forecast chance of a Democratic win", "ylab": "Share the Democrat won", "series": "A group of races (larger: more races)", "diag": "Won exactly as often as forecast", "caption": "{n} races, {span}", "alt": "{n} races, {span}: the forecast chance of a Democratic win against the share the Democrat won, in tenths.", "table": "The numbers"}, "notes": ["Even-year races only, as tested. No 2026 governor figures appear here."]},
       "kind": "stepwise",
       "name": "Governors",
       "status": {"kind": "frozen", "label": "Design frozen"},
@@ -387,7 +387,7 @@
             "lock": true
           }
         ],
-        "note": "The design was tested on even-year races, forecast at election time. The 2027 races fall in an odd year, with no House election to poll: they are to run one race at a time, with the national environment estimated from approval and the last House vote by the year of the presidential term. In the year before a presidential election, past governor races have turned on the candidates more than on any national environment."
+        "note": "The design was tested on even-year races, forecast at election time. The 2027 races fall in an odd year, with no House election to poll. They are to run one race at a time, with the national environment estimated from approval and the last House vote by the year of the presidential term. In the year before a presidential election, past governor races have turned on the candidates more than on any national environment."
       },
       "tested": {
         "text": "Even-year governor races from 2004 to 2024 were forecast again with every number fitted on earlier elections only. Each proposed change was written down before it ran and had to beat the design before it.",
@@ -414,8 +414,8 @@
       "kind": "stepwise",
       "name": "President",
       "status": {"kind": "design", "label": "In design"},
-      "summary": "Who wins the presidency. Both the popular vote and the electoral college are forecast: each state, added up to electoral votes, and the nation as a whole. National polls set the popular vote, with the fundamentals counting early on; each state is placed against the nation, and the simulation decides how often the states fall together.",
-      "compare": {"with": "president-joint", "head": "Beside the Joint model", "text": "Both presidential models end in 40,000 simulated elections. This one settles each of its numbers first, and its simulations draw only the errors around them. The Joint model, in development, estimates everything at once: each of its draws brings its own centre and spread, and the sizes of its errors are uncertain too.", "link": "The full comparison, on the President Joint page"},
+      "summary": "Who wins the presidency. Both the popular vote and the electoral college are forecast: each state, added up to electoral votes, and the nation as a whole. National polls set the popular vote, with the fundamentals counting early on. Each state is placed against the nation; the simulation decides how often the states fall together.",
+      "compare": {"with": "president-joint", "head": "Beside the Joint model", "text": "Both presidential models end in 40,000 simulated elections. This one settles each of its numbers first, and its simulations draw only the errors around them. The Joint model, in development, estimates everything at once. Each of its draws brings its own centre and spread; the sizes of its errors are uncertain too.", "link": "The full comparison, on the President Joint page"},
       "flow": {
         "steps": [
           {
@@ -494,7 +494,7 @@
           {
             "when": "The months before",
             "title": "Polls come in",
-            "sees": "New national and state polls. The conventions get no special treatment: three ways of handling them were tested and none passed.",
+            "sees": "New national and state polls. The conventions get no special treatment, since three ways of handling them were tested and none passed.",
             "does": "National polls move every state together; a state's own polls move it against the nation. The ranges narrow as the election nears."
           },
           {
@@ -519,7 +519,7 @@
             "lock": true
           }
         ],
-        "note": "In the backtest the forecast's centre was no closer a week out than 100 days out, and the early ranges were too wide. Both are open questions for the design freeze."
+        "note": "In the backtest the forecast's centre was no closer a week out than 100 days out. The early ranges were too wide. Both are open questions for the design freeze."
       },
       "explorer": {
         "draws": "pres_draws_2020_7",
@@ -529,7 +529,7 @@
         "dem": "Biden",
         "rep": "Trump",
         "text": "These are the 40,000 simulated elections the model produces for 2020 from what was known a week before, with every number fitted on earlier elections only. Choose a state to give it to Biden, again for Trump, a third time to clear. Everything else is then counted over the simulations that agree.",
-        "note": "The design is not frozen, so these simulations will change with it. 2020 stands in for now: 2024 replaces it once it has been scored at the design freeze, and 2028 once there is a forecast."
+        "note": "The design is not frozen, so these simulations will change with it. 2020 stands in for now. 2024 replaces it once it has been scored at the design freeze, and 2028 once there is a forecast."
       },
       "tested": {
         "text": "The elections of 2008 to 2020 were forecast again at 100, 60, 30 and 7 days out, with every number fitted on earlier elections only. The figures are a week out. The test checks for a plainly wrong model; it tested no change.",
@@ -543,10 +543,10 @@
           "Four elections cannot show the model is right, only that it is not plainly wrong.",
           "2024 is held out. It is scored once, at the design freeze, and that score is published as the only out-of-sample number.",
           "The gap between the deciding state and the popular vote was forecast too close to zero: outside its 80% range in one election of four.",
-          "On election day itself the model was set against a plain average of the last week's polls. It did at least as well on both the state margins and the electoral vote count in 2016 and 2020, and not in 2008 and 2012. Each called 12 of the 224 contests wrong."
+          "On election day itself the model was set against a plain average of the last week's polls. It did at least as well on both the state margins and the electoral vote count in 2016 and 2020 but not in 2008 and 2012. Each called 12 of the 224 contests wrong."
         ]
       },
-      "stands": "In design, with the freeze due by May 2028. A second model of a different kind, President Joint, is in development, and both meet 2024 at the same time. There is no 2028 forecast until both parties have a presumptive nominee.",
+      "stands": "In design, with the freeze due by May 2028. A second model of a different kind, President Joint, is in development. Both meet 2024 at the same time. There is no 2028 forecast until both parties have a presumptive nominee.",
       "links": [
         {"text": "The 2028 board", "path": "../2028/"},
         {"text": "President Joint, the model in development", "path": "president/joint/"},
@@ -561,7 +561,7 @@
       "kind": "joint",
       "name": "President",
       "status": {"kind": "design", "label": "In development"},
-      "summary": "A second model of who wins the presidency, of a different kind. Every poll and every result goes into one probability model, fitted in a single pass: how far the polls can miss, how opinion drifts and how the states move together all come out of the fit, instead of being set one step at a time. It is developed beside the Stepwise model, and which one the site publishes is not decided.",
+      "summary": "A second model of who wins the presidency, of a different kind. Every poll and every result goes into one probability model, fitted in a single pass: how far the polls can miss, how opinion drifts and how the states move together all come out of the fit, instead of being set one step at a time. It is developed beside the Stepwise model. Which one the site publishes is not decided.",
       "anatomy": {
         "head": "How it is built and fitted",
         "intro": "This model has no steps to follow in order, so it is not drawn as a flow chart. The first picture is the model itself: what it estimates, and the data that bears on each part. The second is how it is fitted. The third sets it beside the Stepwise model.",
@@ -590,7 +590,7 @@
             {
               "sign": "+",
               "title": "How far the polls miss",
-              "text": "In each election a state's polls miss by a part that every state shares and a part of their own, and alike states miss together. A state's own parts, here, on election day and in its drift, are scaled together, so one state can be unusual in all three at once: big surprises in a single state come more often than a plain bell curve allows. The shared parts are not scaled this way.",
+              "text": "In each election a state's polls miss by a part that every state shares and a part of their own, with alike states missing together. A state's own parts, here, on election day and in its drift, are scaled together, so one state can be unusual in all three at once. As a result, big surprises in a single state come more often than a plain bell curve allows. The shared parts are not scaled this way.",
               "past": [
                 {"t": "How far national polls missed, 1980 to 1996", "d": "Five more readings of the miss every state shares."}
               ]
@@ -603,7 +603,7 @@
             {
               "sign": "+",
               "title": "The poll's own quirks",
-              "text": "Its firm's own lean, an adjustment for a poll of registered voters or adults, a tilt toward its sponsor's party, and noise: from its sample size, plus extra noise between polls that the model estimates.",
+              "text": "Its firm's own lean, an adjustment for a poll of registered voters or adults, a tilt toward its sponsor's party, and noise, which comes from its sample size plus extra noise between polls that the model estimates.",
               "fit": "The firm's lean is estimated for each firm and election."
             }
           ],
@@ -620,7 +620,7 @@
           },
           "given": {"label": "Taken as given", "items": ["Each state's lean at the last two elections", "State demographics", "Each state's share of the national vote (from 2008, a trend fitted for the Stepwise model)", "Electoral votes for each contest"]},
           "key": {"now": "This election's own data", "past": "Past elections, in the same fit"},
-          "caption": "In an earlier election both ends are known, the polls and the result, so the fit can see what lay between them: how far the polls missed and how far opinion drifted. In the election being forecast only the polls are known. The same sizes apply to it, and its result is what is left to estimate."
+          "caption": "In an earlier election both ends are known, the polls and the result, so the fit can see what lay between them: how far the polls missed and how far opinion drifted. In the election being forecast only the polls are known. The same sizes apply to it; its result is what is left to estimate."
         },
         "engine": {
           "head": "The fit",
@@ -639,15 +639,15 @@
             "caption": "Two unknowns out of thousands, with shapes chosen to show the idea. These are not the model's numbers."
           },
           "terms": [
-            {"t": "A move", "d": "Each move starts from the last draw with a random push. The gradient then bends its path, step by small step, to keep it among the settings that fit: between 127 and 255 steps in a typical move in the backtest. The move stops when the path starts to turn back on itself, and keeps a point on it as the next draw. A sampler that took small random steps would need far longer with this many unknowns."},
+            {"t": "A move", "d": "Each move starts from the last draw with a random push. The gradient then bends its path, step by small step, to keep it among the settings that fit – between 127 and 255 steps in a typical move in the backtest. The move stops when the path starts to turn back on itself, and keeps a point on it as the next draw. A sampler that took small random steps would need far longer with this many unknowns."},
             {"t": "Warm-up", "d": "Each chain starts somewhere arbitrary. Its first 1,000 moves find the settings that fit and tune the size of the steps. They are thrown away."},
-            {"t": "The checks", "d": "The four chains must end up describing the same thing. The kept draws must be worth at least 1,000 independent ones for every size, and a week out at least 4,000 for each state's centre. At most one move in a thousand may go wrong, and a check on the polls themselves must pass. The last backtest round ran 22 fits: 18 of the version now in use and 4 longer refits of the first version, a week out. All passed with no move going wrong. Fits of 8,000 draws took 3.5 to 14 minutes; fits of 32,000 draws, a week out, 11 to 32."},
-            {"t": "The draws", "d": "Each kept draw fixes every unknown: the national level, the parts states share, each firm's lean and every size. That leaves each state a centre and some uncertainty still to come. The chance of each outcome in the electoral college is worked out exactly for each draw and averaged over the draws. The ranges and the popular vote come from five simulated elections per draw: 40,000 from 8,000 draws."}
+            {"t": "The checks", "d": "The four chains must end up describing the same thing. The kept draws must be worth at least 1,000 independent ones for every size, and a week out at least 4,000 for each state's centre. At most one move in a thousand may go wrong. A check on the polls themselves must also pass. The last backtest round ran 22 fits: 18 of the version now in use and 4 longer refits of the first version, a week out. All passed with no move going wrong. Fits of 8,000 draws took 3.5 to 14 minutes; fits of 32,000 draws, a week out, 11 to 32."},
+            {"t": "The draws", "d": "Each kept draw fixes every unknown: the national level, the parts states share, each firm's lean and every size. That leaves each state a centre and some uncertainty still to come. The chance of each outcome in the electoral college is worked out exactly for each draw and averaged over the draws. The ranges and the popular vote come from five simulated elections per draw; that is, 40,000 from 8,000 draws."}
           ]
         },
         "compare": {
           "head": "Beside the Stepwise model",
-          "text": "Both models end in 40,000 simulated elections, and both work out the electoral college's chances exactly. What differs is what changes from one simulation to the next. The Stepwise model settles each of its numbers first, and its simulations draw only the errors around them. In the Joint model each draw is a different setting of everything, the sizes of the errors included.",
+          "text": "Both models end in 40,000 simulated elections and work out the electoral college's chances exactly. What differs is what changes from one simulation to the next. The Stepwise model settles each of its numbers first, and its simulations draw only the errors around them. In the Joint model each draw is a different setting of everything, the sizes of the errors included.",
           "x": "A state's margin",
           "stepwise": {"head": "President Stepwise", "alt": "One bell curve: a single centre and a single spread.", "note": "One centre and one spread for the state, set before the simulation. Each simulated election draws an error from it."},
           "joint": {"head": "President Joint", "alt": "Seven bell curves with different centres and widths.", "note": "Each draw brings its own centre and its own spread. Seven draws are shown."},
@@ -686,7 +686,7 @@
             "when": "The months before",
             "title": "Polls come in",
             "sees": "New national and state polls.",
-            "does": "The model is fitted again. A what-if (a polling miss, an added poll, more or less weight on the fundamentals) is answered without a new fit, by reweighting the saved draws."
+            "does": "The model is fitted again. A what-if – a polling miss, an added poll, more or less weight on the fundamentals – is answered without a new fit, by reweighting the saved draws."
           },
           {
             "when": "The final week",
@@ -727,7 +727,7 @@
           "Four elections cannot show the model is right. 2024 is held out and scored once, at the design freeze, for both models."
         ]
       },
-      "stands": "In development, beside the Stepwise model. Both meet 2024 at the design freeze, due by May 2028, and which one the site publishes is decided then. A scenario tool is built on it: on past elections its answers to what-ifs matched a full refit in all six cases checked, but a large batch of new polls took longer than a refit.",
+      "stands": "In development, beside the Stepwise model. Both meet 2024 at the design freeze, due by May 2028. Which one the site publishes is decided then. A scenario tool is built on it. On past elections its answers to what-ifs matched a full refit in all six cases checked. But a large batch of new polls took longer than a refit.",
       "links": [
         {"text": "The Stepwise model of the presidency", "path": "president/"},
         {"text": "The design note, section 23", "url": "https://github.com/vrraiv/earlyreturns/blob/main/ELECTORAL_COLLEGE.md#23-a-joint-bayesian-model-as-a-rival-ec-10"}
@@ -735,7 +735,7 @@
     },
     {
       "key": "primaries",
-      "fit": {"draw": "primaries", "data": "primaries", "head": "Its forecasts in past races", "text": "Each panel is a past open race: the model's chance, on every day from 30 days before the first contest to the last voting day, that each candidate wins a majority of the pledged delegates, or that no one does.", "label_head": "How these were fitted:", "label": "Each race on values fitted without it. The model is in development, so these charts are redrawn if its design changes.", "words": {"contests": {"2008 D": "2008 Democrats", "2016 R": "2016 Republicans", "2016 D": "2016 Democrats", "2020 D": "2020 Democrats"}, "alt": "the model's chance on each day that each candidate wins a majority of the pledged delegates, and that no one does.", "none": "No majority", "others": "Never above 5%, so not drawn:", "nominee": "The nominee was {name}, who secured the nomination on {date}.", "table": "The numbers, weekly"}, "notes": ["The charts are a replay of the adopted rule (with the poll-age taper), with the exit rule's values and the district spread each fitted with the race left out, as the check of record under the taper was (PRIMARIES.md, section 6). For 2008, 2016 Democrats and 2016 Republicans the replay equals that check on every voting day. 2020 Democrats has no check of record to compare with."]},
+      "fit": {"draw": "primaries", "data": "primaries", "head": "Its forecasts in past races", "text": "Each panel is a past open race: the model's chance, on every day from 30 days before the first contest to the last voting day, that each candidate wins a majority of the pledged delegates, or that no one does.", "label_head": "How these were fitted:", "label": "Each race on values fitted without it. The model is in development, so these charts are redrawn if its design changes.", "words": {"contests": {"2008 D": "2008 Democrats", "2016 R": "2016 Republicans", "2016 D": "2016 Democrats", "2020 D": "2020 Democrats"}, "alt": "the model's chance on each day that each candidate wins a majority of the pledged delegates, and that no one does.", "none": "No majority", "others": "Never above 5%, so not drawn:", "nominee": "The nominee was {name}, who secured the nomination on {date}.", "table": "The numbers, weekly"}, "notes": ["The charts are a replay of the adopted rule with the poll-age taper. The exit rule's values and the district spread are each fitted with the race left out, as the check of record under the taper was (PRIMARIES.md, section 6). For 2008, 2016 Democrats and 2016 Republicans the replay equals that check on every voting day. 2020 Democrats has no check of record to compare with."]},
       "kind": "stepwise",
       "name": "Primaries",
       "status": {"kind": "design", "label": "In design"},
@@ -838,7 +838,7 @@
         "notes": [
           "The ranges are too narrow, mostly because of candidates who left the race between the forecast and the vote. Simulating withdrawals is part of the delegate work still to come.",
           "The model was worse than the plain poll average in the 2016 Republican race.",
-          "There is no holdout: there are too few open races to keep one back. Every run is reported."
+          "There is no holdout, since there are too few open races to keep one back. Every run is reported."
         ]
       },
       "stands": "In design. The first version, each candidate's chance in each state, is due by May 2027. A delegate count and odds of the nomination follow, published only once the field is down to three candidates.",
@@ -853,7 +853,7 @@
       "kind": "stepwise",
       "name": "Special elections",
       "status": {"kind": "ready", "label": "Design settled, waiting for its first race"},
-      "summary": "One House or Senate special election, forecast on its own date. There is no national seat count behind it: the model follows a single race from the vacancy to the result.",
+      "summary": "One House or Senate special election, forecast on its own date. There is no national seat count behind it. Rather, the model follows a single race from the vacancy to the result.",
       "flow": {
         "steps": [
           {
@@ -877,7 +877,7 @@
           },
           {
             "title": "A starting point for the race",
-            "text": "House: the House district model, for an open seat. Senate: lean plus environment, plus 2 points for a sitting senator who runs, an appointee included.",
+            "text": "A House special uses the House district model, for an open seat. A Senate special uses lean plus environment, plus 2 points for a sitting senator who runs, an appointee included.",
             "fit": "",
             "reads": [
               {"t": "Senate: whether a sitting senator runs"}
@@ -893,7 +893,7 @@
           },
           {
             "title": "Range",
-            "text": "House: an error as wide as earlier specials' own forecast misses. Senate: a fat-tailed error with a standard deviation of 18 points.",
+            "text": "For a House special, an error as wide as earlier specials' own forecast misses. For a Senate special, a fat-tailed error with a standard deviation of 18 points.",
             "fit": "",
             "reads": [
               {"t": "How far past specials missed", "past": true}
@@ -955,7 +955,7 @@
           {"v": "17.9 pts", "l": "Typical miss on the 13 Senate specials, without polls"}
         ],
         "notes": [
-          "The Senate range (a standard deviation of 18 points) was chosen on the same 13 races it was checked on, so it has not been tested on new ones.",
+          "The Senate range, a standard deviation of 18 points, was chosen on the same 13 races it was checked on, so it has not been tested on new ones.",
           "On the six Senate specials with polls, adding the polls cut the typical miss from 14.7 points to 3.5. That is reported, not a test."
         ]
       },

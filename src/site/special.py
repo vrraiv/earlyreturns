@@ -29,11 +29,11 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July", "Augus
 BRANCH = {
     "house": ("The forecast is the single-race path for a House special: the district's lean on the lines in force "
               "(twice its Cook PVI), the national environment on the date with the recent-specials term, and the "
-              "frozen House district model as the prior; polls, when there are any, are weighed against it by "
+              "frozen House district model as the prior. Polls, when there are any, are weighed against it by "
               "precision. The error is normal, with the spread of earlier specials' own forecast misses, measured "
               "on races before this one."),
     "senate": ("The forecast is the single-race path for a Senate special: the state's lean in the last federal "
-               "election before the date, the off-cycle national environment, and twice the incumbency term; polls, "
+               "election before the date, the off-cycle national environment, and twice the incumbency term. Polls, "
                "when there are any, are weighed against it by precision. The error is a t distribution with an SD of "
                "18 points. That SD was measured on the 13 past Senate specials the path was checked on, so it was "
                "chosen from the same races, not tested on new ones."),

@@ -45,7 +45,7 @@
       <h2>What if…? Explore the simulations</h2>
       <div class="seg modelSeg" role="group" aria-label="Model for the explorer"></div>
     </div>
-    <p class="small muted" style="margin:4px 0 0;max-width:none">Click a state to give it to the Democrat (or independent), click again for the Republican, a third time to clear. Pick a bar in the national-vote chart to choose how the national environment turns out (the buttons pick wider ranges). Everything else updates to match: the same simulations that produce the forecast, filtered to the scenario you set.</p>
+    <p class="small muted" style="margin:4px 0 0;max-width:none">Click a state to give it to the Democrat (or independent), click again for the Republican, a third time to clear. Pick a bar in the national-vote chart to choose how the national environment turns out. The buttons pick wider ranges. Everything else updates to match: the same simulations that produce the forecast, filtered to the scenario you set.</p>
     <div class="exgrid">
       <div>
         <div class="simbar"><span id="mapMode" class="lab">Senate map · chance the Democrat or independent wins</span><span id="mapBack"></span></div>
@@ -89,7 +89,7 @@
     <div class="card" id="scHouseCard"></div>
   </div>
   <h3>How each version scored</h3>
-  <p class="muted small">Brier score: the average squared gap between the forecast probability and the result (1 if the Democratic side won, 0 if not); 0 is perfect and 50% everywhere scores 0.25. Log loss punishes confident misses harder. "Close races" are fixed from the frozen forecast before any result: every race any published version gave the Democratic side between 2% and 98%. Margin error is the actual two-party margin minus the forecast's expected margin (positive = Democrats did better).</p>
+  <p class="muted small">The Brier score is the average squared gap between the forecast probability and the result, where the result is 1 if the Democratic side won and 0 if not. A perfect forecast scores 0 and 50% everywhere scores 0.25. Log loss punishes confident misses harder. "Close races" are fixed from the frozen forecast before any result: every race any published version gave the Democratic side between 2% and 98%. Margin error is the actual two-party margin minus the forecast's expected margin, so a positive error means Democrats did better.</p>
   <div class="tbl-wrap"><table id="scScores"></table></div>
   <p class="tiny" id="scScoresNote"></p>
   <div id="scBrierAttr"></div>
@@ -118,7 +118,7 @@
     </div>
   </div>
   <p class="muted small" id="senIntro"></p>
-  <p class="small muted" style="margin:0 0 12px">Chances don't add up to a map: the races are simulated together, and most simulations have several upsets. <a href="#senate" onclick="document.getElementById('senate-path').scrollIntoView({behavior:'smooth'});return false;">How Senate control gets decided ↓</a></p>
+  <p class="small muted" style="margin:0 0 12px">Chances do not add up to a map: the races are simulated together, and most simulations have several upsets. <a href="#senate" onclick="document.getElementById('senate-path').scrollIntoView({behavior:'smooth'});return false;">How Senate control gets decided ↓</a></p>
   <div class="tbl-wrap"><table id="senTable"></table></div>
 
   <h2 id="senate-path" style="margin-top:34px">How Senate control gets decided</h2>
@@ -146,7 +146,7 @@
     <input class="search" id="houseSearch" type="search" placeholder="Filter: state, district, name…" aria-label="Filter districts">
   </div>
   <p class="muted small" id="houseIntro"></p>
-  <p class="small muted" style="margin:0 0 12px">Chances don't add up to a seat count: the districts are simulated together, and most simulations have many upsets. <a href="#house" onclick="document.getElementById('house-path').scrollIntoView({behavior:'smooth'});return false;">How House control gets decided ↓</a></p>
+  <p class="small muted" style="margin:0 0 12px">Chances do not add up to a seat count: the districts are simulated together, and most simulations have many upsets. <a href="#house" onclick="document.getElementById('house-path').scrollIntoView({behavior:'smooth'});return false;">How House control gets decided ↓</a></p>
   <div class="tbl-wrap scroll"><table id="houseTable"></table></div>
 
   <h2 id="house-path" style="margin-top:34px">How House control gets decided</h2>
@@ -177,22 +177,22 @@
     <li><b>Race priors.</b> Senate races start at 2×PVI + national environment + incumbency (+2 pts, assumed rather than estimated). House districts use a model <a href="#appendix">estimated on 2006–2024 district results</a>: <span id="houseEq"></span>. PVI is on the 2026 district lines, so it reflects the mid-decade redistricting in 11 states.</li>
     <li><b>Poll averages.</b> <span id="psText"></span> Prolific pollsters are down-weighted and larger samples count more. All of these settings were <a href="#appendix">estimated from 538's poll archive</a>.</li>
     <li><b>Blend.</b> Poll average and prior are combined by precision. <span id="raceW"></span></li>
-    <li><b>Simulation.</b> 40,000 draws with a shared national polling error, Census-region shocks, a random slope on state lean, and race-specific errors, all fat-tailed. Control: 218 House seats; 51 Senate seats (VP Vance breaks ties).</li>
-    <li><b>Three headline versions.</b> <i>Polls only</i> uses the generic-ballot averages for the national environment. <i>Polls + fundamentals</i> blends that with the estimated fundamentals model and takes the polls as they are, treating the historical bias as symmetric noise. <i>Bias-adjusted</i> applies only the corrections that reduce error in a real-time test (estimated from earlier elections, applied to the next): the generic-ballot polls (not the fundamentals) move by <span id="adjNat"></span> pts, treated as a mean shift with its own uncertainty, and each Senate poll average gets a state-lean term (results since 2010 have landed further toward state partisanship than polls, 0.08 pts per point of lean). Senate polls get no across-the-board shift (<span id="adjSen"></span>): that correction did not pass the test. See <a href="#bias">Polling bias</a>.</li>
+    <li><b>Simulation.</b> 40,000 draws with a shared national polling error, Census-region shocks, a random slope on state lean, and race-specific errors, all fat-tailed. Control is 218 seats in the House and 51 in the Senate (VP Vance breaks ties).</li>
+    <li><b>Three headline versions.</b> <i>Polls only</i> uses the generic-ballot averages for the national environment. <i>Polls + fundamentals</i> blends that with the estimated fundamentals model and takes the polls as they are, treating the historical bias as symmetric noise. <i>Bias-adjusted</i> applies only the corrections that reduce error in a real-time test, that is, one in which each correction is estimated from earlier elections and applied to the next. There are two. First, the generic-ballot polls (not the fundamentals) move by <span id="adjNat"></span> pts, treated as a mean shift with its own uncertainty. Second, each Senate poll average gets a state-lean term, because results since 2010 have landed further toward state partisanship than polls, by 0.08 pts per point of lean. Senate polls get no across-the-board shift (<span id="adjSen"></span>), because that correction did not pass the test. See <a href="#bias">Polling bias</a>.</li>
   </ol>
   <h3>All model versions</h3>
   <div class="tbl-wrap"><table id="cmpTable"></table></div>
   <details>
     <summary>Judgment calls and caveats</summary>
     <ul class="list small">
-      <li><b>Fundamentals extrapolate.</b> 2026 approval (Gallup-equivalent ~35.6%) is below every past midterm, and the 29% real rise in gas prices is above anything in the 1962–2022 data. <span id="sensText"></span></li>
-      <li><b>Senate incumbency</b> (+2 pts for a sitting senator running) is assumed, not estimated; it only enters the prior, which gets about <span id="incW"></span> of the weight in polled races.</li>
+      <li><b>Fundamentals extrapolate.</b> 2026 approval (Gallup-equivalent ~35.6%) is below every past midterm. The 29% real rise in gas prices is above anything in the 1962–2022 data. <span id="sensText"></span></li>
+      <li><b>Senate incumbency</b> (+2 pts for a sitting senator running) is assumed, not estimated. It only enters the prior, which gets about <span id="incW"></span> of the weight in polled races.</li>
       <li><b>House model.</b> Estimated on 2006–2024 district results (appendix D). In recent cycles it has undercounted Democratic wins in contested seats by about 6 on average (10 in 2018), so the House seat estimate may be slightly conservative for Democrats.</li>
-      <li><b>Idaho</b> has a single poll, from August; with few late polls its forecast leans on that poll more than its age warrants.</li>
-      <li><b>Michigan.</b> Haley Stevens endorsed Mike Rogers on Nov 1, after most polls were taken. Not in the model.</li>
-      <li><b>Alaska</b> uses ranked-choice voting and has several "Dan Sullivan" candidates on the ballot; modeled as a head-to-head. <b>Montana</b> is a three-way race, modeled from polls only.</li>
+      <li><b>Idaho</b> has a single poll, from August. With few late polls, its forecast leans on that poll more than its age warrants.</li>
+      <li><b>Michigan.</b> Haley Stevens endorsed Mike Rogers on November 1, after most polls were taken. The endorsement is not in the model.</li>
+      <li><b>Alaska</b> uses ranked-choice voting and has several "Dan Sullivan" candidates on the ballot. It is modelled as a head-to-head. <b>Montana</b> is a three-way race, modelled from polls only.</li>
       <li><b>Independents</b> (Osborn NE, Achilles ID, Bengs SD) are counted separately from either party. <b>CA-6</b> (Kevin Kiley, independent) is counted for neither party.</li>
-      <li>District polls are sparse and often party-sponsored; they're shrunk toward the prior.</li>
+      <li>District polls are sparse and often party-sponsored. They are shrunk toward the prior.</li>
     </ul>
   </details>
 </section>
@@ -200,7 +200,7 @@
 <!-- ================= BIAS ================= -->
 <section class="page" id="p-bias">
   <h2>Polling bias</h2>
-  <p class="muted small">How far the final generic-ballot average missed the national House vote, two-party, 1998–2022. Positive = Democrats beat their polls.</p>
+  <p class="muted small">How far the final generic-ballot average missed the national House vote, two-party, 1998–2022. A positive miss means Democrats beat their polls.</p>
   <div class="grid2">
     <div class="card"><div class="chart" id="biasChart"></div></div>
     <div><div class="stats" id="biasStats" style="margin-top:0"></div><p class="muted small" id="biasText"></p></div>
@@ -221,7 +221,7 @@
   <p class="small" id="adjDef"></p>
   <details>
     <summary>Re-estimating the bias for 2026 (decay weights and covariates)</summary>
-    <p class="small">Elections are weighted by recency (half-lives of 6–16 years), midterms 2–3× presidential years, and covariates are tested: party in the White House, House majority, second term, and a president-specific effect. Specifications are compared by leave-one-election-out error.</p>
+    <p class="small">Elections are weighted by recency, with half-lives of 6–16 years, and midterms count 2–3× presidential years. The covariates tested are party in the White House, House majority, second term and a president-specific effect. Specifications are compared by leave-one-election-out error.</p>
     <div class="tbl-wrap"><table id="biasSpecs"></table></div>
   </details>
   <details>
@@ -233,7 +233,7 @@
 <!-- ================= BACKTEST ================= -->
 <section class="page" id="p-backtest">
   <h2>Backtest: 2018 &amp; 2022</h2>
-  <p class="muted small">The poll-averaging and uncertainty method, run on archived 538 polls up to five days before each election, scored against results. Polls only, no PVI prior. Error scales were fitted on data that include these cycles (in-sample). The Brier score is the average squared gap between the forecast probability and the result (1 if the Democrat won, 0 if not): 0 is perfect, and a forecast of 50% in every race scores 0.25.</p>
+  <p class="muted small">The poll-averaging and uncertainty method, run on archived 538 polls up to five days before each election, scored against results. The backtest uses polls only, with no PVI prior. Error scales were fitted on data that include these cycles, so the test is in-sample. The Brier score is the average squared gap between the forecast probability and the result, where the result is 1 if the Democrat won and 0 if not. A perfect forecast scores 0 and a forecast of 50% in every race scores 0.25.</p>
   <div class="stats" id="btStats"></div>
   <div class="grid2" style="margin-top:12px">
     <div class="card"><span class="lab">Calibration, 58 Senate races</span><div class="chart" id="calChart"></div></div>
@@ -248,7 +248,7 @@
 <section class="page" id="p-appendix">
   <h2>Technical appendix</h2>
   <h3>A. Fundamentals model (estimated)</h3>
-  <p class="small">Outcome: the two-party House vote margin of the president's party, 1962–2022. Predictors are measured before the election: Gallup approval (polls ending July 15–October 31), the president's party's House margin two years earlier, CPI inflation and the real change in gasoline prices (September over September), real disposable income per capita growth, and the change and level of unemployment. Every subset of up to four predictors is fit by OLS and scored by leave-one-election-out RMSE; the 2026 estimate averages the top five, weighted by 1/RMSE².</p>
+  <p class="small">The outcome is the two-party House vote margin of the president's party, 1962–2022. Predictors are measured before the election: Gallup approval (polls ending July 15–October 31), the president's party's House margin two years earlier, CPI inflation and the real change in gasoline prices (September over September), real disposable income per capita growth, and the change and level of unemployment. Every subset of up to four predictors is fit by OLS and scored by leave-one-election-out RMSE. The 2026 estimate averages the top five, weighted by 1/RMSE².</p>
   <div class="tbl-wrap"><table id="fundTop"></table></div>
   <p class="muted small" id="fundTopNote"></p>
   <h3>Inflation, gas prices and unemployment</h3>
@@ -258,7 +258,7 @@
   <h3>2026 inputs vs. the historical range</h3>
   <div class="tbl-wrap"><table id="fundRange"></table></div>
   <h3>B. Error model</h3>
-  <p class="small">For race <i>r</i> in simulation <i>s</i>: margin = μ<sub>r</sub> + σ<sub>nat</sub>·z<sub>s</sub> + u<sub>region(r),s</sub> + b<sub>s</sub>·lean<sub>r</sub> + ε<sub>r,s</sub>. The national shock z is t(<span class="dfT"></span>), shared by every House and Senate race; region shocks u (four Census regions) and the lean slope b are normal; ε is t(<span class="dfT"></span>) with variance sd<sub>race</sub>² − σ<sub>region</sub>² − σ<sub>b</sub>²·lean² (floored at a quarter of the total), so each race's own probability stays calibrated and only the joint distribution changes.</p>
+  <p class="small">For race <i>r</i> in simulation <i>s</i>: margin = μ<sub>r</sub> + σ<sub>nat</sub>·z<sub>s</sub> + u<sub>region(r),s</sub> + b<sub>s</sub>·lean<sub>r</sub> + ε<sub>r,s</sub>. The national shock z is t(<span class="dfT"></span>), shared by every House and Senate race. Region shocks u (four Census regions) and the lean slope b are normal. ε is t(<span class="dfT"></span>) with variance sd<sub>race</sub>² − σ<sub>region</sub>² − σ<sub>b</sub>²·lean² (floored at a quarter of the total), so each race's own probability stays calibrated and only the joint distribution changes.</p>
   <div class="stats" id="errStats"></div>
   <h3>Implied error correlations (Senate)</h3>
   <div class="tbl-wrap"><table id="corrTable"></table></div>
@@ -575,7 +575,7 @@ async function renderExplorer() {
   try { S = await loadSims(k); }
   catch (e) {
     $("#exNums").innerHTML = ""; $("#waffle").innerHTML = ""; $("#natHist").innerHTML = ""; $("#mapCount").innerHTML = "";
-    $("#exMatch").textContent = `Simulations couldn't be loaded (${e.message}); showing the forecast's race chances only.`;
+    $("#exMatch").textContent = `Simulations could not be loaded (${e.message}); showing the forecast's race chances only.`;
     renderMapTiles(null, null); return;
   }
   if (k !== model) return;   // the model changed while loading
@@ -633,7 +633,7 @@ async function renderExplorer() {
     if (forced.length && !exBins.size && C.envState != null) {
       const d = C.envState - B.envState;
       t += ` The national House vote in those simulations averages ${fmtM(C.envState)}, versus ${fmtM(B.envState)} overall: ` +
-        (Math.abs(d) < 0.3 ? "about the same, so these results don't say much about the national environment." : `results like these usually come with a ${d > 0 ? "more Democratic" : "more Republican"} national environment, because polling errors are shared across races.`);
+        (Math.abs(d) < 0.3 ? "about the same, so these results do not say much about the national environment." : `results like these usually come with a ${d > 0 ? "more Democratic" : "more Republican"} national environment, because polling errors are shared across races.`);
     }
     const movers = S.meta.races.map((rk, b) => ({ rk, b, d: C.pRace[b] - B.pRace[b] })).filter(x => !(x.rk in exForce) && x.d != null && Math.abs(x.d) >= 0.04)
       .sort((a, b) => Math.abs(b.d) - Math.abs(a.d)).slice(0, 3);
@@ -641,7 +641,7 @@ async function renderExplorer() {
   }
   $("#exText").innerHTML = t;
   $("#exNote").textContent = `${MODELS[k]} model, ${S.n.toLocaleString()} simulations (the same ones behind the headline). Senate control counts Democrats only (Vance breaks a 50–50 tie); independents are not counted for either party, as in the headline. National House vote = two-party margin; the model's estimate is ${fmtM(S.G)}. ` +
-    (() => { const ex = M.senate_races.filter(r => S.idx[r.race_key] == null); return ex.length ? `The ${ex.length === 1 ? "most lopsided race" : ex.length + " most lopsided races"} (${ex.map(r => `${shortRace(r)} ${fmtP(r.p_dside)}`).join(", ")}) can't be set: the file keeps the 32 closest.` : ""; })();
+    (() => { const ex = M.senate_races.filter(r => S.idx[r.race_key] == null); return ex.length ? `The ${ex.length === 1 ? "most lopsided race" : ex.length + " most lopsided races"} (${ex.map(r => `${shortRace(r)} ${fmtP(r.p_dside)}`).join(", ")}) cannot be set: the file keeps the 32 closest.` : ""; })();
   refreshPin();
 }
 function andJoin(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
@@ -703,7 +703,7 @@ function renderMapTiles(S, C) {
     $("#mapMode").textContent = exActive() ? "Senate map · chances in this scenario" : "Senate map · chance the Democrat or independent wins";
     $("#mapBack").innerHTML = "";
     $("#mapLegend").innerHTML = BINS.map(b => `<span><i class="sq" style="background:var(${b[1]})"></i>${b[2]}</span>`).join("") + `<span><i class="sq" style="background:var(--off)"></i>Not up</span><span><i class="sq" style="background:transparent;box-shadow:inset 0 0 0 2px var(--text)"></i>Set by you</span>` +
-      `<span class="tiny">Colors group probabilities for readability; they aren't calls.</span>`;
+      `<span class="tiny">Colours group probabilities for readability. They are not calls.</span>`;
   }
 }
 
@@ -727,11 +727,11 @@ function simExcluded(S, i) {
   if (k < exD.length) {
     const lost = exD.length - k;
     if (lost === exD.length) set(exD, "R"); else set(exD, "?");
-    if (lost < exD.length) note = `Republicans win ${lost} of ${andJoin(exD.map(shortRace))}; the file doesn't record which.`;
+    if (lost < exD.length) note = `Republicans win ${lost} of ${andJoin(exD.map(shortRace))}; the file does not record which.`;
   } else if (k > exD.length) {
     const won = k - exD.length;
     if (won === exR.length) set(exR, "D"); else set(exR, "?");
-    if (won < exR.length) note = `Democrats win ${won === 1 ? "one" : won} of ${andJoin(exR.map(shortRace))}; the file doesn't record which.`;
+    if (won < exR.length) note = `Democrats win ${won === 1 ? "one" : won} of ${andJoin(exR.map(shortRace))}; the file does not record which.`;
   }
   return { win, note };
 }
@@ -750,7 +750,7 @@ function renderMapCount(S, C, showSim) {
     const dUp = c.D - notD, rUp = nUp - dUp - c.I;
     head = "Senate seats · this simulation";
     const ctrl = c.D >= 51 ? "Democratic control" : c.D + c.I >= 51 ? `Republican control unless ${c.I > 1 ? "the independents caucus" : "the independent caucuses"} with Democrats` : "Republican control";
-    line = `${ctrl}. Of the ${nUp} races up, Democrats win ${dUp}` + (inds.length ? `, independents ${c.I}` : "") + ` and Republicans ${rUp}; ${notD} D and ${notR} R seats aren't up.` +
+    line = `${ctrl}. Of the ${nUp} races up, Democrats win ${dUp}` + (inds.length ? `, independents ${c.I}` : "") + ` and Republicans ${rUp}; ${notD} D and ${notR} R seats are not up.` +
       (simExcluded(S, exSim).note ? " " + simExcluded(S, exSim).note : "");
   } else {
     c = { D: C.avgD, I: C.avgI, R: 100 - C.avgD - C.avgI };
@@ -863,7 +863,7 @@ function senateReading(full) {
   let t = `<b>Reading the probabilities as a map.</b> Democrats are favored in ${R.fav_dem} of the races up${indTxt}, which would mean ${R.seats_if_favorites_win} seats if every favorite won. ` +
     `But that exact map came up in only ${fmtP(R.p_favorites_map)} of simulations: of the ${R.n_comp} races where neither side is above 95%, a typical simulation has ${R.upsets_mean.toFixed(1)} upsets (two or fewer in only ${fmtP(p3)}). ` +
     `Upsets in both directions roughly cancel, so the median outcome is ${med} seats; no single state-by-state map is the forecast. ` +
-    `Counting down from the most likely Democratic win, the race that would bring them to 51 is ${raceName(nth.state + (nth.special ? "-sp" : ""))} at ${fmtP(nth.p_dside)}. Control (${fmtP(pc)}) isn't that race's probability, because the 51st seat can come from any of several states. ` +
+    `Counting down from the most likely Democratic win, the race that would bring them to 51 is ${raceName(nth.state + (nth.special ? "-sp" : ""))} at ${fmtP(nth.p_dside)}. Control (${fmtP(pc)}) is not that race's probability, because the 51st seat can come from any of several states. ` +
     `Races most likely to supply it: ${tp}.`;
   if (full) {
     const mp = R.maps.slice(0, 3).map(m => `${m.upsets.length ? "favorites everywhere except " + m.upsets.map(u => `${raceName(u.race)} to ${u.winner === "R" ? "the Republican" : u.winner === "I" ? "the independent" : "the Democrat"}`).join(" and ") : "every favorite wins"} (${m.dem_seats} seats, ${fmtP(m.p)})`).join("; ");
@@ -930,7 +930,7 @@ function renderPath() {
     shown.map(r => { const rr = raceOf(M, r.race); return `<tr class="${r.seat === 51 ? "pivot" : ""}"><td class="num">${r.seat === 51 ? "<b>51</b>" : r.seat}</td><td>${STATE[r.race.split("-")[0]]}${r.race.endsWith("-sp") ? " (special)" : ""}</td><td>${rr ? esc(rr.dem) + " vs " + esc(rr.rep) : ""}</td><td class="num">${pbar(r.p)}</td><td class="num">${r.tp >= 0.005 ? fmtP(r.tp) : "—"}</td><td class="num">${cp(r.p_ctrl_given_win)}</td><td class="num">${cp(r.p_ctrl_given_loss)}</td></tr>`; }).join("") + "</tbody>";
   const tp = R.tipping_point.slice(0, 3).map(t => `${STATE[t.race.split("-")[0]]}${t.race.endsWith("-sp") ? " (special)" : ""} (${fmtP(t.p)})`).join(", ");
   const ind = M.senate.p_dem_control_if_independents_caucus_D;
-  $("#ladderNote").innerHTML = `Seat numbers count every Democratic race up, including ${above} races above 98% not shown (and races below 2% are left off the bottom). "Tipping point" is how often a race is the one that supplies the 51st seat, its tipping-point probability; the most frequent are ${tp}. Independents aren't counted as Democratic seats here; if every winning independent caucused with Democrats, control would be ${fmtP(ind)}.`;
+  $("#ladderNote").innerHTML = `Seat numbers count every Democratic race up, including ${above} races above 98% not shown (and races below 2% are left off the bottom). "Tipping point" is how often a race is the one that supplies the 51st seat, its tipping-point probability; the most frequent are ${tp}. Independents are not counted as Democratic seats here; if every winning independent caucused with Democrats, control would be ${fmtP(ind)}.`;
 }
 const pbarMini = (p) => `<b style="color:${p >= 0.5 ? "var(--dem)" : "var(--rep)"}">${fmtP(p)}</b>`;
 // histogram of upsets per simulation (shared by the Senate and House sections); P[k] = share with k upsets, last = "k or more"
@@ -1050,7 +1050,7 @@ function raceDetail(r) {
     <span>Cook / Silver</span><span>${esc(r.rating_cook)} / ${esc(r.rating_silver)}</span></div>`;
   let right;
   if (!P || !P.polls.length) right = `<p class="muted small">No polls since mid-June with both nominees. The forecast rests on the prior.</p>`;
-  else if (threeWay) right = `<p class="muted small">Montana is a three-way race: its average uses the best non-Republican's raw margin over the Republican, so the two-party breakdown below doesn't apply.</p>` + pollRows(r, P, false);
+  else if (threeWay) right = `<p class="muted small">Montana is a three-way race: its average uses the best non-Republican's raw margin over the Republican, so the two-party breakdown below does not apply.</p>` + pollRows(r, P, false);
   else right = pollRows(r, P, true);
   return `<div class="detail-box"><div class="detail-top"><div class="anat">${anatomy(o)}${anatomyCaption(o)}</div>${left}</div><div style="overflow-x:auto">${right}</div></div>`;
 }
@@ -1218,14 +1218,14 @@ function renderData() {
   if (sup.length) {
     const by = {};
     sup.forEach(x => (by[x.pollster] = by[x.pollster] || []).push(`<a href="${esc(x.url)}">${esc(x.state)}</a>`));
-    $("#supN").innerHTML = `, plus ${sup.length} Senate poll${sup.length > 1 ? "s" : ""} VoteHub hadn't entered by the final run, taken from the pollster's own reports: ` +
+    $("#supN").innerHTML = `, plus ${sup.length} Senate poll${sup.length > 1 ? "s" : ""} VoteHub had not entered by the final run, taken from the pollster's own reports: ` +
       Object.entries(by).map(([p, l]) => `${esc(p)} (${l.join(", ")})`).join("; ");
   }
   const files = [["summary_polls_fundamentals.json", "Topline, polls + fundamentals (incl. seat histograms)"], ["summary_polls_fundamentals_biasadj.json", "Topline, adjusted"], ["summary_polls_only.json", "Topline, polls only"],
     ["senate_polls_fundamentals.csv", "Senate race forecasts"], ["house_polls_fundamentals.csv", "House district forecasts (all 435)"], ["national_inputs.json", "National inputs"], ["house_2026_races.csv", "House race structure (Wikipedia)"], ["senate_2026_races.csv", "Senate race structure and ratings (Wikipedia)"],
     ["fundamentals.json", "Fundamentals model"], ["fundamentals_dataset.csv", "Fundamentals dataset 1946–2026"], ["bias_decay.json", "Polling-bias re-estimate"], ["bias_analysis.json", "Polling-bias analysis"], ["state_econ.json", "State unemployment test"],
     ["error_structure.json", "Error components"], ["error_sensitivity.json", "Error-structure sensitivity"], ["backtest_senate_2018_2022.csv", "Backtest races"], ["calibration.json", "Polling-error calibration"]];
-  $("#dlList").innerHTML = files.map(([f, d]) => `<li><a href="../data/${f}">${f}</a> — ${d}</li>`).join("");
+  $("#dlList").innerHTML = files.map(([f, d]) => `<li><a href="../data/${f}">${f}</a>: ${d}</li>`).join("");
 }
 
 // ---------- bias ----------
@@ -1276,7 +1276,7 @@ function renderBias() {
     rtRow("Generic-ballot shift", `Miss of the national generic-ballot average, ${rs.all.n} test elections 2004–2022`, rs.all.none, rs.all.shift_mean, rs.midterms.none, rs.midterms.shift_mean, "Yes: national environment (House, and the Senate prior)") +
     rtRow("Senate-wide shift", `Average miss in competitive Senate races, ${ss.all.n} test elections 2008–2022`, ss.all.cycle_none, ss.all.cycle_shift_mean, ss.midterms.cycle_none, ss.midterms.cycle_shift_mean, "No: little gain overall, worse in midterms") +
     rtRow("State-lean term", `Race-level error in competitive Senate races relative to the year's average miss, ${ls.all.n} test elections 2012–2022`, ls.all.comp_none, ls.all.comp_lean, ls.midterms.comp_none, ls.midterms.comp_lean, `Yes: improved ${ls.all.cycles_improved} of ${ls.all.n} test years`) + "</tbody>";
-  $("#rtNote").textContent = `Each correction is estimated only from elections before the test year (e.g. the 2018 test uses 1998–2016), then applied to that year's final polls. Numbers are root-mean-square errors in points; lower is better. The lean slope is estimated from 2010 on: before 2010 it ran the other way (${Object.entries(RT.lean.slope_by_cycle).filter(([y]) => +y < 2010).map(([y, v]) => `${y} ${v.toFixed(2)}`).join(", ")}), consistent with the realignment by education since then. With 4–5 midterms per test, these are noisy; the Senate-wide shift is best read as "no detectable benefit".`;
+  $("#rtNote").textContent = `Each correction is estimated only from elections before the test year (for example, the 2018 test uses 1998–2016), then applied to that year's final polls. Numbers are root-mean-square errors in points; lower is better. The lean slope is estimated from 2010 on: before 2010 it ran the other way (${Object.entries(RT.lean.slope_by_cycle).filter(([y]) => +y < 2010).map(([y, v]) => `${y} ${v.toFixed(2)}`).join(", ")}), consistent with the realignment by education since then. With 4–5 midterms per test, these are noisy; the Senate-wide shift is best read as "no detectable benefit".`;
   // decomposition + sensitivity
   const D = DATA.bias_decomposition;
   if (D) {
@@ -1288,7 +1288,7 @@ function renderBias() {
       sens.map(k => `<tr><td>${D[k].shift.toFixed(0)} pts</td><td class="num">${fmtP(D[k].p_sen)}</td><td class="num">${D[k].sen_seats.toFixed(1)}</td><td class="num">${fmtP(D[k].p_house)}</td></tr>`).join("") + "</tbody>";
     $("#decNote").textContent = `The lean term is what moves the Senate: this year's closest races (Ohio, Texas, Kansas, Iowa, Alaska) are all in Republican-leaning states, where polls have tended to overstate Democrats. The generic-ballot shift mostly moves the House; in the Senate it only reaches the prior, which carries little weight where races are well polled. The right-hand table shows how sensitive the Senate is to a shared miss in every poll, about ${Math.round((D.flat_minus1.p_sen - D.flat_minus3.p_sen) * 50)} points of control probability per point: a property of this year's map.`;
   }
-  $("#adjDef").textContent = `Generic-ballot shift ${A2.shift.toFixed(2)} = recency-weighted historical miss (${B.decay_estimate.toFixed(2)}) plus the estimated likely-voter discount (+${C.lv_discount_est.toFixed(2)}). It moves the national environment, which drives the House and enters each Senate race through the prior; because that bias is removed as a mean, the national SD is the predictive SD of the bias estimate (${A2.sd_nat_house.toFixed(1)}) rather than the historical RMSE. Each Senate poll average gets the state-lean term ${(C.lean_based.slope).toFixed(3)} × (2×PVI), e.g. Texas ${C.lean_based.races.find(r => r.state === "TX").lean_adj.toFixed(1)}, Kansas ${C.lean_based.races.find(r => r.state === "KS").lean_adj.toFixed(1)}, Maine +${C.lean_based.races.find(r => r.state === "ME").lean_adj.toFixed(1)}. Senate polls get no across-the-board shift, and the shared Senate polling error keeps its full historical size (${A2.sd_nat_senate.toFixed(1)}). An earlier version also shifted Senate polls ${(-pm.senate_key.mix_raw_miss + C.lv_discount_est).toFixed(1)} pts, using the 2014–2022 record of this year's battleground pollsters; it was dropped after failing the real-time test. The historical estimate uses decay-weighted means only: allowing covariates would let a "second term" effect (five elections) pull it to ${B.with_covariates.toFixed(1)}, which the out-of-sample tests don't support.`;
+  $("#adjDef").textContent = `Generic-ballot shift ${A2.shift.toFixed(2)} = recency-weighted historical miss (${B.decay_estimate.toFixed(2)}) plus the estimated likely-voter discount (+${C.lv_discount_est.toFixed(2)}). It moves the national environment, which drives the House and enters each Senate race through the prior; because that bias is removed as a mean, the national SD is the predictive SD of the bias estimate (${A2.sd_nat_house.toFixed(1)}) rather than the historical RMSE. Each Senate poll average gets the state-lean term ${(C.lean_based.slope).toFixed(3)} × (2×PVI), for example, Texas ${C.lean_based.races.find(r => r.state === "TX").lean_adj.toFixed(1)}, Kansas ${C.lean_based.races.find(r => r.state === "KS").lean_adj.toFixed(1)}, Maine +${C.lean_based.races.find(r => r.state === "ME").lean_adj.toFixed(1)}. Senate polls get no across-the-board shift, and the shared Senate polling error keeps its full historical size (${A2.sd_nat_senate.toFixed(1)}). An earlier version also shifted Senate polls ${(-pm.senate_key.mix_raw_miss + C.lv_discount_est).toFixed(1)} pts, using the 2014–2022 record of this year's battleground pollsters; it was dropped after failing the real-time test. The historical estimate uses decay-weighted means only: allowing covariates would let a "second term" effect (five elections) pull it to ${B.with_covariates.toFixed(1)}, which the out-of-sample tests don't support.`;
   $("#adjNat").textContent = A2.shift.toFixed(1); $("#adjSen").textContent = `${A2.senate_shift.toFixed(1)} pts`;
   const label = c => c === "(mean only)" ? "none (recency-weighted mean)" : c.replace("pres_D", "Democratic president").replace("house_D", "Democratic House").replace("second_term", "second term").split("+").join(" + ");
   $("#biasSpecs").innerHTML = `<thead><tr><th>Covariate (half-life 10 yrs, midterms ×2)</th><th class="num">2026 estimate</th><th class="num">Predictive SD</th><th class="num">Leave-one-out RMSE</th></tr></thead><tbody>` +
@@ -1340,7 +1340,7 @@ function renderAppendix() {
   $("#fundReqNote").textContent = `Inflation adds nothing once approval and the previous result are in the model (its effect appears to run through approval). Real gas prices have the expected sign (about −0.08 pts per 1% rise for the president's party) and enter the best specification, but only ~1.5 SE from zero; this year's 29% real rise contributes about 2 pts toward Democrats where included.`;
   const U = DATA.state_econ, ru = a.requested_specs["approval + prev + unemp"], rl = a.requested_specs["approval + prev + unemp_level"];
   const mU = mm.requested_specs["approval + prev + unemp"], mL = mm.requested_specs["approval + prev + unemp_level"];
-  $("#unempNote").textContent = `Unemployment: the 12-month change has ${mU.coef.unemp.toFixed(2)} (±${mU.se.unemp.toFixed(2)}) in midterms and ${ru.coef.unemp.toFixed(2)} (±${ru.se.unemp.toFixed(2)}) across all elections; the level has ${mL.coef.unemp_level.toFixed(2)} (±${mL.se.unemp_level.toFixed(2)}) and ${rl.coef.unemp_level.toFixed(2)} (±${rl.se.unemp_level.toFixed(2)}). Expected sign, within ~1.5 SE of zero. State level (${U.n_races} races): a state whose unemployment rose more than the nation's showed ${U.struct.coef >= 0 ? "+" : ""}${U.struct.coef.toFixed(2)} pts (SE ${U.struct.se_cluster.toFixed(2)}) for the out-party relative to lean and environment — wrong sign, no held-out gain — so the Senate prior's state-economy term is ${U.coef_used.toFixed(1)}. Against final polls the effect is ${U.miss.coef >= 0 ? "+" : ""}${U.miss.coef.toFixed(2)} (SE ${U.miss.se_cluster.toFixed(2)}), but the held-out gain is 0.1%, so it isn't applied.`;
+  $("#unempNote").textContent = `Unemployment: the 12-month change has ${mU.coef.unemp.toFixed(2)} (±${mU.se.unemp.toFixed(2)}) in midterms and ${ru.coef.unemp.toFixed(2)} (±${ru.se.unemp.toFixed(2)}) across all elections; the level has ${mL.coef.unemp_level.toFixed(2)} (±${mL.se.unemp_level.toFixed(2)}) and ${rl.coef.unemp_level.toFixed(2)} (±${rl.se.unemp_level.toFixed(2)}). Expected sign, within ~1.5 SE of zero. State level (${U.n_races} races): a state whose unemployment rose more than the nation's showed ${U.struct.coef >= 0 ? "+" : ""}${U.struct.coef.toFixed(2)} pts (SE ${U.struct.se_cluster.toFixed(2)}) for the out-party relative to lean and environment — wrong sign, no held-out gain — so the Senate prior's state-economy term is ${U.coef_used.toFixed(1)}. Against final polls the effect is ${U.miss.coef >= 0 ? "+" : ""}${U.miss.coef.toFixed(2)} (SE ${U.miss.se_cluster.toFixed(2)}), but the held-out gain is 0.1%, so it is not applied.`;
   const rc = mm.range_check;
   $("#fundRange").innerHTML = `<thead><tr><th>Input</th><th class="num">Midterm min</th><th class="num">Midterm max</th><th class="num">2026</th><th></th></tr></thead><tbody>` +
     ["approval", "prev", "infl", "gas", "rdi", "unemp", "unemp_level"].map(v => { const r = rc[v]; if (!r) return ""; const out = r["2026"] < r.min || r["2026"] > r.max; return `<tr><td>${VN[v]}</td><td class="num">${r.min.toFixed(1)}</td><td class="num">${r.max.toFixed(1)}</td><td class="num">${r["2026"].toFixed(1)}</td><td>${out ? '<span class="tag" style="border-color:var(--ochre);color:var(--ochre)">outside range</span>' : ""}</td></tr>`; }).join("") + "</tbody>";
@@ -1352,14 +1352,14 @@ function renderAppendix() {
   $("#corrTable").innerHTML = `<thead><tr><th>Pair</th><th class="num">National only</th><th class="num">Estimated</th><th class="num">Strong regional (2 pts)</th></tr></thead><tbody>` +
     pairs.map(p => `<tr><td>${nm(p)}</td><td class="num">${s.national_only.corr_pairs[p].toFixed(2)}</td><td class="num">${s.estimated.corr_pairs[p].toFixed(2)}</td><td class="num">${s.strong_region_2pt.corr_pairs[p].toFixed(2)}</td></tr>`).join("") +
     `<tr><td><b>Dem Senate</b></td><td class="num">${fmtP(s.national_only.p_dem_senate)}</td><td class="num">${fmtP(s.estimated.p_dem_senate)}</td><td class="num">${fmtP(s.strong_region_2pt.p_dem_senate)}</td></tr></tbody>`;
-  $("#corrNote").textContent = `The regional component is small: region-by-cycle averages vary barely more than sampling noise (${E.structure.var_cell_means.toFixed(2)} vs ${E.structure.cell_noise_var.toFixed(2)}). Past correlated misses ran along education and partisanship more than geography, which the lean slope partly captures. Control odds move 1–2 pts across structures because the national factor dominates. The backtest scores races one at a time, so it can't validate the joint structure.`;
+  $("#corrNote").textContent = `The regional component is small: region-by-cycle averages vary barely more than sampling noise (${E.structure.var_cell_means.toFixed(2)} vs ${E.structure.cell_noise_var.toFixed(2)}). Past correlated misses ran along education and partisanship more than geography, which the lean slope partly captures. Control odds move 1–2 pts across structures because the national factor dominates. The backtest scores races one at a time, so it cannot validate the joint structure.`;
 }
 
 function renderPriorWeight() {
   const PW = DATA.prior_weight;
   $$(".pwSd").forEach(e => e.textContent = PW.implied_prior_sd.toFixed(1));
   $$(".pwRob").forEach(e => e.textContent = PW.prior_sd_robust.toFixed(1));
-  $("#pwText").textContent = `Test on ${PW.n_races} Senate races (1998–2022) with polls in the final two months. The prior is the state's previous presidential lean plus that cycle's final generic-ballot average (no incumbency term). Regressing result − prior on poll − prior within each cycle gives the weight on polls: ${PW.w.toFixed(2)} (SE ${PW.w_se.toFixed(2)}); ${PW.w_2010plus.w.toFixed(2)} since 2010; ${PW.w_by_npolls["1-2 polls"].w.toFixed(2)} even with only 1–2 polls. The prior's errors are fat-tailed: typical miss ${PW.prior_sd_robust.toFixed(1)} pts (robust), but SD ${PW.sd_prior_resid.toFixed(1)} because popular incumbents and independents (Maine, North Dakota, Montana, West Virginia) beat partisanship by 50+ points. Where the prior favored a candidate by 15+ pts, the underdog won ${PW.upsets_prior_gt15.upsets} of ${PW.upsets_prior_gt15.n}. The forecast now weights polls about ${PW.w.toFixed(2)} in polled races (it was 0.64 under an assumed prior SD of 10). When polls and the prior disagree by 3–8 pts (as in Alaska), the estimated weight is ${PW.w_moderate_disagreement.w.toFixed(2)} (SE ${PW.w_moderate_disagreement.se.toFixed(2)}, n=${PW.w_moderate_disagreement.n}), so a somewhat stronger pull toward partisanship there can't be ruled out.`;
+  $("#pwText").textContent = `Test on ${PW.n_races} Senate races (1998–2022) with polls in the final two months. The prior is the state's previous presidential lean plus that cycle's final generic-ballot average (no incumbency term). Regressing result − prior on poll − prior within each cycle gives the weight on polls: ${PW.w.toFixed(2)} (SE ${PW.w_se.toFixed(2)}); ${PW.w_2010plus.w.toFixed(2)} since 2010; ${PW.w_by_npolls["1-2 polls"].w.toFixed(2)} even with only 1–2 polls. The prior's errors are fat-tailed: typical miss ${PW.prior_sd_robust.toFixed(1)} pts (robust), but SD ${PW.sd_prior_resid.toFixed(1)} because popular incumbents and independents (Maine, North Dakota, Montana, West Virginia) beat partisanship by 50+ points. Where the prior favored a candidate by 15+ pts, the underdog won ${PW.upsets_prior_gt15.upsets} of ${PW.upsets_prior_gt15.n}. The forecast now weights polls about ${PW.w.toFixed(2)} in polled races (it was 0.64 under an assumed prior SD of 10). When polls and the prior disagree by 3–8 pts (as in Alaska), the estimated weight is ${PW.w_moderate_disagreement.w.toFixed(2)} (SE ${PW.w_moderate_disagreement.se.toFixed(2)}, n=${PW.w_moderate_disagreement.n}), so a somewhat stronger pull toward partisanship there cannot be ruled out.`;
   const keys = ["0.5", "0.64", "0.75", "0.85", "0.9", "1.0"];
   $("#pwTable").innerHTML = `<thead><tr><th>Weight on polls</th>${keys.map(k => `<th class="num">${k}</th>`).join("")}</tr></thead><tbody>` +
     `<tr><td>Held-out RMSE (pts, within cycle)</td>${keys.map(k => `<td class="num">${PW.loco_rmse[k].toFixed(2)}</td>`).join("")}</tr>` +
@@ -1380,7 +1380,7 @@ function renderHouseStructure() {
 function renderPollSettings() {
   const P = DATA.poll_settings, c = P.chosen, sp = P.sponsor, pw = P.population, hl = P.half_life, tl = P.tails;
   $$(".dfT").forEach(e => e.textContent = c.df_t.toFixed(1));
-  $("#psText").textContent = `Polls since mid-June, weighted with a ${c.half_life_races}-day half-life; registered-voter polls get ${c.pop_weight.rv} of a likely-voter poll's weight and adult polls ${c.pop_weight.a}, and they're shifted ${Math.abs(c.pop_dem_lean.rv).toFixed(1)} pts toward ${c.pop_dem_lean.rv < 0 ? "Democrats" : "Republicans"} to match likely-voter results (this year, likely-voter versions of the same survey favor Democrats); polls paid for by a party or allied group are shifted ${DATA.pollster_fx.beta.toFixed(1)} pts against the sponsor if the pollster has a track record, or ${DATA.pollster_fx.thin.statewide.toFixed(1)} (statewide) / ${DATA.pollster_fx.thin.house.toFixed(1)} (House) if it doesn't.`;
+  $("#psText").textContent = `Polls since mid-June, weighted with a ${c.half_life_races}-day half-life. Registered-voter polls get ${c.pop_weight.rv} of a likely-voter poll's weight and adult polls ${c.pop_weight.a}. Both are shifted ${Math.abs(c.pop_dem_lean.rv).toFixed(1)} pts toward ${c.pop_dem_lean.rv < 0 ? "Democrats" : "Republicans"} to match likely-voter results. This year, likely-voter versions of the same survey favour Democrats. Polls paid for by a party or allied group are shifted ${DATA.pollster_fx.beta.toFixed(1)} pts against the sponsor if the pollster has a track record, or ${DATA.pollster_fx.thin.statewide.toFixed(1)} (statewide) / ${DATA.pollster_fx.thin.house.toFixed(1)} (House) if it does not.`;
   const row = (k, was, est, src) => `<tr><td>${k}</td><td class="num">${was}</td><td class="num"><b>${est}</b></td><td>${src}</td></tr>`;
   $("#psTable").innerHTML = `<thead><tr><th>Setting</th><th class="num">Was (assumed)</th><th class="num">Estimated</th><th>Evidence</th></tr></thead><tbody>` +
     row("Sponsor shift, established pollsters (≥10 archived polls)", "2 statewide, 4 House", `${DATA.pollster_fx.beta.toFixed(1)} ± ${DATA.pollster_fx.beta_se.toFixed(1)}`, `Compares each pollster's sponsored polls with its own unsponsored polls, relative to other polls of the same race (538 archive, 2010–2022)`) +
@@ -1390,12 +1390,12 @@ function renderPollSettings() {
     row("Likely-voter adjustment (RV and adult polls)", "none; briefly 1.5 / 3.4 toward R", `${Math.abs(c.pop_dem_lean.rv).toFixed(2)} toward ${c.pop_dem_lean.rv < 0 ? "D" : "R"}`, `Same survey published among likely and registered voters. Historical pairs (538 archive, ${P.lv_paired.n_hist_pairs}): likely voters ${P.lv_paired.prior_mean.toFixed(1)} pts more Democratic on average (${Object.entries(P.lv_paired.prior_by_cycle).map(([y, v]) => `${y} ${v >= 0 ? "+" : ""}${v.toFixed(1)}`).join(", ")}). 2026 pairs (VoteHub, ${P.lv_paired.n_pairs_2026}): ${P.lv_paired.mean_2026 >= 0 ? "+" : ""}${P.lv_paired.mean_2026.toFixed(1)} (generic ballot ${P.lv_paired.mean_generic_2026 >= 0 ? "+" : ""}${P.lv_paired.mean_generic_2026.toFixed(1)}, Senate ${P.lv_paired.mean_senate_2026 >= 0 ? "+" : ""}${P.lv_paired.mean_senate_2026.toFixed(1)}). Combined (2026 gets ${Math.round(P.lv_paired.weight_on_2026 * 100)}% weight): ${P.lv_paired.posterior_lv_minus_rv >= 0 ? "+" : ""}${P.lv_paired.posterior_lv_minus_rv.toFixed(2)} ± ${P.lv_paired.posterior_sd.toFixed(2)}. The backtest uses each cycle's own value`) +
     row("Recency half-life (races)", "21 days", `${c.half_life_races} days`, `2018/2022 backtest RMSE: 21 d ${hl["21"].rmse_within.toFixed(2)}, 60 d ${hl["60"].rmse_within.toFixed(2)}, no decay ${hl["1000"].rmse_within.toFixed(2)} (judgment: 60 keeps some responsiveness)`) +
     row("Fat tails (t degrees of freedom)", "5", c.df_t.toFixed(1), `Fitted to ${tl.n} race-level misses; excess kurtosis ${tl.excess_kurtosis.toFixed(1)}; fits better than a normal (KS ${tl.ks_t.toFixed(3)} vs ${tl.ks_normal.toFixed(3)})`) + "</tbody>";
-  $("#psNote").textContent = `Backtest with the estimated settings: Brier ${DATA.backtest["2018"].brier.toFixed(3)} (2018) and ${DATA.backtest["2022"].brier.toFixed(3)} (2022), down from 0.050 and 0.047. The generic-ballot half-life isn't used: the national environment comes from published averages.`;
+  $("#psNote").textContent = `Backtest with the estimated settings: Brier ${DATA.backtest["2018"].brier.toFixed(3)} (2018) and ${DATA.backtest["2022"].brier.toFixed(3)} (2022), down from 0.050 and 0.047. The generic-ballot half-life is not used: the national environment comes from published averages.`;
 }
 
 function renderPollsterFx() {
   const X = DATA.pollster_fx, bl = X.big_loco, bt = X.backtest;
-  $("#pfxText").textContent = `VoteHub flags a poll "DEM" or "REP" mostly when a party or allied group paid for it, but sometimes by the pollster's usual clients (e.g. PPP polls with no sponsor, or for a media outlet). 538's archive shows the sponsor effect depends on the pollster: within the same pollster, sponsored polls lean ${X.beta.toFixed(1)} pts toward the sponsor (SE ${X.beta_se.toFixed(1)}), while sponsored polls from firms without a track record lean ${X.thin.statewide.toFixed(1)}. The forecast now uses that tiered rule, and a flagged poll with no listed sponsor from an established, mostly nonpartisan pollster gets no sponsor adjustment. Full pollster-by-pollster house effects (538-style; spread ${X.tau.toFixed(1)} pts) were tested but not applied. Backtests: on ${bl.n_races} Senate and governor races (2010–2022, each year held out) the flat penalty, tiered rule and house effects score RMSE ${bl.flat.rmse.toFixed(2)}, ${bl.tier.rmse.toFixed(2)} and ${bl.house.rmse.toFixed(2)}; race-by-race the tiered rule's difference from flat is ${bl.paired_tier_vs_flat_all.mean_sq_err_gain.toFixed(2)} ± ${bl.paired_tier_vs_flat_all.se.toFixed(2)} in squared error, i.e. no detectable difference. The tiered rule is adopted because the poll-level evidence measures the lean directly.`;
+  $("#pfxText").textContent = `VoteHub flags a poll "DEM" or "REP" mostly when a party or allied group paid for it, but sometimes by the pollster's usual clients (for example, PPP polls with no sponsor, or for a media outlet). 538's archive shows the sponsor effect depends on the pollster: within the same pollster, sponsored polls lean ${X.beta.toFixed(1)} pts toward the sponsor (SE ${X.beta_se.toFixed(1)}), while sponsored polls from firms without a track record lean ${X.thin.statewide.toFixed(1)}. The forecast now uses that tiered rule, and a flagged poll with no listed sponsor from an established, mostly nonpartisan pollster gets no sponsor adjustment. Full pollster-by-pollster house effects (538-style; spread ${X.tau.toFixed(1)} pts) were tested but not applied. Backtests: on ${bl.n_races} Senate and governor races (2010–2022, each year held out) the flat penalty, tiered rule and house effects score RMSE ${bl.flat.rmse.toFixed(2)}, ${bl.tier.rmse.toFixed(2)} and ${bl.house.rmse.toFixed(2)}; race-by-race the tiered rule's difference from flat is ${bl.paired_tier_vs_flat_all.mean_sq_err_gain.toFixed(2)} ± ${bl.paired_tier_vs_flat_all.se.toFixed(2)} in squared error, that is, no detectable difference. The tiered rule is adopted because the poll-level evidence measures the lean directly.`;
   $("#pfxTable").innerHTML = `<thead><tr><th>Pollster</th><th>Flag</th><th>Sponsor listed?</th><th class="num">2026 polls</th><th class="num">Old adjustment</th><th class="num">New adjustment</th></tr></thead><tbody>` +
     X.table.map(r => `<tr><td>${esc(r.pollster)}</td><td>${r.flag}</td><td>${r.sponsor_listed ? "yes" : "no"}</td><td class="num">${r.n}</td><td class="num">${r.old.toFixed(1)}</td><td class="num"><b>${r.new.toFixed(1)}</b></td></tr>`).join("") + "</tbody>";
 }
@@ -1466,7 +1466,7 @@ function renderScBrierAttr(BA) {
       `<div style="overflow-x:auto"><table class="mini"><thead><tr><th>Layer</th><th>2026 value</th><th class="num">Brier if only this were known</th><th class="num">Contribution</th><th class="num">Share of score</th></tr></thead><tbody>` +
       LAY.map(([k, lab]) => { const y = x.layers[k];
         return `<tr><td>${lab}</td><td style="white-space:normal">${val(k, y, r.ch)}</td><td class="num">${y.brier_alone.toFixed(3)}</td><td class="num">${c3(y.contribution)}</td><td class="num">${sh(y.contribution, x.reported)}</td></tr>`; }).join("") +
-      `<tr><td>Race-specific</td><td style="white-space:normal">what's left with all three known <span class="tiny">(${x.race.expected_if_right.toFixed(3)} expected if the race-level spread were right)</span></td><td class="num">—</td><td class="num">${x.race.contribution.toFixed(3)}</td><td class="num">${sh(x.race.contribution, x.reported)}</td></tr>` +
+      `<tr><td>Race-specific</td><td style="white-space:normal">what is left with all three known <span class="tiny">(${x.race.expected_if_right.toFixed(3)} expected if the race-level spread were right)</span></td><td class="num">—</td><td class="num">${x.race.contribution.toFixed(3)}</td><td class="num">${sh(x.race.contribution, x.reported)}</td></tr>` +
       `<tr><td>Simulation noise</td><td style="white-space:normal">reported score minus the recomputed one</td><td class="num">—</td><td class="num">${c3(x.mc_gap)}</td><td class="num">${sh(x.mc_gap, x.reported)}</td></tr>` +
       `<tr><td><b>Reported Brier</b></td><td></td><td class="num">—</td><td class="num"><b>${x.reported.toFixed(3)}</b></td><td class="num">100%</td></tr>` +
       `</tbody></table></div><p class="tiny" style="margin-bottom:0">Contribution: how much the score falls when the forecast is told the layer's 2026 value, averaged over every order of telling it the three shared layers (a Shapley value), so the rows add up to the score. Negative: knowing that layer would have made the score worse, because the race-level errors happened to run the other way. The race-specific part compared with its expected value is the Brier version of the coverage check above: lower than expected means the race-level spread was wider than needed.</p></div>`; };
@@ -1534,7 +1534,7 @@ function renderScorecard() {
     (SC.provisional ? `Races still being called or counted are left out and listed below; the scores will be re-run on certified results.` : "");
   // headline
   const ss = S.seats, hs = H.seats, vS = ss.versions, vH = hs.versions;
-  const ctrlTxt = (c, p, ch) => c ? `${c === "D" ? "Democrats" : "Republicans"} won the ${ch}, which the forecast gave ${fmtP(p[FV])} (polls only ${fmtP(p.polls_only)}, bias-adjusted ${fmtP(p[AD])})` : `${ch} control isn't settled yet`;
+  const ctrlTxt = (c, p, ch) => c ? `${c === "D" ? "Democrats" : "Republicans"} won the ${ch}, which the forecast gave ${fmtP(p[FV])} (polls only ${fmtP(p.polls_only)}, bias-adjusted ${fmtP(p[AD])})` : `${ch} control is not settled yet`;
   const pS = Object.fromEntries(PUB.map(v => [v, vS[v].p_control_outcome])), pH = Object.fromEntries(PUB.map(v => [v, vH[v].p_control_outcome]));
   const up = (ch) => ch.scores[model].contested;
   const upD = up(S).upsets_to_d + up(H).upsets_to_d, upR = up(S).upsets_to_r + up(H).upsets_to_r;
@@ -1575,7 +1575,7 @@ function renderScorecard() {
   if (BP && BP.senate && BP.house) {
     const pc = (x) => x == null ? "—" : Math.round(100 * x) + "%", f1 = (x) => x == null ? "—" : x.toFixed(1);
     const blk = (ch, lab) => { const b = BP[ch];
-      return `<tr><th colspan="9" style="position:static;background:var(--surface-2);color:var(--text-2)">${lab} <span class="tiny" style="text-transform:none;letter-spacing:0;font-weight:400">(${b.n} close ${ch === "senate" ? "races" : "districts"}; ${b.kind === "quartiles" ? "quartiles by number of polls" : "by number of polls: most had none, so quartiles can't be formed"}; national miss ${fSgn(b.national_miss[model])})</span></th></tr>` +
+      return `<tr><th colspan="9" style="position:static;background:var(--surface-2);color:var(--text-2)">${lab} <span class="tiny" style="text-transform:none;letter-spacing:0;font-weight:400">(${b.n} close ${ch === "senate" ? "races" : "districts"}; ${b.kind === "quartiles" ? "quartiles by number of polls" : "by number of polls: most had none, so quartiles cannot be formed"}; national miss ${fSgn(b.national_miss[model])})</span></th></tr>` +
         b.groups.map(g => { const x = g.versions[model];
           return `<tr><td>${esc(g.label.replace(/^Q\d: /, ""))}${b.kind === "quartiles" ? ` <span class="tiny">(${g.label.slice(0, 2)})</span>` : ""}</td><td class="num">${g.n} <span class="tiny">(${x.settled} settled)</span></td><td class="num">${pc(g.poll_weight_mean)}</td>` +
             `<td class="num">${f2(x.brier)} <span class="tiny">(${f2(x.brier_expected)})</span></td><td class="num">${pc(x.brier_share)}</td>` +
@@ -1594,7 +1594,7 @@ function renderScorecard() {
     const lo = sc.length ? sc.reduce((a, b) => (b.mean < a.mean ? b : a)) : null, hi = sc.length ? sc.reduce((a, b) => (b.mean > a.mean ? b : a)) : null;
     const er = ER.races.filter(x => x.n_polls >= 2).sort((a, b) => b.miss_vs_polls - a.miss_vs_polls);
     $("#scEarly").innerHTML = `<h3>Early read: how far the Senate polls missed</h3>` +
-      `<p class="note">From the latest counts, most of which aren't final: shown, not scored. This becomes a score once the counts settle.</p>` +
+      `<p class="note">From the latest counts, most of which are not final: shown, not scored. This becomes a score once the counts settle.</p>` +
       `<p class="small">In the ${ER.n_polled} close Senate races with a count and at least two polls, Democrats ran <b>${fSgn(ER.mean_miss)}</b> points ahead of the forecast's final poll average on average (median ${fSgn(ER.median_miss)}; positive means Democrats did better than their polls). ` +
       (lo && hi ? `For scale, the average Senate polling miss in a cycle from ${sc[0].cycle} to ${sc[sc.length - 1].cycle} ranged from ${fSgn(lo.mean)} (${lo.cycle}) to ${fSgn(hi.mean)} (${hi.cycle}). ` : "") +
       `The forecast's expected margins missed by ${PUB.map(v => `${fSgn(ER.mean_error_vs_mu[v])} (${MODELS[v].toLowerCase()})`).join(", ")}.</p>` +
@@ -1602,7 +1602,7 @@ function renderScorecard() {
       er.map(x => { const c = nameOf[x.race], cands = c ? [c.dem, c.rep].filter(Boolean).map(esc).join(" / ") : "";
         return `<tr><td>${raceLab(x.race)}${cands ? `<div class="tiny">${cands}</div>` : ""}</td><td class="num">${fmtM(x.count)}</td><td class="num">${fmtM(x.poll_avg)}</td>` +
         `<td class="num"><b>${fSgn(x.miss_vs_polls)}</b></td><td style="white-space:normal">${esc(x.status)}</td><td class="num">${x.n_polls}</td><td class="num">${fmtM(x[`mu_${model}`])}</td></tr>`; }).join("") +
-      `</tbody></table></div><p class="tiny">Miss = count minus the final poll average (before the forecast's adjustments). Nebraska's and Idaho's Democratic side is the independent; Montana's is the best non-Republican. Close races without a count yet aren't listed.</p>`;
+      `</tbody></table></div><p class="tiny">Miss = count minus the final poll average (before the forecast's adjustments). Nebraska's and Idaho's Democratic side is the independent; Montana's is the best non-Republican. Close races without a count yet are not listed.</p>`;
   } else $("#scEarly").innerHTML = "";
   // national miss
   const N = M ? M.national : null;
@@ -1659,7 +1659,7 @@ function renderScorecard() {
       Object.entries(L.region.by_region).map(([g, x]) => `<tr><td>Region shock: ${g} (${x.n})</td><td class="num">SD ${L.region.sigma_assumed.toFixed(2)}</td><td class="num">${fSgn(x.mean, 2)}</td><td class="num">${f2(x.z, 2)}</td><td class="num">${fP(x.p)}</td></tr>`).join("") +
       (sl.pooled ? `<tr><td>Polarization slope (per point of lean)</td><td class="num">SD ${sl.sd_assumed.toFixed(3)}</td><td class="num">${fSgn(sl.pooled.slope, 3)} ± ${sl.pooled.se.toFixed(3)}</td><td class="num">${f2(sl.pooled.z_vs_assumed_sd, 2)}</td><td class="num">${fP(sl.pooled.p)}</td></tr>` : "") +
       `</tbody></table></div><p class="tiny">p: two-sided chance of a value at least this far from zero if the layer's assumed spread were right, under the distribution the simulation draws it from (national miss: Student-t with ${L.df_t_used} degrees of freedom; region and slope: normal). Each is a single 2026 draw, and several layers are tested at once, so read a lone small p with caution. Bold: under 0.05.</p>` +
-      (sl.pooled ? `<p class="tiny">The bias-adjusted version corrected Senate polls by ${fSgn(sl.bias_adjusted_lean_correction, 3)} per point of lean; a 2026 slope near that value supports the correction, one near zero doesn't. Senate alone: ${sl.senate ? fSgn(sl.senate.slope, 3) + " ± " + sl.senate.se.toFixed(3) : "—"}; House alone: ${sl.house ? fSgn(sl.house.slope, 3) + " ± " + sl.house.se.toFixed(3) : "—"}.</p>` : "") +
+      (sl.pooled ? `<p class="tiny">The bias-adjusted version corrected Senate polls by ${fSgn(sl.bias_adjusted_lean_correction, 3)} per point of lean; a 2026 slope near that value supports the correction, one near zero does not. Senate alone: ${sl.senate ? fSgn(sl.senate.slope, 3) + " ± " + sl.senate.se.toFixed(3) : "—"}; House alone: ${sl.house ? fSgn(sl.house.slope, 3) + " ± " + sl.house.se.toFixed(3) : "—"}.</p>` : "") +
       `<h3>Race-level error: does the spread fit?</h3><p class="small">With each chamber's realized national miss removed, the share of ${c.n} close races whose error fell inside the forecast's central intervals. If the race-level spread is right, the shares match the interval sizes. The forecast used fat tails (Student-t, ${L.df_t_used} degrees of freedom); a t with 6 and a normal are shown for comparison: too few inside the 50% interval with the right number inside the 95% means the tails were fatter than needed.</p>` +
       `<div class="tbl-wrap"><table><thead><tr><th>Interval</th><th class="num">Expected</th><th class="num">t(${L.df_t_used}) used</th><th class="num">t(6)</th><th class="num">Normal</th></tr></thead><tbody>` +
       ["50", "80", "95"].map(k => `<tr><td>Central ${k}%</td><td class="num">${k}%</td><td class="num">${fmtP(c.t_used[k])}</td><td class="num">${fmtP(c.t6[k])}</td><td class="num">${fmtP(c.normal[k])}</td></tr>`).join("") + `</tbody></table></div>` +
@@ -1709,11 +1709,11 @@ function renderScorecard() {
           : `<p class="small muted">No differences that move a race's expected margin by half a point or more.</p>`);
     };
     const ts = (A.senate || A.house).asof_utc;
-    $("#scAudit").innerHTML = `<h3>Poll data audit: what VoteHub missed, and what it shouldn't have had</h3>` +
-      `<p class="small">The forecast's polls came from VoteHub. Here they're checked against a second, separately curated record: each race's polling table on Wikipedia, as it stood at the moment the final forecast pulled its polls (${asOf(ts)}), for polls inside the forecast's window (Senate from ${A.senate ? A.senate.window_start : "—"}, House from ${A.house ? A.house.window_start : "—"}). ` +
+    $("#scAudit").innerHTML = `<h3>Poll data audit: what VoteHub missed, and what it should not have had</h3>` +
+      `<p class="small">The forecast's polls came from VoteHub. Here they are checked against a second, separately curated record: each race's polling table on Wikipedia, as it stood at the moment the final forecast pulled its polls (${asOf(ts)}), for polls inside the forecast's window (Senate from ${A.senate ? A.senate.window_start : "—"}, House from ${A.house ? A.house.window_start : "—"}). ` +
       `Polls are paired on end date (within 3 days) plus sample size or pollster name. "Expected" columns recompute each race's expected margin (${MODELS[model]}) with the forecast's own averaging code: as frozen (this reproduces the published forecast exactly), without the fabricated polls, and with Wikipedia's missing polls added. Probabilities here are approximate (single race), and none of this changes the frozen forecast.</p>` +
       `<p class="note">${block}</p>` + chamber("Senate", A.senate) + chamber("House (close districts)", A.house) +
-      `<p class="tiny">"+ probable gaps" adds what a second source would have supplied: probable gaps, possible lag and polls our matching missed. It's the fair what-if. "+ all missing" also adds pollsters VoteHub rarely carries (Rasmussen), so it's an upper bound. Polls entered in both sources with field dates a few days apart count as the same poll. VoteHub-only polls that Wikipedia didn't list aren't counted as errors: Wikipedia isn't complete either.</p>`;
+      `<p class="tiny">"+ probable gaps" adds what a second source would have supplied: probable gaps, possible lag and polls our matching missed. It is the fair what-if. "+ all missing" also adds pollsters VoteHub rarely carries (Rasmussen), so it is an upper bound. Polls entered in both sources with field dates a few days apart count as the same poll. VoteHub-only polls that Wikipedia did not list are not counted as errors: Wikipedia is not complete either.</p>`;
   const AS = M && M.poll_audit_scores;
   if (AS) $("#scAudit").innerHTML += `<h3>Would the audited polls have done better?</h3><p class="small">Error of each version's expected margin (${MODELS[FV]}) against settled results, over the audited races with a settled count.</p>` +
     `<div class="tbl-wrap"><table><thead><tr><th>Chamber</th><th class="num">Races</th><th class="num">As frozen</th><th class="num">Without fabricated</th><th class="num">+ probable gaps</th><th class="num">+ all missing</th></tr></thead><tbody>` +
@@ -1738,7 +1738,7 @@ function renderScorecard() {
     `Forecast: the frozen copy made at the lock time (<code>data/final/</code>, git tag <code>final-forecast-2026</code>); nothing in it is re-run.`,
     `Winners: a race counts as called only when Wikipedia's winner tick and its result text ("Democratic gain", "re-elected") agree; everything else is pending.`,
     `Margins: two-party, the Democratic side's nominee vs. the leading Republican, as the forecast defined them (an independent is the Democratic side in Nebraska, Idaho and South Dakota). Montana: best non-Republican minus Republican, as % of all votes. Ranked-choice races: the final round. Georgia: the November 3 count.`,
-    `Close races are fixed from the frozen forecast (any published version between 2% and 98%) before any result is read, so the set can't be chosen after the fact.`,
+    `Close races are fixed from the frozen forecast (any published version between 2% and 98%) before any result is read, so the set cannot be chosen after the fact.`,
     `Each Wikipedia page is pinned by its revision id; the parsed results, with those ids, are in the repository under <code>data/scorecard/</code>.`,
     ...(SC.official_senate ? [(() => { const O = SC.official_senate, ok = O.filter(o => o.status === "ok"), no = O.filter(o => o.status !== "ok");
       return `Official counts: for the ${O.length} close Senate races (any published version between 5% and 95%), the state's own results replace Wikipedia's where a script can fetch them: ` +
@@ -1754,7 +1754,7 @@ function renderScorecard() {
 
 // ---------- init ----------
 $("#gen").textContent = (DATA.final ? "Final forecast · " : "Updated ") + (DATA.generated_label || DATA.generated);
-if (DATA.final) { const fb = $("#finalBanner"); fb.hidden = false; fb.innerHTML = `<b>Final pre-election forecast.</b> Locked ${esc(DATA.generated_label || DATA.generated)}. It won't be updated as results come in; ` +
+if (DATA.final) { const fb = $("#finalBanner"); fb.hidden = false; fb.innerHTML = `<b>Final pre-election forecast.</b> Locked ${esc(DATA.generated_label || DATA.generated)}. It will not be updated as results come in; ` +
   (DATA.scorecard ? `the <a href="#scorecard">scorecard</a> compares it with the results${DATA.scorecard.provisional ? " (provisional while counting continues)" : ""}.` : "a scorecard comparing it with the results will follow."); }
 if (DATA.scorecard) $("#scTab").hidden = false;
 const renderAll = () => { renderModelSegs(); renderSdN(); renderPollsterFx(); renderPollSettings(); renderPriorWeight(); renderHouseStructure(); renderOverview(); renderExplorer(); renderWatch(); renderHouse(); renderMethod(); renderData(); renderBias(); renderBacktest(); renderAppendix(); renderScorecard(); };
