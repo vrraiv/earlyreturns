@@ -1,8 +1,8 @@
 # Special elections: design note
 
-The note for the specials track (work plan cards SP-1 to SP-8 in `planning/plan.js`). Started 2026-11-25 with SP-3; section 2 is SP-4, section 3 SP-5, section 4 SP-8, section 5 SP-7.
-SP-1 and SP-2 (House specials and the single-race path, November 2026) are written up in `PLAN.md`, section 5.
-Rules are written here before anything they govern is run, agreed with the project owner, and every run is reported.
+This is the note for the specials track (work plan cards SP-1 to SP-8 in `planning/plan.js`). It was started on November 25, 2026, with SP-3; section 2 is SP-4, section 3 SP-5, section 4 SP-8 and section 5 SP-7.
+SP-1 and SP-2, the House specials and the single-race path of November 2026, are written up in `PLAN.md`, section 5.
+Rules are written here before anything they govern is run, and they are agreed with the project owner. Every run is reported.
 
 ## 1. Senate special elections (SP-3)
 
@@ -11,9 +11,9 @@ Rules are written here before anything they govern is run, agreed with the proje
 The card named The Downballot's Special Elections Index (1989-2022) as the source. The fetched workbook
 (`data/linked/downballot/`, store-and-link) holds 84 U.S. House and about 690 state legislative specials and no U.S.
 Senate races. Each row gives the special's margin and its difference from the district's earlier House or
-legislative margins; there is no presidential vote. It cannot give the Senate history. It is used below only for a
+legislative margins, with no presidential vote, so it cannot give the Senate history. It is used below only for a
 recent-specials signal before 2008 (rule 6). The MIT Election Lab's Senate file flags specials, but almost all of its
-specials are on a general-election day; off-cycle ones are missing except Georgia's January 2021 runoff.
+specials are on a general-election day. Off-cycle ones are missing, except Georgia's January 2021 runoff.
 
 The Senate races come from Wikipedia's "List of special elections to the United States Senate" (cached in
 `data/raw/wikipedia_hist/`, revision 1387305102) and each race's own page for the date and the result.
@@ -923,37 +923,37 @@ Each run as of a date before the race, with the polls whose field ended by then;
 
 ### Runbook: from a live special to a published page
 
-1. **The trip.** The weekly SP-8 pull request names a live special. Merge it, then read the race's row in
+1. **The trip:** The weekly SP-8 pull request names a live special. Merge it, then read the race's row in
    `data/interim/specials_watch.csv`.
-2. **The record.** Copy `data/specials/mn-senate-2027.json` to `data/specials/<race>.json` (`<state>-<seat>-<year>`,
-   e.g. `oh-03-2027`, `mn-senate-2027`). Fill in: title, chamber, `branch` (`house` or `senate`), state, state name,
+2. **The record:** Copy `data/specials/mn-senate-2027.json` to `data/specials/<race>.json` (`<state>-<seat>-<year>`,
+   for example `oh-03-2027` or `mn-senate-2027`). Fill in: title, chamber, `branch` (`house` or `senate`), state, state name,
    seat, `district` (House), the vacancy, each round's date, and `waits_on`. Enter a round's date as a full
-   `YYYY-MM-DD` only once it is checked against the state's election office; until then the month alone.
-3. **The inputs the branch needs.** House: the district's PVI on the lines in force (`lookup_lean2`; after the 2026
-   general, `data/interim/house_2026_races.csv`). Senate: the lean's election and the last House vote (DA-12 for any
-   date after November 3, 2026). If one is missing, say so in `waits_on`; the run refuses rather than guess.
-4. **Coming page and callout.** `python src/site/landing.py` writes `site/specials/<race>/`. In `src/site/site.json`
+   `YYYY-MM-DD` only once it is checked against the state's election office; until then, enter the month alone.
+3. **The inputs the branch needs:** A House special needs the district's PVI on the lines in force (`lookup_lean2`;
+   after the 2026 general, `data/interim/house_2026_races.csv`). A Senate special needs the lean's election and the
+   last House vote (DA-12 for any date after November 3, 2026). If one is missing, say so in `waits_on`; the run refuses rather than guess.
+4. **Coming page and callout:** `python src/site/landing.py` writes `site/specials/<race>/`. In `src/site/site.json`
    set `callout` to `{"text": ..., "link": "The race page", "path": "specials/<race>/", "ends": <the day after the
-   last round, or the month's last day while only the month is known>}`. Open a pull request; check the page on its
-   Cloudflare preview; merge.
-5. **Candidates.** After the nominations, add `candidates` (name, party) and `inc`: +1 if a sitting member from the
+   last round, or the month's last day while only the month is known>}`. Open a pull request, check the page on its
+   Cloudflare preview, and merge.
+5. **Candidates:** After the nominations, add `candidates` (name, party) and `inc`: +1 if a sitting member from the
    seat (an appointee included) runs as a Democrat, -1 as a Republican, 0 for an open seat.
-6. **Polls.** Enter every poll of the deciding round's Democrat against its Republican, from the race's Wikipedia
+6. **Polls:** Enter every poll of the deciding round's Democrat against its Republican, from the race's Wikipedia
    page (note the revision id in `source`) or the pollster's release: pollster, field end date, population, D, R,
    `partisan` (the party, if a party, a party committee, a campaign or a group backing one side paid for it), source.
    One question per poll: likely voters over registered voters over adults, then the full field over a head-to-head.
    No poll is dropped for its numbers.
-7. **First run.** `python src/model/single_race.py <branch> --save <race>`, once step 3's inputs and the candidates
+7. **First run:** `python src/model/single_race.py <branch> --save <race>`, once step 3's inputs and the candidates
    are in. Rebuild (`python src/site/landing.py`), open a pull request with the record and the page, merge.
-8. **Reruns** (rule 6), each the same command and a pull request: on each new poll entered; on the first of each
-   month; daily in the final 7 days.
-9. **Last run,** the evening before election day: add `--lock`.
-10. **Result.** Once the state certifies, add `"result": {"margin": <two-party D-R>, "dem_votes": ..., "rep_votes":
+8. **Reruns (rule 6):** Each is the same command and a pull request: on each new poll entered, on the first of each
+   month, and daily in the final 7 days.
+9. **Last run:** On the evening before election day, add `--lock`.
+10. **Result:** Once the state certifies, add `"result": {"margin": <two-party D-R>, "dem_votes": ..., "rep_votes":
     ..., "source": ...}`, rebuild (the page moves to the result state), and report the race here: the locked run,
-    the result, the miss, the intervals that held it. Set `callout` back to `null`. (The callout drops at the first
-    build after `ends`; the daily scorecard job rebuilds only while it runs, so check the landing page then.)
-11. **A dry run or a check** of any record: `python src/site/special.py --preview ci_out/preview <record.json>` and
-    serve `ci_out/preview` (with a copy of `site/assets`) locally; nothing under `site/` changes.
+    the result, the miss, the intervals that held it. Set `callout` back to `null`. The callout drops at the first
+    build after `ends`, and the daily scorecard job rebuilds only while it runs, so check the landing page then.
+11. **A dry run or a check of any record:** `python src/site/special.py --preview ci_out/preview <record.json>` and
+    serve `ci_out/preview`, with a copy of `site/assets`, locally. Nothing under `site/` changes.
 
 ## 6. Redistricting watch (OP-6)
 

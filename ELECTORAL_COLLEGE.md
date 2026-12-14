@@ -1,13 +1,13 @@
 # Electoral college model: design note
 
-Work plan card EC-1, written 2026-11-20. This is a specification. Nothing here is built, no number in it was
+This is work plan card EC-1, written on November 20, 2026. It is a specification. Nothing here is built, no number in it was
 estimated for it, and no 2024 presidential poll was set against a result while writing it. Each part is marked:
 
-- **borrowed**: taken from the 2026 Senate model as it stands (`src/model/forecast.py`, `FORECAST.md`);
-- **re-estimated**: the Senate model's form, with its numbers fitted again on presidential data;
-- **new**: the Senate model has nothing like it;
-- **candidate**: to be tested against the baseline before it is used;
-- **decision**: for the project owner, not for the data.
+- **borrowed:** taken from the 2026 Senate model as it stands (`src/model/forecast.py`, `FORECAST.md`);
+- **re-estimated:** the Senate model's form, with its numbers fitted again on presidential data;
+- **new:** the Senate model has nothing like it;
+- **candidate:** to be tested against the baseline before it is used;
+- **decision:** for the project owner, not for the data.
 
 ## 1. Targets
 
@@ -28,12 +28,13 @@ little more.
 
 - 56 contests: 50 states, the District of Columbia, Maine's two districts and Nebraska's three.
 - Electoral votes change with each census. The backtest needs them by election (2000; 2004 and 2008; 2012 to 2020;
-  2024 and 2028). **In the repo since 2026-11-22 (EC-6): `data/interim/electoral_votes.csv`.**
-- Maine and Nebraska: the statewide winner takes two votes, each district one. A district is its own contest:
-  prior = the state's forecast plus the district's lean relative to the state; its own polls where there are any
-  (in the repo for 2016 to 2024); the state's shared errors plus a district error. **District results and lean are
-  in the repo since 2026-11-22 (EC-6): `data/interim/district_presidential.csv`, 1996 to 2020.**
-- 270 to win. A 269 to 269 tie is its own outcome, not split between the candidates.
+  2024 and 2028). They have been in the repo since November 22, 2026 (EC-6), in `data/interim/electoral_votes.csv`.
+- In Maine and Nebraska, the statewide winner takes two votes and each district one. A district is its own contest
+  with three parts: a prior equal to the state's forecast plus the district's lean relative to the state, its own
+  polls where there are any (in the repo for 2016 to 2024), and the state's shared errors plus a district error.
+  District results and lean have been in the repo since November 22, 2026 (EC-6), in
+  `data/interim/district_presidential.csv`, for 1996 to 2020.
+- It takes 270 votes to win. A 269 to 269 tie is its own outcome, not split between the candidates.
 
 ## 3. Features
 
@@ -57,8 +58,8 @@ little more.
 | Expert ratings | none | | left out: every state that matters is polled |
 | State economy | none | | left out: no effect found for the Senate |
 
-Fundamentals interface (EC-3 decides what is inside): for each election and date, a national two-party margin and
-its standard error, from data known on that date and fitted on earlier elections only.
+The fundamentals interface gives, for each election and date, a national two-party margin and its standard error,
+from data known on that date and fitted on earlier elections only. EC-3 decides what is inside it.
 
 ## 4. Model
 
@@ -72,8 +73,9 @@ nothing at the end.
 on earlier elections. The Senate model fixes the slope on lean at 1; here it is estimated.
 
 **State estimate (borrowed form).** mu_s = w_s x poll average_s + (1 - w_s) x prior_s, with w_s from the two spreads:
-the poll average's (falling with the number of polls, rising with days out) and the prior's (from the fitted weight
-on polls, as `prior_weight.py` does for the Senate). An unpolled state takes the prior.
+the poll average's and the prior's. The poll average's spread falls with the number of polls and rises with days
+out. The prior's comes from the fitted weight on polls, as `prior_weight.py` does for the Senate. An unpolled state
+takes the prior.
 
 **National and state polls together (new; fixed here, before any score).** States come first. National polls and
 fundamentals enter each state through its prior, so they carry a thinly polled state and count for little in a
@@ -96,18 +98,19 @@ One draw of the election, for every contest s:
 
 - **Popular vote in a draw** = the sum over states of (vote share x margin_s), with vote shares from the previous
   election. It is never drawn separately. The size of the national error this implies is checked against history.
-- **Electoral votes in a draw**: each contest's winner, added up. Reported: each side's win probability, the count's
-  range, the tipping-point state, the chance the popular vote and the electoral college split, and the chance of a tie.
-- **With other offices (CM-8)**: the national draw is the statewide-poll factor that Senate and governor races in
-  the same year already share, and a state's own error can be shared with that state's other races.
+- **Electoral votes in a draw:** Each contest's winner, added up. The forecast reports each side's win probability,
+  the count's range, the tipping-point state, the chance the popular vote and the electoral college split, and the
+  chance of a tie.
+- **With other offices (CM-8):** The national draw is the statewide-poll factor that Senate and governor races in
+  the same year already share. A state's own error can be shared with that state's other races.
 
-**How state errors move together (candidates; EC-5).** The baseline above already has regions and the tilt by lean,
-and that is what a demographic structure has to beat. Education is close to lean in today's map, so a demographic
-term can look useful only because it restates the tilt. At most three candidates:
+**How state errors move together (candidates; EC-5).** The baseline above already has regions and the tilt by lean;
+that is what a demographic structure has to beat. Education is close to lean in today's map, so a demographic
+term can look useful only because it restates the tilt. There are at most three candidates:
 
-1. one draw on the share of adults with a degree, added to the baseline;
-2. the same on the white share without a degree;
-3. similarity between states on the seven measures in section 3, in place of regions.
+1. One draw on the share of adults with a degree, added to the baseline.
+2. The same on the white share without a degree.
+3. Similarity between states on the seven measures in section 3, in place of regions.
 
 ## 6. Dates before the election (new)
 
@@ -205,94 +208,92 @@ Then 2024, once, recorded whichever way it goes.
 
 ## 9. Not in the repo yet
 
-- Electoral votes by election: in the repo since 2026-11-22 (EC-6, section 15).
-- Maine's and Nebraska's district results and lean: 1996 to 2020 in the repo since 2026-11-22 (EC-6); 2024 is held out.
-- Whole-campaign state polls for 2000 (only the final 60 days are held).
+- Electoral votes by election: in the repo since November 22, 2026 (EC-6, section 15).
+- Maine's and Nebraska's district results and lean: 1996 to 2020 in the repo since November 22, 2026 (EC-6), with
+  2024 held out.
+- Whole-campaign state polls for 2000, of which only the final 60 days are held.
 - An urban against suburban split by year. The one snapshot is The Downballot's (below).
 - Fundamentals for presidential elections (EC-3).
 
-**Demographics by year: in the repo since 2026-11-21 (DA-11).** `data/interim/state_demographics.csv`, built by
-`src/collect/census_demographics.py` from the Census Bureau's API; sources and caveats are in `DATA.md`. Decided
-with the user that day, before any EC-5 candidate is written down. Choices first made in the build are marked; the
-user confirmed each of them the same day:
+**Demographics by year: in the repo since November 21, 2026 (DA-11).** The file is
+`data/interim/state_demographics.csv`, built by `src/collect/census_demographics.py` from the Census Bureau's API.
+Sources and caveats are in `DATA.md`. What follows was decided with the owner that day, before any EC-5 candidate
+is written down. Choices first made in the build are marked; the owner confirmed each of them the same day:
 
-- **Fields.** Education, race and ethnicity, age, white adults without a degree, and median household income.
+- **Fields:** Education, race and ethnicity, age, white adults without a degree, and median household income.
   Income was added to the card because candidate 3 in section 5 uses it.
-- **How the fields are measured (the build's choices, confirmed by the user 2026-11-21).** Degree share of adults 25 and
-  over; the same among white non-Hispanic adults; white non-Hispanic adults without a degree as a share of all
-  adults 25 and over, not of white adults; white, Black and Asian (each non-Hispanic, one race) and Latino shares;
-  age as two shares of adults, 18 to 29 and 65 and over.
-- **The seven measures** of candidate 3 are those in `state_similarity()` (`src/model/backtest_asof.py`): degree
-  share, the log of median income, white, Black and Latino shares, and urban and rural share. Age, Asian share and
-  the two white education measures are collected but are not among the seven.
-- **Why adults 25 and over for education, not 18 and over (the user's question, 2026-11-21).** The Bureau publishes
-  education for white non-Hispanic adults only at 25 and over; its one table for 18 and over has no breakdown by
-  race, so the white share without a degree at 18 and over would need the microdata in every year. Adults 18 to 24
-  are about 12% of adults and 9% to 12% of them hold a degree, so including them lowers the level by about 2.5
-  points and barely reorders states (the two degree shares correlate 0.997 in 2007 and 0.998 in 2019). The
-  Downballot's tables use 25 and over too. The user kept 25 and over, with no 18-and-over share added.
-- **Population base.** Total population for race and adults 25 and over for education, as in The Downballot's
+- **How the fields are measured (the build's choices, confirmed by the owner on November 21, 2026):** Degree share of
+  adults 25 and over; the same among white non-Hispanic adults; white non-Hispanic adults without a degree as a share
+  of all adults 25 and over, not of white adults; white, Black and Asian (each non-Hispanic, one race) and Latino
+  shares; age as two shares of adults, 18 to 29 and 65 and over.
+- **The seven measures** of candidate 3 are those in `state_similarity()` (`src/model/backtest_asof.py`): degree share, the log of median income, white, Black and Latino shares, and urban
+  and rural share. Age, Asian share and the two white education measures are collected but are not among the seven.
+- **Why adults 25 and over for education, not 18 and over (the owner's question, November 21, 2026):** The Bureau
+  publishes education for white non-Hispanic adults only at 25 and over. Its one table for 18 and over has no
+  breakdown by race, so the white share without a degree at 18 and over would need the microdata in every year.
+  Adults 18 to 24 are about 12% of adults and 9% to 12% of them hold a degree, so including them lowers the level by
+  about 2.5 points and barely reorders states. The two degree shares correlate 0.997 in 2007 and 0.998 in 2019. The
+  Downballot's tables use 25 and over too. The owner kept 25 and over, with no 18-and-over share added.
+- **Population base:** Total population for race and adults 25 and over for education, as in The Downballot's
   snapshot, so the two can be compared.
-- **Which year an election uses.** The year before it: the latest survey published before the 7-day forecast, and
-  what 2028 will have. A year's survey comes out the following September (confirmed for the 2021, 2023 and 2024
-  survey years; earlier years not checked). The election's own year is run beside it as a comparison that decides
-  nothing. `state_demographics_vintages.csv` holds both. 2000, 2004 and 2020 take the same year in both, because
-  the API has no survey for 1999, 2003 or 2020; for 2000 and 2004 that was the build's choice, confirmed by the
-  user.
-- **2020.** The Bureau published no standard one-year tables for 2020, so 2020 uses 2019. From the 2020 survey year
+- **Which year an election uses:** The year before it, that is, the latest survey published before the 7-day forecast
+  and what 2028 will have. A year's survey comes out the following September. This is confirmed for the 2021, 2023 and
+  2024 survey years; earlier years were not checked. The election's own year is run beside it as a comparison that
+  decides nothing. `state_demographics_vintages.csv` holds both. 2000, 2004 and 2020 take the same year in both,
+  because the API has no survey for 1999, 2003 or 2020. For 2000 and 2004 that was the build's choice, confirmed by
+  the owner.
+- **2020:** The Bureau published no standard one-year tables for 2020, so 2020 uses 2019. From the 2020 survey year
   the race question and its coding changed, so 2019 is like for like with 2008 to 2016 and 2021 is not. The inputs
   for 2024 and 2028 are after that change.
-- **2004.** Tabulated here from that year's survey microdata. It is our own tabulation, not a Census estimate, and
-  2004 is used for fitting only (2008 is the first scored election). The 2004 survey was a smaller, trial-stage
-  sample. On white share and on white adults without a degree, every state but one is within 2 points of a line
-  from 2000 to 2005. South Dakota is the one: its white share is about 6 points above both years, and its white
-  share without a degree about 5. The cause is not established (other states with large reservations are not
-  off).
-- **Rural share: decided 2026-11-21, on my recommendation.** From the census in force at each election: the 2000
-  census for 2000 to 2008, the 2010 census for 2012 to 2020, the 2020 census for 2024 and 2028
-  (`data/interim/state_rural_share.csv`; `state_demographics_vintages.csv` names the census for each election). It
-  gives rural share only. Whether The Downballot's urban share stays beside it as a fixed measure is for EC-5's
-  pre-registration of candidate 3. Background: urban and rural share are the other two of candidate 3's seven
-  measures. The Census Bureau has no suburban
-  class. It counts urban and rural population at each census (2000, 2010, 2020) and changed the definition in 2020.
-  Its yearly survey also reports the urban and rural parts of each state: the API returns them for 2005 to 2021
-  and not from 2022. The 2012 survey was the first on the 2010 census's urban areas, by the Bureau's account. The Downballot's figures are a different measure with
-  three classes. An earlier version of
-  it was described by its authors as built on a federal housing department model of how people describe their own
-  neighbourhood; how the current file is built has not been confirmed. Across states its rural share tracks the
-  2020 census's closely (correlation 0.98), and states' census urban shares barely change order over time (0.987
-  between 2000 and 2020).
-- **Urban and rural: what each route showed (2026-11-21, 49 states), before the user chose the last one.** An earlier
-  version of this section said the Bureau measures urban and rural only at each census; the survey figures were
-  found afterwards.
+- **2004:** The 2004 figures are tabulated here from that year's survey microdata. It is our own tabulation, not a
+  Census estimate. 2004 is used for fitting only; 2008 is the first scored election. The 2004 survey was a smaller,
+  trial-stage sample. On white share and on white adults without a degree, every state but one is within 2 points of a
+  line from 2000 to 2005. South Dakota is the one: its white share is about 6 points above both years, and its white
+  share without a degree about 5. The cause is not established. Other states with large reservations are not off.
+- **Rural share: decided November 21, 2026, on the coding agent's recommendation.** Rural share comes from the census
+  in force at each election: the 2000 census for 2000 to 2008, the 2010 census for 2012 to 2020 and the 2020 census
+  for 2024 and 2028. The figures are in `data/interim/state_rural_share.csv`, and `state_demographics_vintages.csv`
+  names the census for each election. The census gives rural share only. Whether The Downballot's urban share stays beside it
+  as a fixed measure is for EC-5's pre-registration of candidate 3. For background, urban and rural share are the
+  other two of candidate 3's seven measures. The Census Bureau has no suburban class. It counts urban and rural
+  population at each census (2000, 2010, 2020) and changed the definition in 2020. Its yearly survey also reports the
+  urban and rural parts of each state: the API returns them for 2005 to 2021 and not from 2022. The 2012 survey was
+  the first on the 2010 census's urban areas, by the Bureau's account. The Downballot's figures are a different
+  measure with three classes. An earlier version of it was described by its authors as built on a federal housing
+  department model of how people describe their own neighbourhood. How the current file is built has not been
+  confirmed. Across states its rural share tracks the 2020 census's closely (correlation 0.98). States' census urban
+  shares barely change order over time (0.987 between 2000 and 2020).
+- **Urban and rural: what each route showed (49 states, November 21, 2026), before the owner chose the last one.** An
+  earlier version of this section said the Bureau measures urban and rural only at each census; the survey figures
+  were found afterwards.
   - *How much the 2020 definition moves states against each other.* With rural share standardized across states
     within each year, the typical state moves 0.10 standard deviations between the 2000 and 2010 censuses and 0.09
     between 2010 and 2020. So states moved against each other no more across the 2020 change than in the decade
-    before. This is all movement, not the definition's effect alone (which the Bureau puts at about a point
-    nationally), and it matters only if EC-5 standardizes each year's states separately.
+    before. This is all movement, not the definition's effect alone, which the Bureau puts at about a point
+    nationally. It matters only if EC-5 standardizes each year's states separately.
   - *One set of urban boundaries held over time* (overlaying older boundaries on newer blocks, or a series
-    standardized to one census's urban areas). The yearly survey appears to do this already, and it shows the
+    standardized to one census's urban areas). The yearly survey appears to do this already. It shows the
     cost: rural share climbs every year and drops back in 2012 to the 2010 census's figure. Nationally 24.5% in 2011
     and 19.2% in 2012; Nevada 14.0% in 2005, 24.5% in 2011, 5.9% in 2012 (5.8% in the 2010 census). The climb is
     steepest in the fastest-growing states and nearly flat in Ohio and Pennsylvania, which fits building spreading
-    past a fixed boundary; the Bureau's documentation of the earlier years was not read.
+    past a fixed boundary. The Bureau's documentation of the earlier years was not read.
   - *Counties classed as metropolitan or not by one vintage of the USDA's rural-urban continuum codes*, with county
     populations by year. Stable over time (0.993 between 2000 and 2020) and free of both breaks, but a different
     measure: 0.86 with the census's rural share and 0.83 with The Downballot's. Wyoming is 69% non-metropolitan and
     38% rural; New Jersey is 0% and 6%. A trial only: the 2023 codes, census-year populations, the two-way split
     and the largest metropolitan class, with about 1% of the population in counties that did not match.
   - *The census in force at each election* (2000 for 2000 to 2008, 2010 for 2012 to 2020, 2020 for 2024 and 2028).
-    Each year's states are then measured one way, and the scored elections never meet the 2020 definition. The 2010
+    Each year's states are then measured one way. The scored elections never meet the 2020 definition. The 2010
     classification was published in March 2012 and the 2020 one in December 2022, so nothing is taken from after an
     election except in 2000, a fit-only year. It gives rural share only, with no urban against suburban split.
 
 ## 10. Open questions
 
 1. Whether the popular vote should be pulled toward the national polls (the alternative in section 4).
-2. What to show before the nominees are known (EC-8): decided 2026-11-24, section 17.
+2. What to show before the nominees are known (EC-8): decided November 24, 2026 (section 17).
 3. Third candidates: a state where one polls in double digits needs a rule, as for governors.
 4. The check against the 2026 lessons list is done at the design freeze (EC-9). The list (SC-4) waits for the final
-   scorecard, and the build does not wait for it.
+   scorecard; the build does not wait for it.
 
 ## 11. From today's polls to election day: evaluation plan (EC-2)
 
