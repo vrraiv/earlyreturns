@@ -3,14 +3,14 @@
  "provisional": true,
  "sources": {
   "senate": {
-   "revision": 1391528688.0,
-   "page_modified": "2026-12-14T20:54:22Z",
-   "snapshot": "data/raw/wikipedia_results/2026-12-14/2026_United_States_Senate_elections.html"
+   "revision": 1391584734.0,
+   "page_modified": "2026-12-15T03:25:46Z",
+   "snapshot": "data/raw/wikipedia_results/2026-12-15/2026_United_States_Senate_elections.html"
   },
   "house": {
    "revision": 1391504145.0,
    "page_modified": "2026-12-14T18:13:03Z",
-   "snapshot": "data/raw/wikipedia_results/2026-12-14/2026_United_States_House_of_Representatives_elections.html"
+   "snapshot": "data/raw/wikipedia_results/2026-12-15/2026_United_States_House_of_Representatives_elections.html"
   }
  },
  "contested_rule": "any published model gave the D side between 2% and 98% (fixed from data/final/)",
@@ -21525,12 +21525,12 @@
      "page_modified": "2026-12-12T13:03:36Z"
     },
     {
-     "revision": "1391406666.0",
-     "page_modified": "2026-12-14T03:20:13Z"
+     "revision": "1391583070.0",
+     "page_modified": "2026-12-15T03:14:40Z"
     },
     {
-     "revision": "1391118287.0",
-     "page_modified": "2026-12-12T13:05:23Z"
+     "revision": "1391554163.0",
+     "page_modified": "2026-12-15T00:12:52Z"
     }
    ],
    "n_pages_senate": 27,
@@ -22533,7 +22533,7 @@
         "value": 4.742918090431541,
         "sd": 8.99861158141525,
         "z": 0.5270722096981101,
-        "p": 0.49320221005308007
+        "p": 0.49320221005308
        }
       },
       "total": {
