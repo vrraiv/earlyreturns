@@ -13,7 +13,11 @@
   "_about_confirmed_counts": "Counts a person has matched to a second source (AP via NBC). Each stands for new evidence in src/collect/results_margins.py settledness only while the race's candidate votes equal total exactly; the days-held rule still applies.",
   "confirmed_counts": [
     {"race_key": "2026|NM|H|2", "total": 210632, "accepted": "2026-12-15",
-     "reason": "Wikipedia box unedited since Dec 1 and NM's results site refuses automated requests. NBC News / AP page (last update Dec. 14): 100% expected vote in, total 210,632 (same as our count), Vasquez (D) 58.8%, Cunningham (R) 41.2% (ours 58.75 / 41.25)"}
+     "reason": "Wikipedia box unedited since Dec 1 and NM's results site refuses automated requests. NBC News / AP page (last update Dec. 14): 100% expected vote in, total 210,632 (same as our count), Vasquez (D) 58.8%, Cunningham (R) 41.2% (ours 58.75 / 41.25)"},
+    {"race_key": "2026|NM|H|1", "total": 282668, "accepted": "2026-12-15",
+     "reason": "Wikipedia box unedited for weeks and NM's results site refuses automated requests. NBC News / AP page (last update Dec. 14): 100% expected vote in, total 282,668 (same as our count), Stansbury (D) 63.6%, Okpareke (R) 36.4% (ours 63.64 / 36.36)"},
+    {"race_key": "2026|NM|H|3", "total": 229481, "accepted": "2026-12-15",
+     "reason": "Wikipedia box unedited for weeks and NM's results site refuses automated requests. NBC News / AP page (last update Dec. 14): 100% expected vote in, total 229,481 (same as our count), Leger Fernandez (D) 61.7%, Zamora (R) 38.3% (ours 61.67 / 38.33)"}
   ],
   "_about_confirmed_calls": "Calls a person has confirmed from a second source, for a race whose winner tick is clear but whose status text is wrong. Each calls the race only while results.py finds a tick_only flag for the same party (src/collect/results.py confirm); once the status text is fixed the race agrees on its own and the entry can be removed.",
   "confirmed_calls": [
