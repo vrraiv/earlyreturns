@@ -9,5 +9,10 @@
      "reason": "Wikipedia rev 1384941484 (Nov 10, Noahp2): no major outlet had called it; no count for the race in any source we read"}
   ],
   "_about_hold_unsettled": "Races kept from settling because their Wikipedia box trails a second source. Each releases itself once its own D + R count reaches until_two_party_votes (src/collect/results_margins.py held_back).",
-  "hold_unsettled": []
+  "hold_unsettled": [],
+  "_about_confirmed_calls": "Calls a person has confirmed from a second source, for a race whose winner tick is clear but whose status text is wrong. Each calls the race only while results.py finds a tick_only flag for the same party (src/collect/results.py confirm); once the status text is fixed the race agrees on its own and the entry can be removed.",
+  "confirmed_calls": [
+    {"race_key": "2026|FL|H|20", "party": "D", "winner": "Debbie Wasserman Schultz", "accepted": "2026-12-15",
+     "reason": "Wikipedia rev 1391701440 ticks Wasserman Schultz (D, 74.4%) but its status reads 'Democratic loss' for a seat Democrats held. NBC News / AP page (last update Dec. 14): 100% expected vote in, total 245,754 (same as our count), Wasserman Schultz 74.4%, Andersen (R) 21.7%, Maxime 3.9%"}
+  ]
 }

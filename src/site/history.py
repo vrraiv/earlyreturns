@@ -116,7 +116,7 @@ def settled_2026(chamber):
     the ballot whose winner the results check agrees on."""
     m = pd.read_csv(SC / f"margins_{chamber}.csv")
     res = pd.read_csv(SC / f"results_{chamber}.csv")
-    ok = set(res.loc[res.flag == "agree", "race_key"])
+    ok = set(res.loc[res.flag.isin(["agree", "confirmed"]), "race_key"])
     m = m[(m.settled == True) & m.margin.notna() & (m.margin_type == "two-party") & m.race_key.isin(ok) & (m.margin.abs() < 100)]  # noqa: E712
     return m[["race_key", "margin"]].rename(columns={"margin": "result"})
 
@@ -358,7 +358,7 @@ def page_approval(D):
               (f"{hs['2006']:.0f} pts", "House incumbency premium, 2006")])
 
     hr = pd.read_csv(I / "house_2026_races.csv").merge(pd.read_csv(SC / "results_house.csv")[["race_key", "called", "flag", "winner_party"]], on="race_key")
-    band = hr[hr.pvi.between(-12, -2) & (hr.n_dem > 0) & (hr.n_rep > 0) & (hr.called == True) & (hr.flag == "agree")].copy()  # noqa: E712
+    band = hr[hr.pvi.between(-12, -2) & (hr.n_dem > 0) & (hr.n_rep > 0) & (hr.called == True) & hr.flag.isin(["agree", "confirmed"])].copy()  # noqa: E712
     band = band.merge(final_polls_2026("house"), on="race_key", how="left")
     band["seat"] = np.where(band.open_seat.astype(bool), "open", "incumbent " + band.inc_party.astype(str))
     band["won"] = band.winner_party == "D"

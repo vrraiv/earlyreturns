@@ -924,16 +924,16 @@
   "scores": {
    "polls_only": {
     "all": {
-     "n": 413,
-     "brier": 0.0517243317433414,
-     "brier_expected": 0.04181404598062954,
-     "log_loss": 0.16896546764474946,
+     "n": 417,
+     "brier": 0.05122848167416067,
+     "brier_expected": 0.04145814902128298,
+     "log_loss": 0.1673903534390543,
      "upsets": 30,
-     "upsets_expected": 23.668350000000004,
+     "upsets_expected": 23.687325,
      "upsets_to_d": 30,
      "upsets_to_r": 0,
-     "upsets_to_d_expected": 14.79755,
-     "upsets_to_r_expected": 8.8708,
+     "upsets_to_d_expected": 14.815999999999999,
+     "upsets_to_r_expected": 8.871324999999999,
      "misses": [
       {
        "race": "2026|AL|H|2",
@@ -1314,16 +1314,16 @@
    },
    "polls_fundamentals": {
     "all": {
-     "n": 413,
-     "brier": 0.04996359499697337,
-     "brier_expected": 0.040705412266949154,
-     "log_loss": 0.16452858906279372,
+     "n": 417,
+     "brier": 0.049484636258992805,
+     "brier_expected": 0.040359368537170266,
+     "log_loss": 0.16299525636569423,
      "upsets": 29,
-     "upsets_expected": 23.0817,
+     "upsets_expected": 23.10035,
      "upsets_to_d": 29,
      "upsets_to_r": 0,
-     "upsets_to_d_expected": 14.700550000000002,
-     "upsets_to_r_expected": 8.381149999999998,
+     "upsets_to_d_expected": 14.718800000000002,
+     "upsets_to_r_expected": 8.381549999999999,
      "misses": [
       {
        "race": "2026|AL|H|2",
@@ -1692,16 +1692,16 @@
    },
    "polls_fundamentals_biasadj": {
     "all": {
-     "n": 413,
-     "brier": 0.06356467040708233,
-     "brier_expected": 0.03597739981083535,
-     "log_loss": 0.2050025237627788,
+     "n": 417,
+     "brier": 0.06295510457434053,
+     "brier_expected": 0.035666118447242205,
+     "log_loss": 0.20307014940821752,
      "upsets": 39,
-     "upsets_expected": 19.852825000000003,
+     "upsets_expected": 19.867,
      "upsets_to_d": 39,
      "upsets_to_r": 0,
-     "upsets_to_d_expected": 13.6125,
-     "upsets_to_r_expected": 6.240325,
+     "upsets_to_d_expected": 13.6263,
+     "upsets_to_r_expected": 6.2406999999999995,
      "misses": [
       {
        "race": "2026|AL|H|2",
@@ -2190,16 +2190,16 @@
    },
    "pocket_senate_wide_shift": {
     "all": {
-     "n": 413,
-     "brier": 0.06354109240617434,
-     "brier_expected": 0.03584764851392252,
-     "log_loss": 0.20482933446357962,
+     "n": 417,
+     "brier": 0.06293174228866906,
+     "brier_expected": 0.03553606346672662,
+     "log_loss": 0.2028970573999496,
      "upsets": 39,
-     "upsets_expected": 19.77,
+     "upsets_expected": 19.783525,
      "upsets_to_d": 39,
      "upsets_to_r": 0,
-     "upsets_to_d_expected": 13.580925,
-     "upsets_to_r_expected": 6.189075,
+     "upsets_to_d_expected": 13.59405,
+     "upsets_to_r_expected": 6.189475000000002,
      "misses": [
       {
        "race": "2026|AL|H|2",
@@ -2688,16 +2688,16 @@
    },
    "pocket_full_historical_bias": {
     "all": {
-     "n": 413,
-     "brier": 0.06547889944158596,
-     "brier_expected": 0.03544791653904359,
-     "log_loss": 0.21086378815329873,
+     "n": 417,
+     "brier": 0.06485096257494004,
+     "brier_expected": 0.03514040433153478,
+     "log_loss": 0.2088738671197248,
      "upsets": 40,
-     "upsets_expected": 19.436025,
+     "upsets_expected": 19.44965,
      "upsets_to_d": 40,
      "upsets_to_r": 0,
-     "upsets_to_d_expected": 13.375525,
-     "upsets_to_r_expected": 6.060500000000001,
+     "upsets_to_d_expected": 13.388625000000001,
+     "upsets_to_r_expected": 6.061025000000001,
      "misses": [
       {
        "race": "2026|AL|H|2",
@@ -3198,9 +3198,9 @@
    }
   },
   "seats": {
-   "dem_seats_called": 259,
-   "rep_seats_called": 172,
-   "n_pending": 4,
+   "dem_seats_called": 260,
+   "rep_seats_called": 175,
+   "n_pending": 0,
    "n_pending_contested": 0,
    "control_decided": "D",
    "versions": {
@@ -3209,11 +3209,11 @@
      "p10": 219.0,
      "p90": 253.0,
      "range": {
-      "lo": 259,
-      "hi": 263,
-      "p_at_or_below_hi": 0.96095,
-      "p_below_lo": 0.938325,
-      "p_in_range": 0.022625000000000006
+      "lo": 260,
+      "hi": 260,
+      "p_at_or_below_hi": 0.947925,
+      "p_below_lo": 0.9434,
+      "p_in_range": 0.004525000000000001
      },
      "p_control_outcome": 0.92555
     },
@@ -3222,11 +3222,11 @@
      "p10": 224.0,
      "p90": 252.0,
      "range": {
-      "lo": 259,
-      "hi": 263,
-      "p_at_or_below_hi": 0.975475,
-      "p_below_lo": 0.9564,
-      "p_in_range": 0.019074999999999953
+      "lo": 260,
+      "hi": 260,
+      "p_at_or_below_hi": 0.965575,
+      "p_below_lo": 0.9613,
+      "p_in_range": 0.004274999999999918
      },
      "p_control_outcome": 0.9677
     },
@@ -3235,11 +3235,11 @@
      "p10": 218.0,
      "p90": 239.0,
      "range": {
-      "lo": 259,
-      "hi": 263,
-      "p_at_or_below_hi": 0.996075,
-      "p_below_lo": 0.9938,
-      "p_in_range": 0.002275000000000027
+      "lo": 260,
+      "hi": 260,
+      "p_at_or_below_hi": 0.994875,
+      "p_below_lo": 0.994275,
+      "p_in_range": 0.0005999999999999339
      },
      "p_control_outcome": 0.916
     },
@@ -3248,11 +3248,11 @@
      "p10": 218.0,
      "p90": 239.0,
      "range": {
-      "lo": 259,
-      "hi": 263,
-      "p_at_or_below_hi": 0.9967,
-      "p_below_lo": 0.99435,
-      "p_in_range": 0.0023500000000000743
+      "lo": 260,
+      "hi": 260,
+      "p_at_or_below_hi": 0.995525,
+      "p_below_lo": 0.994975,
+      "p_in_range": 0.0005499999999999394
      },
      "p_control_outcome": 0.921625
     },
@@ -3261,11 +3261,11 @@
      "p10": 217.0,
      "p90": 238.0,
      "range": {
-      "lo": 259,
-      "hi": 263,
-      "p_at_or_below_hi": 0.996925,
-      "p_below_lo": 0.99485,
-      "p_in_range": 0.002074999999999938
+      "lo": 260,
+      "hi": 260,
+      "p_at_or_below_hi": 0.9959,
+      "p_below_lo": 0.995525,
+      "p_in_range": 0.0003750000000000142
      },
      "p_control_outcome": 0.8994
     }
@@ -3366,10 +3366,10 @@
    {
     "race_key": "2026|AK|H|0",
     "contested": false,
-    "called": false,
-    "winner": "",
-    "winner_party": "",
-    "y": null,
+    "called": true,
+    "winner": "Nick Begich III",
+    "winner_party": "R",
+    "y": 0.0,
     "polls_only": 0.0036,
     "polls_fundamentals": 0.0029,
     "polls_fundamentals_biasadj": 0.00265,
@@ -4653,10 +4653,10 @@
    {
     "race_key": "2026|FL|H|20",
     "contested": false,
-    "called": false,
+    "called": true,
     "winner": "Debbie Wasserman Schultz",
     "winner_party": "D",
-    "y": null,
+    "y": 1.0,
     "polls_only": 0.999475,
     "polls_fundamentals": 0.9996,
     "polls_fundamentals_biasadj": 0.999625,
@@ -5576,10 +5576,10 @@
    {
     "race_key": "2026|LA|H|5",
     "contested": false,
-    "called": false,
-    "winner": "",
-    "winner_party": "",
-    "y": null,
+    "called": true,
+    "winner": "Gabe Firment",
+    "winner_party": "R",
+    "y": 0.0,
     "polls_only": 0.00595,
     "polls_fundamentals": 0.006625,
     "polls_fundamentals_biasadj": 0.005125,
@@ -5589,10 +5589,10 @@
    {
     "race_key": "2026|LA|H|6",
     "contested": false,
-    "called": false,
-    "winner": "",
-    "winner_party": "",
-    "y": null,
+    "called": true,
+    "winner": "Blake Miguez",
+    "winner_party": "R",
+    "y": 0.0,
     "polls_only": 0.0089,
     "polls_fundamentals": 0.008725,
     "polls_fundamentals_biasadj": 0.006025,
@@ -21554,7 +21554,10 @@
    },
    "rule": "scores use settled counts: candidate votes moved less than 1% since an earlier day's snapshot, the source was updated in between (page edited or report re-issued), and nothing moved the way a count in progress can't (votes falling, a swing with no new votes); the count must also have held still for 5 days, or 7 in states that count mail ballots for weeks (CA, WA, OR, NV, AZ, UT, AK, NJ, NY, IL, MD, MS)"
   },
-  "sign_mismatches": [],
+  "sign_mismatches": [
+   "2026|LA|H|5",
+   "2026|LA|H|6"
+  ],
   "box_issues": {
    "2026|AL|H|1": "candidate votes 232,156 vs total 233,581; Clyde Jones: 41.02% listed vs 40.65% from votes",
    "2026|AL|H|5": "official margin differs from Wikipedia by +3.37",
