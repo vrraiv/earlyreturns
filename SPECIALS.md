@@ -778,6 +778,13 @@ winner not yet seated).
 - **Amended 2026-12-01 (the owner):** a filled seat needs no watching. Its note stays in the file, but it is no longer
   listed for a person to check. FL-1 was filled at its special on 1 April 2025, so its vacancy-date note drops off;
   TX-23 and FL-20 stay listed.
+- **Amended 2026-12-15 (the owner):** a note the owner has checked is no longer listed for a person to check. The
+  check is recorded in `CHECKED` in `src/collect/specials_watch.py` with the exact note, the date and the finding, and
+  the note stays in the file. If a source changes and the note's text changes with it, the note is listed again. The
+  owner checked TX-23 and FL-20 on 15 December 2026. Wikipedia is right for both, so neither seat has a special
+  election and each stays vacant until the 120th Congress is seated. Katy Padilla Stout won TX-23 at the regular
+  November 2026 election. After redistricting, FL-20 went to Debbie Wasserman Schultz at the same election, which her
+  Wikipedia page states and the FL-20 page does not make clear.
 
 **First run on GitHub Actions (2026-11-27, dispatched by the owner after the merge).** It found no changes from the
 seed, as expected: the House Clerk's page and Wikipedia both serve GitHub's runners, so the Task Scheduler fallback is
