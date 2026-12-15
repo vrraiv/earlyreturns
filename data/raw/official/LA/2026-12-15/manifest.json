@@ -8,5 +8,15 @@
     "url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261103/Votes_Multiparish.htm",
     "retrieved": "2026-12-15T13:21:35",
     "bytes": 33155
+  },
+  "runoff_RacesCandidates_Multiparish.json": {
+    "url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261212/RacesCandidates_Multiparish.htm",
+    "retrieved": "2026-12-15T13:54:58",
+    "bytes": 7368
+  },
+  "runoff_Votes_Multiparish.json": {
+    "url": "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=20261212/Votes_Multiparish.htm",
+    "retrieved": "2026-12-15T13:54:59",
+    "bytes": 3638
   }
 }

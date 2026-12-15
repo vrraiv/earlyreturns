@@ -9147,11 +9147,9 @@
    "state": "LA",
    "source": "Louisiana Secretary of State",
    "url": "https://voterportal.sos.la.gov/graphical",
-   "ok": 4,
+   "ok": 6,
    "of": 6,
-   "not_ok": [
-    "no majority on November 3: goes to a runoff, not scored from this count"
-   ]
+   "not_ok": []
   },
   {
    "state": "TX",
@@ -21534,7 +21532,7 @@
     }
    ],
    "n_pages_senate": 27,
-   "n_pages_house": 40
+   "n_pages_house": 39
   },
   "completeness": {
    "senate": {
@@ -21549,19 +21547,18 @@
    },
    "house_all": {
     "counted": 415,
-    "settled": 376,
+    "settled": 374,
     "of": 435
    },
    "rule": "scores use settled counts: candidate votes moved less than 1% since an earlier day's snapshot, the source was updated in between (page edited or report re-issued), and nothing moved the way a count in progress can't (votes falling, a swing with no new votes); the count must also have held still for 5 days, or 7 in states that count mail ballots for weeks (CA, WA, OR, NV, AZ, UT, AK, NJ, NY, IL, MD, MS)"
   },
-  "sign_mismatches": [
-   "2026|LA|H|5",
-   "2026|LA|H|6"
-  ],
+  "sign_mismatches": [],
   "box_issues": {
    "2026|AL|H|1": "candidate votes 232,156 vs total 233,581; Clyde Jones: 41.02% listed vs 40.65% from votes",
    "2026|AL|H|5": "official margin differs from Wikipedia by +3.37",
    "2026|FL|H|12": "caption says district 8, section says 12",
+   "2026|LA|H|5": "official margin differs from Wikipedia by -17.88",
+   "2026|LA|H|6": "official margin differs from Wikipedia by -13.35",
    "2026|NY|H|4": "official margin differs from Wikipedia by -6.08",
    "2026|NY|H|5": "official margin differs from Wikipedia by -0.97"
   },
@@ -21647,10 +21644,10 @@
       "mae": 7.501248642048797
      },
      "all": {
-      "n": 375,
-      "mean": 5.933477427657934,
-      "rmse": 8.6364046881423,
-      "mae": 7.072935333949742
+      "n": 373,
+      "mean": 5.839155483162814,
+      "rmse": 8.485638746809824,
+      "mae": 6.984723083322139
      }
     },
     "polls_fundamentals": {
@@ -21661,10 +21658,10 @@
       "mae": 7.131100621519695
      },
      "all": {
-      "n": 375,
-      "mean": 5.4714350243051015,
-      "rmse": 8.329515327589707,
-      "mae": 6.767541669886343
+      "n": 373,
+      "mean": 5.377286323156783,
+      "rmse": 8.178929547528988,
+      "mae": 6.6803426022263945
      }
     },
     "polls_fundamentals_biasadj": {
@@ -21675,10 +21672,10 @@
       "mae": 8.77582997240477
      },
      "all": {
-      "n": 375,
-      "mean": 7.229164844196918,
-      "rmse": 9.583307503544514,
-      "mae": 8.019649114030175
+      "n": 373,
+      "mean": 7.135314741209814,
+      "rmse": 9.436014982313388,
+      "mae": 7.930037532597135
      }
     },
     "pocket_senate_wide_shift": {
@@ -21689,10 +21686,10 @@
       "mae": 8.77582997240477
      },
      "all": {
-      "n": 375,
-      "mean": 7.229164844196918,
-      "rmse": 9.583307503544514,
-      "mae": 8.019649114030175
+      "n": 373,
+      "mean": 7.135314741209814,
+      "rmse": 9.436014982313388,
+      "mae": 7.930037532597135
      }
     },
     "pocket_full_historical_bias": {
@@ -21703,58 +21700,58 @@
       "mae": 9.006734722482426
      },
      "all": {
-      "n": 375,
-      "mean": 7.460581225691487,
-      "rmse": 9.760517659266148,
-      "mae": 8.202643031690396
+      "n": 373,
+      "mean": 7.366786164886978,
+      "rmse": 9.61383192753246,
+      "mae": 8.112826854564165
      }
     }
    }
   },
   "national": {
    "districts_with_counts": 431,
-   "districts_count_stable": 391,
+   "districts_count_stable": 389,
    "of": 435,
    "ready": false,
-   "dem_votes": 66852919.0,
-   "rep_votes": 49862658.0,
-   "house_vote_margin": 14.556978114412269,
+   "dem_votes": 66783250.0,
+   "rep_votes": 49732277.0,
+   "house_vote_margin": 14.63407791134996,
    "note": "sum of reported district votes; uncontested races not on the ballot add nothing (as in the calibration's national House vote)",
    "versions": {
     "polls_only": {
      "G_polls": 8.989638452842437,
      "G_used": 8.989638452842437,
      "bias_shift_assumed": 0.0,
-     "polling_miss": 5.567339661569832,
-     "G_error": 5.567339661569832
+     "polling_miss": 5.644439458507524,
+     "G_error": 5.644439458507524
     },
     "polls_fundamentals": {
      "G_polls": 8.989638452842437,
      "G_used": 9.621161475209849,
      "bias_shift_assumed": 0.0,
-     "polling_miss": 5.567339661569832,
-     "G_error": 4.93581663920242
+     "polling_miss": 5.644439458507524,
+     "G_error": 5.012916436140111
     },
     "polls_fundamentals_biasadj": {
      "G_polls": 8.989638452842437,
      "G_used": 7.446845163533031,
      "bias_shift_assumed": -2.5540952480150283,
-     "polling_miss": 5.567339661569832,
-     "G_error": 7.110132950879238
+     "polling_miss": 5.644439458507524,
+     "G_error": 7.187232747816929
     },
     "pocket_senate_wide_shift": {
      "G_polls": 8.989638452842437,
      "G_used": 7.446845163533031,
      "bias_shift_assumed": -2.5540952480150283,
-     "polling_miss": 5.567339661569832,
-     "G_error": 7.110132950879238
+     "polling_miss": 5.644439458507524,
+     "G_error": 7.187232747816929
     },
     "pocket_full_historical_bias": {
      "G_polls": 8.989638452842437,
      "G_used": 7.164330122009899,
      "bias_shift_assumed": -2.932309892200151,
-     "polling_miss": 5.567339661569832,
-     "G_error": 7.39264799240237
+     "polling_miss": 5.644439458507524,
+     "G_error": 7.469747789340062
     }
    }
   },
