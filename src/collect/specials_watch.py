@@ -37,6 +37,26 @@ COLS = ["congress", "chamber", "state", "seat", "vacated_by", "party", "reason",
         "seated_date", "special_dates", "status", "live_special", "clerk", "note"]
 KEY = ["congress", "chamber", "state", "seat", "vacated_by"]
 
+# Notes a person has checked and settled: (congress, chamber, state, seat) -> (the exact note, date, finding). A checked
+# note stays in the CSV but is no longer listed for a person to check; if the sources change and the note's text with
+# them, it is listed again.
+CHECKED = {
+    ("119", "House", "Texas", "23"): (
+        "Clerk: special date TBD; Wikipedia: vacant until the next Congress", "2026-12-15",
+        "Wikipedia is right: no special election; Katy Padilla Stout won the regular November 2026 election, and the "
+        "vacancy ends when the 120th Congress is seated"),
+    ("119", "House", "Florida", "20"): (
+        "Clerk: special date TBD; Wikipedia: vacant until the next Congress", "2026-12-15",
+        "Wikipedia is right: no special election; after redistricting the seat went to Debbie Wasserman Schultz in the "
+        "regular November 2026 election, and the vacancy ends when the 120th Congress is seated (her Wikipedia page says "
+        "so; the FL-20 page doesn't make it clear)"),
+}
+
+
+def checked(r):
+    c = CHECKED.get((str(r["congress"]), r["chamber"], r["state"], str(r["seat"])))
+    return c is not None and c[0] == r["note"]
+
 MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
 FULL_DATE = rf"(?:{MONTHS})\s+\d{{1,2}},\s+\d{{4}}"
 MONTH_YEAR = rf"(?:{MONTHS})\s+\d{{4}}"
@@ -413,6 +433,7 @@ def main(dry=False):
                     for r in lives.itertuples()]
     # a filled seat needs no watching: its note stays in the file but is not listed (the owner, 2026-12-01, on FL-1)
     notes = merged[(merged["note"] != "") & merged["congress"].astype(int).isin([cur, cur + 1]) & (merged["status"] != "filled")]
+    notes = notes[[not checked(r) for _, r in notes.iterrows()]]   # settled by a person (CHECKED)
     if len(notes):
         summary += ["", "**For a person to check**", ""]
         summary += [f"- {r.state} {r.seat}: {r.note}" for r in notes.itertuples()]
