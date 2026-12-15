@@ -74,6 +74,11 @@ def main(ref):
     # 2. counts and calls
     sc_old = json.loads(git_show(ref, "data/scorecard/scorecard.json"))
     sc = json.loads((ROOT / "data/scorecard/scorecard.json").read_text(encoding="utf-8"))
+    # the scorecard turning final (scorecard.py FINAL_RULE) is worth a person's look before it is published
+    if sc_old.get("provisional", True) and not sc.get("provisional", True):
+        review.append("the scorecard is now final (no longer provisional): confirm before publishing")
+    elif not sc_old.get("provisional", True) and sc.get("provisional", True):
+        hold.append(f"the scorecard was final and is provisional again: {sc.get('open_items')}")
     accepted = json.loads(ACCEPTED.read_text(encoding="utf-8")).get("withdrawn_calls", []) if ACCEPTED.exists() else []
     accepted = {(a["race_key"], a["was"]): a for a in accepted}
     for ch in ("senate", "house"):
@@ -118,6 +123,14 @@ def main(ref):
         s_old = set(o.race_key[o.settled.fillna(False).astype(bool)]) if o is not None else set()
         nn = n.set_index("race_key")
         oo = o.set_index("race_key") if o is not None else None
+        # an official count is never given up for Wikipedia's: a failed fetch falls back to the saved file, so a switch
+        # back means a step was skipped (official_senate.py was left out of a by-hand rerun in #205; 2026-12-15)
+        if oo is not None and "source" in oo and "source" in nn:
+            both = oo.index.intersection(nn.index)
+            back = [k for k in both if str(oo.loc[k, "source"]).startswith("official") and str(nn.loc[k, "source"]) == "wikipedia"]
+            if back:
+                hold.append(f"{ch}: official count replaced by Wikipedia's in {len(back)} races ({', '.join(back[:6])}): "
+                            "was a collection step skipped?")
         for k in sorted(s_old - s_new):
             r = nn.loc[k] if k in nn.index else None
             if r is not None and isinstance(r.get("held_back"), str) and r.held_back:

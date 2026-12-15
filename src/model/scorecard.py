@@ -169,11 +169,65 @@ def poll_audit_summary(a):
     return out
 
 
+# The scorecard is final once every scored race is settled (the owner's rule, 2026-12-15): every race called, every
+# Senate and contested House race counted and settled, every House race with a margin settled, and every House race with
+# a count of some kind (so a race whose box was never read can't pass as done). A settled count is a certified official
+# file, an official count held still, or a Wikipedia count held still with new evidence (a page edit or AP's matching
+# total); count_sources says how many of each.
+FINAL_RULE = ("final once every race is called, every Senate and contested House race is counted and settled, every "
+              "House race with a margin is settled, and every House race has a count")
+
+
+def still_open(sen, hou, comp):
+    """What keeps the scorecard provisional under FINAL_RULE: a list of short reasons (empty = final)."""
+    out = []
+    for ch, df in (("senate", sen), ("house", hou)):
+        pend = df.race_key[~df.called].tolist()
+        if pend:
+            out.append(f"{ch}: {len(pend)} uncalled ({', '.join(pend[:6])})")
+    for k in ("senate", "house_contested"):
+        c = comp[k]
+        if not c["counted"] == c["settled"] == c["of"]:
+            out.append(f"{k}: {c['settled']} of {c['of']} settled ({c['counted']} counted)")
+    c = comp["house_all"]
+    if c["settled"] != c["counted"]:
+        out.append(f"house: {c['counted'] - c['settled']} races with a margin not yet settled")
+    m = pd.read_csv(SC / "margins_house.csv")
+    have = set(m.race_key[m.cand_sum.fillna(0) > 0])
+    # an unopposed candidate some states leave off the ballot has no count to read (FL-10, Frost): one candidate listed
+    res = pd.read_csv(SC / "results_house.csv")
+    alone = set(res.race_key[res.candidates.fillna("").str.count(";").eq(0) & res.candidates.fillna("").ne("")])
+    missing = sorted(set(hou.race_key) - have - alone)
+    if missing:
+        out.append(f"house: {len(missing)} races with no count at all ({', '.join(missing[:6])})")
+    return out
+
+
+def count_sources():
+    """Settled counts by kind: certified official file, other official count, California SOS, Wikipedia confirmed by
+    AP's total (accepted_changes.json confirmed_counts), other Wikipedia."""
+    conf = {e["race_key"] for e in json.loads((SC / "accepted_changes.json").read_text(encoding="utf-8")).get("confirmed_counts", [])} \
+        if (SC / "accepted_changes.json").exists() else set()
+    out = {}
+    for ch in ("senate", "house"):
+        m = pd.read_csv(SC / f"margins_{ch}.csv")
+        m = m[m.settled.fillna(False).astype(bool)]
+        src = m.source.astype(str)
+        cert = m["certified"].astype(str).str.lower().eq("true") if "certified" in m else pd.Series(False, index=m.index)
+        kind = pd.Series("wikipedia", index=m.index)
+        kind[src.str.startswith("official")] = "official"
+        kind[src.str.startswith("official") & cert] = "official, certified"
+        kind[src.eq("ca_sos")] = "California SOS"
+        kind[src.eq("wikipedia") & m.race_key.isin(conf)] = "wikipedia, matched to AP"
+        out[ch] = {k: int(v) for k, v in kind.value_counts().items()}
+    return out
+
+
 def main():
     sen, prov_s = outcomes("senate")
     hou, prov_h = outcomes("house")
     out = {"stage": "winners only (provisional: races are still being called and counted)",
-           "provisional": True,   # until the scores are re-run on certified results
+           "provisional": True,   # until FINAL_RULE holds (still_open returns nothing)
            "sources": {"senate": prov_s, "house": prov_h},
            "contested_rule": f"any published model gave the D side between {LO:.0%} and {HI:.0%} (fixed from data/final/)",
            "senate": {"scores": chamber_scores(sen), "seats": senate_seats(sen), "races": races_table(sen, "senate")},
@@ -197,6 +251,13 @@ def main():
         import scorecard_margins as SM
         out["margins"] = SM.stage2(sen, hou)
         out["stage"] = "winners and vote counts (provisional: counting continues)"
+        open_items = still_open(sen, hou, out["margins"]["completeness"])
+        out["final_rule"] = FINAL_RULE
+        out["open_items"] = open_items
+        out["count_sources"] = count_sources()
+        if not open_items:
+            out["provisional"] = False
+            out["stage"] = "final: every race called and every scored count settled"
     (SC / "scorecard.json").write_text(json.dumps(out, indent=1, default=float))
     report(out, sen, hou)
     if "margins" in out:
