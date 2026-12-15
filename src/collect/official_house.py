@@ -794,6 +794,7 @@ def merge_into_margins(off):
                                               "held_days", "settled")]].copy()
     m["wiki_margin"] = m.margin.where(m.source.eq("wikipedia"))
     m["complete"] = False
+    m["certified"] = False   # a certified official count settles the race on its own (RM.settledness)
     # revision ids come back as floats when some rows (California's) have none: keep them whole, or settledness would
     # read "1384824070.0" as new evidence against the history's "1384824070"
     m["revision"] = pd.Series([int(x) if pd.notna(x) else None for x in pd.to_numeric(m.revision, errors="coerce")], index=m.index, dtype=object)
@@ -811,6 +812,7 @@ def merge_into_margins(off):
                 "dside_votes": o.dside_votes, "rep_votes": o.rep_votes, "dside_candidate": o.dside_candidate,
                 "total": o.cand_sum, "cand_sum": o.cand_sum, "n_rounds": 1, "margin_round": 1, "margin_type": "two-party",
                 "d_votes_all": o.d_votes_all, "r_votes_all": o.r_votes_all, "complete": bool(o.complete), "issues": issue,
+                "certified": o.certified is True or str(o.certified).lower() == "true",
                 "box_error": ""}   # the official count replaces the Wikipedia box, and its errors with it
         if len(i):
             m.loc[i, list(vals)] = list(vals.values())

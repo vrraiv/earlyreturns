@@ -430,6 +430,9 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|LA|H|6,Republican,R,Michael Mebruer,1.21,3160.0,3160.0
 2026|ME|H|1,Democratic,D,Chellie Pingree,65.96,252194.0,252194.0
 2026|ME|H|1,Republican,R,Ronald Russell,34.04,130155.0,130155.0
+2026|ME|H|2,Republican,R,Paul LePage,49.9,170419.0,170890.0
+2026|ME|H|2,Democratic,D,Matthew Dunlap,48.28,164889.0,165432.0
+2026|ME|H|2,Write-in,O,Write-in,0.04,125.0,
 2026|MD|H|1,Republican,R,Andy Harris,52.12,165256.0,165256.0
 2026|MD|H|1,Democratic,D,Dan Schwartz,47.71,151285.0,151285.0
 2026|MD|H|1,Write-in,O,Write-in,0.17,542.0,542.0
@@ -1256,6 +1259,12 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|WA|H|10,Democratic,D,Marilyn Strickland,64.02,178607.0,178607.0
 2026|WA|H|10,Republican,R,Chris D. Chung,35.37,98656.0,98656.0
 2026|WA|H|10,Write-in,O,Write-in,0.61,1702.0,1702.0
+2026|WA|H|3,Democratic,D,Marie Gluesenkamp Perez,53.68,190680.0,190680.0
+2026|WA|H|3,Republican,R,John Braun,45.39,161207.0,161207.0
+2026|WA|H|3,Write-in,O,Write-in,0.93,3311.0,3311.0
+2026|WA|H|4,Republican,R,Amanda McKinney,53.51,131334.0,131334.0
+2026|WA|H|4,Democratic,D,John Duresky,46.26,113521.0,113521.0
+2026|WA|H|4,Write-in,O,Write-in,0.23,569.0,569.0
 2026|WV|H|1,Republican,R,Carol Miller,57.06,119087.0,119087.0
 2026|WV|H|1,Democratic,D,Vince George,39.63,82705.0,82705.0
 2026|WV|H|1,Constitution,O,Belinda Fox-Spencer,3.32,6921.0,6921.0

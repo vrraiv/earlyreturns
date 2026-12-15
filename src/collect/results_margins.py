@@ -55,7 +55,7 @@ MARGIN_RULE = "fold-third"
 # Summary lines in a result box, not candidates. "margin": NC-S's box gained a "Margin of victory" row (831,782 votes,
 # 19.7%) on Dec 6, 2026; at over THIRD_SIG it was folded into Whatley's side and the margin read 0.0 instead of +20.1.
 SKIP_ROW = re.compile(r"^(total|turnout|registered|majority|plurality|margin|blank|void|invalid|rejected|over ?votes|under ?votes|"
-                      r"inactive|exhausted|.*\b(hold|gain)\b)", re.I)
+                      r"inactive|exhausted|continuing|.*\b(hold|gain)\b)", re.I)   # continuing: ME-2's RCV box
 ORD = re.compile(r"(\d+)(?:st|nd|rd|th)\s+congressional district", re.I)
 
 
@@ -125,7 +125,8 @@ def parse_box(t):
     labels, nh = header_labels(g)
     vcols = [j for j, l in enumerate(labels) if re.search(r"\bvotes\b", l, re.I)]
     ccol = col(labels, "Candidate")
-    pcols = [j for j, l in enumerate(labels) if l.lower().startswith("party")]
+    # "Party", or "<title> Party" when the box's first header row is its title spanning every column (ME-2, 2026-12-15)
+    pcols = [j for j, l in enumerate(labels) if l.lower().startswith("party") or re.search(r"\sparty$", l, re.I)]
     if not vcols or ccol is None:
         return None
     rows, total = [], np.nan
@@ -167,18 +168,29 @@ def margins_rcv(rows, first=False, **kw):
 
 
 def general_boxes(soup, chamber, year=2026):
-    """[(district or None, caption, box)] for the general-election boxes on a page."""
-    out = []
+    """[(district or None, caption, box)] for the general-election boxes on a page.
+
+    A House box filed outside any "General election" section (WA-3 and WA-4 sat under "Debates", 2026-12-15) is used
+    only for a district with no regular box, and only if it is under "Results", captioned "... congressional district
+    election" and lists at most two named candidates: a general, never a primary's field."""
+    out, misfiled = [], []
     for t in soup.find_all("table"):
         cap = t.find("caption")
         cap = clean(cap.get_text(" ", strip=True)) if cap else ""
+        if not cap:   # an empty <caption> with the title as a header row spanning the box (ME-2, 2026-12-15)
+            tr = t.find("tr")
+            cells = tr.find_all(["th", "td"], recursive=False) if tr else []
+            if len(cells) == 1 and cells[0].name == "th" and int(re.match(r"\d*", cells[0].get("colspan", "1")).group() or 1) > 1:
+                cap = clean(cells[0].get_text(" ", strip=True))
         if not cap or re.search(r"primary|runoff|convention|caucus|by county|by district", cap, re.I):
             continue
         secs = section_headings(t)
         # a top-level "Results" section also counts for Senate pages: after the election editors fold "General
         # election" into it (OH special on Nov 8). Only top-level: primaries keep their own nested "Results".
         top_results = chamber == "senate" and [s.lower() for s in secs] == ["results"]
-        if not top_results and not any(re.match(r"general election", s, re.I) for s in secs):
+        general = top_results or any(re.match(r"general election", s, re.I) for s in secs)
+        if not general and not (chamber == "house" and "Results" in secs
+                                and re.search(r"congressional district election$", cap, re.I)):
             continue
         if chamber == "senate" and "senate" not in cap.lower():
             continue
@@ -199,8 +211,13 @@ def general_boxes(soup, chamber, year=2026):
         box = parse_box(t)
         if box:
             box["note"] = note
-            out.append((dist, cap, box))
-    return out
+            if general:
+                out.append((dist, cap, box))
+            elif sum(1 for x in candidate_rows(box["rows"]) if not re.match(r"write-?ins?$", x["candidate"], re.I)) <= 2:
+                box["note"] = (note + "; " if note else "") + "box filed outside the General election section"
+                misfiled.append((dist, cap, box))
+    have = {d for d, _, _ in out}
+    return out + [x for x in misfiled if x[0] not in have]
 
 
 def page_meta(html, path):
@@ -465,6 +482,15 @@ def held_back():
     return {e["race_key"]: e for e in json.loads(ACCEPTED.read_text(encoding="utf-8")).get("hold_unsettled", [])}
 
 
+def confirmed_counts():
+    """{race_key: total}: counts a person has matched to a second source (data/scorecard/accepted_changes.json
+    "confirmed_counts", AP's total via NBC). Each stands for new evidence only while the race's candidate votes equal
+    that total exactly; once the count moves the entry does nothing."""
+    if not ACCEPTED.exists():
+        return {}
+    return {e["race_key"]: float(e["total"]) for e in json.loads(ACCEPTED.read_text(encoding="utf-8")).get("confirmed_counts", [])}
+
+
 def settledness(df, chamber):
     """Append today's counts to data/scorecard/margins_history_<chamber>.csv (one row per race and snapshot day) and
     judge each race against the latest earlier day's snapshot with different evidence (else the previous day's):
@@ -478,6 +504,7 @@ def settledness(df, chamber):
       box_error     the result box's own numbers disagree beyond BOX_SUM_TOL / BOX_PCT_TOL (a typo or stale total):
                     never count_stable, so never settled, until an editor fixes the box or an official count replaces it.
       settled       count_stable, no flag, and a margin exists (scores use settled races only).
+    A certified official count is count_stable on its own, whatever its history (no flag and no box error still needed).
     count_stable doesn't need a margin, so uncontested and same-party races still count toward the national House vote."""
     hist_path = OUT / f"margins_history_{chamber}.csv"
     day = df.snapshot.astype(str).str.extract(r"(\d{4}-\d{2}-\d{2})")[0]
@@ -503,12 +530,22 @@ def settledness(df, chamber):
     prev = hist.merge(now[["race_key", "source", "day", "evidence"]], on=["race_key", "source"], suffixes=("", "_now"))
     prev = prev[prev.day < prev.day_now]
     prev = prev.assign(differs=prev.evidence.astype(str) != prev.evidence_now.astype(str)).sort_values(["race_key", "differs", "day"])
+    last = prev.sort_values(["race_key", "day"]).groupby("race_key").last()   # the previous snapshot, whatever its evidence
     prev = prev.groupby("race_key").last()
     df = df.copy()
-    df["prev_day"] = df.race_key.map(prev.day)
-    df["prev_cand_sum"] = df.race_key.map(prev.cand_sum)
+    complete = df["complete"].fillna(False).astype(bool) if "complete" in df else pd.Series(False, index=df.index)
+    # a complete official count needs no new evidence (below), so it is compared with its previous snapshot: comparing
+    # with the last snapshot of different evidence would measure the final canvass's own growth for ever (TX-21 grew
+    # 1.05% in Texas's canvass on Dec 9 and then never settled; 2026-12-15)
+    use_last = (complete & ~df.source.eq("wikipedia")).to_numpy()
+    df["prev_day"] = np.where(use_last, df.race_key.map(last.day), df.race_key.map(prev.day))
+    df["prev_cand_sum"] = np.where(use_last, df.race_key.map(last.cand_sum), df.race_key.map(prev.cand_sum))
     df["growth_since_prev"] = df.cand_sum / df.prev_cand_sum - 1
     new_evidence = pd.Series(evidence, index=df.index) != df.race_key.map(prev.evidence).astype(str)
+    # a second source that matches the count exactly is new evidence too (accepted_changes.json "confirmed_counts"):
+    # an unedited page proves nothing, but AP's total equal to ours does (NM-2, 2026-12-15)
+    conf = confirmed_counts()
+    new_evidence = new_evidence | df.race_key.map(conf).eq(df.cand_sum)
     # a swing against a margin computed under an earlier definition says nothing about the count (NaN: no flag)
     swing = (df.margin - df.race_key.map(prev.margin)).abs().where(df.race_key.map(prev.rule).eq(MARGIN_RULE))
     df["count_flag"] = np.where(df.growth_since_prev < -0.001, "votes fell since the previous snapshot",
@@ -516,7 +553,6 @@ def settledness(df, chamber):
                                          "margin swung with almost no new votes", ""))
     # an official source whose own report says the count is complete needs no newer timestamp: a finished count stops
     # updating (Wikipedia pages get no such pass: an unedited page proves nothing)
-    complete = df["complete"].fillna(False).astype(bool) if "complete" in df else pd.Series(False, index=df.index)
     df["count_stable"] = df.cand_sum.gt(0) & df.prev_cand_sum.notna() & df.growth_since_prev.abs().lt(SETTLED_GROWTH) \
         & (new_evidence | (complete & ~df.source.eq("wikipedia"))) & df.count_flag.eq("")
     # the count must have held within SETTLED_GROWTH of today's for SETTLED_DAYS (SLOW_COUNT_DAYS in slow-count states)
@@ -530,6 +566,11 @@ def settledness(df, chamber):
     df["held_days"] = held_days
     box_ok = df.box_error.fillna("").astype(str).eq("") if "box_error" in df else pd.Series(True, index=df.index)
     df["count_stable"] = df.count_stable & held_days.ge(np.where(slow, SLOW_COUNT_DAYS, SETTLED_DAYS)) & box_ok
+    # a certified official count is the final count: it settles the race without the history or the hold (the user's
+    # rule, 2026-12-15; NY's certified file had one day of history because its site refuses most fetches)
+    certified = df["certified"].fillna(False).astype(bool) if "certified" in df else pd.Series(False, index=df.index)
+    df["count_stable"] = df.count_stable | (certified & ~df.source.eq("wikipedia") & df.cand_sum.gt(0)
+                                            & df.count_flag.eq("") & box_ok)
     df["settled"] = df.count_stable & df.margin.notna()
     df["held_back"] = ""
     two = df.dside_votes.fillna(0) + df.rep_votes.fillna(0)
