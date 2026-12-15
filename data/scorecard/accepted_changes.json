@@ -10,6 +10,11 @@
   ],
   "_about_hold_unsettled": "Races kept from settling because their Wikipedia box trails a second source. Each releases itself once its own D + R count reaches until_two_party_votes (src/collect/results_margins.py held_back).",
   "hold_unsettled": [],
+  "_about_confirmed_counts": "Counts a person has matched to a second source (AP via NBC). Each stands for new evidence in src/collect/results_margins.py settledness only while the race's candidate votes equal total exactly; the days-held rule still applies.",
+  "confirmed_counts": [
+    {"race_key": "2026|NM|H|2", "total": 210632, "accepted": "2026-12-15",
+     "reason": "Wikipedia box unedited since Dec 1 and NM's results site refuses automated requests. NBC News / AP page (last update Dec. 14): 100% expected vote in, total 210,632 (same as our count), Vasquez (D) 58.8%, Cunningham (R) 41.2% (ours 58.75 / 41.25)"}
+  ],
   "_about_confirmed_calls": "Calls a person has confirmed from a second source, for a race whose winner tick is clear but whose status text is wrong. Each calls the race only while results.py finds a tick_only flag for the same party (src/collect/results.py confirm); once the status text is fixed the race agrees on its own and the entry can be removed.",
   "confirmed_calls": [
     {"race_key": "2026|FL|H|20", "party": "D", "winner": "Debbie Wasserman Schultz", "accepted": "2026-12-15",

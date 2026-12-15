@@ -137,7 +137,9 @@ def main(ref):
                 hold.append(f"{k}: settled although its result box doesn't add up ({r.box_error})")
             held = r.get("held_days")
             need = SLOW_COUNT_DAYS if r.st in SLOW_COUNT else SETTLED_DAYS
-            if not (pd.notna(held) and held >= need):
+            # a certified official count settles without the hold (results_margins.settledness)
+            certified = str(r.get("certified")).lower() == "true" and r.source != "wikipedia"
+            if not certified and not (pd.notna(held) and held >= need):
                 hold.append(f"{k}: settled after {held} days held still (rule is {need})")
         for k in sorted(s_new - s_old):
             r = nn.loc[k]
