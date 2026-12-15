@@ -150,14 +150,36 @@ class Georgia(Shared):
 
 @house("LA")
 class Louisiana(Shared):
-    files = ["RacesCandidates_Multiparish.json", "Votes_Multiparish.json"]
+    """November 3 from the files official_senate.py saved, plus the December 12 runoff, which this class fetches
+    itself. A district with no majority on November 3 (LA-5, LA-6) takes its runoff count, the race the forecast's
+    margin is about. On a day without the runoff files it keeps the November count, and runoff() leaves it unscored."""
+    files = ["RacesCandidates_Multiparish.json", "Votes_Multiparish.json",
+             "runoff_RacesCandidates_Multiparish.json", "runoff_Votes_Multiparish.json"]
     TITLE = re.compile(r"^U S REPRESENTATIVE\s*-*\s*" + ORDINAL + r" CONGRESSIONAL DISTRICT$")
+    RUNOFF_DAY = "20261212"
+    RUNOFF_DATA = "https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=" + RUNOFF_DAY + "/{}"
+
+    @classmethod
+    def fetch(cls, st):
+        for n in ("RacesCandidates_Multiparish", "Votes_Multiparish"):
+            get(st, f"runoff_{n}.json", cls.RUNOFF_DATA.format(n + ".htm"))
+            time.sleep(1.0)
 
     @classmethod
     def parse(cls, paths, st):
+        res = cls.parse_election(paths[0], paths[1])
+        if len(paths) > 3 and Path(paths[2]).exists() and Path(paths[3]).exists():
+            ro = cls.parse_election(paths[2], paths[3])
+            for k, c in ro["contests"].items():
+                if k in res["contests"] and runoff(st, res["contests"][k]):
+                    res["contests"][k] = {**c, "as_of": ro["as_of"], "round": f"runoff {cls.RUNOFF_DAY}"}
+        return res
+
+    @classmethod
+    def parse_election(cls, races_path, votes_path):
         lst = lambda x: x if isinstance(x, list) else [x]
-        rc = json.loads(Path(paths[0]).read_text(encoding="utf-8"))["Races"]
-        vt = {r["ID"]: r for r in lst(json.loads(Path(paths[1]).read_text(encoding="utf-8"))["Races"]["Race"])}
+        rc = json.loads(Path(races_path).read_text(encoding="utf-8-sig"))["Races"]
+        vt = {r["ID"]: r for r in lst(json.loads(Path(votes_path).read_text(encoding="utf-8-sig"))["Races"]["Race"])}
         out = {}
         for race in lst(rc["Race"]):
             m = cls.TITLE.match(norm_title(race.get("SpecificTitle")))
@@ -794,6 +816,13 @@ def merge_into_margins(off):
             m.loc[i, list(vals)] = list(vals.values())
         else:   # no Wikipedia box for this district (an unopposed race Wikipedia lists without a box, say)
             m = pd.concat([m, pd.DataFrame([{"race_key": o.race_key, **vals}])], ignore_index=True)
+    # a district the official file says went to a runoff, with no runoff count yet: Wikipedia's box for it is the first
+    # round (leading Democrat vs. leading Republican in a field of ten), so it isn't scored either (LA-5, LA-6 were
+    # scored that way until 2026-12-15)
+    ro = off[off.status.astype(str).str.startswith("no majority")].race_key if len(off) else []
+    i = m.index[m.race_key.isin(ro) & m.source.eq("wikipedia")]
+    m.loc[i, ["margin", "margin_first_choice"]] = np.nan
+    m.loc[i, "issues"] = "first round of a runoff race: not scored"
     m = RM.settledness(m, "house")
     m.to_csv(OUT / "margins_house.csv", index=False)
 

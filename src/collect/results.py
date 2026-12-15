@@ -18,6 +18,7 @@ Vandalism guard: if a race that was called in the previous parse changes winner,
 Run:  python src/collect/results.py            (snapshot + parse)
       python src/collect/results.py parse      (re-parse the latest snapshot)
 """
+import json
 import os
 import re
 import sys
@@ -36,6 +37,7 @@ PAGES = {"senate": "2026_United_States_Senate_elections", "house": "2026_United_
 FINAL = ROOT / "data" / "final"
 OUT = ROOT / "data" / "scorecard"
 OUT.mkdir(parents=True, exist_ok=True)
+ACCEPTED = OUT / "accepted_changes.json"
 LOC = re.compile(r"^(.+?)\s+(\d+|at-large)$")
 
 
@@ -115,6 +117,9 @@ def col(labels, *keys):
 
 TICK_IMG = re.compile(r"green tick|check", re.I)
 HIDDEN = re.compile(r"display:\s*none")
+# A label that opens a later round in the same Candidates cell: Alaska's "Instant runoff :", Louisiana's "Runoff:"
+# (2026-12-15). The rounds before it tick everyone who advanced, so only the last round's ticks name the winner.
+ROUND = re.compile(r"^(?:instant\s+)?runoff\s*:?$|^round\s+\d+\s*:?$", re.I)
 
 
 def has_tick(li):
@@ -128,9 +133,15 @@ def candidates(cell):
     The winner marker is the green tick. Once a state certifies, editors swap the tick for the certified-results style,
     the winner's name in bold plus percentages (MD-1/2/3/7, 2026-11-19, rev 1386631900), so in a cell with no tick at
     all a bold name counts as the marker instead. Bold is ignored whenever any tick is present (ticked winners are bold
-    too), and a bold item with no "(Party)" never becomes a candidate (Louisiana's "General election:" label)."""
+    too), and a bold item with no "(Party)" never becomes a candidate (Louisiana's "General election:" label).
+
+    A cell with more than one round (a runoff or an instant runoff, see ROUND) is read from its last round only: the
+    first round ticks both candidates who advanced."""
     out = []
     items = cell.find_all("li") or [cell]
+    labels = [i for i, li in enumerate(items) if ROUND.match(text(li).replace("▌", "").strip())]
+    if labels:
+        items = items[labels[-1] + 1:]
     tickless = not any(has_tick(li) for li in items)
     for li in items:
         li = BeautifulSoup(str(li), "lxml")  # work on a copy
@@ -242,6 +253,7 @@ def check(df, frozen, chamber):
     if missing or extra or dup:
         raise SystemExit(f"{chamber}: races don't match the frozen forecast: missing {missing} extra {extra} duplicated {dup}")
     df = df.set_index("race_key").loc[frozen.index].reset_index()
+    df = confirm(df)
     # name check (warning only): the called winner should be one of the frozen nominees
     names = {"senate": ("dem", "rep"), "house": ("dem_cand", "rep_cand")}[chamber]
     for _, r in df[df.called].iterrows():
@@ -257,6 +269,29 @@ def check(df, frozen, chamber):
     print(f"{chamber}: {int(df.called.sum())} of {len(df)} called (rev {df.revision.iloc[0]}, page modified {df.page_modified.iloc[0]}); flags {c}")
     for _, r in df[df.flag.isin(["conflict", "multiple_ticks", "tick_only", "status_only"])].iterrows():
         print(f"  [{r.flag}] {r.race_key}: tick {r.winner_name!r} ({r.winner_party}) vs status {r.status!r}")
+    return df
+
+
+def confirm(df):
+    """Calls a person has confirmed from a second source: data/scorecard/accepted_changes.json "confirmed_calls", for a
+    race whose tick is clear but whose status text is wrong (FL-20, 2026-12-15: a Democratic win marked "Democratic
+    loss"). An entry calls the race only while the flag is tick_only and the tick is for the entry's party. Once the
+    status text is fixed the race agrees by itself and the entry does nothing; a tick for anyone else is printed, not called."""
+    if not ACCEPTED.exists():
+        return df
+    entries = json.loads(ACCEPTED.read_text(encoding="utf-8")).get("confirmed_calls", [])
+    df = df.copy()
+    for e in entries:
+        i = df.index[df.race_key == e["race_key"]]
+        if not len(i):
+            continue
+        r = df.loc[i[0]]
+        if r.flag == "tick_only" and r.winner_party == e["party"]:
+            df.loc[i[0], ["called", "flag"]] = [True, "confirmed"]
+        elif r.flag == "agree" and r.winner_party == e["party"]:
+            print(f"  [confirmed_calls] {e['race_key']} now agrees on its own: the entry can be removed")
+        else:
+            print(f"  [confirmed_calls] {e['race_key']}: entry says {e['party']}, page has {r.flag} {r.winner_party!r}: not applied")
     return df
 
 
