@@ -1,12 +1,12 @@
 {
   "jurisdiction.json": {
     "url": "https://results.sos.ga.gov/results/public/api/jurisdictions/Georgia",
-    "retrieved": "2026-12-15T13:21:29",
+    "retrieved": "2026-12-15T23:53:56",
     "bytes": 45932
   },
   "election_data.json": {
     "url": "https://results.sos.ga.gov/results/public/api/elections/Georgia/11032026GeneralAndSpecialElection/data",
-    "retrieved": "2026-12-15T13:21:30",
+    "retrieved": "2026-12-15T23:53:57",
     "bytes": 1302518
   }
 }
