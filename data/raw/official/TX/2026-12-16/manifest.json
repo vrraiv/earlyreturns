@@ -1,0 +1,12 @@
+{
+  "electionConstants.json": {
+    "url": "https://goelect.txelections.civixapps.com/api-ivis-system/api/s3/enr/electionConstants",
+    "retrieved": "2026-12-16T09:20:33",
+    "bytes": 2953
+  },
+  "election.json": {
+    "url": "https://goelect.txelections.civixapps.com/api-ivis-system/api/s3/enr/election/53815",
+    "retrieved": "2026-12-16T09:20:35",
+    "bytes": 1648996
+  }
+}
