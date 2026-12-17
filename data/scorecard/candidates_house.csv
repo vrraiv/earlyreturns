@@ -409,25 +409,25 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|LA|H|4,Democratic,D,Matt Gromlich,14.27,32868.0,32868.0
 2026|LA|H|4,Republican,R,Mike Nichols,3.16,7271.0,7271.0
 2026|LA|H|4,Republican,R,Gordon Heslop,1.12,2571.0,2571.0
-2026|LA|H|5,Democratic,D,Patricia Moore,17.89,40796.0,40796.0
-2026|LA|H|5,Republican,R,Gabe Firment,17.17,39131.0,39131.0
-2026|LA|H|5,Republican,R,Misti Cordell,14.64,33381.0,33381.0
-2026|LA|H|5,Republican,R,Michael Echols,14.44,32915.0,32915.0
-2026|LA|H|5,Republican,R,Stewart Cathey Jr.,12.36,28173.0,28173.0
-2026|LA|H|5,Democratic,D,Antonio Wilson,12.01,27378.0,27378.0
-2026|LA|H|5,Democratic,D,Dan McKay,7.04,16056.0,16056.0
-2026|LA|H|5,Republican,R,Austin Magee,3.47,7920.0,7920.0
-2026|LA|H|5,Republican,R,Oscar Dantzler,0.98,2238.0,2238.0
+2026|LA|H|5,Democratic,D,Patricia Moore,17.89,40786.0,40786.0
+2026|LA|H|5,Republican,R,Gabe Firment,17.17,39126.0,39126.0
+2026|LA|H|5,Republican,R,Misti Cordell,14.64,33371.0,33371.0
+2026|LA|H|5,Republican,R,Michael Echols,14.44,32905.0,32905.0
+2026|LA|H|5,Republican,R,Stewart Cathey Jr.,12.36,28168.0,28168.0
+2026|LA|H|5,Democratic,D,Antonio Wilson,12.01,27373.0,27373.0
+2026|LA|H|5,Democratic,D,Dan McKay,7.04,16051.0,16051.0
+2026|LA|H|5,Republican,R,Austin Magee,3.47,7910.0,7910.0
+2026|LA|H|5,Republican,R,Oscar Dantzler,0.98,2233.0,2233.0
 2026|LA|H|6,Democratic,D,Chauna Banks,19.41,50882.0,50882.0
-2026|LA|H|6,Republican,R,Blake Miguez,19.18,50214.0,50214.0
-2026|LA|H|6,Republican,R,Rick Edmonds,18.81,49242.0,49242.0
-2026|LA|H|6,Democratic,D,Lindsay Garcia,12.8,33544.0,33544.0
-2026|LA|H|6,Republican,R,Stephen Wagley,10.75,28169.0,28169.0
-2026|LA|H|6,Democratic,D,Pat Forbes,9.09,23822.0,23822.0
-2026|LA|H|6,Republican,R,Larry Davis,4.33,11359.0,11359.0
-2026|LA|H|6,Republican,R,Monique Appeaning,3.1,8110.0,8110.0
-2026|LA|H|6,Libertarian,O,Rufus Craig,1.32,3461.0,3461.0
-2026|LA|H|6,Republican,R,Michael Mebruer,1.21,3160.0,3160.0
+2026|LA|H|6,Republican,R,Blake Miguez,19.18,50376.0,50376.0
+2026|LA|H|6,Republican,R,Rick Edmonds,18.81,49420.0,49420.0
+2026|LA|H|6,Democratic,D,Lindsay Garcia,12.8,33632.0,33632.0
+2026|LA|H|6,Republican,R,Stephen Wagley,10.75,28239.0,28239.0
+2026|LA|H|6,Democratic,D,Pat Forbes,9.09,23869.0,23869.0
+2026|LA|H|6,Republican,R,Larry Davis,4.33,11388.0,11388.0
+2026|LA|H|6,Republican,R,Monique Appeaning,3.1,8139.0,8139.0
+2026|LA|H|6,Libertarian,O,Rufus Craig,1.32,3478.0,3478.0
+2026|LA|H|6,Republican,R,Michael Mebruer,1.21,3167.0,3167.0
 2026|ME|H|1,Democratic,D,Chellie Pingree,65.96,252194.0,252194.0
 2026|ME|H|1,Republican,R,Ronald Russell,34.04,130155.0,130155.0
 2026|ME|H|2,Republican,R,Paul LePage,49.9,170419.0,170890.0
@@ -638,7 +638,7 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|NE|H|3,Legal Marijuana Now,O,David Else,2.91,7161.0,7161.0
 2026|NE|H|3,Working People,O,Macey Budke,2.8,6894.0,6894.0
 2026|NV|H|1,Democratic,D,Dina Titus,59.31,142035.0,142035.0
-2026|NV|H|1,Republican,R,Carrie Ann Buck,37.59,90024.0,90024.0
+2026|NV|H|1,Republican,R,Carrie Buck,37.59,90024.0,90024.0
 2026|NV|H|1,Independent,I,"Steven ""Chap"" St John",1.73,4146.0,4146.0
 2026|NV|H|1,Independent,I,"Afzal ""Bobby"" Khan",1.37,3283.0,3283.0
 2026|NV|H|2,Democratic,D,Teresa Benitez-Thompson,50.41,163773.0,163773.0
@@ -1014,9 +1014,9 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|SC|H|1,Republican,R,Jenny Costa Honeycutt,48.63,158751.0,158751.0
 2026|SC|H|1,Libertarian,O,Bill Reeside Jr.,1.64,5351.0,5351.0
 2026|SC|H|1,Write-in,O,Write-in,0.07,218.0,218.0
-2026|SC|H|2,Republican,R,Joe Wilson,49.82,147791.0,147791.0
-2026|SC|H|2,Democratic,D,Zyon Khalifa,48.83,144865.0,144865.0
-2026|SC|H|2,SCWP,O,Dayna Alane Smith,1.24,3674.0,3674.0
+2026|SC|H|2,Republican,R,Joe Wilson,49.8,147785.0,147785.0
+2026|SC|H|2,Democratic,D,Zyon Khalifa,48.85,144945.0,144945.0
+2026|SC|H|2,SCWP,O,Dayna Alane Smith,1.24,3673.0,3673.0
 2026|SC|H|2,Write-in,O,Write-in,0.11,334.0,334.0
 2026|SC|H|3,Republican,R,Sheri Biggs,63.68,173960.0,173960.0
 2026|SC|H|3,Democratic,D,Eunice Lehmacher,34.39,93955.0,93955.0
