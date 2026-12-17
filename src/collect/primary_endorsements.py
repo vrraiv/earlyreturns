@@ -31,6 +31,7 @@ import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from src.collect.common import RAW, ROOT
@@ -73,16 +74,23 @@ def read_text(path):
     return t
 
 
+SHA = {}   # saved file -> sha256 of its bytes (manifest)
+
+
 def files(base, group):
-    """The group's saved files, one per capture actually served (a redirect can serve one capture twice)."""
-    out, seen = [], set()
-    for f in sorted(glob.glob(str(base / group / "*"))):
+    """The group's saved files, one per distinct content. The archive can answer a request for one capture with a
+    later one, and not always with a visible redirect, so a file identical to another may hold the later capture's
+    data. Of identical files only the one with the latest served date is kept: a row may then be first seen late,
+    never early."""
+    best = {}
+    for f in glob.glob(str(base / group / "*")):
         p = Path(f)
-        ts = SERVED.get(f"{p.parent.name}/{p.name}", p.name[:14])
-        if ts not in seen:
-            seen.add(ts)
-            out.append(f)
-    return sorted(out, key=cap_date)
+        k = f"{p.parent.name}/{p.name}"
+        h = SHA.get(k, k)
+        ts = SERVED.get(k, p.name[:14])
+        if h not in best or ts > best[h][0]:
+            best[h] = (ts, f)
+    return sorted((f for _, f in best.values()), key=cap_date)
 
 
 def load_served(base):
@@ -91,6 +99,7 @@ def load_served(base):
     if missing:
         raise ValueError(f"{len(missing)} files lack served_timestamp: run endorsements_538 --served")
     SERVED.update({k: v["served_timestamp"] for k, v in m.items()})
+    SHA.update({k: v["sha256"] for k, v in m.items()})
 
 
 def norm(s):
@@ -504,8 +513,10 @@ def main():
         "gap_first_seen_minus_date_days": {str(c): named[named.cycle == c].gap_days.describe(percentiles=[.5, .9]).round(1).to_dict()
                                            for c in (2016, 2020, 2024)},
         "unmatched_endorsees": names[names.candidate_key == ""].shape[0],
-        "unmatched_in_open_contests": names[(names.candidate_key == "") & [(c, p) in OPEN for c, p in
-                                            zip(names.cycle, names.party)]].endorsee.tolist(),
+        "unmatched_in_open_contests": names[(names.candidate_key == "").to_numpy() & np.array([(c, p) in OPEN for c, p in
+                                            zip(names.cycle, names.party)])].endorsee.tolist(),
+        "rows_dated_after_first_seen": named[named.gap_days < 0][["cycle", "endorser", "endorsee", "date",
+                                                                  "first_seen"]].to_dict("records"),
         "pairs_with_more_than_one_date": {str(c): int((named[named.cycle == c].groupby(["endorser", "state", "endorsee"])
                                                        .date.nunique() > 1).sum()) for c in (2016, 2020, 2024)},
     }

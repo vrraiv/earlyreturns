@@ -1,0 +1,10 @@
+cycle,party,endorsee,closing_date,suspended,same_day
+2008,D,Dodd,2008-01-03,2008-01-03,True
+2008,D,Edwards,2008-01-30,2008-01-30,True
+2008,D,Richardson,2008-01-10,2008-01-10,True
+2008,R,Giuliani,2008-01-30,2008-01-30,True
+2008,R,Romney,2008-02-07,2008-02-07,True
+2008,R,Thompson,2008-01-22,,False
+2012,R,Bachmann,2012-01-04,2012-01-04,True
+2012,R,Pawlenty,2011-08-14,2011-08-13,False
+2012,R,Perry,2012-01-19,2012-01-19,True

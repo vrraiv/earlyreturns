@@ -1,0 +1,92 @@
+{
+ "points_rows": 1398,
+ "points_series": 88,
+ "named_rows": {
+  "2016": 454,
+  "2020": 516,
+  "2024": 337
+ },
+ "page_2016_captures_with_tables": 102,
+ "page_2016_captures_without": 0,
+ "duplicate_keys_within_a_capture": {
+  "2020": 0,
+  "2024": 0
+ },
+ "rows_2020_only_in_script": 10,
+ "rows_2024_missing_from_last_json": 7,
+ "endorsers_with_more_than_one_endorsee": {
+  "2016": 40,
+  "2020": 83,
+  "2024": 15
+ },
+ "june30": {
+  "same": 56,
+  "June 30 zero, no series": 30,
+  "different": 21,
+  "series only": 10,
+  "ambiguous surname": 1
+ },
+ "june30_differences": {
+  "count": 21.0,
+  "mean": -2.52,
+  "std": 7.1,
+  "min": -25.0,
+  "25%": -4.0,
+  "50%": -1.0,
+  "75%": -1.0,
+  "max": 6.0
+ },
+ "closing_entries_2008_2012": 9,
+ "closing_on_suspended_date": 7,
+ "check_2016_candidates": 18,
+ "check_2016_candidates_differing": 11,
+ "gap_first_seen_minus_date_days": {
+  "2016": {
+   "count": 454.0,
+   "mean": 95.2,
+   "std": 173.2,
+   "min": 0.0,
+   "50%": 5.0,
+   "90%": 440.1,
+   "max": 757.0
+  },
+  "2020": {
+   "count": 516.0,
+   "mean": 10.0,
+   "std": 39.6,
+   "min": -210.0,
+   "50%": 1.0,
+   "90%": 24.0,
+   "max": 586.0
+  },
+  "2024": {
+   "count": 337.0,
+   "mean": 158.9,
+   "std": 174.2,
+   "min": 0.0,
+   "50%": 48.0,
+   "90%": 409.0,
+   "max": 734.0
+  }
+ },
+ "unmatched_endorsees": 71,
+ "unmatched_in_open_contests": [
+  "Thompson",
+  "Joe Biden",
+  "Pompeo, Mike"
+ ],
+ "rows_dated_after_first_seen": [
+  {
+   "cycle": 2020,
+   "endorser": "Christopher Cabaldon",
+   "endorsee": "Pete Buttigieg",
+   "date": "2020-09-18",
+   "first_seen": "2020-02-21"
+  }
+ ],
+ "pairs_with_more_than_one_date": {
+  "2016": 2,
+  "2020": 4,
+  "2024": 4
+ }
+}

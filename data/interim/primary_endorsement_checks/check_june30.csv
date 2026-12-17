@@ -1,0 +1,119 @@
+cycle,party,endorsee,running_total_june30,june30_candidate,june30_points,outcome,difference
+1980,R,Reagan,58.0,Ronald Reagan,58.0,same,0.0
+1980,R,Baker,10.0,Howard Baker,10.0,same,0.0
+1980,R,Connally,6.0,John Connally,6.0,same,0.0
+1980,R,Bush,5.0,George H.W. Bush,5.0,same,0.0
+1980,R,Anderson,0.0,John Anderson,0.0,same,0.0
+1980,R,Dole,0.0,Bob Dole,0.0,same,0.0
+1980,R,Pressler,0.0,Larry Pressler,0.0,same,0.0
+1980,R,Ford,0.0,not in the June 30 file,,series only,
+1980,R,,,Lowell Weicker,0.0,"June 30 zero, no series",
+1980,R,,,Phil Crane,0.0,"June 30 zero, no series",
+1980,R,,,Harold Stassen,0.0,"June 30 zero, no series",
+1984,D,Mondale,54.0,Walter Mondale,54.0,same,0.0
+1984,D,Cranston,12.0,Alan Cranston,12.0,same,0.0
+1984,D,Glenn,5.0,John Glenn,5.0,same,0.0
+1984,D,Askew,0.0,Reubin Askew,0.0,same,0.0
+1984,D,Hart,0.0,Gary Hart,0.0,same,0.0
+1984,D,Hollings,0.0,Ernest Hollings,0.0,same,0.0
+1984,D,Jackson,0.0,Jesse Jackson,0.0,same,0.0
+1984,D,,,George McGovern,0.0,"June 30 zero, no series",
+1988,D,Gephardt,23.0,Dick Gephardt,24.0,different,-1.0
+1988,D,Simon,8.0,Paul Simon,8.0,same,0.0
+1988,D,Biden,8.0,Joe Biden,8.0,same,0.0
+1988,D,Hart,5.0,Gary Hart,5.0,same,0.0
+1988,D,Gore,17.0,Al Gore,17.0,same,0.0
+1988,D,Dukakis,6.0,Michael Dukakis,6.0,same,0.0
+1988,D,Jackson,10.0,Jesse Jackson,10.0,same,0.0
+1988,D,Cuomo,1.0,not in the June 30 file,,series only,
+1988,D,Foley,0.0,not in the June 30 file,,series only,
+1988,D,Babbitt,0.0,Bruce Babbitt,0.0,same,0.0
+1988,D,,,Patricia Schroeder,0.0,"June 30 zero, no series",
+1988,D,,,James Traficant,0.0,"June 30 zero, no series",
+1988,D,,,Douglas Applegate,0.0,"June 30 zero, no series",
+1988,D,,,David Duke,0.0,"June 30 zero, no series",
+1988,R,Dole,43.0,Bob Dole,38.0,different,5.0
+1988,R,Bush,60.0,George H.W. Bush,60.0,same,0.0
+1988,R,Kemp,10.0,Jack Kemp,11.0,different,-1.0
+1988,R,Armstrong,5.0,not in the June 30 file,,series only,
+1988,R,Baker,5.0,not in the June 30 file,,series only,
+1988,R,Laxalt,30.0,Paul Laxalt,30.0,same,0.0
+1988,R,du Pont,0.0,Pete du Pont,0.0,same,0.0
+1988,R,,,Alexander Haig,0.0,"June 30 zero, no series",
+1988,R,,,Pat Robertson,0.0,"June 30 zero, no series",
+1988,R,,,Harold Stassen,0.0,"June 30 zero, no series",
+1992,D,Tsongas,2.0,Paul Tsongas,0.0,different,2.0
+1992,D,Harkin,0.0,Tom Harkin,0.0,same,0.0
+1992,D,McCurdy,0.0,not in the June 30 file,,series only,
+1992,D,Kerrey,0.0,Bob Kerrey,0.0,same,0.0
+1992,D,Clinton,0.0,Bill Clinton,0.0,same,0.0
+1992,D,Cuomo,0.0,not in the June 30 file,,series only,
+1992,D,,,Douglas Wilder,0.0,"June 30 zero, no series",
+1992,D,,,Jerry Brown,0.0,"June 30 zero, no series",
+1992,D,,,Eugene McCarthy,0.0,"June 30 zero, no series",
+1996,R,Gramm,46.0,Phil Gramm,46.0,same,0.0
+1996,R,Dole,223.0,Bob Dole,217.0,different,6.0
+1996,R,Wilson,15.0,Pete Wilson,15.0,same,0.0
+1996,R,Alexander,11.0,Lamar Alexander,11.0,same,0.0
+1996,R,Specter,5.0,Arlen Specter,5.0,same,0.0
+1996,R,Powell,0.0,not in the June 30 file,,series only,
+1996,R,Buchanan,0.0,Pat Buchanan,0.0,same,0.0
+1996,R,Lugar,0.0,Richard Lugar,0.0,same,0.0
+1996,R,Forbes,0.0,Steve Forbes,0.0,same,0.0
+1996,R,,,Bob Dornan,0.0,"June 30 zero, no series",
+1996,R,,,Alan Keyes,0.0,"June 30 zero, no series",
+2000,D,Gore,124.0,Al Gore,124.0,same,0.0
+2000,D,Bradley,5.0,Bill Bradley,5.0,same,0.0
+2000,R,Bush,357.0,George W. Bush,382.0,different,-25.0
+2000,R,McCain,26.0,John McCain,26.0,same,0.0
+2000,R,Alexander,23.0,Lamar Alexander,33.0,different,-10.0
+2000,R,Kasich,19.0,not in the June 30 file,,series only,
+2000,R,Quayle,31.0,Dan Quayle,32.0,different,-1.0
+2000,R,Dole,3.0,Elizabeth Dole,4.0,different,-1.0
+2000,R,Hatch,18.0,Orrin Hatch,18.0,same,0.0
+2000,R,Forbes,2.0,Steve Forbes,2.0,same,0.0
+2000,R,Keyes,0.0,Alan Keyes,0.0,same,0.0
+2000,R,,,Bob Smith,0.0,"June 30 zero, no series",
+2000,R,,,Gary Bauer,0.0,"June 30 zero, no series",
+2000,R,,,Pat Buchanan,0.0,"June 30 zero, no series",
+2004,D,Gephardt,39.0,Dick Gephardt,39.0,same,0.0
+2004,D,Kerry,19.0,John Kerry,19.0,same,0.0
+2004,D,Dean,28.0,Howard Dean,28.0,same,0.0
+2004,D,Clark,2.0,Wesley Clark,2.0,same,0.0
+2004,D,Lieberman,16.0,Joe Lieberman,16.0,same,0.0
+2004,D,Braun,2.0,Carol Moseley Braun,2.0,same,0.0
+2004,D,Edwards,17.0,John Edwards,17.0,same,0.0
+2004,D,Sharpton,1.0,Al Sharpton,1.0,same,0.0
+2004,D,Graham,11.0,Bob Graham,11.0,same,0.0
+2004,D,Kucinich,1.0,Dennis Kucinich,1.0,same,0.0
+2008,R,Huckabee,12.0,Mike Huckabee,12.0,same,0.0
+2008,R,McCain,93.0,John McCain,99.0,different,-6.0
+2008,R,Hunter,6.0,Duncan Hunter,6.0,same,0.0
+2008,R,Romney,68.0,Mitt Romney,69.0,different,-1.0
+2008,R,Giuliani,20.0,Rudy Giuliani,21.0,different,-1.0
+2008,R,Thompson,22.0,ambiguous,,ambiguous surname,
+2008,R,Brownback,6.0,Sam Brownback,1.0,different,5.0
+2008,R,,,Ron Paul,0.0,"June 30 zero, no series",
+2008,R,,,Tom Tancredo,0.0,"June 30 zero, no series",
+2008,R,,,Jim Gilmore,0.0,"June 30 zero, no series",
+2008,R,,,Alan Keyes,0.0,"June 30 zero, no series",
+2008,D,Obama,44.0,Barack Obama,45.0,different,-1.0
+2008,D,Clinton,111.0,Hillary Clinton,107.0,different,4.0
+2008,D,Richardson,11.0,Bill Richardson,11.0,same,0.0
+2008,D,Edwards,13.0,John Edwards,14.0,different,-1.0
+2008,D,Dodd,6.0,Chris Dodd,7.0,different,-1.0
+2008,D,Biden,0.0,Joe Biden,15.0,different,-15.0
+2008,D,,,Tom Vilsack,0.0,"June 30 zero, no series",
+2008,D,,,Dennis Kucinich,0.0,"June 30 zero, no series",
+2008,D,,,Mike Gravel,0.0,"June 30 zero, no series",
+2012,R,Romney,37.0,Mitt Romney,42.0,different,-5.0
+2012,R,Paul,5.0,Ron Paul,6.0,different,-1.0
+2012,R,Perry,0.0,Rick Perry,0.0,same,0.0
+2012,R,Santorum,0.0,Rick Santorum,0.0,same,0.0
+2012,R,Bachmann,0.0,Michele Bachmann,0.0,same,0.0
+2012,R,Gingrich,14.0,Newt Gingrich,18.0,different,-4.0
+2012,R,Pawlenty,3.0,not in the June 30 file,,series only,
+2012,R,,,Buddy Roemer,0.0,"June 30 zero, no series",
+2012,R,,,Jon Huntsman,0.0,"June 30 zero, no series",
+2012,R,,,Gary Johnson,0.0,"June 30 zero, no series",
+2012,R,,,Herman Cain,0.0,"June 30 zero, no series",
