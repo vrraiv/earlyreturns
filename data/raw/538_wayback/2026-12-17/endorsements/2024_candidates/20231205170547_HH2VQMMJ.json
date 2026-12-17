@@ -1,0 +1,52 @@
+[
+  {
+    "candidate": "Trump, Donald",
+    "dropout": null,
+    "declared": "yes"
+  },
+  {
+    "candidate": "Haley, Nikki",
+    "dropout": null,
+    "declared": "yes"
+  },
+  {
+    "candidate": "Ramaswamy, Vivek",
+    "dropout": null,
+    "declared": "yes"
+  },
+  {
+    "candidate": "DeSantis, Ron",
+    "dropout": null,
+    "declared": "yes"
+  },
+  {
+    "candidate": "Pence, Mike",
+    "dropout": "2023-10-28",
+    "declared": "yes"
+  },
+  {
+    "candidate": "Pompeo, Mike",
+    "dropout": "2023-04-14",
+    "declared": null
+  },
+  {
+    "candidate": "Hutchinson, Asa",
+    "dropout": null,
+    "declared": "yes"
+  },
+  {
+    "candidate": "Scott, Tim",
+    "dropout": "2023-11-12",
+    "declared": "yes"
+  },
+  {
+    "candidate": "Burgum, Doug",
+    "dropout": "2023-12-04",
+    "declared": "yes"
+  },
+  {
+    "candidate": "Will Hurd",
+    "dropout": "2023-10-09",
+    "declared": "yes"
+  }
+]
