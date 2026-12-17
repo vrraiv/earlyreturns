@@ -2177,7 +2177,7 @@ endorser names for 2008 and 2012.
 
 These changes to the rules above were made after the raw captures had been read for their layout, and are declared
 as such. They are made before the table is built, but they are suggested by the data, so the owner is asked to
-confirm them. No row has been compared with a result.
+confirm them. The owner confirmed them on December 18, 2026, after the build. No row has been compared with a result.
 
 The reading showed four things the rules did not foresee. First, the historical part of the 2016 tracker is not a
 list of endorsements. Each candidate's series is a list of entries, each with a date, a day counted from the Iowa
@@ -2219,8 +2219,8 @@ The amendments:
 
 ### The build (December 18, 2026)
 
-The table was built under the rules as amended (`src/collect/primary_endorsements.py`), which the owner has yet to
-confirm. It has 1,398 rows of kind `points` for the 12 party-years from 1980 to 2012, in 88 candidate series, and
+The table was built under the rules as amended (`src/collect/primary_endorsements.py`), which the owner
+confirmed after the build. It has 1,398 rows of kind `points` for the 12 party-years from 1980 to 2012, in 88 candidate series, and
 1,307 named endorsements: 454 for 2016 (245 Democratic, 209 Republican), 516 for 2020 and 337 for 2024. The pool of
 potential endorsers for 2020 and 2024 is in `primary_endorser_pool.csv`, the categories tracked in each contest in
 `primary_endorsers_tracked.csv`, and the checks in `data/interim/primary_endorsement_checks/`. No row was compared
