@@ -130,9 +130,10 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|VA|S|regular,Democratic,D,Mark Warner,61.6,2251718.0,2251718.0
 2026|VA|S|regular,Republican,R,Bert Mizusawa,38.13,1393864.0,1393864.0
 2026|VA|S|regular,Write-in,O,Write-in,0.27,9801.0,9801.0
-2026|WV|S|regular,Republican,R,Shelley Moore Capito,58.3,266772.0,266772.0
-2026|WV|S|regular,Democratic,D,Rachel Fetty Anderson,37.95,173656.0,173656.0
+2026|WV|S|regular,Republican,R,Shelley Moore Capito,58.28,266772.0,266772.0
+2026|WV|S|regular,Democratic,D,Rachel Fetty Anderson,37.94,173656.0,173656.0
 2026|WV|S|regular,Constitution,O,S. Marshall Wilson,3.75,17183.0,17183.0
+2026|WV|S|regular,Write-in,O,Write-in,0.03,135.0,135.0
 2026|WY|S|regular,Republican,R,Harriet Hageman,64.88,122174.0,122174.0
 2026|WY|S|regular,Democratic,D,James Byrd,34.57,65105.0,65105.0
 2026|WY|S|regular,Write-in,O,Write-in,0.55,1039.0,1039.0
