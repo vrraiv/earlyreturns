@@ -2137,7 +2137,7 @@ the card had it, to before any fit. The owner confirmed the move the same day: t
 collected, and pretending otherwise would be a thin pretense. The raw captures are committed to git, as the
 FiveThirtyEight poll files are (rule 10).
 
-### Collection rules (proposed, December 17, 2026; to be agreed before the table is built)
+### Collection rules (agreed with the owner, December 17, 2026, before the table was built)
 
 1. **Raw copies.** Every distinct archive capture of each tracker's data files, script and page is saved, not only the
    last (`src/collect/endorsements_538.py`). The fetch parses nothing.
@@ -2161,7 +2161,11 @@ FiveThirtyEight poll files are (rule 10).
    capture is kept beside the date, so the gap between the two can be reported. Which of the two a fit uses is decided
    with the weights.
 9. **Nothing is compared with a result.** The June 30 file's money and result columns are not used. Its endorsement
-   points serve only as a check on the historical part at June 30 of each pre-election year.
+   points serve only as a check on how the historical part is read from the 2016 tracker's script. For each candidate,
+   the points of every event dated on or before June 30 of the year before the election are summed and set beside
+   that candidate's `endorsement_points` in the June 30 file. A match is evidence that dates, candidates and points
+   were read correctly. A mismatch may come from the reading or from a revision of the series between the two
+   publications; every mismatch is reported, and none is corrected to fit.
 10. **Terms (DA-8).** Entries in `DATA.md` and `LICENSE-DATA.md` come before anything is committed. Whether the raw
     captures are committed, as the FiveThirtyEight poll files are, or kept out of git with a committed manifest, as
     the linked stores are, is the owner's call.
