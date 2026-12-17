@@ -2133,7 +2133,9 @@ item b (collect); the tick on item b is the owner's. Question 3 no longer arises
 
 Question 2 is not settled by this. The collection keeps FiveThirtyEight's category and points on every row, so any
 of the three scales can be computed from it later. That moves the choice of weights from before any data is read, as
-the card had it, to before any fit. The owner is asked to confirm the move.
+the card had it, to before any fit. The owner confirmed the move the same day: the data cannot be unknown once it is
+collected, and pretending otherwise would be a thin pretense. The raw captures are committed to git, as the
+FiveThirtyEight poll files are (rule 10).
 
 ### Collection rules (proposed, December 17, 2026; to be agreed before the table is built)
 
