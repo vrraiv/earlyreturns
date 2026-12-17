@@ -20,10 +20,13 @@ is missing. Nothing here parses an endorsement.
 The June 30 file (endorsements-june-30.csv, FiveThirtyEight's GitHub repository, CC BY 4.0) is saved to
 data/raw/538_github/<date>/.
 
-    python -m src.collect.endorsements_538
+    python -m src.collect.endorsements_538             fetch
+    python -m src.collect.endorsements_538 --served    record the capture each saved file really came from
 """
 import hashlib
 import json
+import re
+import sys
 import time
 
 from src.collect.common import RAW, SESSION, TODAY, fetch
@@ -87,6 +90,41 @@ def get(url):
     return None
 
 
+def served(base=None):
+    """The archive answers a request for a capture it cannot serve with a redirect to the nearest one, which the
+    fetch followed. Record, for every saved file, the capture actually served (`served_timestamp`): the requested
+    one, or the one the redirect named. Run after main(); rerunning checks only files not yet checked."""
+    base = base or sorted((RAW / "538_wayback").glob("*/endorsements/manifest.json"))[-1].parent
+    mf = base / "manifest.json"
+    manifest = json.loads(mf.read_text())
+    for i, (name, v) in enumerate(sorted(manifest.items())):
+        if "served_timestamp" in v:
+            continue
+        for attempt in range(5):
+            try:
+                r = SESSION.get(v["url"], timeout=120, allow_redirects=False, stream=True)
+                r.close()
+                if r.status_code in (301, 302):
+                    m = re.search(r"/web/(\d{14})id_/", r.headers.get("location", ""))
+                    if m:
+                        v["served_timestamp"] = m.group(1)
+                        break
+                elif r.status_code == 200:
+                    v["served_timestamp"] = v["timestamp"]
+                    break
+            except Exception:  # noqa: BLE001
+                pass
+            time.sleep(10 * (attempt + 1))
+        if i % 25 == 0:
+            mf.write_text(json.dumps(manifest, indent=1, sort_keys=True))
+            print(f"  {i + 1} of {len(manifest)}", flush=True)
+        time.sleep(1)
+    mf.write_text(json.dumps(manifest, indent=1, sort_keys=True))
+    moved = sum(1 for v in manifest.values() if v.get("served_timestamp") not in (None, v["timestamp"]))
+    print(f"checked {sum(1 for v in manifest.values() if 'served_timestamp' in v)} of {len(manifest)}; "
+          f"{moved} served from another capture", flush=True)
+
+
 def main():
     base = RAW / "538_wayback" / TODAY / "endorsements"
     base.mkdir(parents=True, exist_ok=True)
@@ -126,4 +164,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    served() if sys.argv[1:] == ["--served"] else main()

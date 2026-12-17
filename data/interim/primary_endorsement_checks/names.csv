@@ -1,0 +1,133 @@
+cycle,party,endorsee,candidate_key,matched_by
+1980,R,Anderson,,cycle not in primary_candidates.csv
+1980,R,Baker,,cycle not in primary_candidates.csv
+1980,R,Bush,,cycle not in primary_candidates.csv
+1980,R,Connally,,cycle not in primary_candidates.csv
+1980,R,Dole,,cycle not in primary_candidates.csv
+1980,R,Ford,,cycle not in primary_candidates.csv
+1980,R,Pressler,,cycle not in primary_candidates.csv
+1980,R,Reagan,,cycle not in primary_candidates.csv
+1984,D,Askew,,cycle not in primary_candidates.csv
+1984,D,Cranston,,cycle not in primary_candidates.csv
+1984,D,Glenn,,cycle not in primary_candidates.csv
+1984,D,Hart,,cycle not in primary_candidates.csv
+1984,D,Hollings,,cycle not in primary_candidates.csv
+1984,D,Jackson,,cycle not in primary_candidates.csv
+1984,D,Mondale,,cycle not in primary_candidates.csv
+1988,D,Babbitt,,cycle not in primary_candidates.csv
+1988,D,Biden,,cycle not in primary_candidates.csv
+1988,D,Cuomo,,cycle not in primary_candidates.csv
+1988,D,Dukakis,,cycle not in primary_candidates.csv
+1988,D,Foley,,cycle not in primary_candidates.csv
+1988,D,Gephardt,,cycle not in primary_candidates.csv
+1988,D,Gore,,cycle not in primary_candidates.csv
+1988,D,Hart,,cycle not in primary_candidates.csv
+1988,D,Jackson,,cycle not in primary_candidates.csv
+1988,D,Simon,,cycle not in primary_candidates.csv
+1988,R,Armstrong,,cycle not in primary_candidates.csv
+1988,R,Baker,,cycle not in primary_candidates.csv
+1988,R,Bush,,cycle not in primary_candidates.csv
+1988,R,Dole,,cycle not in primary_candidates.csv
+1988,R,Kemp,,cycle not in primary_candidates.csv
+1988,R,Laxalt,,cycle not in primary_candidates.csv
+1988,R,du Pont,,cycle not in primary_candidates.csv
+1992,D,Clinton,,cycle not in primary_candidates.csv
+1992,D,Cuomo,,cycle not in primary_candidates.csv
+1992,D,Harkin,,cycle not in primary_candidates.csv
+1992,D,Kerrey,,cycle not in primary_candidates.csv
+1992,D,McCurdy,,cycle not in primary_candidates.csv
+1992,D,Tsongas,,cycle not in primary_candidates.csv
+1996,R,Alexander,,cycle not in primary_candidates.csv
+1996,R,Buchanan,,cycle not in primary_candidates.csv
+1996,R,Dole,,cycle not in primary_candidates.csv
+1996,R,Forbes,,cycle not in primary_candidates.csv
+1996,R,Gramm,,cycle not in primary_candidates.csv
+1996,R,Lugar,,cycle not in primary_candidates.csv
+1996,R,Powell,,cycle not in primary_candidates.csv
+1996,R,Specter,,cycle not in primary_candidates.csv
+1996,R,Wilson,,cycle not in primary_candidates.csv
+2000,D,Bradley,,cycle not in primary_candidates.csv
+2000,D,Gore,,cycle not in primary_candidates.csv
+2000,R,Alexander,,cycle not in primary_candidates.csv
+2000,R,Bush,,cycle not in primary_candidates.csv
+2000,R,Dole,,cycle not in primary_candidates.csv
+2000,R,Forbes,,cycle not in primary_candidates.csv
+2000,R,Hatch,,cycle not in primary_candidates.csv
+2000,R,Kasich,,cycle not in primary_candidates.csv
+2000,R,Keyes,,cycle not in primary_candidates.csv
+2000,R,McCain,,cycle not in primary_candidates.csv
+2000,R,Quayle,,cycle not in primary_candidates.csv
+2004,D,Braun,,cycle not in primary_candidates.csv
+2004,D,Clark,,cycle not in primary_candidates.csv
+2004,D,Dean,,cycle not in primary_candidates.csv
+2004,D,Edwards,,cycle not in primary_candidates.csv
+2004,D,Gephardt,,cycle not in primary_candidates.csv
+2004,D,Graham,,cycle not in primary_candidates.csv
+2004,D,Kerry,,cycle not in primary_candidates.csv
+2004,D,Kucinich,,cycle not in primary_candidates.csv
+2004,D,Lieberman,,cycle not in primary_candidates.csv
+2004,D,Sharpton,,cycle not in primary_candidates.csv
+2008,D,Biden,joe-biden,surname
+2008,D,Clinton,hillary-clinton,surname
+2008,D,Dodd,chris-dodd,surname
+2008,D,Edwards,john-edwards,surname
+2008,D,Obama,barack-obama,surname
+2008,D,Richardson,bill-richardson,surname
+2008,R,Brownback,sam-brownback,surname
+2008,R,Giuliani,rudy-giuliani,surname
+2008,R,Huckabee,mike-huckabee,surname
+2008,R,Hunter,duncan-hunter,surname
+2008,R,McCain,john-mccain,surname
+2008,R,Romney,mitt-romney,surname
+2008,R,Thompson,,not in primary_candidates.csv
+2012,R,Bachmann,michele-bachmann,surname
+2012,R,Gingrich,newt-gingrich,surname
+2012,R,Paul,ron-paul,surname
+2012,R,Pawlenty,tim-pawlenty,surname
+2012,R,Perry,rick-perry,surname
+2012,R,Romney,mitt-romney,surname
+2012,R,Santorum,rick-santorum,surname
+2016,D,Bernie Sanders,bernie-sanders,full name
+2016,D,Hillary Clinton,hillary-clinton,full name
+2016,D,Joe Biden,,not in primary_candidates.csv
+2016,D,Martin O'Malley,martin-o-malley,full name
+2016,R,Ben Carson,ben-carson,full name
+2016,R,Carly Fiorina,carly-fiorina,full name
+2016,R,Chris Christie,chris-christie,full name
+2016,R,Donald Trump,donald-trump,full name
+2016,R,Jeb Bush,jeb-bush,full name
+2016,R,John Kasich,john-kasich,full name
+2016,R,Lindsey Graham,lindsey-graham,full name
+2016,R,Marco Rubio,marco-rubio,full name
+2016,R,Mike Huckabee,mike-huckabee,full name
+2016,R,Rand Paul,rand-paul,full name
+2016,R,Rick Perry,rick-perry,full name
+2016,R,Rick Santorum,rick-santorum,full name
+2016,R,Scott Walker,scott-walker,full name
+2016,R,Ted Cruz,ted-cruz,full name
+2020,D,Amy Klobuchar,amy-klobuchar,full name
+2020,D,Bernie Sanders,bernie-sanders,full name
+2020,D,Beto O'Rourke,beto-o-rourke,full name
+2020,D,Cory Booker,cory-booker,full name
+2020,D,Elizabeth Warren,elizabeth-warren,full name
+2020,D,Eric Swalwell,eric-swalwell,full name
+2020,D,Jay Inslee,jay-inslee,full name
+2020,D,Joe Biden,joe-biden,full name
+2020,D,John Delaney,john-delaney,full name
+2020,D,John Hickenlooper,john-hickenlooper,full name
+2020,D,Julian Castro,julian-castro,full name
+2020,D,Kamala Harris,kamala-harris,full name
+2020,D,Kirsten Gillibrand,kirsten-gillibrand,full name
+2020,D,Michael Bennet,michael-bennet,full name
+2020,D,Michael Bloomberg,michael-bloomberg,full name
+2020,D,Pete Buttigieg,pete-buttigieg,full name
+2020,D,Steve Bullock,steve-bullock,full name
+2020,D,Tom Steyer,tom-steyer,full name
+2024,R,"Burgum, Doug",doug-burgum,full name
+2024,R,"DeSantis, Ron",ron-desantis,full name
+2024,R,"Haley, Nikki",nikki-haley,full name
+2024,R,"Pence, Mike",mike-pence,full name
+2024,R,"Pompeo, Mike",,not in primary_candidates.csv
+2024,R,"Ramaswamy, Vivek",vivek-ramaswamy,full name
+2024,R,"Scott, Tim",tim-scott,full name
+2024,R,"Trump, Donald",donald-trump,full name

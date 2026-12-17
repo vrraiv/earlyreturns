@@ -2172,3 +2172,105 @@ FiveThirtyEight poll files are (rule 10).
 
 The Wikipedia lists and academic collections are the next availability check, after this collection. They may supply
 endorser names for 2008 and 2012.
+
+### Amendments after the raw data was first read (December 17, 2026)
+
+These changes to the rules above were made after the raw captures had been read for their layout, and are declared
+as such. They are made before the table is built, but they are suggested by the data, so the owner is asked to
+confirm them. The owner confirmed them on December 18, 2026, after the build. No row has been compared with a result.
+
+The reading showed four things the rules did not foresee. First, the historical part of the 2016 tracker is not a
+list of endorsements. Each candidate's series is a list of entries, each with a date, a day counted from the Iowa
+caucuses, a running total of points and the points of that day. The day's points are net, so they can be negative
+(an endorser who switched or left), and a series that began more than a year before Iowa opens with a balance, dated
+at the start of that year and given twice. Most series of candidates who left the race end with an entry of zero
+points at which the running total falls. Second, the 2020 and 2024 files list every potential endorser, with the
+endorsee and date blank for those who had endorsed no one. Third, the 2020 tracker overwrites an endorsement when
+the endorser switches, and its script (151 of 167 captures) holds the same data as its files, at many more dates.
+Fourth, the 2016 page gives each candidate's endorsers by name, with a year on the candidate's first row only.
+
+The amendments:
+
+- **Rule 3, two kinds of row.** A row of kind `endorsement` is one named endorsement (2016, 2020 and 2024). A row of
+  kind `points` is one published entry of the historical part, with its date, the running total, the day's points as
+  published and the change in the running total from the entry before. The opening balance and the closing entry are
+  kept and marked. The repeated opening entry is kept once. These rows are not called endorsements anywhere.
+- **Rule 4, the pool.** The potential endorsers in the 2020 and 2024 files, with or without an endorsement, go to a
+  separate file, `data/interim/primary_endorser_pool.csv`, one row per person and capture span. The table of
+  categories tracked is built from it for those two cycles.
+- **Rule 5, the historical part.** No split into offices is attempted. The tracker gives a total by office for each
+  candidate, but its unit does not match the running totals (one candidate shows 30 House members against a highest
+  total of 14 points), so it is not used until that is understood. Whether each closing entry falls on the
+  candidate's `suspended` date in `primary_candidates.csv` (2008 and 2012) is reported, without interpretation.
+- **Rule 6, the key.** A named endorsement is identified by endorser, state, endorsee and date, not by office, so an
+  endorser whose office changed is not split in two. For 2020, the rows of the CSV, the JSON and the script are
+  pooled across all captures, and the number found only in the script is reported. For 2024, every endorsement in an
+  earlier capture is checked against the last file.
+- **The 2016 names.** The named 2016 rows come from the page's table. The year of each row is inferred from the
+  candidate's first row and the order of the dates, and the rows are then checked against the script: the count by
+  office on each date should match.
+- **Rule 8, the 2020 timestamp.** The 2020 JSON and script carry a `timestamp` for each row, which is kept. It may
+  say when a row was entered, which bears on the open question of what the date is.
+- **Rule 9, the check.** The published running total at the last entry on or before June 30 of the year before the
+  election is compared with the June 30 file's `endorsement_points`, candidates matched within cycle and party by
+  surname. Summing the day's points would miss the opening balances.
+- **Reconciliation.** For each capture, the built rows must reproduce that source's own count of endorsements, and
+  for 2016 the script's totals.
+
+### The build (December 18, 2026)
+
+The table was built under the rules as amended (`src/collect/primary_endorsements.py`), which the owner
+confirmed after the build. It has 1,398 rows of kind `points` for the 12 party-years from 1980 to 2012, in 88 candidate series, and
+1,307 named endorsements: 454 for 2016 (245 Democratic, 209 Republican), 516 for 2020 and 337 for 2024. The pool of
+potential endorsers for 2020 and 2024 is in `primary_endorser_pool.csv`, the categories tracked in each contest in
+`primary_endorsers_tracked.csv`, and the checks in `data/interim/primary_endorsement_checks/`. No row was compared
+with a result.
+
+There were five runs, all on December 18, and each changed only how captures were dated or how the checks were made.
+The first used the capture dates in the file names. The second used the dates recorded by the served pass (below). The
+third also treated identical files as one capture, which took the 2016 page from 105 captures to 102. The fourth and
+fifth added the checks after the drop-out finding (below), decoded HTML entities in the 2016 page, and narrowed the
+search for duplicates. The row counts above were the same in every run.
+
+- **A fault in the raw captures.** The Internet Archive answers a request for a capture it cannot serve with the
+  nearest one, and the fetch followed the redirect without recording it. A file named for March 8, 2020 held the data
+  of March 12, for example, so that about 40 rows of 2020 appeared to have been seen before the date 538 gave them. A
+  second pass (`endorsements_538.py --served`) recorded the capture each file came from: 9 of the 683 were served from
+  another capture. That pass is not reliable on its own, since the archive redirected the March 8 file on some
+  requests and not on others. The build therefore also treats any two saved files of a group with identical bytes as
+  one, dated at the later of the two, so that a row can be first seen late but never early. After both corrections,
+  no 2020 row carries a timestamp later than the capture that holds it. One row remains dated after the capture that
+  first shows it: a 2020 endorsement dated September 18, 2020 in a script captured on February 21, 2020. It is likely
+  a typo in 538's data and is kept as published.
+- **Reconciliation.** The last capture of each tracker is reproduced exactly: 408 endorsements for 2020 (December 9,
+  2020) and 330 for 2024 (March 6, 2025). No capture has two rows with the same key. For earlier captures the table
+  is dated by day, while several captures can fall on one day, so the rows the table shows as seen on a day can exceed
+  one capture's count: they do in 33 of the 162 captures of 2020 and in none of the 14 of 2024.
+- **Dating and switches.** Every named endorsement has a date. Ten 2020 endorsements appear only in the tracker's
+  script, and seven 2024 endorsements seen in earlier captures are missing from the last file. Endorsers with more
+  than one endorsee number 40 in 2016, 83 in 2020 and 15 in 2024. The same endorser and endorsee appear with two dates
+  in 10 cases (2, 4 and 4), which are likely corrections by 538. One endorser appears under two spellings (William
+  Lacy Clay Jr., 2020, renamed on July 23, 2019); the two rows do not overlap in time and are kept as published. The
+  gap between 538's date and the first capture that shows a row has a median of 5 days in 2016, 1 day in 2020 and 48
+  days in 2024. The 90th percentiles (440, 24 and 409 days) come mostly from endorsements made before the first
+  capture of each tracker.
+- **The 2016 page against the script.** The script's entries for a candidate after the drop-out are endorsers
+  leaving: the candidate's points fall on those dates while the counts by office still rise. Compared up to each
+  drop-out, the page's named rows reproduce the script's count by office on every date for 16 of the 18 candidates,
+  among them Cruz (44 endorsements on 35 dates), Rubio and Bush. That is fair evidence that the names, offices and
+  inferred years are read correctly. Clinton and Biden differ. The page shows a few more Clinton endorsements than the
+  script in early 2015 (53 House members against 49 on January 29, 2015, and 232 against 226 overall), and Biden, who
+  did not run, has one governor fewer on the page. These differences are reported, not corrected.
+- **Rule 9, the June 30 check.** Of the 118 candidate rows compared, 56 agree exactly and 30 more are candidates with
+  no series and zero points in the June 30 file. Ten series have no June 30 row (candidates who entered later) and one
+  surname is ambiguous (Thompson, 2008 R). The other 21 differ. The median difference is one point, the script below
+  the file, and 10 of the 21 differ by one point. The larger ones are Bush 2000 (357 against 382), Biden 2008 (0
+  against 15), Alexander 2000 (23 against 33), McCain 2008 (93 against 99) and Brownback 2008 (6 against 1).
+  Differences of a point or so in both directions look more like revisions of the series between the two publications
+  than errors in reading it, but the check cannot settle which.
+- **Rule 5, closing entries.** Of the nine closing entries in 2008 and 2012, seven fall on the candidate's `suspended`
+  date in `primary_candidates.csv`. Pawlenty's is a day later (August 14 against August 13, 2011), and Thompson's
+  cannot be matched by surname alone.
+- **Rule 7, names.** Every endorsee in the seven open contests is matched to `primary_candidates.csv` except three: the
+  surname Thompson (2008 R, which the source gives without a first name), Joe Biden in 2016 and Mike Pompeo in 2024,
+  neither of whom ran. The cycles before 2008 are not in that file.
