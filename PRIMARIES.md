@@ -2124,3 +2124,45 @@ These questions are open. The first two have to be settled before any endorsemen
    falls inside this availability check.
 4. **Checklist item b.** Collect, or stop. FiveThirtyEight's data appears to cover all seven contests with dates, though
    2008 and 2012 only as weighted points. That would support collecting, subject to the dating questions above.
+
+### The owner's decision (December 17, 2026)
+
+The owner chose to take everything: every endorser FiveThirtyEight tracked, in every cycle it covers, is collected,
+and a way is to be found to use as much of it as exists. That answers question 1 (the wider set where it exists) and
+item b (collect); the tick on item b is the owner's. Question 3 no longer arises, since the data will now be read.
+
+Question 2 is not settled by this. The collection keeps FiveThirtyEight's category and points on every row, so any
+of the three scales can be computed from it later. That moves the choice of weights from before any data is read, as
+the card had it, to before any fit. The owner is asked to confirm the move.
+
+### Collection rules (proposed, December 17, 2026; to be agreed before the table is built)
+
+1. **Raw copies.** Every distinct archive capture of each tracker's data files, script and page is saved, not only the
+   last (`src/collect/endorsements_538.py`). The fetch parses nothing.
+2. **Cycles.** Everything FiveThirtyEight covers: the 12 party-years from 1980 to 2012 in the historical part of the
+   2016 tracker, 2016 D and R, 2020 D and 2024 R. The seven open contests are marked. The other cycles are kept for
+   description and are not fitted.
+3. **One row per endorsement** in `data/interim/primary_endorsements.csv`. Each row has the cycle, party, endorsee,
+   endorser (blank where the source has no names), FiveThirtyEight's office or category as published, a common office
+   (governor, senator, House member or other), FiveThirtyEight's points as published, its date, the first and last
+   capture in which the row appears, and the source.
+4. **Who was tracked.** A table by contest of the categories FiveThirtyEight tracked, so that a missing endorsement is
+   never read as none. Governors and members of Congress only, to 2016; the 2020 set in 2020; the same with cabinet
+   members in 2024; DNC members in Democratic contests only.
+5. **The historical part.** Kept as dated weighted points with no endorser, as published. Whether each event's points
+   split into offices in only one way is checked and reported. No split is imposed.
+6. **Switches and leaving office.** A row is kept if it appears in any capture. An endorsement in an earlier capture
+   and absent from a later one keeps its last capture. A later endorsement by the same endorser is a separate row.
+7. **Endorsees.** Matched to `data/interim/primary_candidates.csv` by name, with every match listed. Endorsees missing
+   from that file are kept.
+8. **Dates as known.** A forecast on day d sees the rows whose FiveThirtyEight date is on or before d. The first
+   capture is kept beside the date, so the gap between the two can be reported. Which of the two a fit uses is decided
+   with the weights.
+9. **Nothing is compared with a result.** The June 30 file's money and result columns are not used. Its endorsement
+   points serve only as a check on the historical part at June 30 of each pre-election year.
+10. **Terms (DA-8).** Entries in `DATA.md` and `LICENSE-DATA.md` come before anything is committed. Whether the raw
+    captures are committed, as the FiveThirtyEight poll files are, or kept out of git with a committed manifest, as
+    the linked stores are, is the owner's call.
+
+The Wikipedia lists and academic collections are the next availability check, after this collection. They may supply
+endorser names for 2008 and 2012.
