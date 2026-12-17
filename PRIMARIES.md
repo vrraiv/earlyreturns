@@ -2280,7 +2280,9 @@ search for duplicates. The row counts above were the same in every run.
 ### Scope (the owner's choice, December 18, 2026)
 
 The owner chose both places the card named: PP-7's exit rule and the state model's momentum. The rules below are a
-draft, written before anything was fitted, and are not yet agreed. Seven contests cannot support a menu of
+draft, written before anything was fitted, and are not yet agreed. On December 18, 2026 the owner paused the work here, before
+any fit: money (DA-14) and endorsements are to enter the model together under a new card, PP-15, with DA-14 done first.
+The draft below is kept as the starting point for PP-15 and is revised there. Seven contests cannot support a menu of
 specifications, so each entry point gets one, with its expected sign and its adoption rule written first.
 
 ### What had been seen when this was written
@@ -2363,7 +2365,10 @@ set on two. Both are left out of anything fitted.
     only once a collector for 2028 endorsements exists, built to the same definitions (public, first choice,
     governors, senators and House members, dated). Until then an adopted term is historical only.
 
-### Open for the owner
+### Open for the owner (answered December 18, 2026)
+
+The owner's answer to all three: pause before the fit, and do the fit under PP-15 after DA-14, with money and
+endorsements together. The questions are kept as asked.
 
 1. **The exit rule's timing.** The owner deferred the exit rule's rework to the round with DA-14's money data (section
    5). Rules 4 to 6 would refit that rule now, with five values already on 39 withdrawals and only the national
