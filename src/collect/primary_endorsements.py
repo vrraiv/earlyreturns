@@ -301,6 +301,10 @@ def pool_rows(cycle, party, caps):
 
 # ---------------------------------------------------------------- candidates (rule 7)
 
+HAND = {(2008, "R", "Thompson"): ("fred-thompson", "by hand: the series closes on 2008-01-22, Fred Thompson's suspension "
+                                                   "date, and stands at 22 points at June 30, 2007, Fred's 22 in the June 30 file")}
+
+
 def match_candidates(df):
     cands = pd.read_csv(INTERIM / "primary_candidates.csv")
     keys = []
@@ -310,7 +314,9 @@ def match_candidates(df):
         name = norm(display_name(endorsee))
         full = pool[pool.candidate.map(lambda c: norm(c) == name)]
         how = ""
-        if len(full) == 1:
+        if (cycle, party, endorsee) in HAND:
+            key, how = HAND[(cycle, party, endorsee)]
+        elif len(full) == 1:
             key, how = full.candidate_key.iloc[0], "full name"
         else:
             sur = pool[pool.candidate.map(lambda c: norm(c)[-1:] == name[-1:])] if name else pool.iloc[0:0]
