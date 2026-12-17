@@ -2172,3 +2172,47 @@ FiveThirtyEight poll files are (rule 10).
 
 The Wikipedia lists and academic collections are the next availability check, after this collection. They may supply
 endorser names for 2008 and 2012.
+
+### Amendments after the raw data was first read (December 17, 2026)
+
+These changes to the rules above were made after the raw captures had been read for their layout, and are declared
+as such. They are made before the table is built, but they are suggested by the data, so the owner is asked to
+confirm them. No row has been compared with a result.
+
+The reading showed four things the rules did not foresee. First, the historical part of the 2016 tracker is not a
+list of endorsements. Each candidate's series is a list of entries, each with a date, a day counted from the Iowa
+caucuses, a running total of points and the points of that day. The day's points are net, so they can be negative
+(an endorser who switched or left), and a series that began more than a year before Iowa opens with a balance, dated
+at the start of that year and given twice. Most series of candidates who left the race end with an entry of zero
+points at which the running total falls. Second, the 2020 and 2024 files list every potential endorser, with the
+endorsee and date blank for those who had endorsed no one. Third, the 2020 tracker overwrites an endorsement when
+the endorser switches, and its script (151 of 167 captures) holds the same data as its files, at many more dates.
+Fourth, the 2016 page gives each candidate's endorsers by name, with a year on the candidate's first row only.
+
+The amendments:
+
+- **Rule 3, two kinds of row.** A row of kind `endorsement` is one named endorsement (2016, 2020 and 2024). A row of
+  kind `points` is one published entry of the historical part, with its date, the running total, the day's points as
+  published and the change in the running total from the entry before. The opening balance and the closing entry are
+  kept and marked. The repeated opening entry is kept once. These rows are not called endorsements anywhere.
+- **Rule 4, the pool.** The potential endorsers in the 2020 and 2024 files, with or without an endorsement, go to a
+  separate file, `data/interim/primary_endorser_pool.csv`, one row per person and capture span. The table of
+  categories tracked is built from it for those two cycles.
+- **Rule 5, the historical part.** No split into offices is attempted. The tracker gives a total by office for each
+  candidate, but its unit does not match the running totals (one candidate shows 30 House members against a highest
+  total of 14 points), so it is not used until that is understood. Whether each closing entry falls on the
+  candidate's `suspended` date in `primary_candidates.csv` (2008 and 2012) is reported, without interpretation.
+- **Rule 6, the key.** A named endorsement is identified by endorser, state, endorsee and date, not by office, so an
+  endorser whose office changed is not split in two. For 2020, the rows of the CSV, the JSON and the script are
+  pooled across all captures, and the number found only in the script is reported. For 2024, every endorsement in an
+  earlier capture is checked against the last file.
+- **The 2016 names.** The named 2016 rows come from the page's table. The year of each row is inferred from the
+  candidate's first row and the order of the dates, and the rows are then checked against the script: the count by
+  office on each date should match.
+- **Rule 8, the 2020 timestamp.** The 2020 JSON and script carry a `timestamp` for each row, which is kept. It may
+  say when a row was entered, which bears on the open question of what the date is.
+- **Rule 9, the check.** The published running total at the last entry on or before June 30 of the year before the
+  election is compared with the June 30 file's `endorsement_points`, candidates matched within cycle and party by
+  surname. Summing the day's points would miss the opening balances.
+- **Reconciliation.** For each capture, the built rows must reproduce that source's own count of endorsements, and
+  for 2016 the script's totals.
