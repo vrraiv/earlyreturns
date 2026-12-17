@@ -1,19 +1,19 @@
 script_capture,party,endorsee,script_total,page_rows_ever,script_dates,date_office_cells_differing,example,dropout
 2019-03-01,R,Donald Trump,15,15,10,0,,
-2019-03-01,R,Marco Rubio,75,67,50,20,"2016-03-16 senator: page 14, script 15; 2016-03-16 governor: page 5, script 6; 2016-03-20 representative: page 48, script 49",43.0
+2019-03-01,R,Marco Rubio,75,67,50,0,,43.0
 2019-03-01,R,Lindsey Graham,1,1,1,0,,-42.0
-2019-03-01,R,Mike Huckabee,13,9,10,7,"2016-02-03 representative: page 6, script 7; 2016-02-22 representative: page 6, script 7; 2016-02-22 governor: page 1, script 2",0.0
+2019-03-01,R,Mike Huckabee,13,9,10,0,,0.0
 2019-03-01,R,Ted Cruz,44,44,35,0,,92.0
-2019-03-01,R,Rand Paul,13,11,11,2,"2016-02-16 representative: page 10, script 11; 2016-02-23 representative: page 10, script 12",2.0
-2019-03-01,R,Jeb Bush,47,31,27,14,"2016-02-21 representative: page 26, script 30; 2016-02-21 senator: page 5, script 6; 2016-02-22 representative: page 26, script 33",19.0
+2019-03-01,R,Rand Paul,13,11,11,0,,2.0
+2019-03-01,R,Jeb Bush,47,31,27,0,,19.0
 2019-03-01,R,John Kasich,13,13,10,0,,93.0
-2019-03-01,R,Scott Walker,5,3,5,2,"2015-10-21 representative: page 3, script 4; 2016-03-02 representative: page 3, script 5",-133.0
-2019-03-01,R,Chris Christie,10,9,7,1,"2016-02-26 governor: page 3, script 4",9.0
+2019-03-01,R,Scott Walker,5,3,5,0,,-133.0
+2019-03-01,R,Chris Christie,10,9,7,0,,9.0
 2019-03-01,R,Carly Fiorina,3,3,3,0,,9.0
 2019-03-01,R,Ben Carson,1,1,1,0,,30.0
-2019-03-01,R,Rick Santorum,2,1,2,1,"2016-03-22 representative: page 1, script 2",2.0
-2019-03-01,R,Rick Perry,2,1,2,1,"2016-04-08 representative: page 1, script 2",-143.0
+2019-03-01,R,Rick Santorum,2,1,2,0,,2.0
+2019-03-01,R,Rick Perry,2,1,2,0,,-143.0
 2019-03-01,D,Hillary Clinton,226,232,93,93,"2015-01-29 representative: page 53, script 49; 2015-02-02 representative: page 53, script 49; 2015-04-11 representative: page 55, script 51",
-2019-03-01,D,Joe Biden,6,3,6,6,"2015-10-21 governor: page 1, script 2; 2015-10-26 representative: page 1, script 2; 2015-10-26 governor: page 1, script 2",-103.0
+2019-03-01,D,Joe Biden,6,3,6,1,"2015-10-21 governor: page 1, script 2",-103.0
 2019-03-01,D,Bernie Sanders,9,9,9,0,,
-2019-03-01,D,Martin O'Malley,2,1,2,1,"2016-02-24 representative: page 1, script 2",0.0
+2019-03-01,D,Martin O'Malley,2,1,2,0,,0.0

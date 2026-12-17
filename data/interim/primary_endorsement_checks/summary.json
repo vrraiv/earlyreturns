@@ -39,7 +39,7 @@
  "closing_entries_2008_2012": 9,
  "closing_on_suspended_date": 7,
  "check_2016_candidates": 18,
- "check_2016_candidates_differing": 11,
+ "check_2016_candidates_differing": 2,
  "gap_first_seen_minus_date_days": {
   "2016": {
    "count": 454.0,
@@ -69,6 +69,25 @@
    "max": 734.0
   }
  },
+ "reconciliation_captures_differing": 33,
+ "reconciliation_last": [
+  {
+   "cycle": 2020,
+   "capture": "2020-12-09",
+   "source": "csv",
+   "source_endorsed": 408,
+   "built_rows_seen_then": 408
+  },
+  {
+   "cycle": 2024,
+   "capture": "2025-03-06",
+   "source": "json",
+   "source_endorsed": 330,
+   "built_rows_seen_then": 330
+  }
+ ],
+ "near_duplicate_groups": 1,
+ "timestamps_after_capture_2020": 0,
  "unmatched_endorsees": 71,
  "unmatched_in_open_contests": [
   "Thompson",

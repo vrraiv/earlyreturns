@@ -24,6 +24,7 @@ Nothing here reads a result.
 import csv
 import datetime as dt
 import glob
+import html
 import io
 import json
 import re
@@ -167,7 +168,7 @@ CELL = re.compile(r'<td class="([\w-]+)">(.*?)</td>', re.S)
 
 
 def strip(h):
-    return re.sub(r"<[^>]+>", "", h).replace("&amp;", "&").replace("&nbsp;", " ").strip()
+    return html.unescape(re.sub(r"<[^>]+>", "", h)).replace("\xa0", " ").strip()
 
 
 def page_2016(f):
@@ -206,7 +207,7 @@ def page_2016(f):
                         "endorser": endorser, "office_538": pos, "office": OFFICE[pm.group(1)],
                         "endorser_party": pm.group(2), "state": STATES.get(pm.group(3), pm.group(3)),
                         "points_538": int(strip(cells.get("points", "0")) or 0),
-                        "source_url": a.group(1) if a else ""})
+                        "source_url": html.unescape(a.group(1)) if a else ""})
     return out
 
 
@@ -337,7 +338,10 @@ def check_2016(page_rows, cur):
         for cand in e["endorsements"]:
             mine = [r for r in page_rows if r["party"] == party and r["endorsee"] == cand["endorsee"]]
             bad = []
-            for p in cand["points"]:
+            drop = cand.get("dropout")
+            # after a drop-out the script's entries are endorsers leaving (points fall while the office counts
+            # still rise), so the comparison stops at the drop-out day
+            for p in [q for q in cand["points"] if drop is None or q[1] <= drop]:
                 for k, n in p[5].items():
                     have = sum(1 for r in mine if r["date"] <= p[0] and r["office"] == off[k])
                     if have != n:
@@ -484,7 +488,35 @@ def main():
                      (r.get("date") or "").strip()) for r in endorsed}
             recon.append({"cycle": cycle, "capture": when, "source": src, "source_endorsed": len(endorsed),
                           "distinct_keys": len(keys)})
-    pd.DataFrame(recon).to_csv(CHECKS / "reconciliation.csv", index=False)
+    built = {2020: e20, 2024: e24}
+    for r in recon:
+        r["built_rows_seen_then"] = sum(1 for x in built[r["cycle"]] if x["first_seen"] <= r["capture"] <= x["last_seen"])
+    rc = pd.DataFrame(recon)
+    rc.to_csv(CHECKS / "reconciliation.csv", index=False)
+    # near-duplicates: same contest, state, office, endorsee and date under different endorser spellings
+    nd = []
+    for rows in (rows16, e20, e24):
+        g = defaultdict(set)
+        for x in rows:
+            g[(x["cycle"], x["state"], x.get("office_538"), x["endorsee"], x["date"])].add(x["endorser"])
+        for k, v in g.items():   # different spellings of one person: same surname within the group
+            by_sur = defaultdict(list)
+            for name in v:
+                by_sur[(norm(name.replace("Jr.", "").replace("III", "")) or [""])[-1]].append(name)
+            nd += [{"cycle": k[0], "state": k[1], "office_538": k[2], "endorsee": k[3], "date": k[4],
+                    "endorsers": "; ".join(sorted(s))} for s in by_sur.values() if len(s) > 1]
+    nd = pd.DataFrame(nd)
+    nd.to_csv(CHECKS / "near_duplicates.csv", index=False)
+    # 2020: a row's own timestamp should not be later than the capture that holds it
+    late = []
+    for when, src, endorsed, _ in c20:
+        for r in endorsed:
+            if r.get("timestamp"):
+                ts = dt.datetime.fromtimestamp(float(r["timestamp"]) / 1000, dt.UTC).date().isoformat()
+                if ts > when:
+                    late.append({"capture": when, "source": src, "endorser": r["endorser"], "timestamp": ts})
+    late = pd.DataFrame(late)
+    late.to_csv(CHECKS / "timestamps_after_capture_2020.csv", index=False)
 
     only_script = sum(1 for x in e20 if x["sources"] == "script")
     last24 = max(c[0] for c in c24 if c[1] == "json")
@@ -512,6 +544,11 @@ def main():
         "check_2016_candidates_differing": int((c16.date_office_cells_differing > 0).sum()),
         "gap_first_seen_minus_date_days": {str(c): named[named.cycle == c].gap_days.describe(percentiles=[.5, .9]).round(1).to_dict()
                                            for c in (2016, 2020, 2024)},
+        "reconciliation_captures_differing": int((rc.source_endorsed != rc.built_rows_seen_then).sum()),
+        "reconciliation_last": rc.sort_values("capture").groupby("cycle").tail(1)[["cycle", "capture", "source",
+                                                                               "source_endorsed", "built_rows_seen_then"]].to_dict("records"),
+        "near_duplicate_groups": len(nd),
+        "timestamps_after_capture_2020": len(late),
         "unmatched_endorsees": names[names.candidate_key == ""].shape[0],
         "unmatched_in_open_contests": names[(names.candidate_key == "").to_numpy() & np.array([(c, p) in OPEN for c, p in
                                             zip(names.cycle, names.party)])].endorsee.tolist(),
