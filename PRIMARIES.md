@@ -1990,3 +1990,124 @@ the committed table and PP-6's file are rebuilt from it in a change of their own
 - **Values.** The six fitted values are unchanged. A refit under T (for 2028) would first need `win_chances()` to blend
   the shock as rule 4 does.
 
+
+## 7. Endorsements: what exists (PP-13)
+
+### Scope
+
+The card asks first whether endorsement data exists that a forecast could use: its sources, coverage, dating and
+terms. No endorsement is loaded and nothing is compared with a result. What counts as an endorsement, and whether it is
+weighted, is decided before any endorsement data is read. The check began on December 16, 2026, with the four
+FiveThirtyEight leads the owner brought to it. The other leads on the card (Wikipedia's endorsement lists and academic
+collections) have not been checked yet.
+
+A source is useful here only if it covers the seven open contests that PP-6 and PP-7 score (2008 D, 2008 R, 2012 R,
+2016 D, 2016 R, 2020 D and 2024 R) and dates each endorsement, so that a forecast made on a given day sees only the
+endorsements made by then.
+
+### What was read, and what was not
+
+The check read READMEs, column headers, field names and archive capture lists. It also read the archived page that
+describes FiveThirtyEight's tracker. Two exceptions went further than headers. The whole `endorsements-june-30.csv`
+was downloaded and its rows counted by year and party, without opening the value columns. For the 2016 tracker, the
+layout of its data was read with every name and number masked, and its entries counted by election. No endorser,
+candidate, tally or result was looked at, and every downloaded copy has since been deleted. The Internet Archive was
+offline for part of the check, so some lookups below were made once only.
+
+### The sources
+
+There are five FiveThirtyEight sources, one more than the leads listed. Three of them sit outside the GitHub
+repository, on FiveThirtyEight's projects site, and are now reachable only through the Internet Archive: the live
+addresses redirect to ABC News.
+
+1. **Endorsements through June 30** (`endorsements-june-30/` in the GitHub repository). Its 109 rows cover 12
+   party-years from 1980 to 2012, not to 2016 as the lead said. Each row is one candidate's weighted "endorsement
+   points" as of June 30 of the year before the election (10 for a governor, 5 for a senator, 1 for a House member),
+   beside money raised and the primary result. It is one undated snapshot per cycle, so it fails the dating test. It
+   also fixes a weighting the owner has not chosen.
+2. **The 2016 Endorsement Primary** (`projects.fivethirtyeight.com/2016-endorsement-primary/`). The page holds its data
+   inside its script (`js/bundle.js`), captured many times from August 2015 to September 2023. The one capture read
+   (November 21, 2016, with data stamped June 7, 2016) has two parts. The current part covers 2016 D and 2016 R. The
+   historical part covers the same 12 party-years as the June 30 file. In both, each candidate's entries are dated
+   point events, counted by office (governor, senator, House member) and placed in days from the Iowa caucuses, with a
+   running total by day. No endorser names appear in the layout. Only sitting governors and members of Congress were
+   tracked, on the 10, 5 and 1 scale. Where the historical data came from is not yet known.
+3. **The 2020 Endorsement Primary** (Democrats only). The GitHub `endorsements/` README links to
+   `projects.fivethirtyeight.com/endorsements-2020-data/endorsements-2020.csv`, which the repository does not hold. The
+   archive has six distinct captures, from March 21, 2019 to December 9, 2020. Its columns are `date`, `position`,
+   `city`, `state`, `endorser`, `endorsee`, `endorser party`, `source`, `order`, `category`, `body`, `district` and
+   `points`, so each row is one dated endorsement.
+4. **The 2024 Republican tracker** (`projects.fivethirtyeight.com/2024-election-endorsements/`). This one was not among
+   the leads. The methodology page links to it. It has two files. `endorsements.json` has ten distinct captures, from
+   April 19, 2023 to March 6, 2025, and 625 rows in the last; its fields are `Date`, `State`, `District`, `Position`,
+   `Endorser`, `Endorser Last Name`, `Endorsee`, `Source`, `party`, `points` and `category`.
+   `endorsements-2024-data/endorsements-2024.csv` has four captures over the same span, with much the same columns.
+5. **The 2018 and 2022 primary projects** (`primary-candidates-2018/`, `primary-project-2022/`). These cover House,
+   Senate and governor primaries, with endorsements by groups and figures as yes-or-no columns. Only one column is
+   dated (`Trump Date`, 2022 Republicans). They are not presidential, so they are out of scope.
+
+The FiftyPlusOne page in the leads was not opened. By the lead's own description it tracks the 2026 midterm
+primaries, so it is likely out of scope for the same reason, but that has not been confirmed.
+
+### Coverage of the seven contests
+
+| Contest | Source | Dated | Endorser by name | Offices tracked |
+|---|---|---|---|---|
+| 2008 D, 2008 R, 2012 R | 2016 tracker, historical part | yes | no | governors, senators, House members |
+| 2016 D, 2016 R | 2016 tracker, current part | yes | no | governors, senators, House members |
+| 2020 D | 2020 file | yes | yes | the 2020 scale (below) |
+| 2024 R | 2024 files | yes | yes | the 2020 scale |
+
+Every one of the seven appears to have a dated source, all from one organization using one definition of an
+endorsement. That definition, from the methodology page (version 1.2, last edited June 16, 2023), is a public statement
+or act that shows the candidate is the endorser's current first choice. An endorser may switch at any time but cannot
+back two candidates at once. In 2020 FiveThirtyEight widened the endorsers it tracked and changed the scale: 10 points
+for current and former presidents and vice presidents and the party leaders, 8 for governors, 6 for senators, 5 for
+past nominees, former party leaders, cabinet members and debate-stage candidates who dropped out, 3 for House members
+and mayors of cities of 300,000 or more, 2 for other statewide officials and state legislative leaders, and 1 for DNC
+members in Democratic primaries. The offices common to all seven contests are governors, senators and House members.
+The 2020 and 2024 files record each endorser's office, which should allow them to be cut to that common set.
+
+### Questions about dating
+
+The table says the sources are dated, but four things about the dates are not yet settled, and each matters for a
+forecast made on a given day.
+
+1. **What the date is.** The methodology page does not say whether it is the day an endorsement was made or the day
+   FiveThirtyEight recorded it.
+2. **Switches.** The 2020 and 2024 files are the tracker as it stood on the day of capture. An endorser who backed a
+   candidate who later dropped out, then backed another, may appear only with the second endorsement. The earlier
+   captures may recover some of the first. The 2016 data has a `dropout` field, whose meaning is not yet known.
+3. **Leaving office.** Points belong to whoever holds the office now, so an endorser who resigned stops counting. A
+   file read at the end of a cycle may therefore lack endorsements that counted on an earlier forecast date.
+4. **How complete the dates are.** Whether every row has a date can only be told by reading the date column. Counting
+   blank dates, without reading names or values, is a question for the owner (below).
+
+### Terms
+
+FiveThirtyEight's GitHub repository is under CC BY 4.0, and that covers the June 30 file only. The 2016, 2020 and 2024
+sources were published on the projects site and are read through the Internet Archive. No licence appears on the
+methodology page. They would stand on the same footing as the FiveThirtyEight poll files already in `DATA.md`
+("FiveThirtyEight (ABC News), via the Internet Archive"), which are committed raw under `data/raw/538_wayback/`.
+Whether that footing suits a table of named endorsers is the owner's call. Each source goes through DA-8 before
+anything from it is committed.
+
+### Not yet checked
+
+- Wikipedia's endorsement lists for each candidate, which are not always dated.
+- Academic collections for older cycles. The methodology page cites *The Party Decides* (Cohen, Karol, Noel and
+  Zaller) among its references. Whether the historical part of the 2016 tracker came from there is not known.
+- The full list of the 2016 page's captures, which the archive cut short.
+
+### For the owner
+
+These questions are open. The first two have to be settled before any endorsement data is read.
+
+1. **Whose endorsement counts.** The offices common to all seven contests (governors, senators, House members), or
+   the wider 2020 set for 2020 and 2024 only.
+2. **Weights.** FiveThirtyEight's 2016 scale (10, 5, 1), its 2020 scale cut to the common offices (8, 6, 3), or counts
+   by office with no weights.
+3. **Reading the dates.** Whether counting blank dates in the 2020 and 2024 files, without reading names or values,
+   falls inside this availability check.
+4. **Checklist item b.** Collect, or stop. FiveThirtyEight's data appears to cover all seven contests with dates, which
+   would support collecting, subject to the dating questions above.
