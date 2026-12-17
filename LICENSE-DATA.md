@@ -40,6 +40,9 @@ Share-alike is required because many tables are adapted from Wikipedia (CC BY-SA
   `primary_contest_flags.csv`, `primary_allocation_classes.csv` and `primary_r_allocation_detail.csv`, which draw on its
   pages) are covered above, attributed to
   TheGreenPapers.com, as the site asked, with a link to [thegreenpapers.com](https://www.thegreenpapers.com/); the site gave leave to use its data.
+- **FiveThirtyEight's endorsement trackers** (2016, 2020 and 2024), kept as archived in `data/raw/538_wayback/`, are
+  FiveThirtyEight's (ABC News). Tables derived from them, such as the endorsement table of PP-13, credit
+  FiveThirtyEight and the Internet Archive.
 - **University of Michigan consumer sentiment** (in the raw FRED folder) is copyrighted and not used in any output.
 
 ## Sources to credit

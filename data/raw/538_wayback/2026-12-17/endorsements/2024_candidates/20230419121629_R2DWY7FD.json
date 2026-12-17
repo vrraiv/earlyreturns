@@ -1,0 +1,37 @@
+[
+  {
+    "candidate": "Trump, Donald",
+    "dropout": null,
+    "declared": "yes"
+  },
+  {
+    "candidate": "Haley, Nikki",
+    "dropout": null,
+    "declared": "yes"
+  },
+  {
+    "candidate": "Ramaswamy, Vivek",
+    "dropout": null,
+    "declared": "yes"
+  },
+  {
+    "candidate": "DeSantis, Ron",
+    "dropout": null,
+    "declared": null
+  },
+  {
+    "candidate": "Pence, Mike",
+    "dropout": null,
+    "declared": null
+  },
+  {
+    "candidate": "Pompeo, Mike",
+    "dropout": "2023-04-14",
+    "declared": null
+  },
+  {
+    "candidate": "Hutchinson, Asa",
+    "dropout": null,
+    "declared": "yes"
+  }
+]
