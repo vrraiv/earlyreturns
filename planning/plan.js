@@ -6,7 +6,7 @@
    A card that cannot go on for now carries `parked`: since when, why, what would unblock it, and when to look again
    (`revisit`, a month, every three months by default). The page's Parked list gathers them. */
 window.PLAN = {
-  version: "2026-12-04a",
+  version: "2026-12-18a",
 
   deadlines: [
     { id: "primaries", label: "Primaries model, first version", date: "2027-05-31", display: "May 2027", note: "Decided 2026-11-20 (PP-1): the track goes ahead, both parties." },
@@ -523,7 +523,8 @@ window.PLAN = {
             "Added 2026-12-02 at the owner's request, from PP-7's check: the exit rule rests mostly on the national polling average, and leaves too few early exits in a crowded field (2016 R). PP-7 stays in progress until this is tried.",
             "Source: the FEC's filings for each candidate's principal campaign committee (quarterly before the election year, monthly in it): receipts, spending, cash on hand, debts, and the candidate's own loans and contributions. Public records; check the FEC's terms and the API's limits under DA-8 before anything is committed.",
             "For the seven open contests (2008 to 2024), every candidate in the state model's field. Dated as known: a filing counts from the day it was filed, not the end of its period, so a forecast date sees only what had been published by then.",
-            "Then, in PP-7: one or two money inputs to the exit rule, written into PRIMARIES.md and agreed before any fit, and the exit rule's check (C4) rerun beside the first. A change to the rule is the owner's call on that comparison."
+            "Then, in PP-7: one or two money inputs to the exit rule, written into PRIMARIES.md and agreed before any fit, and the exit rule's check (C4) rerun beside the first. A change to the rule is the owner's call on that comparison.",
+            "From 2026-12-18 the money inputs are written and fitted under PP-15, beside endorsements (the owner's call). DA-14 comes before PP-15."
           ],
           checklist: [
             { id: "a", text: "Source, coverage and terms checked" },
@@ -1088,7 +1089,8 @@ window.PLAN = {
             "Added 2026-12-02 at the owner's request, from PP-7's check. Hard to track and to collect, so an availability check comes first: sources, coverage, dating and terms only. No endorsement is loaded and nothing is compared with a result.",
             "Leads to check, none verified: endorsement tallies kept by news outlets for recent cycles, and whether any is public with terms that allow derived tables; Wikipedia's endorsement lists for each candidate, which are not always dated; academic collections for older cycles. Each must say when an endorsement was made, so a forecast date sees only those made by then.",
             "What counts must be decided before any data is read: whose endorsement (governors, senators, House members, others), and whether it is weighted.",
-            "If enough exists: a collection, and the question of where it enters, as an input to PP-7's exit rule, to the state model's momentum, or both, written into PRIMARIES.md and agreed before any fit. Each source goes through DA-8."
+            "If enough exists: a collection, and the question of where it enters, as an input to PP-7's exit rule, to the state model's momentum, or both, written into PRIMARIES.md and agreed before any fit. Each source goes through DA-8.",
+            "2026-12-18: FiveThirtyEight's trackers collected and built into one table (PRIMARIES.md section 7). The owner chose both entry points; a draft of the rules is in section 8, not agreed. The fit is paused and moves to PP-15, after DA-14, so that money and endorsements enter together."
           ],
           checklist: [
             { id: "a", text: "Sources, coverage, dating and terms listed" },
@@ -1112,7 +1114,22 @@ window.PLAN = {
             { id: "b", text: "Run once and reported, with PP-7's check rerun" },
             { id: "c", text: "Decided: adopt, or keep the cliff" }
           ],
-          refs: ["PRIMARIES.md", "src/model/primary_avg.py", "src/model/primary_state.py", "data/processed/primary_state_forecasts.csv"] }
+          refs: ["PRIMARIES.md", "src/model/primary_avg.py", "src/model/primary_state.py", "data/processed/primary_state_forecasts.csv"] },
+        { id: "PP-15", title: "Money and endorsements in the primaries model", kind: "story", phase: "p4", needs: ["DA-14", "PP-13"],
+          why: "Beyond the polls, the primaries model has no measure of party support or of money, and either may decide who stays in the race and who gains.",
+          details: [
+            "Added 2026-12-18 at the owner's request, from PP-13: the endorsement fit was paused before anything was fitted, so that money (DA-14) and endorsements enter together. DA-14 comes first.",
+            "Endorsements: the table built under PP-13 (PRIMARIES.md section 7) and the draft rules of section 8: one term in PP-7's exit rule and one in the state model's momentum, on FiveThirtyEight's 2016 points for governors, senators and House members. The draft was not agreed and is revised with the money inputs.",
+            "Money: DA-14's filings, dated as filed. The exit rule's deferred rework (PRIMARIES.md section 5) is done here.",
+            "Pre-registered in PRIMARIES.md and agreed before any fit: each open contest left out, one specification per input and entry point, expected signs and adoption rules written first. PP-6's and PP-7's checks are rerun on the result. Adoption is the owner's call.",
+            "For 2028, an adopted input needs a live source. FiveThirtyEight's endorsement trackers ended with 2024, so a 2028 collector would be a card of its own; the FEC's filings continue."
+          ],
+          checklist: [
+            { id: "a", text: "Inputs and rules written and agreed" },
+            { id: "b", text: "Fitted and scored once" },
+            { id: "c", text: "Decided: adopt, or not" }
+          ],
+          refs: ["PRIMARIES.md", "src/collect/primary_endorsements.py", "src/model/primary_nomination.py", "src/model/primary_state.py"] }
       ]
     },
 
