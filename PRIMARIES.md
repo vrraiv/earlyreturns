@@ -2376,3 +2376,67 @@ endorsements together. The questions are kept as asked.
 2. **A card.** Should the fit run under PP-13, or under a new card of its own, with a plan commit?
 3. **The draft.** Rules 1 to 13, including the 20-point threshold, the 90-day cap, the grid and the six-of-seven
    condition.
+
+## 9. Campaign money (DA-14)
+
+### Scope
+
+DA-14 collects the money reports of every candidate in the seven open contests, dated as filed. Under plan
+2026-12-18a the money inputs to the model are written and fitted under PP-15, beside endorsements, so this section
+covers the source and the collection only. Nothing in it is set beside a withdrawal, a poll or a result.
+
+### The source
+
+The FEC's API serves the reports that each presidential campaign committee files on form F3P: receipts, of which
+individual contributions, the candidate's own contributions and loans, transfers from the candidate's other
+committees and federal matching funds; spending; cash on hand at the end of the period; and debts. Committees file
+quarterly in the year before the election and monthly or quarterly in it. The reports are public records, and only
+committee totals are taken. The FEC restricts the use of contributors' names, which this project does not collect.
+
+The API keeps every version of each report, the original and each amendment, with the date each was filed. Obama's
+2008 committee, for example, filed its first-quarter 2007 report on April 15, 2007, with $25,797,722 in receipts,
+then four amendments through August 22, 2008, the last with $25,791,503. A forecast made on May 1, 2007 can therefore
+see the first figure and not the last. The API's `most_recent` flag, and the logic of the older Senate collector
+(`fec_money.py`), give today's version and would leak later amendments into past forecasts. Neither is used.
+
+All 105 candidates in `primary_candidates.csv` for the seven open contests are matched to one campaign
+committee each, 103 in all (`data/supplement/primary_fec_committees.csv`). The FEC labels a committee as it stands
+today, and many campaign committees were later turned into PACs: Trump's committees of 2016 and 2024, Biden's of 2020
+(renamed Harris for President in 2024), Buttigieg's and DeSantis's. A committee is therefore kept if it filed F3P
+reports for the candidate, with its first filing in the three years up to the election, and is not a general-election,
+compliance or draft committee. Four committees are entered by hand, each with its reason, namely Bachmann's and Tim Scott's, filed
+under their congressional ids, and the 2008 and 2012 committees that Romney and Perry used again in 2012 and 2016.
+For a committee later converted to a PAC, the API returns only its recent PAC reports unless presidential reports are
+asked for, cycle by cycle, so they are, and each committee's reports are fetched for every two-year cycle from four years
+before each election it served to two years after.
+
+Every one of the 105 candidates has reports in the three years up to the election: 1,266 report
+periods and 2,465 versions in all, from 290 versions for 2012 R to 537 for 2020 D. Thirty-three periods have
+amendments only, with no original among the presidential reports. Each of the 33 has an earlier filing in the
+committee's list of filings, under some form. The raw copies take 42 MB.
+
+### Collection rules (proposed, December 18, 2026; to be agreed before the table is built)
+
+1. **Candidates and committees.** The map above. Leadership PACs, joint fundraising committees and super PACs are
+   out.
+2. **Raw copies.** Every version of every report of each committee, and its list of filings, saved whole
+   (`data/raw/fec/<date>/presidential/`, with a manifest that holds no key).
+3. **One row per version** in `data/interim/primary_fec_reports.csv`: committee, candidate, report type, coverage dates,
+   filed date, file number and amendment indicator, with the period and cycle-to-date figures as published for
+   receipts, individual contributions, the candidate's contributions and loans, transfers from other authorized
+   committees, federal funds, disbursements, cash on hand and debts.
+4. **Dates as known.** A forecast on the morning of day d sees, for each report, the latest version filed before d,
+   ties broken by file number. A report whose first version was filed on or after d is not seen.
+5. **Reports with no original.** Where a report has amendments only, it counts from the earliest version filed under
+   any form. Perry Johnson's 2023 quarterlies, for example, were filed first on the congressional form (F3) in 2023 and
+   amended as F3P in 2024. Each such report is flagged, and so is any with no version filed at all before the
+   candidate's withdrawal.
+6. **Reports after a withdrawal.** Termination and debt-retirement reports are kept and flagged. A forecast never sees
+   them before the withdrawal, by rule 4.
+7. **Checks.** For each version, cash on hand at the start of a period against the end of the period before, as both
+   were known that day. The change in receipts between a report's first and last versions. And, for each voting day,
+   the age of the newest report each live candidate had filed that morning: on January 3, 2008 it is the third
+   quarter of 2007 (period ending September 30, filed by October 15); the year-end report comes on January 31.
+8. **Terms (DA-8).** The FEC row in `DATA.md` gains the presidential reports before anything is committed.
+
+Nothing is compared with a withdrawal or a result.

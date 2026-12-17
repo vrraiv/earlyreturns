@@ -1,0 +1,77 @@
+[
+{
+"active_through": 2024,
+"candidate_id": "P40010977",
+"candidate_inactive": false,
+"candidate_status": "P",
+"cycles": [
+2024,
+2026
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2023-02-14",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2023-02-14",
+"last_file_date": "2023-02-14",
+"load_date": "2025-03-18T15:34:07",
+"name": "HALEY, NIKKI",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "STAND FOR AMERICA PAC",
+"candidate_ids": [
+"P40010977"
+],
+"committee_id": "C00833392",
+"committee_type": "Q",
+"committee_type_full": "PAC - Qualified",
+"cycles": [
+2024,
+2026
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "U",
+"designation_full": "Unauthorized",
+"filing_frequency": "Q",
+"first_f1_date": "2023-02-14",
+"first_file_date": "2023-02-14",
+"last_f1_date": "2026-12-07",
+"last_file_date": "2026-12-07",
+"name": "SFA ACTION",
+"organization_type": null,
+"organization_type_full": null,
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"state": "SC",
+"treasurer_name": "DIEHR, SARA"
+}
+],
+"state": "US"
+}
+]

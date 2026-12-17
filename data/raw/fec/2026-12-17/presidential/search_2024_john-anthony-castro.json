@@ -1,0 +1,80 @@
+[
+{
+"active_through": 2024,
+"candidate_id": "P40007312",
+"candidate_inactive": false,
+"candidate_status": "C",
+"cycles": [
+2022,
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2022-01-30",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2022-01-30",
+"last_file_date": "2022-01-30",
+"load_date": "2023-04-01T21:08:27",
+"name": "CASTRO, JOHN ANTHONY",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"H2TX06384",
+"P40007312",
+"S0TX00357"
+],
+"committee_id": "C00728097",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2020,
+2022,
+2024
+],
+"designated_agent_city": "GRAND PRAIRIE",
+"designated_agent_first_name": "ALFONSO",
+"designated_agent_last_name": "GARZA",
+"designated_agent_middle_name": null,
+"designated_agent_name": "GARZA, ALFONSO",
+"designated_agent_phone_number": "2004001147",
+"designated_agent_prefix": null,
+"designated_agent_state": "TX",
+"designated_agent_street1": "3260 PORMA",
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": "TREASURER",
+"designated_agent_zip": "75054",
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "T",
+"first_f1_date": "2019-11-21",
+"first_file_date": "2019-11-21",
+"last_f1_date": "2022-01-30",
+"last_file_date": "2024-04-11",
+"name": "CASTRO FOR AMERICA",
+"organization_type": null,
+"organization_type_full": null,
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"state": "TX",
+"treasurer_name": "GARZA, ALFONSO"
+}
+],
+"state": "US"
+}
+]

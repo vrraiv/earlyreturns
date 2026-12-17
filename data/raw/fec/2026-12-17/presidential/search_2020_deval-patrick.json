@@ -1,0 +1,792 @@
+[
+{
+"active_through": 2028,
+"candidate_id": "P00015297",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2020,
+2022,
+2024,
+2026
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00",
+"00",
+"00"
+],
+"election_years": [
+2020,
+2024,
+2028
+],
+"federal_funds_flag": false,
+"first_file_date": "2020-01-29",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": null,
+"incumbent_challenge_full": null,
+"last_f2_date": "2026-01-10",
+"last_file_date": "2026-01-10",
+"load_date": "2026-01-10T21:00:04",
+"name": "AVOURIS, AARON PATRICK",
+"office": "P",
+"office_full": "President",
+"party": "IND",
+"party_full": "INDEPENDENT",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P00015297"
+],
+"committee_id": "C00736686",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2020,
+2022,
+2024,
+2026
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "Q",
+"first_f1_date": "2020-01-29",
+"first_file_date": "2020-01-29",
+"last_f1_date": "2020-03-10",
+"last_file_date": "2026-11-08",
+"name": "ZERO EXPENDITURE IN THE ELECTION OF AARON AVOURIS FOR PRESIDENT",
+"organization_type": null,
+"organization_type_full": null,
+"party": "LIB",
+"party_full": "LIBERTARIAN PARTY",
+"state": "MI",
+"treasurer_name": "AVOURIS, AARON P"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P00008250",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2018,
+2020
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2018-09-07",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2018-09-07",
+"last_file_date": "2018-09-07",
+"load_date": "2019-01-28T21:05:11",
+"name": "COPE, PATRICK ALLEN MR",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P00008243",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2018,
+2020
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2018-09-05",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2018-09-05",
+"last_file_date": "2018-09-05",
+"load_date": "2019-01-28T21:05:11",
+"name": "DRAKE, PATRICK ANTHONY MR.",
+"office": "P",
+"office_full": "President",
+"party": "NNE",
+"party_full": "NONE",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P00014944",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2020
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2019-12-28",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2019-12-28",
+"last_file_date": "2019-12-28",
+"load_date": "2019-12-30T21:08:41",
+"name": "HAMILL, PETER PATRICKDEAN",
+"office": "P",
+"office_full": "President",
+"party": "W",
+"party_full": "WRITE-IN",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P00016055",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2020
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2020-05-08",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2020-05-08",
+"last_file_date": "2020-05-08",
+"load_date": "2020-05-19T21:17:44",
+"name": "JO, PATRICK H",
+"office": "P",
+"office_full": "President",
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P00009738",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2020,
+2022,
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2018-12-24",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2019-02-28",
+"last_file_date": "2019-02-28",
+"load_date": "2021-12-08T06:50:50",
+"name": "LITTLE, PATRICK",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": null,
+"candidate_ids": [
+"P00009738"
+],
+"committee_id": "C00695098",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2018,
+2020,
+2022,
+2024
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2018-12-24",
+"first_file_date": "2018-12-24",
+"last_f1_date": "2019-02-28",
+"last_file_date": "2023-06-15",
+"name": "CITIZENS FOR LITTLE, THE CENSORED CANDIDATE",
+"organization_type": null,
+"organization_type_full": null,
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"state": "CA",
+"treasurer_name": "PATRICK LITTLE"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P00013573",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2020,
+2022,
+2024,
+2026
+],
+"district": null,
+"district_number": null,
+"election_districts": [
+"00",
+"00"
+],
+"election_years": [
+2020,
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2019-09-13",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2023-09-21",
+"last_file_date": "2023-09-21",
+"load_date": "2024-06-05T20:58:51",
+"name": "LYONS SR, STEPHEN PATRICK",
+"office": "P",
+"office_full": "President",
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": null,
+"candidate_ids": [
+"P00013573"
+],
+"committee_id": "C00851295",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2024,
+2026
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "Q",
+"first_f1_date": "2023-09-21",
+"first_file_date": "2023-09-21",
+"last_f1_date": "2023-09-21",
+"last_file_date": "2023-09-21",
+"name": "LYONS FOR PRESIDENT",
+"organization_type": null,
+"organization_type_full": null,
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"state": "MD",
+"treasurer_name": "JOHN LYONS"
+},
+{
+"affiliated_committee_name": null,
+"candidate_ids": [
+"P00013573"
+],
+"committee_id": "C00719385",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2020,
+2022,
+2024
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "A",
+"designation_full": "Authorized by a candidate",
+"filing_frequency": "A",
+"first_f1_date": "2019-09-13",
+"first_file_date": "2019-09-13",
+"last_f1_date": "2019-09-13",
+"last_file_date": "2023-06-15",
+"name": "STEPHEN LYONS FOR PRESIDENT",
+"organization_type": null,
+"organization_type_full": null,
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"state": "MD",
+"treasurer_name": "STEPHEN LYONS SR"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P00006601",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2018,
+2020,
+2022,
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2017-11-29",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2017-11-29",
+"last_file_date": "2017-11-29",
+"load_date": "2021-12-08T06:50:50",
+"name": "MARTINI, JOHN PATRICK MR.",
+"office": "P",
+"office_full": "President",
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P00006601"
+],
+"committee_id": "C00661918",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2018,
+2020,
+2022,
+2024
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2017-11-29",
+"first_file_date": "2017-11-29",
+"last_f1_date": "2017-11-29",
+"last_file_date": "2023-06-15",
+"name": "MARTINI FOR PRESIDENT",
+"organization_type": null,
+"organization_type_full": null,
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"state": "SC",
+"treasurer_name": "MARTINI, JOHN PATRICK"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P00012062",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2020
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2019-05-16",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2019-05-16",
+"last_file_date": "2019-05-16",
+"load_date": "2019-06-10T21:08:12",
+"name": "MCCARTHY, PATRICK",
+"office": "P",
+"office_full": "President",
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P00010405",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2020,
+2022,
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2019-02-27",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2019-03-04",
+"last_file_date": "2019-03-04",
+"load_date": "2021-12-08T06:50:50",
+"name": "MICHAUD, PATRICK MICHAEL MR.",
+"office": "P",
+"office_full": "President",
+"party": "OTH",
+"party_full": "OTHER",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P00010405"
+],
+"committee_id": "C00697888",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2020,
+2022,
+2024
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2019-02-27",
+"first_file_date": "2019-02-27",
+"last_f1_date": "2019-02-27",
+"last_file_date": "2023-06-15",
+"name": "PATRICK MICHAUD FOR PRESIDENT",
+"organization_type": null,
+"organization_type_full": null,
+"party": "OTH",
+"party_full": "OTHER",
+"state": "FL",
+"treasurer_name": "MICHAUD, PATRICK MICHAEL MR"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P00006916",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2018,
+2020
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2018-01-21",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2018-01-21",
+"last_file_date": "2018-01-21",
+"load_date": "2019-01-28T21:05:11",
+"name": "MILLER, PATRICK ROBERT",
+"office": "P",
+"office_full": "President",
+"party": "IND",
+"party_full": "INDEPENDENT",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P80005275",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2008,
+2010,
+2012,
+2014,
+2016,
+2020
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00",
+"00"
+],
+"election_years": [
+2008,
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2008-01-31",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2019-11-19",
+"last_file_date": "2019-11-19",
+"load_date": "2019-11-22T21:24:25",
+"name": "MOORE, BRIAN PATRICK",
+"office": "P",
+"office_full": "President",
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": null,
+"candidate_ids": [
+"P80005275"
+],
+"committee_id": "C00446021",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2008,
+2010,
+2012,
+2014,
+2016,
+2020
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2008-02-19",
+"first_file_date": "2008-02-19",
+"last_f1_date": "2019-11-19",
+"last_file_date": "2019-11-19",
+"name": "BRIAN MOORE FOR PRESIDENT COMMITTEE",
+"organization_type": null,
+"organization_type_full": null,
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"state": "FL",
+"treasurer_name": "BRIAN PATRICK MOORE"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P00014407",
+"candidate_inactive": false,
+"candidate_status": "C",
+"cycles": [
+2020
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2019-11-14",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2019-11-14",
+"last_file_date": "2019-11-14",
+"load_date": "2020-02-04T21:27:31",
+"name": "PATRICK, DEVAL",
+"office": "P",
+"office_full": "President",
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P00008474",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2018,
+2020
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2018-10-12",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2018-10-12",
+"last_file_date": "2018-10-12",
+"load_date": "2019-01-28T21:05:11",
+"name": "WHITE, PATRICK MICHAEL MR.",
+"office": "P",
+"office_full": "President",
+"party": "IND",
+"party_full": "INDEPENDENT",
+"principal_committees": [],
+"state": "US"
+}
+]

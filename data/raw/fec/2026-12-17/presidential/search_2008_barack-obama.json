@@ -1,0 +1,88 @@
+[
+{
+"active_through": 2012,
+"candidate_id": "P80003338",
+"candidate_inactive": false,
+"candidate_status": "P",
+"cycles": [
+2006,
+2008,
+2010,
+2012,
+2014,
+2016,
+2018
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00",
+"00"
+],
+"election_years": [
+2008,
+2012
+],
+"federal_funds_flag": false,
+"first_file_date": "2007-02-12",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2015-09-26",
+"last_file_date": "2015-09-26",
+"load_date": "2018-02-17T09:16:20",
+"name": "OBAMA, BARACK / JOSEPH R. BIDEN",
+"office": "P",
+"office_full": "President",
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "DEMOCRATIC HOPE FUND",
+"candidate_ids": [
+"P80003338"
+],
+"committee_id": "C00431445",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2008,
+2010,
+2012,
+2014,
+2016,
+2018
+],
+"designated_agent_city": "CHICAGO",
+"designated_agent_first_name": "TARYN",
+"designated_agent_last_name": "VOGEL",
+"designated_agent_middle_name": null,
+"designated_agent_name": "VOGEL, TARYN",
+"designated_agent_phone_number": "3129851700",
+"designated_agent_prefix": null,
+"designated_agent_state": "IL",
+"designated_agent_street1": "PO BOX 8102",
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": "ASSISTANT TREASURER",
+"designated_agent_zip": "60680",
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "T",
+"first_f1_date": "2007-01-16",
+"first_file_date": "2007-01-16",
+"last_f1_date": "2015-09-26",
+"last_file_date": "2018-10-11",
+"name": "OBAMA FOR AMERICA",
+"organization_type": null,
+"organization_type_full": null,
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"state": "IL",
+"treasurer_name": "NESBITT, MARTIN H"
+}
+],
+"state": "US"
+}
+]

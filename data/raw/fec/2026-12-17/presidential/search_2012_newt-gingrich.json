@@ -1,0 +1,95 @@
+[
+{
+"active_through": 2012,
+"candidate_id": "P60003654",
+"candidate_inactive": false,
+"candidate_status": "P",
+"cycles": [
+1996,
+2008,
+2012,
+2014,
+2016,
+2018,
+2020,
+2022,
+2024,
+2026
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00",
+"00",
+"00"
+],
+"election_years": [
+1996,
+2008,
+2012
+],
+"federal_funds_flag": true,
+"first_file_date": "2011-05-16",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2011-05-16",
+"last_file_date": "2011-05-16",
+"load_date": "2021-12-08T06:50:50",
+"name": "GINGRICH, NEWT",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "SOLUTIONS START IN THE HOUSE",
+"candidate_ids": [
+"P60003654"
+],
+"committee_id": "C00496497",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2012,
+2014,
+2016,
+2018,
+2020,
+2022,
+2024,
+2026
+],
+"designated_agent_city": "ARLINGTON",
+"designated_agent_first_name": "TAYLOR",
+"designated_agent_last_name": "SWINDLE",
+"designated_agent_middle_name": "O.",
+"designated_agent_name": "SWINDLE, TAYLOR O.",
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": "VA",
+"designated_agent_street1": "4501 N. FAIRFAX DR., STE. 900",
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": "TREASURER",
+"designated_agent_zip": "22203",
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "Q",
+"first_f1_date": "2011-05-16",
+"first_file_date": "2011-05-16",
+"last_f1_date": "2016-08-25",
+"last_file_date": "2026-10-19",
+"name": "NEWT 2012",
+"organization_type": null,
+"organization_type_full": null,
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"state": "VA",
+"treasurer_name": "SWINDLE, TAYLOR O."
+}
+],
+"state": "US"
+}
+]

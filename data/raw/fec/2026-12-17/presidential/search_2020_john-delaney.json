@@ -1,0 +1,87 @@
+[
+{
+"active_through": 2020,
+"candidate_id": "P00006213",
+"candidate_inactive": false,
+"candidate_status": "P",
+"cycles": [
+2018,
+2020,
+2022,
+2024,
+2026
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2017-08-10",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2017-08-10",
+"last_file_date": "2017-08-10",
+"load_date": "2021-12-08T06:50:50",
+"name": "DELANEY, JOHN K.",
+"office": "P",
+"office_full": "President",
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"H2MD06195",
+"P00006213"
+],
+"committee_id": "C00508416",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2012,
+2014,
+2016,
+2018,
+2020,
+2022,
+2024,
+2026
+],
+"designated_agent_city": "BETHESDA",
+"designated_agent_first_name": "DAVID",
+"designated_agent_last_name": "MARTIN",
+"designated_agent_middle_name": null,
+"designated_agent_name": "MARTIN, DAVID",
+"designated_agent_phone_number": "3015008643",
+"designated_agent_prefix": null,
+"designated_agent_state": "MD",
+"designated_agent_street1": "PO BOX 70835",
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": "PRESIDENT",
+"designated_agent_zip": "20813",
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "Q",
+"first_f1_date": "2011-12-28",
+"first_file_date": "2011-12-28",
+"last_f1_date": "2019-09-30",
+"last_file_date": "2026-10-14",
+"name": "FRIENDS OF JOHN DELANEY",
+"organization_type": null,
+"organization_type_full": null,
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"state": "MD",
+"treasurer_name": "NORDBERG, EDWARD P JR."
+}
+],
+"state": "US"
+}
+]

@@ -1,0 +1,81 @@
+[
+{
+"active_through": 2020,
+"candidate_id": "P00012054",
+"candidate_inactive": false,
+"candidate_status": "P",
+"cycles": [
+2020,
+2022,
+2024,
+2026
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2019-05-16",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2020-06-26",
+"last_file_date": "2020-06-26",
+"load_date": "2021-12-08T06:50:50",
+"name": "DE BLASIO, BILL",
+"office": "P",
+"office_full": "President",
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P00012054"
+],
+"committee_id": "C00706697",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2020,
+2022,
+2024,
+2026
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "T",
+"first_f1_date": "2019-05-16",
+"first_file_date": "2019-05-16",
+"last_f1_date": "2023-01-31",
+"last_file_date": "2025-12-22",
+"name": "DE BLASIO 2020",
+"organization_type": null,
+"organization_type_full": null,
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"state": "NY",
+"treasurer_name": "BLOCK, HERBERT"
+}
+],
+"state": "US"
+}
+]

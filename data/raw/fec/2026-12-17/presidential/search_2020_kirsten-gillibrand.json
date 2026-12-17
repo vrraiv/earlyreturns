@@ -1,0 +1,77 @@
+[
+{
+"active_through": 2020,
+"candidate_id": "P00009290",
+"candidate_inactive": false,
+"candidate_status": "P",
+"cycles": [
+2020,
+2022
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2019-01-15",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2019-03-17",
+"last_file_date": "2019-03-17",
+"load_date": "2021-12-08T06:50:50",
+"name": "GILLIBRAND, KIRSTEN",
+"office": "P",
+"office_full": "President",
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P00009290"
+],
+"committee_id": "C00694018",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2020,
+2022
+],
+"designated_agent_city": "WASHINGTON",
+"designated_agent_first_name": "ERICA",
+"designated_agent_last_name": "BORDADOR",
+"designated_agent_middle_name": "D.",
+"designated_agent_name": "BORDADOR, ERICA D.",
+"designated_agent_phone_number": "2026430552",
+"designated_agent_prefix": null,
+"designated_agent_state": "DC",
+"designated_agent_street1": "PO BOX 77541",
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": "ASSISTANT TREASURER",
+"designated_agent_zip": "20013",
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "T",
+"first_f1_date": "2019-01-15",
+"first_file_date": "2019-01-15",
+"last_f1_date": "2019-03-17",
+"last_file_date": "2021-07-22",
+"name": "GILLIBRAND 2020",
+"organization_type": null,
+"organization_type_full": null,
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"state": "DC",
+"treasurer_name": "LOWEY, KEITH D."
+}
+],
+"state": "US"
+}
+]

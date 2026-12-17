@@ -1,0 +1,419 @@
+[
+{
+"active_through": 2016,
+"candidate_id": "P60005196",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2014,
+2016,
+2018
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2014-03-02",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2014-03-25",
+"last_file_date": "2014-04-18",
+"load_date": "2018-02-17T09:16:20",
+"name": "WALKER, DORIS V",
+"office": "P",
+"office_full": "President",
+"party": "UNK",
+"party_full": "UNKNOWN",
+"principal_committees": [
+{
+"affiliated_committee_name": null,
+"candidate_ids": [
+"P60005196"
+],
+"committee_id": "C00560318",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2014,
+2016,
+2018
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2014-03-25",
+"first_file_date": "2014-03-25",
+"last_f1_date": "2014-03-25",
+"last_file_date": "2018-04-26",
+"name": "CITIZENS FOR DORIS WALKER FOR PRESIDENT 2016",
+"organization_type": null,
+"organization_type_full": null,
+"party": null,
+"party_full": null,
+"state": "IL",
+"treasurer_name": "CHARLES E COLLIER"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P60007549",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2016
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2015-05-18",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2015-06-09",
+"last_file_date": "2015-06-09",
+"load_date": "2016-11-17T06:10:48",
+"name": "WALKER, HUGH SGT",
+"office": "P",
+"office_full": "President",
+"party": "OTH",
+"party_full": "OTHER",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P60009941",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2016
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2015-08-19",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2015-08-19",
+"last_file_date": "2015-08-19",
+"load_date": "2016-11-17T06:10:49",
+"name": "WALKER, JARED",
+"office": "P",
+"office_full": "President",
+"party": "IND",
+"party_full": "INDEPENDENT",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P60007655",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2016,
+2018,
+2020,
+2022,
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00",
+"00"
+],
+"election_years": [
+2016,
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2015-05-22",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2016-11-15",
+"last_file_date": "2016-11-15",
+"load_date": "2021-12-08T06:50:50",
+"name": "WALKER, MICHELLE \"HOPE\"",
+"office": "P",
+"office_full": "President",
+"party": "IND",
+"party_full": "INDEPENDENT",
+"principal_committees": [
+{
+"affiliated_committee_name": null,
+"candidate_ids": [
+"P60007655"
+],
+"committee_id": "C00578591",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2016,
+2018,
+2020,
+2022,
+2024
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2015-05-29",
+"first_file_date": "2015-05-29",
+"last_f1_date": "2016-11-15",
+"last_file_date": "2023-06-15",
+"name": "VOTE FOR MICHELLE \"HOPE\" WALKER FOR UNITED STATES OF AMERICA  PRESIDENT 2020",
+"organization_type": null,
+"organization_type_full": null,
+"party": "IND",
+"party_full": "INDEPENDENT",
+"state": "CA",
+"treasurer_name": "MICHELLE HOPE WALKER"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P60006046",
+"candidate_inactive": false,
+"candidate_status": "P",
+"cycles": [
+2016,
+2018,
+2020,
+2022
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2015-08-05",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2015-08-05",
+"last_file_date": "2015-08-05",
+"load_date": "2021-12-08T06:50:50",
+"name": "WALKER, SCOTT",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P60006046"
+],
+"committee_id": "C00580480",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2016,
+2018,
+2020,
+2022
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "T",
+"first_f1_date": "2015-07-02",
+"first_file_date": "2015-07-02",
+"last_f1_date": "2020-11-25",
+"last_file_date": "2021-08-01",
+"name": "SCOTT WALKER INC",
+"organization_type": null,
+"organization_type_full": null,
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"state": "WI",
+"treasurer_name": "TEASDALE, KATE"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P60009107",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2016,
+2018
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2015-07-21",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2015-07-21",
+"last_file_date": "2015-08-11",
+"load_date": "2018-02-17T09:16:20",
+"name": "WALKER, THAI ALLEN REV.",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P60009107"
+],
+"committee_id": "C00581736",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2016,
+2018
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2015-07-21",
+"first_file_date": "2015-07-21",
+"last_f1_date": "2015-07-21",
+"last_file_date": "2018-04-26",
+"name": "TRUTH",
+"organization_type": null,
+"organization_type_full": null,
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"state": "CA",
+"treasurer_name": "JOHNSON, MARK STEVEN JR"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P20005138",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2012,
+2014,
+2016
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00",
+"00"
+],
+"election_years": [
+2012,
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2012-09-04",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2013-06-04",
+"last_file_date": "2013-06-20",
+"load_date": "2016-11-17T06:10:49",
+"name": "WALKER, VICTOR BRYAN",
+"office": "P",
+"office_full": "President",
+"party": "IND",
+"party_full": "INDEPENDENT",
+"principal_committees": [],
+"state": "US"
+}
+]

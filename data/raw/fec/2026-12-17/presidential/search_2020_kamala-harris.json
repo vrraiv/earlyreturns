@@ -1,0 +1,308 @@
+[
+{
+"active_through": 2020,
+"candidate_id": "P00013847",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2020
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2019-10-08",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2019-10-08",
+"last_file_date": "2019-11-12",
+"load_date": "2019-10-18T21:29:17",
+"name": "HARRIS, ALEXANDER BRADSHAW",
+"office": "P",
+"office_full": "President",
+"party": "NNE",
+"party_full": "NONE",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P00017459",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2020
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": null,
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": null,
+"last_file_date": null,
+"load_date": "2020-12-09T01:18:17",
+"name": "HARRIS, CID PAN",
+"office": "P",
+"office_full": "President",
+"party": "IND",
+"party_full": "INDEPENDENT",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P00017459"
+],
+"committee_id": "C00741421",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2020
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "T",
+"first_f1_date": "2020-03-06",
+"first_file_date": "2020-03-06",
+"last_f1_date": "2020-03-06",
+"last_file_date": "2020-11-15",
+"name": "CID PAN 2020",
+"organization_type": null,
+"organization_type_full": null,
+"party": "IND",
+"party_full": "INDEPENDENT",
+"state": "CA",
+"treasurer_name": "HARRIS, CID PAN"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P00009423",
+"candidate_inactive": false,
+"candidate_status": "P",
+"cycles": [
+2020,
+2022,
+2024,
+2026
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00",
+"00"
+],
+"election_years": [
+2020,
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2019-01-21",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2024-08-06",
+"last_file_date": "2024-08-06",
+"load_date": "2025-03-18T15:34:07",
+"name": "HARRIS, KAMALA",
+"office": "P",
+"office_full": "President",
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "HARRIS VICTORY FUND",
+"candidate_ids": [
+"P00009423",
+"P80000722"
+],
+"committee_id": "C00703975",
+"committee_type": "N",
+"committee_type_full": "PAC - Nonqualified",
+"cycles": [
+2020,
+2022,
+2024,
+2026
+],
+"designated_agent_city": "PHILADELPHIA",
+"designated_agent_first_name": "TARYN",
+"designated_agent_last_name": "VOGEL",
+"designated_agent_middle_name": null,
+"designated_agent_name": "VOGEL, TARYN",
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": "PA",
+"designated_agent_street1": "PO BOX 58174",
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": "ASSISTANT TREASURER",
+"designated_agent_zip": "19102",
+"designation": "U",
+"designation_full": "Unauthorized",
+"filing_frequency": "Q",
+"first_f1_date": "2019-04-25",
+"first_file_date": "2019-04-25",
+"last_f1_date": "2025-09-30",
+"last_file_date": "2026-12-03",
+"name": "FIGHT FOR THE PEOPLE PAC",
+"organization_type": null,
+"organization_type_full": null,
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"state": "PA",
+"treasurer_name": "SPENCER, KEANA"
+},
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P00009423"
+],
+"committee_id": "C00694455",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2020,
+2022,
+2024
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "A",
+"designation_full": "Authorized by a candidate",
+"filing_frequency": "T",
+"first_f1_date": "2019-01-21",
+"first_file_date": "2019-01-21",
+"last_f1_date": "2023-03-17",
+"last_file_date": "2023-08-03",
+"name": "KAMALA HARRIS FOR THE PEOPLE",
+"organization_type": null,
+"organization_type_full": null,
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"state": "CA",
+"treasurer_name": "EMERSON, JOHN B"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P00009936",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2020,
+2022,
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2019-02-06",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2019-02-06",
+"last_file_date": "2019-02-06",
+"load_date": "2021-12-08T06:50:50",
+"name": "HARRISON, ALVIN",
+"office": "P",
+"office_full": "President",
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P00009936"
+],
+"committee_id": "C00696005",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2020,
+2022,
+2024
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2019-02-06",
+"first_file_date": "2019-02-06",
+"last_f1_date": "2019-02-06",
+"last_file_date": "2023-06-15",
+"name": "ALVIN HARRISON FOR PRESIDENT",
+"organization_type": null,
+"organization_type_full": null,
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"state": "CA",
+"treasurer_name": "CHAVEZ-NINO, LISA"
+}
+],
+"state": "US"
+}
+]

@@ -1,0 +1,77 @@
+[
+{
+"active_through": 2024,
+"candidate_id": "P40013518",
+"candidate_inactive": false,
+"candidate_status": "P",
+"cycles": [
+2024,
+2026
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2023-06-07",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2023-06-07",
+"last_file_date": "2023-06-07",
+"load_date": "2025-03-18T15:34:07",
+"name": "BURGUM, DOUG",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P40013518"
+],
+"committee_id": "C00842302",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2024,
+2026
+],
+"designated_agent_city": "ATHENS",
+"designated_agent_first_name": "JENNNIFER",
+"designated_agent_last_name": "MCCREADY",
+"designated_agent_middle_name": null,
+"designated_agent_name": "MCCREADY, JENNNIFER",
+"designated_agent_phone_number": "7065347780",
+"designated_agent_prefix": null,
+"designated_agent_state": "GA",
+"designated_agent_street1": "824 S MILLEDGE AVE STE 101",
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": "ASSISTANT TREASURER",
+"designated_agent_zip": "30605",
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "T",
+"first_f1_date": "2023-06-07",
+"first_file_date": "2023-06-07",
+"last_f1_date": "2023-11-01",
+"last_file_date": "2025-02-12",
+"name": "DOUG BURGUM FOR AMERICA, INC.",
+"organization_type": null,
+"organization_type_full": null,
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"state": "GA",
+"treasurer_name": "KILGORE, PAUL"
+}
+],
+"state": "US"
+}
+]

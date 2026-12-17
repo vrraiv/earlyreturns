@@ -1,0 +1,843 @@
+[
+{
+"active_through": 2024,
+"candidate_id": "P40005860",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2022,
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2021-03-24",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2021-03-24",
+"last_file_date": "2021-05-05",
+"load_date": "2023-01-12T22:24:01",
+"name": "HAIRCUT JOHNSON, YEEYEE ASS",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P40010225",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2022,
+2024,
+2026
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2022-12-26",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2022-12-26",
+"last_file_date": "2022-12-26",
+"load_date": "2023-01-12T22:24:01",
+"name": "JOHNSON, CHRISTEN ERIKA",
+"office": "P",
+"office_full": "President",
+"party": "UN",
+"party_full": "UNAFFILIATED",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P40010225"
+],
+"committee_id": "C00830430",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2022,
+2024,
+2026
+],
+"designated_agent_city": "LOTHIAN",
+"designated_agent_first_name": "CHRISTEN ERIKA",
+"designated_agent_last_name": "JOHNSON",
+"designated_agent_middle_name": null,
+"designated_agent_name": "JOHNSON, CHRISTEN ERIKA",
+"designated_agent_phone_number": "2022532081",
+"designated_agent_prefix": null,
+"designated_agent_state": "MD",
+"designated_agent_street1": "PO BOX 402",
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": "20711",
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "Q",
+"first_f1_date": "2022-12-26",
+"first_file_date": "2022-12-26",
+"last_f1_date": "2022-12-26",
+"last_file_date": "2022-12-26",
+"name": "COMMITTEE FOR CHRISTEN E. JOHNSON",
+"organization_type": null,
+"organization_type_full": null,
+"party": "UN",
+"party_full": "UNAFFILIATED",
+"state": "MD",
+"treasurer_name": "JOHNSON, CHRISTEN ERIKA"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P40006900",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2022,
+2024,
+2026
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2021-11-22",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2021-11-22",
+"last_file_date": "2021-11-22",
+"load_date": "2023-01-12T22:24:01",
+"name": "JOHNSON, CHRISTOPHER JAMES",
+"office": "P",
+"office_full": "President",
+"party": "IND",
+"party_full": "INDEPENDENT",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P40006900"
+],
+"committee_id": "C00795419",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2022,
+2024,
+2026
+],
+"designated_agent_city": "LIBBY",
+"designated_agent_first_name": "LILLYAN",
+"designated_agent_last_name": "JOHNSON",
+"designated_agent_middle_name": null,
+"designated_agent_name": "JOHNSON, LILLYAN",
+"designated_agent_phone_number": "4062914125",
+"designated_agent_prefix": null,
+"designated_agent_state": "MT",
+"designated_agent_street1": "1321 MAIN AVE",
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": "59923",
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "Q",
+"first_f1_date": "2021-11-22",
+"first_file_date": "2021-11-22",
+"last_f1_date": "2021-11-22",
+"last_file_date": "2021-11-22",
+"name": "JOHNSON FOR YOU, BY YOU",
+"organization_type": null,
+"organization_type_full": null,
+"party": "IND",
+"party_full": "INDEPENDENT",
+"state": "MT",
+"treasurer_name": "JOHNSON, KATELIN"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P40016073",
+"candidate_inactive": false,
+"candidate_status": "P",
+"cycles": [
+2024,
+2026
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2023-10-24",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2023-10-24",
+"last_file_date": "2023-10-24",
+"load_date": "2025-03-18T15:34:07",
+"name": "JOHNSON, CONSTANCE L",
+"office": "P",
+"office_full": "President",
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P40016073"
+],
+"committee_id": "C00852228",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2024,
+2026
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "Q",
+"first_f1_date": "2023-10-02",
+"first_file_date": "2023-10-02",
+"last_f1_date": "2023-10-02",
+"last_file_date": "2026-12-16",
+"name": "CONSTANCE JOHNSON FOR PRESIDENT OF THE UNITED STATES OF AMERICA",
+"organization_type": null,
+"organization_type_full": null,
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"state": "CA",
+"treasurer_name": "JOHNSON, CONNIE L"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P40020083",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2024-05-31",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2024-05-31",
+"last_file_date": "2024-06-18",
+"load_date": "2024-06-04T21:13:18",
+"name": "JOHNSON, CRAIG H MR II",
+"office": "P",
+"office_full": "President",
+"party": "IND",
+"party_full": "INDEPENDENT",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P40008070",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2022,
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2022-05-27",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2022-05-27",
+"last_file_date": "2022-05-27",
+"load_date": "2023-01-12T22:24:01",
+"name": "JOHNSON, DARIN",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P40008070"
+],
+"committee_id": "C00816413",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2022,
+2024
+],
+"designated_agent_city": "CARMEL",
+"designated_agent_first_name": "DARIN",
+"designated_agent_last_name": "JOHNSON",
+"designated_agent_middle_name": null,
+"designated_agent_name": "JOHNSON, DARIN",
+"designated_agent_phone_number": "3176578689",
+"designated_agent_prefix": null,
+"designated_agent_state": "IN",
+"designated_agent_street1": "741 WALKABOUT CIR. W DR. APT. 1B",
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": "46032",
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "T",
+"first_f1_date": "2022-05-27",
+"first_file_date": "2022-05-27",
+"last_f1_date": "2022-05-27",
+"last_file_date": "2023-02-04",
+"name": "DARING DUDES OF DARIN JOHNSON",
+"organization_type": null,
+"organization_type_full": null,
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"state": "IN",
+"treasurer_name": "JOHNSON, DARIN"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2028,
+"candidate_id": "P40016560",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2024,
+2026
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00",
+"00"
+],
+"election_years": [
+2024,
+2028
+],
+"federal_funds_flag": false,
+"first_file_date": "2023-12-01",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": null,
+"incumbent_challenge_full": null,
+"last_f2_date": "2026-07-10",
+"last_file_date": "2026-07-10",
+"load_date": "2026-07-10T20:57:39",
+"name": "JOHNSON, DWAYNE",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P40012601",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2024,
+2026
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2023-05-02",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2023-05-02",
+"last_file_date": "2023-05-31",
+"load_date": "2023-05-16T21:16:28",
+"name": "JOHNSON, LARRY",
+"office": "P",
+"office_full": "President",
+"party": "OTH",
+"party_full": "OTHER",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P40009110",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2022,
+2024,
+2026
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2022-10-05",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2022-10-05",
+"last_file_date": "2022-10-05",
+"load_date": "2023-01-12T22:24:01",
+"name": "JOHNSON, MATTIE JOY MS",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P40009110"
+],
+"committee_id": "C00826446",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2022,
+2024,
+2026
+],
+"designated_agent_city": "FLEMINGSBURG",
+"designated_agent_first_name": "ROSA",
+"designated_agent_last_name": "SCHWARTZ",
+"designated_agent_middle_name": null,
+"designated_agent_name": "SCHWARTZ, ROSA",
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": "KY",
+"designated_agent_street1": "3954 WALLINGFORD RD",
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": "41041",
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "Q",
+"first_f1_date": "2022-10-05",
+"first_file_date": "2022-10-05",
+"last_f1_date": "2022-10-05",
+"last_file_date": "2022-10-05",
+"name": "MS JOHNSON FOR PRES",
+"organization_type": null,
+"organization_type_full": null,
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"state": "KY",
+"treasurer_name": "SCHWARTZ, ROSA"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P40008310",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2022,
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2022-06-26",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2022-06-26",
+"last_file_date": "2022-06-26",
+"load_date": "2023-01-12T22:24:01",
+"name": "JOHNSON, PATRICK DEAN MR. THE FIRST.",
+"office": "P",
+"office_full": "President",
+"party": "IDP",
+"party_full": "INDEPENDENCE PARTY",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P40010928",
+"candidate_inactive": false,
+"candidate_status": "C",
+"cycles": [
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2023-02-09",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2023-02-09",
+"last_file_date": "2023-02-09",
+"load_date": "2023-04-17T21:09:57",
+"name": "JOHNSON, PERRY",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P40010928"
+],
+"committee_id": "C00833160",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2024
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "T",
+"first_f1_date": "2023-02-09",
+"first_file_date": "2023-02-09",
+"last_f1_date": "2023-05-09",
+"last_file_date": "2024-06-06",
+"name": "PERRY JOHNSON FOR PRESIDENT INC.",
+"organization_type": null,
+"organization_type_full": null,
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"state": "MI",
+"treasurer_name": "JOHNSON, PERRY JR."
+}
+],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P40021768",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2024-11-01",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2024-11-01",
+"last_file_date": "2024-11-04",
+"load_date": "2024-12-26T21:00:06",
+"name": "JOHNSON, RYAN CHRISTOPHER",
+"office": "P",
+"office_full": "President",
+"party": "NPA",
+"party_full": "NO PARTY AFFILIATION",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P40013138",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2023-05-25",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2023-05-25",
+"last_file_date": "2023-05-25",
+"load_date": "2023-06-08T21:05:05",
+"name": "JOHNSON, SHONTRELL",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P40019044",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2024,
+2026
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2024-02-06",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2024-02-06",
+"last_file_date": "2024-02-06",
+"load_date": "2024-02-12T20:59:25",
+"name": "JOHNSON, THERESA",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P40019044"
+],
+"committee_id": "C00868554",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2024,
+2026
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "Q",
+"first_f1_date": "2024-02-06",
+"first_file_date": "2024-02-06",
+"last_f1_date": "2024-02-06",
+"last_file_date": "2024-02-06",
+"name": "THERESA JOHNSON",
+"organization_type": null,
+"organization_type_full": null,
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"state": "NY",
+"treasurer_name": "JOHNSON, THERESA"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P40021123",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2024,
+2026
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2024-08-05",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2024-09-08",
+"last_file_date": "2024-09-08",
+"load_date": "2024-09-08T21:01:07",
+"name": "SCOTT JOHNSON, NALA BAOZUN REV. JR",
+"office": "P",
+"office_full": "President",
+"party": "OTH",
+"party_full": "OTHER",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P40021123"
+],
+"committee_id": "C00885434",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2024,
+2026
+],
+"designated_agent_city": "GARY",
+"designated_agent_first_name": "JAMES",
+"designated_agent_last_name": "JOHNSON",
+"designated_agent_middle_name": "L",
+"designated_agent_name": "JOHNSON, JAMES L JR",
+"designated_agent_phone_number": "3123860622",
+"designated_agent_prefix": null,
+"designated_agent_state": "IN",
+"designated_agent_street1": "2109 MCKINLEY ST",
+"designated_agent_street2": "SUITE BASEMENT",
+"designated_agent_suffix": "JR",
+"designated_agent_title": "AGENT",
+"designated_agent_zip": "46404",
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "Q",
+"first_f1_date": "2024-08-05",
+"first_file_date": "2024-08-05",
+"last_f1_date": "2024-09-06",
+"last_file_date": "2024-09-08",
+"name": "LOVE CHURCH AND SYNAGOGUE IMMANUEL INTERNATIONAL RELIGION GOVERNMENT ACADEMY ENTITIES INC. FOR REV. JAMES L JOHNSON JR.",
+"organization_type": null,
+"organization_type_full": null,
+"party": "OTH",
+"party_full": "OTHER",
+"state": "IN",
+"treasurer_name": "JOHNSON, JAMES L REV. JR"
+}
+],
+"state": "US"
+}
+]

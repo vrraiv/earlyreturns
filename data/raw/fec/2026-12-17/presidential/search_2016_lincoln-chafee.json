@@ -1,0 +1,119 @@
+[
+{
+"active_through": 2020,
+"candidate_id": "P60008075",
+"candidate_inactive": false,
+"candidate_status": "P",
+"cycles": [
+2016,
+2020,
+2022
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00",
+"00"
+],
+"election_years": [
+2016,
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2015-06-16",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2020-01-16",
+"last_file_date": "2020-01-16",
+"load_date": "2021-12-08T06:50:50",
+"name": "CHAFEE, LINCOLN DAVENPORT MR.",
+"office": "P",
+"office_full": "President",
+"party": "LIB",
+"party_full": "LIBERTARIAN PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P60008075"
+],
+"committee_id": "C00733295",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2020,
+2022
+],
+"designated_agent_city": "PROVIDENCE",
+"designated_agent_first_name": "CHRISTOPHER",
+"designated_agent_last_name": "THRASHER",
+"designated_agent_middle_name": null,
+"designated_agent_name": "THRASHER, CHRISTOPHER 02906",
+"designated_agent_phone_number": "4016265876",
+"designated_agent_prefix": null,
+"designated_agent_state": "RI",
+"designated_agent_street1": "67 CARRINGTON AVE",
+"designated_agent_street2": null,
+"designated_agent_suffix": "02906",
+"designated_agent_title": "CAMPAIGN MANAGER",
+"designated_agent_zip": "02906",
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "T",
+"first_f1_date": "2020-01-05",
+"first_file_date": "2020-01-05",
+"last_f1_date": "2020-03-19",
+"last_file_date": "2021-04-29",
+"name": "LINCOLN CHAFEE FOR PRESIDENT",
+"organization_type": null,
+"organization_type_full": null,
+"party": "LIB",
+"party_full": "LIBERTARIAN PARTY",
+"state": "WY",
+"treasurer_name": "COOKE, CASWELL JR"
+},
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P60008075"
+],
+"committee_id": "C00579706",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2016
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "T",
+"first_f1_date": "2015-06-19",
+"first_file_date": "2015-06-19",
+"last_f1_date": "2015-06-19",
+"last_file_date": "2016-02-04",
+"name": "CHAFEE 2016",
+"organization_type": null,
+"organization_type_full": null,
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"state": "RI",
+"treasurer_name": "ADAMS, JERAULD CHARLES MR."
+}
+],
+"state": "US"
+}
+]

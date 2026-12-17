@@ -1,0 +1,1946 @@
+[
+{
+"active_through": 2016,
+"candidate_id": "P60019304",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2016,
+2018
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2016-01-24",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2016-01-24",
+"last_file_date": "2016-01-24",
+"load_date": "2018-02-17T09:16:20",
+"name": "ADAMS, PAUL R",
+"office": "P",
+"office_full": "President",
+"party": "IND",
+"party_full": "INDEPENDENT",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P60019304"
+],
+"committee_id": "C00606830",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2016,
+2018
+],
+"designated_agent_city": "GLASTONBURY",
+"designated_agent_first_name": "LINDA",
+"designated_agent_last_name": "ADAMS",
+"designated_agent_middle_name": null,
+"designated_agent_name": "ADAMS, LINDA",
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": "CT",
+"designated_agent_street1": "92 STEEP HOLLOW DR",
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": "06033",
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2016-01-24",
+"first_file_date": "2016-01-24",
+"last_f1_date": "2016-01-24",
+"last_file_date": "2018-04-26",
+"name": "THE PAUL R ADAMS FOR AMERICA COMMITTEE",
+"organization_type": null,
+"organization_type_full": null,
+"party": "IND",
+"party_full": "INDEPENDENT",
+"state": "CT",
+"treasurer_name": "ADAMS, PATRICIA"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P60008240",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2016
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2015-06-23",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2015-06-23",
+"last_file_date": "2015-06-23",
+"load_date": "2016-11-17T06:10:48",
+"name": "ASHER, PAUL",
+"office": "P",
+"office_full": "President",
+"party": "IND",
+"party_full": "INDEPENDENT",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P60005188",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2014,
+2016,
+2018
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2014-02-24",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2014-02-24",
+"last_file_date": "2014-02-24",
+"load_date": "2018-02-17T09:16:20",
+"name": "CANNADAY, PAUL BENJAMIN-DIELMAN",
+"office": "P",
+"office_full": "President",
+"party": "IND",
+"party_full": "INDEPENDENT",
+"principal_committees": [
+{
+"affiliated_committee_name": null,
+"candidate_ids": [
+"P60005188"
+],
+"committee_id": "C00557744",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2014,
+2016,
+2018
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2014-02-24",
+"first_file_date": "2014-02-24",
+"last_f1_date": "2014-04-01",
+"last_file_date": "2018-04-26",
+"name": "PAUL CANNADAY COMMITTEE",
+"organization_type": null,
+"organization_type_full": null,
+"party": "IND",
+"party_full": "INDEPENDENT",
+"state": "MI",
+"treasurer_name": "SANDY LEE"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P20002580",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2012,
+2014,
+2016,
+2018
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00",
+"00"
+],
+"election_years": [
+2012,
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2011-03-28",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2013-03-22",
+"last_file_date": "2013-03-22",
+"load_date": "2018-02-17T09:16:20",
+"name": "CHEHADE, PAUL",
+"office": "P",
+"office_full": "President",
+"party": "IND",
+"party_full": "INDEPENDENT",
+"principal_committees": [
+{
+"affiliated_committee_name": null,
+"candidate_ids": [
+"P20002580"
+],
+"committee_id": "C00494963",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2012,
+2014,
+2016,
+2018
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2011-04-06",
+"first_file_date": "2011-04-06",
+"last_f1_date": "2013-04-04",
+"last_file_date": "2018-04-26",
+"name": "PAUL CHEHADE NATIONAL ELECTION COMMITTEE",
+"organization_type": null,
+"organization_type_full": null,
+"party": "IND",
+"party_full": "INDEPENDENT",
+"state": "FL",
+"treasurer_name": "PAUL CHEHADE"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P60005162",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2014,
+2016,
+2018
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2014-02-20",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2014-04-28",
+"last_file_date": "2014-04-28",
+"load_date": "2018-02-17T09:16:20",
+"name": "DEBOW, MR PAUL W",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": null,
+"candidate_ids": [
+"P60005162"
+],
+"committee_id": "C00562512",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2014,
+2016,
+2018
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2014-04-28",
+"first_file_date": "2014-04-28",
+"last_f1_date": "2014-05-30",
+"last_file_date": "2018-04-26",
+"name": "PAUL W DEBOW COMMITTEE OF ONE",
+"organization_type": null,
+"organization_type_full": null,
+"party": null,
+"party_full": null,
+"state": "LA",
+"treasurer_name": "PAUL WESLEY DEBOW"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P60007465",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2016
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2015-05-11",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2015-06-08",
+"last_file_date": "2015-06-08",
+"load_date": "2016-11-17T06:10:48",
+"name": "DELONG, PAUL",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P60017894",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2016
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2015-11-16",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2015-11-16",
+"last_file_date": "2015-11-16",
+"load_date": "2016-11-17T06:10:49",
+"name": "FALKENBERG, PAUL ROBERT",
+"office": "P",
+"office_full": "President",
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P60019973",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2016,
+2018
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2016-02-23",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2016-02-23",
+"last_file_date": "2016-02-23",
+"load_date": "2018-02-17T09:16:20",
+"name": "HOPKINS, RICHARD PAUL",
+"office": "P",
+"office_full": "President",
+"party": "IND",
+"party_full": "INDEPENDENT",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P60019973"
+],
+"committee_id": "C00609818",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2016,
+2018
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2016-02-23",
+"first_file_date": "2016-02-23",
+"last_f1_date": "2016-02-23",
+"last_file_date": "2018-04-26",
+"name": "HOPKINS FOR AMERICA",
+"organization_type": null,
+"organization_type_full": null,
+"party": "IND",
+"party_full": "INDEPENDENT",
+"state": "MI",
+"treasurer_name": "HOPKINS, RICHARD"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P60017373",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2016,
+2018
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2015-10-27",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2015-10-27",
+"last_file_date": "2015-10-27",
+"load_date": "2018-02-17T09:16:20",
+"name": "HURTEAU, PAUL ROSAIRE",
+"office": "P",
+"office_full": "President",
+"party": "IND",
+"party_full": "INDEPENDENT",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P60017373"
+],
+"committee_id": "C00590737",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2016,
+2018
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2015-10-27",
+"first_file_date": "2015-10-27",
+"last_f1_date": "2015-10-27",
+"last_file_date": "2018-04-26",
+"name": "MASSCENTRAL FOR PAUL",
+"organization_type": null,
+"organization_type_full": null,
+"party": "IND",
+"party_full": "INDEPENDENT",
+"state": "MA",
+"treasurer_name": "HURTEAU, PATRICIA"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P60021979",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2016
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2016-06-29",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2016-06-29",
+"last_file_date": "2016-06-29",
+"load_date": "2016-11-17T06:10:49",
+"name": "JACOBSON, PAUL G MR",
+"office": "P",
+"office_full": "President",
+"party": "IND",
+"party_full": "INDEPENDENT",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P60013349",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2016
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2015-08-27",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2015-08-27",
+"last_file_date": "2015-10-23",
+"load_date": "2016-11-17T06:10:49",
+"name": "JOHNSON, ERIC PAUL",
+"office": "P",
+"office_full": "President",
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P60004835",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2014,
+2016
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2013-01-24",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2015-01-28",
+"last_file_date": "2015-08-17",
+"load_date": "2016-11-17T06:10:48",
+"name": "KELLER, MARC ALEXANDER PAUL",
+"office": "P",
+"office_full": "President",
+"party": "IND",
+"party_full": "INDEPENDENT",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P60006095",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2016
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2015-03-23",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2015-03-23",
+"last_file_date": "2015-03-23",
+"load_date": "2016-11-17T06:10:49",
+"name": "LAVIGNE, JONATHAN PAUL",
+"office": "P",
+"office_full": "President",
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P60015922",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2016,
+2018
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2015-09-21",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2015-09-21",
+"last_file_date": "2015-09-21",
+"load_date": "2018-02-17T09:16:20",
+"name": "LEE, THOMAS PAUL",
+"office": "P",
+"office_full": "President",
+"party": "IND",
+"party_full": "INDEPENDENT",
+"principal_committees": [
+{
+"affiliated_committee_name": null,
+"candidate_ids": [
+"P60015922"
+],
+"committee_id": "C00587915",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2016,
+2018
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2015-09-21",
+"first_file_date": "2015-09-21",
+"last_f1_date": "2015-09-21",
+"last_file_date": "2018-04-26",
+"name": "TOMMY FOR PRESIDENT",
+"organization_type": null,
+"organization_type_full": null,
+"party": "IND",
+"party_full": "INDEPENDENT",
+"state": "NC",
+"treasurer_name": "CRAIG LONGNECKER"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P60017381",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2016
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2015-10-27",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2015-10-27",
+"last_file_date": "2015-10-27",
+"load_date": "2016-11-17T06:10:49",
+"name": "MANNING, KEVIN PAUL",
+"office": "P",
+"office_full": "President",
+"party": "IND",
+"party_full": "INDEPENDENT",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P60015203",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2016
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2015-09-13",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2015-09-13",
+"last_file_date": "2015-10-21",
+"load_date": "2016-11-17T06:10:49",
+"name": "PALUMBO, PAUL",
+"office": "P",
+"office_full": "President",
+"party": "ME",
+"party_full": null,
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P60012283",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2016,
+2018
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2015-08-24",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2015-08-24",
+"last_file_date": "2015-09-29",
+"load_date": "2018-02-17T09:16:20",
+"name": "PAUL, JEFF",
+"office": "P",
+"office_full": "President",
+"party": "HSA",
+"party_full": null,
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P60012283"
+],
+"committee_id": "C00584672",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2016,
+2018
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2015-08-24",
+"first_file_date": "2015-08-24",
+"last_f1_date": "2015-08-24",
+"last_file_date": "2018-04-26",
+"name": "NY HAITIAN STUDENT ALLIANCE",
+"organization_type": null,
+"organization_type_full": null,
+"party": "HSA",
+"party_full": null,
+"state": "NY",
+"treasurer_name": "STONE, THEQUIET"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P40003576",
+"candidate_inactive": false,
+"candidate_status": "P",
+"cycles": [
+2014,
+2016,
+2018,
+2020,
+2022,
+2024,
+2026
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2015-04-08",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2016-10-25",
+"last_file_date": "2016-10-25",
+"load_date": "2021-12-08T06:50:50",
+"name": "PAUL, RAND",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "REINVENTING A NEW DIRECTION POLITICAL ACTION COMMITTEE",
+"candidate_ids": [
+"P40003576"
+],
+"committee_id": "C00575449",
+"committee_type": "Q",
+"committee_type_full": "PAC - Qualified",
+"cycles": [
+2016,
+2018,
+2020,
+2022,
+2024,
+2026
+],
+"designated_agent_city": "ATHENS",
+"designated_agent_first_name": "MEGAN",
+"designated_agent_last_name": "BROWN",
+"designated_agent_middle_name": null,
+"designated_agent_name": "BROWN, MEGAN",
+"designated_agent_phone_number": "7065347780",
+"designated_agent_prefix": null,
+"designated_agent_state": "GA",
+"designated_agent_street1": "824 S. MILLEDGE AVE. STE. 101",
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": "ASSISTANT TREASURER",
+"designated_agent_zip": "30605",
+"designation": "U",
+"designation_full": "Unauthorized",
+"filing_frequency": "Q",
+"first_f1_date": "2015-04-07",
+"first_file_date": "2015-04-07",
+"last_f1_date": "2018-12-13",
+"last_file_date": "2026-12-03",
+"name": "FREEDOM FOR ALL AMERICANS",
+"organization_type": null,
+"organization_type_full": null,
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"state": "GA",
+"treasurer_name": "KILGORE, PAUL"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P60014990",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2016
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2015-09-09",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2015-09-09",
+"last_file_date": "2015-09-09",
+"load_date": "2016-11-17T06:10:49",
+"name": "PINON, GILBERT PAUL",
+"office": "P",
+"office_full": "President",
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P60020609",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2016,
+2018
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2016-03-18",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2016-03-18",
+"last_file_date": "2016-03-18",
+"load_date": "2018-02-17T09:16:20",
+"name": "POTATO, PAUL Y MR.",
+"office": "P",
+"office_full": "President",
+"party": "W",
+"party_full": "WRITE-IN",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P60020609"
+],
+"committee_id": "C00612333",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2016,
+2018
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2016-03-18",
+"first_file_date": "2016-03-18",
+"last_f1_date": "2016-03-18",
+"last_file_date": "2018-04-26",
+"name": "THE PEOPLE FOR MR.POTATO",
+"organization_type": null,
+"organization_type_full": null,
+"party": "W",
+"party_full": "WRITE-IN",
+"state": "ID",
+"treasurer_name": "POTATO, PAULINA G MRS."
+}
+],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P60012325",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2016,
+2018,
+2020
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00",
+"00"
+],
+"election_years": [
+2016,
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2015-08-11",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2016-12-29",
+"last_file_date": "2023-04-26",
+"load_date": "2019-01-28T21:05:11",
+"name": "PRESTE, PAUL GEORGE",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": null,
+"candidate_ids": [
+"P60012325"
+],
+"committee_id": "C00583591",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2016
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "T",
+"first_f1_date": "2015-08-11",
+"first_file_date": "2015-08-11",
+"last_f1_date": "2015-08-26",
+"last_file_date": "2015-08-28",
+"name": "PEOPLE'S PARTY FOR PAUL PRESTE; THE",
+"organization_type": null,
+"organization_type_full": null,
+"party": null,
+"party_full": null,
+"state": "FL",
+"treasurer_name": "BERNARD KORN"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P60008547",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2016,
+2020,
+2022
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2015-07-02",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2015-07-02",
+"last_file_date": "2015-07-02",
+"load_date": "2021-12-08T06:50:50",
+"name": "PROPSNER, WILLIAM PAUL",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P60008547"
+],
+"committee_id": "C00734954",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2020,
+2022
+],
+"designated_agent_city": "ARTESIA",
+"designated_agent_first_name": "WILLIAM",
+"designated_agent_last_name": "PROPSNER",
+"designated_agent_middle_name": null,
+"designated_agent_name": "PROPSNER, WILLIAM",
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": "NM",
+"designated_agent_street1": "1803 W. SEARS",
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": "88210",
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2020-01-16",
+"first_file_date": "2020-01-16",
+"last_f1_date": "2020-01-16",
+"last_file_date": "2021-02-01",
+"name": "WILLIAM PROPSNER",
+"organization_type": null,
+"organization_type_full": null,
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"state": "NM",
+"treasurer_name": "PROPSNER, WILLIAM"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P60020500",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2016
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2016-03-09",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2016-03-09",
+"last_file_date": "2016-04-19",
+"load_date": "2016-11-17T06:10:49",
+"name": "ROBINSON, JOHN PAUL WESLEY III",
+"office": "P",
+"office_full": "President",
+"party": null,
+"party_full": null,
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P40003329",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2004,
+2006,
+2008,
+2010,
+2012,
+2014,
+2016,
+2018
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00",
+"00",
+"00",
+"00"
+],
+"election_years": [
+2004,
+2008,
+2012,
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2004-02-23",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2015-04-06",
+"last_file_date": "2015-04-06",
+"load_date": "2018-02-17T09:16:20",
+"name": "ROSENBERGER, PAUL RUSSELL",
+"office": "P",
+"office_full": "President",
+"party": "OTH",
+"party_full": "OTHER",
+"principal_committees": [
+{
+"affiliated_committee_name": null,
+"candidate_ids": [
+"P40003329"
+],
+"committee_id": "C00575241",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2016,
+2018
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2015-04-06",
+"first_file_date": "2015-04-06",
+"last_f1_date": "2015-04-06",
+"last_file_date": "2018-04-27",
+"name": "PAUL ROSENBERGER AND PRESIDENT UNITED STATES OF AMERICA USC101 A MANS WORD ONE NATION UNDE",
+"organization_type": null,
+"organization_type_full": null,
+"party": "IND",
+"party_full": "INDEPENDENT",
+"state": "CA",
+"treasurer_name": "PAUL WALTER HAUETER"
+},
+{
+"affiliated_committee_name": null,
+"candidate_ids": [
+"P40003329"
+],
+"committee_id": "C00486266",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2010,
+2012,
+2014,
+2016,
+2018
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "A",
+"designation_full": "Authorized by a candidate",
+"filing_frequency": "A",
+"first_f1_date": "2010-07-19",
+"first_file_date": "2010-07-19",
+"last_f1_date": "2010-07-19",
+"last_file_date": "2018-04-27",
+"name": "PAUL RUSSELL ROSENBERGER PRES USA 2012 TO BUILD A BEAUTIFUL WORLD AT PEACE POLLUTION FREE ",
+"organization_type": null,
+"organization_type_full": null,
+"party": null,
+"party_full": null,
+"state": "CA",
+"treasurer_name": "MARYLN VIRGINIA HAUETER"
+},
+{
+"affiliated_committee_name": null,
+"candidate_ids": [
+"P40003329"
+],
+"committee_id": "C00427252",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2006,
+2008,
+2010,
+2012,
+2014,
+2016,
+2018
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "A",
+"designation_full": "Authorized by a candidate",
+"filing_frequency": "A",
+"first_f1_date": "2006-08-09",
+"first_file_date": "2006-08-09",
+"last_f1_date": "2012-01-03",
+"last_file_date": "2018-04-26",
+"name": "PAUL RUSSELL ROSENBERGER FOR  PRESIDENT USA IN 2000-2016",
+"organization_type": null,
+"organization_type_full": null,
+"party": null,
+"party_full": null,
+"state": "CA",
+"treasurer_name": "MEGAN CHASE"
+},
+{
+"affiliated_committee_name": null,
+"candidate_ids": [
+"P40003329"
+],
+"committee_id": "C00398784",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2004,
+2006
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "A",
+"designation_full": "Authorized by a candidate",
+"filing_frequency": "A",
+"first_f1_date": "2004-04-06",
+"first_file_date": "2004-04-06",
+"last_f1_date": "2004-04-06",
+"last_file_date": "2006-07-31",
+"name": "PAUL RUSSELL ROSENBERGER FOR PRESIDENT OF THE UNITED STATES OF AMERICA SEA TO SHINING SEA",
+"organization_type": null,
+"organization_type_full": null,
+"party": "IND",
+"party_full": "INDEPENDENT",
+"state": "CA",
+"treasurer_name": "JUSTIN LEE ROSENBERGER"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P60019072",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2016,
+2018
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2016-01-12",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2016-01-25",
+"last_file_date": "2016-01-25",
+"load_date": "2018-02-17T09:16:20",
+"name": "SUDDUTH, PAUL ALLEN MR. II",
+"office": "P",
+"office_full": "President",
+"party": "IND",
+"party_full": "INDEPENDENT",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P60019072"
+],
+"committee_id": "C00603357",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2016,
+2018
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2016-01-12",
+"first_file_date": "2016-01-12",
+"last_f1_date": "2016-01-25",
+"last_file_date": "2018-04-26",
+"name": "COMMITTEE TO ELECT PAUL ALLEN SUDDUTH II",
+"organization_type": null,
+"organization_type_full": null,
+"party": "IND",
+"party_full": "INDEPENDENT",
+"state": "MS",
+"treasurer_name": "SUDDUTH, SHEILA J MRS"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P60004918",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2014,
+2016
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2013-07-29",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2013-07-29",
+"last_file_date": "2013-07-29",
+"load_date": "2016-11-17T06:10:48",
+"name": "TAPE , PAUL EDWARD JR",
+"office": "P",
+"office_full": "President",
+"party": "OTH",
+"party_full": "OTHER",
+"principal_committees": [
+{
+"affiliated_committee_name": null,
+"candidate_ids": [
+"P60004918"
+],
+"committee_id": "C00547521",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2014,
+2016
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2013-07-29",
+"first_file_date": "2013-07-29",
+"last_f1_date": "2013-10-17",
+"last_file_date": "2015-09-11",
+"name": "PAUL TAPE JR FOR PRESIDENT",
+"organization_type": null,
+"organization_type_full": null,
+"party": null,
+"party_full": null,
+"state": "FL",
+"treasurer_name": "KELLY S TAPE"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P60012754",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2016
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2015-08-25",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2015-10-23",
+"last_file_date": "2015-10-23",
+"load_date": "2016-11-17T06:10:49",
+"name": "TESENY, PAUL ANTHONY MR",
+"office": "P",
+"office_full": "President",
+"party": "IND",
+"party_full": "INDEPENDENT",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P60012754"
+],
+"committee_id": "C00584953",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2016
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "T",
+"first_f1_date": "2015-08-25",
+"first_file_date": "2015-08-25",
+"last_f1_date": "2015-09-17",
+"last_file_date": "2016-07-05",
+"name": "PAULTESENY2016",
+"organization_type": null,
+"organization_type_full": null,
+"party": "IND",
+"party_full": "INDEPENDENT",
+"state": "PA",
+"treasurer_name": "TESENY, CINDY MS"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P60007820",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2016
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2015-06-09",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2015-06-22",
+"last_file_date": "2015-06-22",
+"load_date": "2016-11-17T06:10:48",
+"name": "TRUITT, PAUL EDWARD DVM",
+"office": "P",
+"office_full": "President",
+"party": "IND",
+"party_full": "INDEPENDENT",
+"principal_committees": [
+{
+"affiliated_committee_name": null,
+"candidate_ids": [
+"P60007820"
+],
+"committee_id": "C00579961",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2016
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "T",
+"first_f1_date": "2015-06-22",
+"first_file_date": "2015-06-22",
+"last_f1_date": "2015-06-22",
+"last_file_date": "2016-10-31",
+"name": "TRUITT FOR PRESIDENT 2016 COMMITTEE",
+"organization_type": null,
+"organization_type_full": null,
+"party": "IND",
+"party_full": "INDEPENDENT",
+"state": "KY",
+"treasurer_name": "PAUL E TRUITT, DVM"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P60015864",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2016,
+2018,
+2020,
+2022,
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00",
+"00"
+],
+"election_years": [
+2016,
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2015-09-27",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2018-04-20",
+"last_file_date": "2018-04-20",
+"load_date": "2021-12-08T06:50:50",
+"name": "WILLMON, PAUL",
+"office": "P",
+"office_full": "President",
+"party": "W",
+"party_full": "WRITE-IN",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P60011236",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2016
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2015-08-21",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2015-08-21",
+"last_file_date": "2015-08-21",
+"load_date": "2016-11-17T06:10:49",
+"name": "WITTER, JUSTIN PAUL",
+"office": "P",
+"office_full": "President",
+"party": "CON",
+"party_full": "CONSTITUTION PARTY",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P60007143",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2016,
+2018
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2015-04-28",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2015-04-28",
+"last_file_date": "2015-04-28",
+"load_date": "2018-02-17T09:16:20",
+"name": "ZUTLER, DANIEL PAUL MR",
+"office": "P",
+"office_full": "President",
+"party": "IND",
+"party_full": "INDEPENDENT",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P60007143"
+],
+"committee_id": "C00576967",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2016,
+2018
+],
+"designated_agent_city": "SAINT PETERSBURG",
+"designated_agent_first_name": "LISA",
+"designated_agent_last_name": "DEAN",
+"designated_agent_middle_name": "MARIE",
+"designated_agent_name": "DEAN, LISA MARIE",
+"designated_agent_phone_number": "7278319819",
+"designated_agent_prefix": null,
+"designated_agent_state": "FL",
+"designated_agent_street1": "8340 12TH STREET NORTH",
+"designated_agent_street2": "APT# D",
+"designated_agent_suffix": null,
+"designated_agent_title": "DESIGANTED AGENT",
+"designated_agent_zip": "33702",
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2015-04-28",
+"first_file_date": "2015-04-28",
+"last_f1_date": "2015-05-22",
+"last_file_date": "2018-04-26",
+"name": "CITIZENS TO ELECT DANIEL P ZUTLER FOR PRESIDENT",
+"organization_type": null,
+"organization_type_full": null,
+"party": "IND",
+"party_full": "INDEPENDENT",
+"state": "FL",
+"treasurer_name": "REXFORD, BEVERLY ANN MRS"
+}
+],
+"state": "US"
+}
+]

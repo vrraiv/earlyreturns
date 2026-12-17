@@ -48,13 +48,17 @@ def call(path, params, name, d):
         return json.loads(f.read_text())
     k, out, page = key(), [], 1
     while True:
-        for attempt in range(8):
+        for attempt in range(20):
             try:
                 r = SESSION.get(f"{API}{path}", params={**params, "api_key": k, "per_page": 100, "page": page},
                                 timeout=120)
-                if r.status_code == 200:
+                if r.status_code in (200, 404):   # 404: no such committee-cycle (before it existed); saved empty
                     break
-                if r.status_code in (429, 500, 502, 503, 504):
+                if r.status_code == 429:   # 1,000 calls an hour on a personal key: wait for the window to pass
+                    print("rate limited; waiting 5 minutes", flush=True)
+                    time.sleep(300)
+                    continue
+                if r.status_code in (500, 502, 503, 504):
                     time.sleep(15 * (attempt + 1))
                     continue
                 r.raise_for_status()
@@ -63,10 +67,12 @@ def call(path, params, name, d):
                 time.sleep(15 * (attempt + 1))
         else:
             raise RuntimeError(f"failed {path} {params}")
+        if r.status_code == 404:
+            break
         j = r.json()
         out += j.get("results", [])
         pages = j.get("pagination", {}).get("pages", 1) or 1
-        time.sleep(1)
+        time.sleep(3.7)   # under 1,000 calls an hour
         if page >= pages:
             break
         page += 1
@@ -178,8 +184,14 @@ def checked_map():
 def fetch():
     d = out_dir()
     m = pd.read_csv(SUPP / "primary_fec_committees.csv")
-    for cid in sorted(m[m.kept].committee_id.dropna().unique()):
-        call(f"/committee/{cid}/reports/", {"sort": "coverage_end_date"}, f"reports_{cid}", d)
+    k = m[m.kept].dropna(subset=["committee_id"])
+    for cid in sorted(k.committee_id.unique()):
+        # committee_type=presidential and an explicit two-year cycle: without both, a committee later converted to a
+        # PAC returns only its recent PAC reports. Cycles from four years before each election it served to two after.
+        cycles = sorted({c for y in k[k.committee_id == cid].cycle for c in range(int(y) - 4, int(y) + 3, 2)})
+        for cy in cycles:
+            call(f"/committee/{cid}/reports/", {"sort": "coverage_end_date", "committee_type": "presidential",
+                                                "cycle": cy}, f"reports_pres_{cid}_{cy}", d)
         call("/filings/", {"committee_id": cid, "sort": "receipt_date"}, f"filings_{cid}", d)
         print(cid, flush=True)
 

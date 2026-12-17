@@ -1,0 +1,36 @@
+[
+{
+"active_through": 2020,
+"candidate_id": "P00009183",
+"candidate_inactive": false,
+"candidate_status": "P",
+"cycles": [
+2020,
+2022
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2019-01-11",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2019-01-11",
+"last_file_date": "2019-01-11",
+"load_date": "2021-12-08T06:50:50",
+"name": "GABBARD, TULSI",
+"office": "P",
+"office_full": "President",
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"principal_committees": [],
+"state": "US"
+}
+]

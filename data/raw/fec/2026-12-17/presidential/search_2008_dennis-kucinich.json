@@ -1,0 +1,130 @@
+[
+{
+"active_through": 2008,
+"candidate_id": "P40002545",
+"candidate_inactive": false,
+"candidate_status": "P",
+"cycles": [
+2004,
+2006,
+2008,
+2010,
+2012,
+2014
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00",
+"00"
+],
+"election_years": [
+2004,
+2008
+],
+"federal_funds_flag": true,
+"first_file_date": "2003-02-19",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2006-12-29",
+"last_file_date": "2006-12-29",
+"load_date": "2011-06-21T09:19:07",
+"name": "KUCINICH, DENNIS J",
+"office": "P",
+"office_full": "President",
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": null,
+"candidate_ids": [
+"P40002545"
+],
+"committee_id": "C00430975",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2006,
+2008,
+2010,
+2012,
+2014
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2006-12-19",
+"first_file_date": "2006-12-19",
+"last_f1_date": "2007-11-13",
+"last_file_date": "2013-02-06",
+"name": "KUCINICH FOR PRESIDENT 2008",
+"organization_type": null,
+"organization_type_full": null,
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"state": "OH",
+"treasurer_name": "GARY J KUCINICH"
+},
+{
+"affiliated_committee_name": null,
+"candidate_ids": [
+"P40002545"
+],
+"committee_id": "C00385146",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2004,
+2006,
+2008,
+2010,
+2012,
+2014
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "A",
+"designation_full": "Authorized by a candidate",
+"filing_frequency": "T",
+"first_f1_date": "2003-02-21",
+"first_file_date": "2003-02-21",
+"last_f1_date": "2014-05-19",
+"last_file_date": "2014-11-02",
+"name": "KUCINICH FOR PRESIDENT INC.",
+"organization_type": null,
+"organization_type_full": null,
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"state": "OH",
+"treasurer_name": "MCTIGUE, DONALD J.  "
+}
+],
+"state": "US"
+}
+]
