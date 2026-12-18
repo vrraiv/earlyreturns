@@ -79,7 +79,7 @@ cycle,party,endorsee,candidate_key,matched_by
 2008,R,Hunter,duncan-hunter,surname
 2008,R,McCain,john-mccain,surname
 2008,R,Romney,mitt-romney,surname
-2008,R,Thompson,,not in primary_candidates.csv
+2008,R,Thompson,fred-thompson,"by hand: the series closes on 2008-01-22, Fred Thompson's suspension date, and stands at 22 points at June 30, 2007, Fred's 22 in the June 30 file"
 2012,R,Bachmann,michele-bachmann,surname
 2012,R,Gingrich,newt-gingrich,surname
 2012,R,Paul,ron-paul,surname

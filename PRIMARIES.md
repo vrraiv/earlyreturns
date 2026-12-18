@@ -2274,3 +2274,105 @@ search for duplicates. The row counts above were the same in every run.
 - **Rule 7, names.** Every endorsee in the seven open contests is matched to `primary_candidates.csv` except three: the
   surname Thompson (2008 R, which the source gives without a first name), Joe Biden in 2016 and Mike Pompeo in 2024,
   neither of whom ran. The cycles before 2008 are not in that file.
+
+## 8. Endorsements in the model (PP-13)
+
+### Scope (the owner's choice, December 18, 2026)
+
+The owner chose both places the card named: PP-7's exit rule and the state model's momentum. The rules below are a
+draft, written before anything was fitted, and are not yet agreed. On December 18, 2026 the owner paused the work here, before
+any fit: money (DA-14) and endorsements are to enter the model together under a new card, PP-15, with DA-14 done first.
+The draft below is kept as the starting point for PP-15 and is revised there. Seven contests cannot support a menu of
+specifications, so each entry point gets one, with its expected sign and its adoption rule written first.
+
+### What had been seen when this was written
+
+- **The table and its checks** (section 7). No endorsement had been set beside a result, a poll or a withdrawal.
+- **Fred Thompson.** The 2008 R series gives the surname only. It closes on January 22, 2008, Fred Thompson's
+  suspension date, and stands at 22 points at June 30, 2007, Fred's 22 in the June 30 file, so it is matched to him by
+  hand (`HAND` in the builder).
+- **Late dating in the historical part.** The 2008 D series dates all 15 of Biden's points on November 15, 2007, while
+  the June 30 file already counts 15 by June 30, 2007. The historical series may therefore date some endorsements
+  later than they were made, which can only delay what a forecast sees.
+
+### What the data allows
+
+Only one measure exists for all seven open contests: points by candidate and date, on FiveThirtyEight's 2016 scale
+(10 for a governor, 5 for a senator, 1 for a House member). The historical part has no endorser, office or state for
+2008 and 2012, so a measure that uses the endorser's state could be fitted on four contests only, and the wider 2020
+set on two. Both are left out of anything fitted.
+
+### Rules (draft, December 18, 2026; not yet agreed)
+
+**The measure**
+
+1. **Points.** For candidate c on the morning of day d, P_c(d) is the sum of points, on the 10, 5 and 1 scale, over
+   governors, senators and House members only, of the endorsements dated before d.
+   - **Named rows** (2016, 2020, 2024) count from 538's date until the endorser's next endorsement of someone else, if
+     that is dated before d. Other offices in 2020 and 2024 are left out.
+   - **The historical part** (2008, 2012) is the running total at the last entry dated before d. Closing entries are
+     dated on the suspension day, so they never enter a row that predicts that suspension.
+2. **Share.** Over the candidates live on the morning of d (section 3, rule 5):
+
+       e_c(d) = 100 × P_c(d) / Σ_live P(d)
+
+   That is, a candidate's share of the points held by the field still running. If Σ_live P(d) is under 20 points
+   (judgment: two governors), e is not defined and both terms below are off.
+3. **Which date.** 538's date, not the first capture. FiveThirtyEight counted only public endorsements, so its date is
+   when the endorsement was public; the first capture is late mostly because a tracker did not yet exist.
+
+**In the exit rule (section 5, rule 8)**
+
+4. **The term.** One value is added:
+
+       logit p = a + b1 × g + b2 × log(v) + b3 × w + b4 × log(n) + b5 × log(e)
+
+   with e floored at 1 point, and set to 100 / k (an even share among the k live candidates) where it is not defined.
+   Expected sign: b5 < 0, so that a candidate with more of the field's endorsements is less likely to leave. For a
+   candidate at e = 5 against one at e = 40, with b5 = −0.5, the odds of leaving differ by a factor of
+   exp(0.5 × log 8) = 2.8.
+5. **Fitting and scoring.** As in section 5, rule 9, with each open contest left out: six values in place of five, by
+   maximum likelihood, on the same rows. Scored by C4's left-out log loss, pooled over the seven contests, against the
+   five-value rule refitted on the same folds.
+6. **Adoption.** The term is recommended if the pooled left-out log loss is lower than the five-value rule's and b5 is
+   negative in at least six of the seven folds. The count of contests in which it is lower is reported, not required.
+
+**In the state model's momentum (section 3, rules 8 and 12)**
+
+7. **The term.** The national share used for a contest h days ahead is moved toward the endorsement share:
+
+       n′_c = n_c × exp(γ × min(h, 90) / 30 × log(e_c / n_c))
+
+   then rescaled over the live candidates to the same total. With e and n floored at 1 point, and the term off where e
+   is not defined. Expected sign: γ > 0. With n = 20 and e = 40, γ = 0.1 moves n to 23.0 at 60 days, 20.3 at 7 days,
+   and leaves it at 20 on the voting day itself (before rescaling). At γ = 0 the model is today's.
+8. **Fitting.** γ alone is fitted, with the six values of section 3 held at their committed values (S21 under the
+   taper T, section 6), by grid search on rule 16's squared error, with each open contest left out. The grid is 0,
+   0.025, 0.05, 0.1, 0.15, 0.2 and 0.3. The voting-day forecast is unaffected (h = 0), so only the 30-day and 7-day
+   dates carry the fit.
+9. **Scoring and adoption.** PP-6's first reading (section 4) is rerun with γ, model against model at γ = 0. The term
+   is recommended if the pooled left-out squared error and log loss at 30 and 7 days are both lower, and γ is above 0
+   in at least six of the seven folds. The count of contests in which it helps is reported, not required.
+
+**Order, reporting and 2028**
+
+10. **Order.** The momentum term is fitted and scored first. The exit-rule term is then fitted on PP-7's rows, and
+    PP-7's check (section 5, rule 19) is rerun once with whatever of the two is recommended, beside the last run.
+11. **Description only.** The same two fits with the wider 2020 scale for 2020 D and 2024 R, and the share of each
+    contest's points that the historical part dates after the June 30 file would, are reported and adopt nothing.
+12. **Each run is reported**, and adoption is the owner's call, written here.
+13. **2028.** FiveThirtyEight's trackers ended with the 2024 cycle. A term adopted here can enter the 2028 forecast
+    only once a collector for 2028 endorsements exists, built to the same definitions (public, first choice,
+    governors, senators and House members, dated). Until then an adopted term is historical only.
+
+### Open for the owner (answered December 18, 2026)
+
+The owner's answer to all three: pause before the fit, and do the fit under PP-15 after DA-14, with money and
+endorsements together. The questions are kept as asked.
+
+1. **The exit rule's timing.** The owner deferred the exit rule's rework to the round with DA-14's money data (section
+   5). Rules 4 to 6 would refit that rule now, with five values already on 39 withdrawals and only the national
+   average clearly apart from noise. Should the endorsement term join the DA-14 round instead, or run now?
+2. **A card.** Should the fit run under PP-13, or under a new card of its own, with a plan commit?
+3. **The draft.** Rules 1 to 13, including the 20-point threshold, the 90-day cap, the grid and the six-of-seven
+   condition.
