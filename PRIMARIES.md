@@ -2482,3 +2482,163 @@ Nothing was set beside a withdrawal or a result.
 - **Reports after a withdrawal.** 1,078 versions cover periods that began after the candidate withdrew, mostly the
   monthly reports of the rest of the election year and termination reports. They are flagged, and rule 4 keeps them
   out of any forecast made before the withdrawal.
+
+## 10. Money and endorsements in the model (PP-15)
+
+### Scope: the owner's choices, December 18, 2026, made before any rule below was drafted
+
+Four questions were put as options. The answers, as given:
+
+- **The exit rule's rework.** Inputs only. The rule keeps its form and its five values, and nested versions with
+  added inputs are compared against it. The structural problem the review found is not addressed here. That is the
+  chance of leaving after every voting day, which made Sanders leave in about 60% of 2016 D draws.
+- **Exits before the first contest.** Left out, as section 5, rule 6 has it.
+- **Momentum.** Money as well as endorsements, against the recommendation of endorsements alone.
+- **The money input to the exit rule.** All three measures offered, against the recommendation of one. They are the
+  share of net receipts, months of runway and the small-dollar share.
+
+These rules supersede the draft of section 8, which is kept as written. Nothing had been fitted. One count had been
+made, with the withdrawal column removed first. Every one of the 291 rows of the exit rule's fit, as section 5, rule 9
+builds them, has a money report and a defined endorsement share on the morning of its voting day.
+
+### Revised after a review (December 18, 2026)
+
+A Neon agent reviewed the first draft before anything was fitted (`REVIEW_NOTES.md`, eleven findings). The owner
+agreed to all of them the same day, including a stricter bar for adoption. Two of its claims about the FEC's reports
+were checked against the table first, reading money only. Transfers from the candidate's other committees are mostly
+joint-fundraising money in the large campaigns, 38% of Trump's receipts in 2016, 30% of Romney's in 2012 and 27% of
+Clinton's in 2016, so they are no longer subtracted. And a self-funder's loans sit in the committee's debts: Perry
+Johnson's debts of $12.3 million stand against $13.0 million he lent, so runway now leaves them out. The rules below
+are the revised text.
+
+### What the data allows
+
+Seven contests and 39 withdrawals in those 291 rows are not much. The rule already has five values, and only the
+national average is clearly apart from noise. With four candidate inputs, the chance that one of them beats the
+current rule by luck is real. The bar is therefore written down before any fit, it asks for gains in most contests
+and the right sign in every fold, and a choice between inputs that pass is declared as a selection.
+
+### Rules: revised December 18, 2026, and agreed with the owner the same day, before anything was fitted
+
+#### The inputs, each as of the morning of day d
+
+Every endorsement and money input is read from what was public before d, that is, the endorsements of section 7
+dated before d and the latest version of each FEC report filed before d, as section 9, rule 4 has it. The exit rule's
+other inputs keep section 5's timing: g, v and w_won include day d's results, and n is read the morning after. A test
+checks that no endorsement or money input in any fit row is dated on or after the row's day. The live field is section
+3, rule 5's: the candidates live on d who have a national average.
+
+1. **Endorsement share, e.** Points of 10, 5 and 1 for governors, senators and House members. An endorser is
+   identified by name and state, and only their latest endorsement dated before d counts, so a date corrected by
+   FiveThirtyEight counts once and a switch moves the points. Endorsements made the same day go by the latest capture.
+   For 2008 and 2012, the running total at the last entry dated before d, with closing entries left out. Then
+
+       e_c(d) = 100 × P_c(d) / Σ_live P(d)
+
+   with the weight λ_e = min(1, Σ_live P / 20), so that a field holding few points moves the inputs below only a
+   little. For example, a field with 10 points has λ_e = 0.5.
+2. **Share of net receipts, r.** The latest report is the one with the latest coverage end among each report's latest
+   versions filed before d; ties go to the longest coverage, then the latest filing, then the highest file number.
+   Net receipts are its receipts less the candidate's own contributions and loans, floored at zero. Transfers from the
+   candidate's other committees stay in: most are joint-fundraising money, and a rolled-over congressional account
+   stays in with them. The daily rate is ρ_c = net receipts / D, where D is the days covered counted inclusively and
+   floored at 30, so a short stub report cannot inflate the rate. Then
+
+       r_c(d) = 100 × ρ_c / Σ_live ρ
+
+   A live candidate with no usable report takes the median daily rate of those with one, before the shares are taken,
+   so the shares still sum to 100. A report taken from a committee's list of filings, which lacks the candidate's own
+   money, is not usable here. r is not defined where fewer than two live candidates have a usable report or Σ ρ = 0.
+3. **Months of runway, w.** Net cash is cash on hand less the committee's debts other than those owed to the candidate,
+   where the candidate's outstanding loans are the loans received less those repaid over the campaign's reports. The
+   table gains the repayment field for this (an amendment to section 9, rule 3). Monthly spending is disbursements over
+   D, times 30.4, with D as in rule 2. If net cash is zero or less, w = 0.1 month. If disbursements are zero or less,
+   w = 24. Otherwise w is net cash over monthly spending, kept between 0.1 and 24.
+4. **Small-dollar share, s.** Unitemized over all individual contributions, summed over the latest version of each
+   report the campaign had filed before d, with coverage ending on or after the candidate's exploratory or announcement
+   date in `primary_candidates.csv`, so that a reused committee's earlier campaign is left out. Only reports with both
+   figures count, and a report whose period overlaps one already counted is skipped, taking the latest first. The
+   result is kept between 0.01 and 0.99. Where the summed individual contributions are zero or less, as for Bloomberg
+   in 2020, or no report counts, s takes the live field's median. Small donations given through a joint-fundraising
+   committee are not in s, since they reach the campaign as transfers.
+5. **No report.** For w, a live candidate with no usable report takes the field's median that day. Such rows are
+   counted and reported. Bloomberg before his first report in January 2020 is an example.
+
+#### In the exit rule of section 5, rule 8
+
+6. **The candidates.** The current rule, with its five values, and four rules with one added value each:
+
+       logit p = a + b1 × g + b2 × log(v) + b3 × w_won + b4 × log(n) + b5 × x
+
+   where x is `log(e)`, `log(r)`, `log(w)` or `logit(s)`. Shares are floored at 1 point. Where e is not fully weighted,
+   x = λ_e × log(e) + (1 − λ_e) × log(100 / k), with k the live candidates. Where r is not defined, x = log(100 / k).
+   Here w_won is section 5's indicator of having won a contest, renamed to keep it apart from runway. Expected sign:
+   b5 < 0 for all four. For example, with b5 = −0.5, a candidate at e = 5 has 2.8 times the odds of leaving of one at
+   e = 40.
+7. **Fitting.** By maximum likelihood on the same rows, with each open contest left out. Newton steps are taken with a
+   backtracking line search, so that a fit fails only when an input separates the exits. A fit that fails, or gives a
+   slope beyond ±10 on standardized inputs, is refitted with section 5, rule 9's ridge of 1. On any fold where a
+   candidate rule falls back to the ridge, the current rule is refitted with the same ridge for the comparison. Both
+   fits are reported.
+8. **Scoring.** C4's left-out log loss for each rule, pooled over the 291 rows and also by contest. The current rule
+   is section 5's as committed after run 4 and PP-14's taper, refitted on the same folds.
+9. **Which inputs pass.** An input passes if all three hold:
+   - its rule's pooled left-out log loss is at least 0.010 per row below the current rule's, about 2.9 over the 291
+     rows;
+   - its left-out log loss is lower in at least four of the seven contests;
+   - b5 is negative in all seven folds.
+
+   Over 291 rows, one withdrawal whose chance moves from 5% to near certainty gains about 0.010 per row, and one moving
+   from 5% to 50% gains 0.008. A single lucky row therefore cannot clear the bar on its own.
+10. **Two inputs.** If endorsements and at least one money input pass, the rule with endorsements and the best-scoring
+    money input is fitted and scored the same way. It is recommended only if its pooled left-out log loss is at least
+    0.010 per row below both single-input rules, it is lower than the better of them in at least four of the seven
+    contests, and both slopes are negative in all seven folds.
+11. **The recommendation.** The best-scoring rule that passes, or the current rule if none does. Where more than one
+    passes, the choice is declared as a selection among four, or five if rule 10 ran, and the margin over the next is
+    reported.
+
+#### In the state model's momentum, section 3, rules 8 and 12
+
+12. **The term.** For a contest h days ahead, where h is the days from the forecast date to the contest's date as known
+    that day, and 0 on the voting day itself:
+
+        n′_c = n_c × min(2, max(0.5, exp(min(h, 30) / 30 × [λ_e γ_e log(e′_c / n′′_c) + γ_m log(r′_c / n′′_c)])))
+
+    where e′, r′ and n′′ are e, r and n floored at 1 point inside the logarithm only, so that n itself is unchanged
+    where γ_e = γ_m = 0. The multiplier is kept between 0.5 and 2 (judgment). The r part is off where r is not defined.
+    The n′ are then rescaled over the live candidates to 100 less the other share, as in section 3, rule 6.
+    - **Where it enters.** n′ replaces the national standing only in section 3, rule 12's expected shares. The evidence
+      from other states and each state's own average, rules 9 to 11, stay measured against today's n. The exit rule's
+      n is unchanged. In PP-7's simulation, each later voting day uses n′ at that day's horizon.
+    - **The cap.** It is 30 days, as the fitted forecasts are made 30 and 7 days before a contest.
+    - **Examples.** With n = 20, e = 40, γ_e = 0.1 and γ_m = 0, the share moves to 21.4 at 30 days and 20.3 at 7 days.
+      A candidate polling 35 with e = r = 1 point and both values at 0.1 would move by a factor of 0.49 at 30 days, so
+      the bound holds them at 17.5. Every forecast held by the bound is listed in the report.
+13. **Fitting.** γ_e and γ_m on a grid of 0, 0.025, 0.05, 0.1, 0.15 and 0.2 each, 36 pairs in all. In fold k, the six
+    values of section 3 are held at fold k's committed left-out values under section 6's taper, never at the values
+    fitted on all seven. Fitted on section 3, rule 16's squared error. Ties go to the smaller pair, γ_e first. Any fold whose
+    value lands on 0.2 is reported.
+14. **Adoption.** PP-6's first reading, in section 4, is rerun with the fitted pair, against γ_e = γ_m = 0, on PP-6's
+    headline set with the 30-day and 7-day forecasts pooled and weighted by contest as section 4 weighs them. The term
+    is recommended if the pooled left-out squared error is at least 0.5 points lower and the pooled log loss at least
+    0.002 lower. A part counts only if its γ is above 0 in at least six of the seven folds in its final form. A part
+    that fails is set to 0, and the other is refitted alone and tested again by the same rule. Both dates are reported
+    separately.
+
+#### Order, draws, reporting and 2028
+
+15. **Order.** The momentum term first, then the exit rule, then PP-7's check of section 5, rule 19, rerun once beside
+    its last run under PP-14's taper. If both a momentum term and an exit-rule input are recommended, the check is run
+    with each alone and with both.
+16. **In the draws.** Endorsement points, daily rates of net receipts, runway and the small-dollar share cannot be
+    simulated forward, so they stay as known on the forecast date. On each simulated voting day, e, r and λ_e are
+    recomputed over the candidates still live in that draw, so that a share does not shrink as rivals leave. C4 scores
+    the inputs fresh on each voting day, while the rest of PP-7's check uses them as frozen. The check therefore gains
+    a diagnostic: the simulated chances of leaving on later voting days against the real withdrawals, by days from the
+    forecast date to the voting day (0, 1 to 14, 15 to 30, and 31 or more).
+17. **Description only.** The same exit-rule fits with the wider endorsement scale for 2020 D and 2024 R, and the four
+    inputs' correlations across the 291 rows.
+18. **Reporting and adoption.** Every run is reported, and adoption is the owner's call, written here.
+19. **2028.** The FEC's filings continue. FiveThirtyEight's endorsement trackers do not, so an adopted endorsement term
+    enters the 2028 forecast only once a collector for 2028 exists, built to the same definitions.
