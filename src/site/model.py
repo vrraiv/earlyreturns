@@ -40,6 +40,8 @@ Each model in model.json has:
             src/site/fit_charts.py, `data` the entry in data/processed/model_fit_charts.json (written by
             src/site/fit_data.py from the models' committed outputs, never at build time), and the words sit here:
             `head`, `text`, `label` (how the numbers were fitted) and `words` for the chart.
+  endorse   optional (SI-13, the primaries): what endorsements and money add, after the fit charts. `head`, `text` (a list
+            of paragraphs), `label_head` and `label`, and a chart drawn like the fit charts (`draw`, `data`, `words`).
   stands    where the model stands, and `links` (a `path` inside the site, relative to /model/, or a full `url`;
             a model's own page sits one level down, so the build adds "../" to each path).
 
@@ -222,7 +224,19 @@ def parts(m):
     """What is on a model's page, in order: (anchor, heading)."""
     H = M["heads"]
     return ([("flow", how_head(m)), ("timeline", H["timeline"])] + ([("explorer", m["explorer"]["head"])] if m.get("explorer") else [])
-            + [("tested", H["tested"])] + ([("fit", m["fit"]["head"])] if m.get("fit") else []) + [("stands", H["stands"])])
+            + [("tested", H["tested"])] + ([("fit", m["fit"]["head"])] if m.get("fit") else [])
+            + ([("endorse", m["endorse"]["head"])] if m.get("endorse") else []) + [("stands", H["stands"])])
+
+
+def endorse(m):
+    """SI-13: what endorsements and money add, with its chart (drawn by fit_charts from model_fit_charts.json)."""
+    X = m.get("endorse")
+    if not X:
+        return ""
+    text = "".join(f"<p>{E(p)}</p>\n" for p in X["text"])
+    chart = fit_charts.DRAW[X["draw"]](FIT[X["data"]], X["words"])
+    return (f'<h3 id="endorse">{E(X["head"])}</h3>\n{text}'
+            f'<p class="fitlabel"><b>{E(X["label_head"])}</b> {E(X["label"])}</p>\n{chart}\n')
 
 
 def how_head(m):
@@ -256,7 +270,7 @@ def section(m):
 {timeline(m)}
 {explorer(m).replace("<h3>", '<h3 id="explorer">', 1)}<h3 id="tested">{E(H["tested"])}</h3>
 {tested(m)}
-{fit_charts.section(m, FIT)}<h3 id="stands">{E(H["stands"])}</h3>
+{fit_charts.section(m, FIT)}{endorse(m)}<h3 id="stands">{E(H["stands"])}</h3>
 <p>{E(m["stands"])}</p>
 <p class="small">{links(m)}</p>
 </section>
