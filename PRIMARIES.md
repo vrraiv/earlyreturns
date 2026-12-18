@@ -2709,8 +2709,12 @@ fit below was run once.
 Neither part is recommended. γ_e is above 0 in one fold of seven (0.1, with 2016 D left
 out) and γ_m in two (0.025 with 2008 R left out, 0.05 with 2016 R left out), against the six that rule 14 asks. Fitted
 on all seven contests, both are 0. No forecast reached the bound of 0.5 or 2, and no fold landed on the grid's edge.
-The largest fall in squared error from momentum in any fold was 1.5 points, with 2016 D left out. Since no part
-passes, the forecast table was not rebuilt and PP-6's reading was not rerun (`primary_momentum_values_pp15.csv`).
+Every one of the 3,541 scored forecasts found its inputs, so the zeros are not an artefact of missing inputs. The
+largest fall in squared error from momentum on a fold's six training contests was 1.5 points, with 2016 D left out;
+no left-out score was computed, since none was due. Rule 14's refit of one part alone was not run, as both parts
+failed: the joint fit is at (0, 0) in four folds, and that point is in each part's own grid, so neither part alone
+could have been above 0 in more than three folds. Since no part passes, the forecast table was not rebuilt and PP-6's
+reading was not rerun (`primary_momentum_values_pp15.csv`).
 
 #### The exit rule, rules 6 to 11
 
@@ -2725,10 +2729,12 @@ log loss is 0.3695 per row over the 291 rows (0.4193 over the 207 rows of the fi
 | Small-dollar share, s (five contests) | 0.4277 | −0.0083 | 3 of 5 | 4 of 5 | no |
 
 No fit needed the ridge, so no fold of the current rule was refitted with it. Rule 10's two-input rule did not run, as
-no input passed. The endorsement result needs a word. It is the only input with a pooled gain, but its slope is
-positive in every fold, from 0.12 to 0.28: once the polling average, delegates and results are in the rule, a larger
-share of the field's endorsements goes with a higher chance of leaving, not a lower one. That is the opposite of the
-expected sign, and the rule's other inputs, which already carry much of what endorsements measure, may explain it.
+no input passed. The endorsement result needs a word. It is the only input with a pooled gain, but the gain, about 1.9
+over the 291 rows, is under the bar of 2.9, and the slope is positive in every fold, from 0.12 to 0.28. Once the
+polling average, delegates and results are in the rule, a larger share of the field's endorsements goes with a higher
+chance of leaving: at a slope of 0.22, a candidate at e = 40 has about 1.6 times the odds of leaving of one at e = 5.
+That is the opposite of the expected sign. Why is untested; a guess is that the rule's other inputs already carry much
+of what endorsements measure.
 Runway has the expected sign in every fold (−0.01 to −0.30) but makes the fit worse. The fits and scores by fold and
 contest are in `primary_exit_fits_pp15.csv`, `primary_exit_scores_pp15.csv` and `primary_exit_summary_pp15.json`.
 
@@ -2738,6 +2744,12 @@ With FiveThirtyEight's wider scale for 2020 D and 2024 R, the endorsement rule g
 0.0080 per row, is lower in five contests of seven, and its slope is again positive in all seven folds. The
 correlations of the four inputs over the 291 rows are all modest; the largest is between the endorsement share and the
 small-dollar share, −0.42.
+
+#### The bar
+
+The stricter bar agreed after the review decided nothing. Under the first draft's bar, a gain of 0.005 per row and the
+expected sign in six of seven folds, every input and both momentum parts fail as well: the endorsement share has the
+gain but not the sign, and the other three have neither.
 
 #### What follows
 
