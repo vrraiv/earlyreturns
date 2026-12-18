@@ -78,7 +78,7 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|NE|S|regular,Legal Marijuana NOW,O,Mike Marvin (withdrawn),2.18,16737.0,16737.0
 2026|NE|S|regular,America First,O,Chuck Conboy,1.21,9278.0,9278.0
 2026|NH|S|regular,Democratic,D,Chris Pappas,55.87,356425.0,356425.0
-2026|NH|S|regular,Republican,R,John E. Sununu,42.11,268682.0,268682.0
+2026|NH|S|regular,Republican,R,John E. Sununu,42.12,268682.0,268682.0
 2026|NH|S|regular,Constitution,O,Edmond J. LaPlante Jr.,1.89,12081.0,12081.0
 2026|NH|S|regular,Write-in,O,Write-in,0.12,792.0,792.0
 2026|NJ|S|regular,Democratic,D,Cory Booker,62.64,1873538.0,1873538.0
@@ -130,9 +130,10 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|VA|S|regular,Democratic,D,Mark Warner,61.6,2251718.0,2251718.0
 2026|VA|S|regular,Republican,R,Bert Mizusawa,38.13,1393864.0,1393864.0
 2026|VA|S|regular,Write-in,O,Write-in,0.27,9801.0,9801.0
-2026|WV|S|regular,Republican,R,Shelley Moore Capito,58.3,266772.0,266772.0
-2026|WV|S|regular,Democratic,D,Rachel Fetty Anderson,37.95,173656.0,173656.0
+2026|WV|S|regular,Republican,R,Shelley Moore Capito,58.28,266772.0,266772.0
+2026|WV|S|regular,Democratic,D,Rachel Fetty Anderson,37.94,173656.0,173656.0
 2026|WV|S|regular,Constitution,O,S. Marshall Wilson,3.75,17183.0,17183.0
+2026|WV|S|regular,Write-in,O,Write-in,0.03,135.0,135.0
 2026|WY|S|regular,Republican,R,Harriet Hageman,64.88,122174.0,122174.0
 2026|WY|S|regular,Democratic,D,James Byrd,34.57,65105.0,65105.0
 2026|WY|S|regular,Write-in,O,Write-in,0.55,1039.0,1039.0
