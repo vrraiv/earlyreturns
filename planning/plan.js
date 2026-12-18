@@ -6,7 +6,7 @@
    A card that cannot go on for now carries `parked`: since when, why, what would unblock it, and when to look again
    (`revisit`, a month, every three months by default). The page's Parked list gathers them. */
 window.PLAN = {
-  version: "2026-12-18a",
+  version: "2026-12-18b",
 
   deadlines: [
     { id: "primaries", label: "Primaries model, first version", date: "2027-05-31", display: "May 2027", note: "Decided 2026-11-20 (PP-1): the track goes ahead, both parties." },
@@ -666,6 +666,19 @@ window.PLAN = {
             { id: "d", text: "House, Senate, governors and special elections snapshots live, each with its provenance stated" }
           ],
           refs: ["src/site/model.py", "src/site/model.json", "site/assets/site.css", "src/model/primary_nomination.py", "data/processed/pres_sim_asof.json", "data/processed/pres_joint_fade_asof.json", "data/processed/backtest_asof_races.csv", "PRIMARIES.md"] },
+        { id: "SI-13", title: "Endorsements and money on the primaries model page", kind: "story", phase: "p4", needs: ["PP-15"],
+          why: "The primaries model has no endorsement or money term, and its page does not say why. Three past races show the reason more plainly than the fit's numbers do.",
+          details: [
+            "Added 2026-12-18 at the owner's request, after PP-15: a section on the primaries model page, after \"How it was tested\", on what endorsements and money add to the polls.",
+            "Text: PP-15's result, that no endorsement or money input passed the bar set before the fit, and three cases read from the committed tables. 2008 D: Kennedy's endorsement of Obama, a week before Super Tuesday. 2016 R: Rubio's lead in endorsements, Trump without any until after South Carolina. 2020 D: Clyburn's endorsement of Biden, three days before South Carolina.",
+            "Chart: one panel per race, each main candidate's share of the field's endorsement points and their national polling average over time, with the key dates marked. Its data is written by a committed script from `primary_endorsements.csv` and `primary_avg_national.csv`, and the SVG by the site build, as SI-12's charts are.",
+            "Label: the three races were chosen after the result, to illustrate it; they are not a test. The test is PP-15's (PRIMARIES.md, section 10)."
+          ],
+          checklist: [
+            { id: "a", text: "Section and chart drafted and previewed" },
+            { id: "b", text: "Published" }
+          ],
+          refs: ["PRIMARIES.md", "src/site/model.json", "src/site/fit_charts.py"] },
         { id: "SI-2", title: "Archive the 2026 forecast", kind: "story", phase: "p2", needs: ["SC-1", "SI-6"],
           why: "The forecast is history now and should read as a record, not a live page.",
           details: [
