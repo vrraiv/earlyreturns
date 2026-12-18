@@ -3,14 +3,14 @@
  "provisional": true,
  "sources": {
   "senate": {
-   "revision": 1391818241.0,
-   "page_modified": "2026-12-16T04:15:53Z",
-   "snapshot": "data/raw/wikipedia_results/2026-12-16/2026_United_States_Senate_elections.html"
+   "revision": 1392106001.0,
+   "page_modified": "2026-12-17T19:16:39Z",
+   "snapshot": "data/raw/wikipedia_results/2026-12-18/2026_United_States_Senate_elections.html"
   },
   "house": {
-   "revision": 1391890289.0,
-   "page_modified": "2026-12-16T14:36:01Z",
-   "snapshot": "data/raw/wikipedia_results/2026-12-16/2026_United_States_House_of_Representatives_elections.html"
+   "revision": 1392194310.0,
+   "page_modified": "2026-12-18T05:11:07Z",
+   "snapshot": "data/raw/wikipedia_results/2026-12-18/2026_United_States_House_of_Representatives_elections.html"
   }
  },
  "contested_rule": "any published model gave the D side between 2% and 98% (fixed from data/final/)",
@@ -21519,12 +21519,12 @@
   "sources": {
    "senate_pages": [
     {
-     "revision": "1391673790.0",
-     "page_modified": "2026-12-15T13:22:36Z"
+     "revision": "1391964066.0",
+     "page_modified": "2026-12-17T01:06:05Z"
     },
     {
-     "revision": "1391673846.0",
-     "page_modified": "2026-12-15T13:23:01Z"
+     "revision": "1392210199.0",
+     "page_modified": "2026-12-18T08:51:17Z"
     },
     {
      "revision": "1391673907.0",
@@ -21716,45 +21716,45 @@
    "districts_count_stable": 432,
    "of": 435,
    "ready": true,
-   "dem_votes": 67252374.0,
-   "rep_votes": 50195279.0,
-   "house_vote_margin": 14.523146750322887,
+   "dem_votes": 67252376.0,
+   "rep_votes": 50195282.0,
+   "house_vote_margin": 14.523145280598103,
    "note": "sum of reported district votes; uncontested races not on the ballot add nothing (as in the calibration's national House vote)",
    "versions": {
     "polls_only": {
      "G_polls": 8.989638452842437,
      "G_used": 8.989638452842437,
      "bias_shift_assumed": 0.0,
-     "polling_miss": 5.53350829748045,
-     "G_error": 5.53350829748045
+     "polling_miss": 5.533506827755666,
+     "G_error": 5.533506827755666
     },
     "polls_fundamentals": {
      "G_polls": 8.989638452842437,
      "G_used": 9.621161475209849,
      "bias_shift_assumed": 0.0,
-     "polling_miss": 5.53350829748045,
-     "G_error": 4.901985275113038
+     "polling_miss": 5.533506827755666,
+     "G_error": 4.901983805388253
     },
     "polls_fundamentals_biasadj": {
      "G_polls": 8.989638452842437,
      "G_used": 7.446845163533031,
      "bias_shift_assumed": -2.5540952480150283,
-     "polling_miss": 5.53350829748045,
-     "G_error": 7.076301586789856
+     "polling_miss": 5.533506827755666,
+     "G_error": 7.076300117065071
     },
     "pocket_senate_wide_shift": {
      "G_polls": 8.989638452842437,
      "G_used": 7.446845163533031,
      "bias_shift_assumed": -2.5540952480150283,
-     "polling_miss": 5.53350829748045,
-     "G_error": 7.076301586789856
+     "polling_miss": 5.533506827755666,
+     "G_error": 7.076300117065071
     },
     "pocket_full_historical_bias": {
      "G_polls": 8.989638452842437,
      "G_used": 7.164330122009899,
      "bias_shift_assumed": -2.932309892200151,
-     "polling_miss": 5.53350829748045,
-     "G_error": 7.358816628312988
+     "polling_miss": 5.533506827755666,
+     "G_error": 7.358815158588204
     }
    }
   },
@@ -22140,17 +22140,17 @@
     },
     "senate": {
      "n": 27,
-     "slope": 0.15476128683671495,
+     "slope": 0.15476128683671492,
      "se": 0.06656464535399079,
-     "z_vs_assumed_sd": 1.5052241631881838,
+     "z_vs_assumed_sd": 1.5052241631881835,
      "p": 0.13226645489165823
     },
     "house": {
      "n": 162,
-     "slope": 0.014746445189076187,
+     "slope": 0.014746445189076194,
      "se": 0.0489226919776199,
-     "z_vs_assumed_sd": 0.15963124739680723,
-     "p": 0.8731715627472263
+     "z_vs_assumed_sd": 0.1596312473968073,
+     "p": 0.8731715627472262
     }
    },
    "coverage": {
@@ -23256,7 +23256,7 @@
         "value": -3.0555826301749667,
         "sd": 4.941409475179411,
         "z": -0.6183625634594927,
-        "p": 0.42690087770530377
+        "p": 0.4269008777053037
        }
       },
       "total": {
@@ -23299,7 +23299,7 @@
        "slope": {
         "contribution": -0.004453770976697531,
         "brier_alone": 0.08245376953703704,
-        "value": 0.054722713018709276
+        "value": 0.05472271301870928
        }
       },
       "race": {
@@ -23332,7 +23332,7 @@
        "slope": {
         "contribution": -0.0006415065189816191,
         "brier_alone": 0.13887999564876546,
-        "value": 0.054722713018709276
+        "value": 0.05472271301870928
        }
       },
       "race": {
