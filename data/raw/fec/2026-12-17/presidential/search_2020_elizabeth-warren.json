@@ -1,0 +1,415 @@
+[
+{
+"active_through": 2020,
+"candidate_id": "P00016980",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2020
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2020-08-04",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2020-08-04",
+"last_file_date": "2020-08-04",
+"load_date": "2020-08-21T01:04:24",
+"name": "ENGELL, WARREN OLIVER",
+"office": "P",
+"office_full": "President",
+"party": "NNE",
+"party_full": "NONE",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P00016808",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2020
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2020-07-20",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2020-07-20",
+"last_file_date": "2020-08-13",
+"load_date": "2020-08-21T01:04:24",
+"name": "HAYES, WARREN KEITH MR.",
+"office": "P",
+"office_full": "President",
+"party": "UN",
+"party_full": "UNAFFILIATED",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P00006130",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2018,
+2020,
+2022,
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2017-07-22",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2017-07-22",
+"last_file_date": "2017-07-26",
+"load_date": "2021-12-08T06:50:50",
+"name": "LEE, WARREN",
+"office": "P",
+"office_full": "President",
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P00006130"
+],
+"committee_id": "C00651182",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2018,
+2020,
+2022,
+2024
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2017-07-22",
+"first_file_date": "2017-07-22",
+"last_f1_date": "2017-07-22",
+"last_file_date": "2023-06-15",
+"name": "PRESIDENT'S COMMITTEE",
+"organization_type": null,
+"organization_type_full": null,
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"state": "CA",
+"treasurer_name": "LEE, WARREN"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P00009621",
+"candidate_inactive": false,
+"candidate_status": "P",
+"cycles": [
+2020,
+2022,
+2024,
+2026
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2018-12-31",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2019-02-09",
+"last_file_date": "2019-02-09",
+"load_date": "2021-12-08T06:50:50",
+"name": "WARREN, ELIZABETH",
+"office": "P",
+"office_full": "President",
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P00009621"
+],
+"committee_id": "C00693234",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2018,
+2020,
+2022,
+2024,
+2026
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "Q",
+"first_f1_date": "2018-12-31",
+"first_file_date": "2018-12-31",
+"last_f1_date": "2019-02-09",
+"last_file_date": "2026-10-14",
+"name": "WARREN FOR PRESIDENT, INC.",
+"organization_type": null,
+"organization_type_full": null,
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"state": "MA",
+"treasurer_name": "EGERMAN, PAUL"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P00013516",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2020,
+2022,
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2019-09-10",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2019-09-10",
+"last_file_date": "2019-09-10",
+"load_date": "2021-12-08T06:50:50",
+"name": "WARREN, LUKE",
+"office": "P",
+"office_full": "President",
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P00013516"
+],
+"committee_id": "C00719005",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2020,
+2022,
+2024
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2019-09-10",
+"first_file_date": "2019-09-10",
+"last_f1_date": "2019-09-10",
+"last_file_date": "2023-06-15",
+"name": "LUKEWAR2020",
+"organization_type": null,
+"organization_type_full": null,
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"state": "TX",
+"treasurer_name": "WARREN, LUKE"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P00010918",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2020,
+2022,
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2019-03-21",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2019-07-22",
+"last_file_date": "2019-07-22",
+"load_date": "2021-12-08T06:50:50",
+"name": "WARREN, M A",
+"office": "P",
+"office_full": "President",
+"party": "IND",
+"party_full": "INDEPENDENT",
+"principal_committees": [
+{
+"affiliated_committee_name": null,
+"candidate_ids": [
+"P00010918"
+],
+"committee_id": "C00699793",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2020,
+2022,
+2024
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2019-03-21",
+"first_file_date": "2019-03-21",
+"last_f1_date": "2019-07-22",
+"last_file_date": "2023-06-15",
+"name": "WARREN GX4P WARREN GENERATION X FOR PRESIDENT",
+"organization_type": null,
+"organization_type_full": null,
+"party": "IND",
+"party_full": "INDEPENDENT",
+"state": "WA",
+"treasurer_name": "M A WARREN"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P00006015",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2018,
+2020
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2017-05-31",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2017-05-31",
+"last_file_date": "2017-06-07",
+"load_date": "2019-01-28T21:05:11",
+"name": "WEISMAN, WARREN LEE",
+"office": "P",
+"office_full": "President",
+"party": "UNK",
+"party_full": "UNKNOWN",
+"principal_committees": [],
+"state": "US"
+}
+]

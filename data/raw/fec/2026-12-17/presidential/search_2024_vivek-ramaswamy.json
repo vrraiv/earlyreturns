@@ -1,0 +1,75 @@
+[
+{
+"active_through": 2024,
+"candidate_id": "P40011082",
+"candidate_inactive": false,
+"candidate_status": "C",
+"cycles": [
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2023-02-21",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2023-06-08",
+"last_file_date": "2023-06-08",
+"load_date": "2023-06-08T21:05:05",
+"name": "RAMASWAMY, VIVEK",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P40011082"
+],
+"committee_id": "C00833913",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2024
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "T",
+"first_f1_date": "2023-02-21",
+"first_file_date": "2023-02-21",
+"last_f1_date": "2024-04-17",
+"last_file_date": "2024-10-25",
+"name": "VIVEK 2024",
+"organization_type": null,
+"organization_type_full": null,
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"state": "AL",
+"treasurer_name": "RUTLAND, JANNA"
+}
+],
+"state": "US"
+}
+]

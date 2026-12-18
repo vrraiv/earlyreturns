@@ -1,0 +1,183 @@
+[
+{
+"active_through": 2016,
+"candidate_id": "P60018751",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2016
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2015-12-28",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2016-02-05",
+"last_file_date": "2016-02-05",
+"load_date": "2016-11-17T06:10:49",
+"name": "WEBB-ALJALAL, AMI MERRIE",
+"office": "P",
+"office_full": "President",
+"party": null,
+"party_full": null,
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P60016458",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2016,
+2018
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2015-10-05",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2016-02-08",
+"last_file_date": "2016-02-08",
+"load_date": "2018-02-17T09:16:20",
+"name": "WEBBER, DAVID A",
+"office": "P",
+"office_full": "President",
+"party": "IND",
+"party_full": "INDEPENDENT",
+"principal_committees": [
+{
+"affiliated_committee_name": null,
+"candidate_ids": [
+"P60016458"
+],
+"committee_id": "C00590042",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2016,
+2018
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2015-10-19",
+"first_file_date": "2015-10-19",
+"last_f1_date": "2016-01-11",
+"last_file_date": "2018-04-26",
+"name": "DAVE WEBBER FOR AMERICA",
+"organization_type": null,
+"organization_type_full": null,
+"party": "IND",
+"party_full": "INDEPENDENT",
+"state": "NY",
+"treasurer_name": "DAVID A WEBBER"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P60008885",
+"candidate_inactive": false,
+"candidate_status": "C",
+"cycles": [
+2016
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2015-07-14",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2015-10-30",
+"last_file_date": "2015-10-30",
+"load_date": "2016-11-17T06:10:49",
+"name": "WEBB, JAMES",
+"office": "P",
+"office_full": "President",
+"party": "UNK",
+"party_full": "UNKNOWN",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P60008885"
+],
+"committee_id": "C00581215",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2016
+],
+"designated_agent_city": "BURKE",
+"designated_agent_first_name": "AMY",
+"designated_agent_last_name": "WEBB",
+"designated_agent_middle_name": null,
+"designated_agent_name": "WEBB, AMY",
+"designated_agent_phone_number": "7035872853",
+"designated_agent_prefix": null,
+"designated_agent_state": "VA",
+"designated_agent_street1": "9827 BURKE POND LN",
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": "DESIGNATED AGENT",
+"designated_agent_zip": "220152949",
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "T",
+"first_f1_date": "2015-07-14",
+"first_file_date": "2015-07-14",
+"last_f1_date": "2015-10-30",
+"last_file_date": "2016-12-10",
+"name": "WEBB 2016",
+"organization_type": null,
+"organization_type_full": null,
+"party": "IND",
+"party_full": "INDEPENDENT",
+"state": "VA",
+"treasurer_name": "JONES, NELSON M. III"
+}
+],
+"state": "US"
+}
+]

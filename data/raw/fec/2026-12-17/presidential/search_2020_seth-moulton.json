@@ -1,0 +1,192 @@
+[
+{
+"active_through": 2020,
+"candidate_id": "P20004347",
+"candidate_inactive": false,
+"candidate_status": "C",
+"cycles": [
+2012,
+2020
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00",
+"00"
+],
+"election_years": [
+2012,
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2011-12-06",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2019-11-13",
+"last_file_date": "2019-11-13",
+"load_date": "2020-02-27T22:00:38",
+"name": "ELY, BOB (ROBERT MOULTON-ELY)",
+"office": "P",
+"office_full": "President",
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": null,
+"candidate_ids": [
+"P20004347"
+],
+"committee_id": "C00726976",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2020
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "T",
+"first_f1_date": "2019-11-13",
+"first_file_date": "2019-11-13",
+"last_f1_date": "2019-11-13",
+"last_file_date": "2020-10-21",
+"name": "BOB ELY IS YOUR WORST ALTERNATIVE FOR PRESIDENT COMMITTEE",
+"organization_type": null,
+"organization_type_full": null,
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"state": "IL",
+"treasurer_name": "DEBRA PELECH"
+},
+{
+"affiliated_committee_name": null,
+"candidate_ids": [
+"P20004347"
+],
+"committee_id": "C00507863",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2012
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "T",
+"first_f1_date": "2011-12-19",
+"first_file_date": "2011-12-19",
+"last_f1_date": "2012-02-22",
+"last_file_date": "2012-06-26",
+"name": "BOB ELY FOR PRESIDENT COMMITTEE",
+"organization_type": null,
+"organization_type_full": null,
+"party": null,
+"party_full": null,
+"state": "IL",
+"treasurer_name": "BOB ELY"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P00011866",
+"candidate_inactive": false,
+"candidate_status": "P",
+"cycles": [
+2020,
+2022
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2019-05-07",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2019-05-07",
+"last_file_date": "2019-05-07",
+"load_date": "2021-12-08T06:50:50",
+"name": "MOULTON, SETH",
+"office": "P",
+"office_full": "President",
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "MOULTON LEADERSHIP FUND",
+"candidate_ids": [
+"P00011866"
+],
+"committee_id": "C00704510",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2020,
+2022
+],
+"designated_agent_city": "SALEM",
+"designated_agent_first_name": "LENORA",
+"designated_agent_last_name": "HANKS",
+"designated_agent_middle_name": null,
+"designated_agent_name": "HANKS, LENORA",
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": "MA",
+"designated_agent_street1": "PO BOX 2013",
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": "OPERATIONS DIRECTOR",
+"designated_agent_zip": "01970",
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "T",
+"first_f1_date": "2019-04-29",
+"first_file_date": "2019-04-29",
+"last_f1_date": "2019-06-26",
+"last_file_date": "2021-03-08",
+"name": "SETH MOULTON FOR AMERICA, INC.",
+"organization_type": null,
+"organization_type_full": null,
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"state": "MA",
+"treasurer_name": "TATTRIE, DARRYL"
+}
+],
+"state": "US"
+}
+]

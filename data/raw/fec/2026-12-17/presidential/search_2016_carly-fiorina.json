@@ -1,0 +1,77 @@
+[
+{
+"active_through": 2016,
+"candidate_id": "P60007242",
+"candidate_inactive": false,
+"candidate_status": "P",
+"cycles": [
+2016,
+2018
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": false,
+"first_file_date": "2015-05-04",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2015-05-04",
+"last_file_date": "2015-05-04",
+"load_date": "2018-02-17T09:16:20",
+"name": "FIORINA, CARLY",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P60007242"
+],
+"committee_id": "C00577312",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2016,
+2018
+],
+"designated_agent_city": "ALEXANDRIA",
+"designated_agent_first_name": "JOSEPH",
+"designated_agent_last_name": "SHMUCKLER",
+"designated_agent_middle_name": "R",
+"designated_agent_name": "SHMUCKLER, JOSEPH R",
+"designated_agent_phone_number": "5712577050",
+"designated_agent_prefix": null,
+"designated_agent_state": "VA",
+"designated_agent_street1": "1020 N FAIRFAX ST, STE 200",
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": "TREASURER",
+"designated_agent_zip": "22314",
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "T",
+"first_f1_date": "2015-05-04",
+"first_file_date": "2015-05-04",
+"last_f1_date": "2015-05-08",
+"last_file_date": "2017-10-27",
+"name": "CARLY FOR PRESIDENT",
+"organization_type": null,
+"organization_type_full": null,
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"state": "VA",
+"treasurer_name": "SCHMUCKLER, JOSEPH R"
+}
+],
+"state": "US"
+}
+]

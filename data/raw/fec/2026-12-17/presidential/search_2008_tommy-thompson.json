@@ -1,0 +1,160 @@
+[
+{
+"active_through": 2008,
+"candidate_id": "P00003186",
+"candidate_inactive": false,
+"candidate_status": "P",
+"cycles": [
+1998,
+2000,
+2008,
+2010,
+2012
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00",
+"00"
+],
+"election_years": [
+2000,
+2008
+],
+"federal_funds_flag": false,
+"first_file_date": "2007-09-06",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2007-09-06",
+"last_file_date": "2007-09-06",
+"load_date": "2011-06-21T09:19:07",
+"name": "THOMPSON, FRED DALTON",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P00003186"
+],
+"committee_id": "C00438507",
+"committee_type": "Q",
+"committee_type_full": "PAC - Qualified",
+"cycles": [
+2008,
+2010
+],
+"designated_agent_city": "FAIRFAX",
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": "WILSON, WILLIAM A.",
+"designated_agent_phone_number": "7032504988",
+"designated_agent_prefix": null,
+"designated_agent_state": "VA",
+"designated_agent_street1": "10424 WOODBURY WOODS COURT",
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": "SECRETARY",
+"designated_agent_zip": "22032",
+"designation": "U",
+"designation_full": "Unauthorized",
+"filing_frequency": "T",
+"first_f1_date": "2007-09-07",
+"first_file_date": "2007-09-07",
+"last_f1_date": "2009-09-25",
+"last_file_date": "2010-07-28",
+"name": "FRED THOMPSON POLITICAL ACTION COMMITTEE",
+"organization_type": null,
+"organization_type_full": null,
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"state": "VA",
+"treasurer_name": "ROBERTS, RICHARD"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2008,
+"candidate_id": "P60003795",
+"candidate_inactive": false,
+"candidate_status": "C",
+"cycles": [
+1996,
+2006,
+2008
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00",
+"00"
+],
+"election_years": [
+1996,
+2008
+],
+"federal_funds_flag": false,
+"first_file_date": "2007-01-11",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2007-01-11",
+"last_file_date": "2007-01-11",
+"load_date": "2007-12-11T00:00:00",
+"name": "THOMPSON, TOMMY G",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P60003795"
+],
+"committee_id": "C00430827",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2006,
+2008
+],
+"designated_agent_city": "ALEXANDRIA",
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": "KOCH^TIMOTHY A.^^",
+"designated_agent_phone_number": "7032998571",
+"designated_agent_prefix": null,
+"designated_agent_state": "VA",
+"designated_agent_street1": "PO BOX 320127",
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": "ASSISTANT TREASURER",
+"designated_agent_zip": "22320",
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "T",
+"first_f1_date": "2006-12-13",
+"first_file_date": "2006-12-13",
+"last_f1_date": "2007-09-24",
+"last_file_date": "2008-04-30",
+"name": "TOMMY THOMPSON FOR PRESIDENT (TOMMY 2008)",
+"organization_type": null,
+"organization_type_full": null,
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"state": "VA",
+"treasurer_name": "Hise, Rodman P."
+}
+],
+"state": "US"
+}
+]

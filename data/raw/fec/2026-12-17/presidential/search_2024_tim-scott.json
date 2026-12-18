@@ -1,0 +1,1194 @@
+[
+{
+"active_through": 2024,
+"candidate_id": "P40015224",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2024,
+2026
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2023-09-03",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2023-09-03",
+"last_file_date": "2023-09-03",
+"load_date": "2023-09-13T21:02:38",
+"name": "AYERS, SCOTT ALAN",
+"office": "P",
+"office_full": "President",
+"party": "GOP",
+"party_full": null,
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P40015224"
+],
+"committee_id": "C00849604",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2024,
+2026
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "Q",
+"first_f1_date": "2023-09-03",
+"first_file_date": "2023-09-03",
+"last_f1_date": "2023-09-03",
+"last_file_date": "2023-11-01",
+"name": "SCOTT ALAN AYERS PRESIDENTIAL CAMPAIGN COMMITTEE",
+"organization_type": null,
+"organization_type_full": null,
+"party": "GOP",
+"party_full": null,
+"state": "IL",
+"treasurer_name": "AYERS, SCOTT ALAN"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P00016261",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2020,
+2022,
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00",
+"00"
+],
+"election_years": [
+2020,
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2020-06-10",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2024-02-07",
+"last_file_date": "2024-02-07",
+"load_date": "2024-02-12T20:59:25",
+"name": "BONHAM, JEREMY SCOTT",
+"office": "P",
+"office_full": "President",
+"party": "IDP",
+"party_full": "INDEPENDENCE PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P00016261"
+],
+"committee_id": "C00748194",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2020,
+2022,
+2024
+],
+"designated_agent_city": "WEST HOLLYWOOD",
+"designated_agent_first_name": "JEREMY",
+"designated_agent_last_name": "BONHAM",
+"designated_agent_middle_name": null,
+"designated_agent_name": "BONHAM, JEREMY 90046",
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": "CA",
+"designated_agent_street1": "1325 N SIERRA BONITA AVE",
+"designated_agent_street2": "307",
+"designated_agent_suffix": "90046",
+"designated_agent_title": null,
+"designated_agent_zip": "90046",
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2020-06-10",
+"first_file_date": "2020-06-10",
+"last_f1_date": "2020-06-10",
+"last_file_date": "2023-06-15",
+"name": "BONHAMS COMMITTEE",
+"organization_type": null,
+"organization_type_full": null,
+"party": "IDP",
+"party_full": "INDEPENDENCE PARTY",
+"state": "CA",
+"treasurer_name": "BONHAM, JEREMY BONHAM"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P40003584",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2014,
+2016,
+2018,
+2020,
+2022,
+2024,
+2026
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00",
+"00",
+"00",
+"00"
+],
+"election_years": [
+2016,
+2020,
+2022,
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2014-06-02",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2020-07-14",
+"last_file_date": "2020-07-14",
+"load_date": "2023-01-12T22:24:01",
+"name": "CAVANAGH, ERIC SCOTT",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": null,
+"candidate_ids": [
+"P40003584"
+],
+"committee_id": "C00564880",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2014,
+2016,
+2018,
+2020,
+2022,
+2024,
+2026
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "A",
+"designation_full": "Authorized by a candidate",
+"filing_frequency": "Q",
+"first_f1_date": "2014-06-17",
+"first_file_date": "2014-06-17",
+"last_f1_date": "2018-11-05",
+"last_file_date": "2018-11-05",
+"name": "AMERICAN PROGRESSIVE COMMITTEE-ERIC SCOTT CAVANAGH",
+"organization_type": null,
+"organization_type_full": null,
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"state": "MD",
+"treasurer_name": "ERIC CAVANAGH"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P40012544",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2023-04-27",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2023-04-27",
+"last_file_date": "2023-04-27",
+"load_date": "2023-05-02T21:17:54",
+"name": "GARDNER, SCOTT AIDEN",
+"office": "P",
+"office_full": "President",
+"party": "IND",
+"party_full": "INDEPENDENT",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P40010191",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2022,
+2024,
+2026
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2022-12-22",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2022-12-22",
+"last_file_date": "2022-12-22",
+"load_date": "2023-01-12T22:24:01",
+"name": "HARTLIEP, BRADLEY SCOTT HRH GENERAL",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P40010191"
+],
+"committee_id": "C00830372",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2022,
+2024,
+2026
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "Q",
+"first_f1_date": "2022-12-22",
+"first_file_date": "2022-12-22",
+"last_f1_date": "2022-12-22",
+"last_file_date": "2022-12-22",
+"name": "THE BRADLEY SCOTT HARTLIEP FOR BLUE COLLAR AMERICA COMMITTEE",
+"organization_type": null,
+"organization_type_full": null,
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"state": "NM",
+"treasurer_name": "HARTLIEP, BRAD"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P40011389",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2023-03-11",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2023-03-11",
+"last_file_date": "2023-04-05",
+"load_date": "2023-03-21T21:11:27",
+"name": "HIMROD, SCOTT ALLEN MR.",
+"office": "P",
+"office_full": "President",
+"party": "NNE",
+"party_full": "NONE",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P40016438",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2024,
+2026
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2023-11-19",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2023-11-19",
+"last_file_date": "2023-11-19",
+"load_date": "2023-11-27T21:01:28",
+"name": "KAFKA, SCOTT JAMES",
+"office": "P",
+"office_full": "President",
+"party": "NNE",
+"party_full": "NONE",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P40016438"
+],
+"committee_id": "C00857334",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2024,
+2026
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "Q",
+"first_f1_date": "2023-11-19",
+"first_file_date": "2023-11-19",
+"last_f1_date": "2023-11-20",
+"last_file_date": "2023-11-20",
+"name": "SCOTT KAFKA",
+"organization_type": null,
+"organization_type_full": null,
+"party": "NNE",
+"party_full": "NONE",
+"state": "IL",
+"treasurer_name": "KAFKA, SCOTT JAMES"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P40019663",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2024-03-23",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2024-03-23",
+"last_file_date": "2024-03-23",
+"load_date": "2024-04-19T21:00:52",
+"name": "KAISER, SCOTT M",
+"office": "P",
+"office_full": "President",
+"party": "NPA",
+"party_full": "NO PARTY AFFILIATION",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P40013625",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2023-06-09",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2023-06-09",
+"last_file_date": "2023-06-13",
+"load_date": "2023-07-10T21:05:09",
+"name": "MARTINEC, BENJAMIN SCOTT",
+"office": "P",
+"office_full": "President",
+"party": "WIN",
+"party_full": null,
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2028,
+"candidate_id": "P40014318",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2024,
+2026
+],
+"district": null,
+"district_number": null,
+"election_districts": [
+null,
+null
+],
+"election_years": [
+2024,
+2028
+],
+"federal_funds_flag": false,
+"first_file_date": "2023-07-05",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": null,
+"incumbent_challenge_full": null,
+"last_f2_date": "2026-07-28",
+"last_file_date": "2026-07-28",
+"load_date": "2026-07-28T20:58:01",
+"name": "MERRELL D.V.M., SCOTT PETERSON",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P40009441",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2022,
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2022-11-15",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2022-11-15",
+"last_file_date": "2022-11-15",
+"load_date": "2023-01-12T22:24:01",
+"name": "NELSON, SCOTT WAYNE MR",
+"office": "P",
+"office_full": "President",
+"party": "IND",
+"party_full": "INDEPENDENT",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P40006512",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2022,
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2021-09-23",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2021-09-23",
+"last_file_date": "2021-09-23",
+"load_date": "2023-01-12T22:24:01",
+"name": "NEWMAN, JEREMIAH SCOTT",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P40008039",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2022,
+2024,
+2026
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2022-05-20",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2022-05-20",
+"last_file_date": "2022-05-20",
+"load_date": "2023-01-12T22:24:01",
+"name": "PALMER, SCOTT CONROY MR.",
+"office": "P",
+"office_full": "President",
+"party": "W",
+"party_full": "WRITE-IN",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P40008039"
+],
+"committee_id": "C00815811",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2022,
+2024,
+2026
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "Q",
+"first_f1_date": "2022-05-20",
+"first_file_date": "2022-05-20",
+"last_f1_date": "2022-05-20",
+"last_file_date": "2022-05-20",
+"name": "SCOTT C. PALMER FOR PRESIDENT 2024",
+"organization_type": null,
+"organization_type_full": null,
+"party": "W",
+"party_full": "WRITE-IN",
+"state": "IN",
+"treasurer_name": "PALMER, SCOTT CONROY MR."
+}
+],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P40007700",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2022,
+2024,
+2026
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2022-04-14",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2022-04-14",
+"last_file_date": "2022-04-14",
+"load_date": "2023-01-12T22:24:01",
+"name": "SAUNDERS, SCOTT EARNEST MR SR",
+"office": "P",
+"office_full": "President",
+"party": "AIC",
+"party_full": "AMERICAN INDEPENDENT CONSERVATIVE",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P40007700"
+],
+"committee_id": "C00812693",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2022,
+2024,
+2026
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "Q",
+"first_f1_date": "2022-04-14",
+"first_file_date": "2022-04-14",
+"last_f1_date": "2022-04-14",
+"last_file_date": "2022-04-14",
+"name": "SCOTT E SAUNDERS",
+"organization_type": null,
+"organization_type_full": null,
+"party": "AIC",
+"party_full": "AMERICAN INDEPENDENT CONSERVATIVE",
+"state": "NY",
+"treasurer_name": "SAUNDERS, SCOTT EARNEST MR SR"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P40008880",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2022,
+2024,
+2026
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2022-09-06",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2022-09-06",
+"last_file_date": "2022-11-01",
+"load_date": "2023-01-12T22:24:01",
+"name": "SCHAFER, SCOTT PRESTON MR.",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P40008880"
+],
+"committee_id": "C00824417",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2022,
+2024,
+2026
+],
+"designated_agent_city": "DUBLIN",
+"designated_agent_first_name": "HEIDI",
+"designated_agent_last_name": "WOLF-SCHAFER",
+"designated_agent_middle_name": null,
+"designated_agent_name": "WOLF-SCHAFER, HEIDI",
+"designated_agent_phone_number": "2672219923",
+"designated_agent_prefix": null,
+"designated_agent_state": "PA",
+"designated_agent_street1": "178 ELEPHANT RD",
+"designated_agent_street2": "UNIT A4",
+"designated_agent_suffix": null,
+"designated_agent_title": "ALL",
+"designated_agent_zip": "18917",
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "Q",
+"first_f1_date": "2022-09-06",
+"first_file_date": "2022-09-06",
+"last_f1_date": "2022-09-06",
+"last_file_date": "2022-09-06",
+"name": "TAKE AMERICA BACK FRIENDS",
+"organization_type": null,
+"organization_type_full": null,
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"state": "PA",
+"treasurer_name": "WOLF-SCHAFER, HEIDI MRS"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P40021123",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2024,
+2026
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2024-08-05",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2024-09-08",
+"last_file_date": "2024-09-08",
+"load_date": "2024-09-08T21:01:07",
+"name": "SCOTT JOHNSON, NALA BAOZUN REV. JR",
+"office": "P",
+"office_full": "President",
+"party": "OTH",
+"party_full": "OTHER",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P40021123"
+],
+"committee_id": "C00885434",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2024,
+2026
+],
+"designated_agent_city": "GARY",
+"designated_agent_first_name": "JAMES",
+"designated_agent_last_name": "JOHNSON",
+"designated_agent_middle_name": "L",
+"designated_agent_name": "JOHNSON, JAMES L JR",
+"designated_agent_phone_number": "3123860622",
+"designated_agent_prefix": null,
+"designated_agent_state": "IN",
+"designated_agent_street1": "2109 MCKINLEY ST",
+"designated_agent_street2": "SUITE BASEMENT",
+"designated_agent_suffix": "JR",
+"designated_agent_title": "AGENT",
+"designated_agent_zip": "46404",
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "Q",
+"first_f1_date": "2024-08-05",
+"first_file_date": "2024-08-05",
+"last_f1_date": "2024-09-06",
+"last_file_date": "2024-09-08",
+"name": "LOVE CHURCH AND SYNAGOGUE IMMANUEL INTERNATIONAL RELIGION GOVERNMENT ACADEMY ENTITIES INC. FOR REV. JAMES L JOHNSON JR.",
+"organization_type": null,
+"organization_type_full": null,
+"party": "OTH",
+"party_full": "OTHER",
+"state": "IN",
+"treasurer_name": "JOHNSON, JAMES L REV. JR"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P40012155",
+"candidate_inactive": false,
+"candidate_status": "P",
+"cycles": [
+2024,
+2026
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2023-04-15",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2023-06-12",
+"last_file_date": "2023-06-12",
+"load_date": "2025-03-18T15:34:07",
+"name": "SCOTT, TIMOTHY E.",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P00008573",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2018,
+2020,
+2022,
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00",
+"00"
+],
+"election_years": [
+2020,
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2018-10-24",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2022-08-08",
+"last_file_date": "2022-08-08",
+"load_date": "2023-01-12T22:24:01",
+"name": "SIMPSON, GLENN SCOTT ALLISTAIR MR.",
+"office": "P",
+"office_full": "President",
+"party": "IND",
+"party_full": "INDEPENDENT",
+"principal_committees": [
+{
+"affiliated_committee_name": "GLENN SCOTT ALLISTAIR SIMPSON",
+"candidate_ids": [
+"P00008573"
+],
+"committee_id": "C00692152",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2018,
+2020,
+2022,
+2024
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "T",
+"first_f1_date": "2018-11-27",
+"first_file_date": "2018-11-27",
+"last_f1_date": "2022-02-25",
+"last_file_date": "2023-09-05",
+"name": "GLENN SCOTT ALLISTAIR SIMPSON",
+"organization_type": null,
+"organization_type_full": null,
+"party": "IND",
+"party_full": "INDEPENDENT",
+"state": "NY",
+"treasurer_name": "SIMPSON, GLENN SCOTT ALLISTAIR MR."
+}
+],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P60009388",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2016,
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00",
+"00"
+],
+"election_years": [
+2016,
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2015-07-31",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2023-09-21",
+"last_file_date": "2023-09-25",
+"load_date": "2023-10-29T21:00:13",
+"name": "STAUFFER, SCOTT WESLEY",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P40009128",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2022,
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2022-10-05",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2022-10-05",
+"last_file_date": "2022-10-05",
+"load_date": "2023-01-12T22:24:01",
+"name": "STRATMAN, SCOTT ALAN MR",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P40008989",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2022,
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2022-09-17",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2022-09-17",
+"last_file_date": "2022-09-17",
+"load_date": "2023-01-12T22:24:01",
+"name": "TOWNSEND, SCOTT MILAM",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P40010217",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2022,
+2024
+],
+"district": null,
+"district_number": null,
+"election_districts": [
+null
+],
+"election_years": [
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2022-12-23",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2022-12-29",
+"last_file_date": "2022-12-29",
+"load_date": "2024-06-05T20:58:51",
+"name": "VAN HUISEN, GREGORY SCOTT",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [],
+"state": "US"
+}
+]

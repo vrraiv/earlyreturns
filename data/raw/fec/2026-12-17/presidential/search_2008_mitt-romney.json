@@ -1,0 +1,89 @@
+[
+{
+"active_through": 2012,
+"candidate_id": "P80003353",
+"candidate_inactive": false,
+"candidate_status": "P",
+"cycles": [
+2008,
+2010,
+2012,
+2014,
+2016,
+2018,
+2020
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00",
+"00"
+],
+"election_years": [
+2008,
+2012
+],
+"federal_funds_flag": false,
+"first_file_date": "2007-01-03",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2014-05-28",
+"last_file_date": "2014-05-28",
+"load_date": "2018-02-17T09:16:20",
+"name": "ROMNEY, MITT / PAUL D. RYAN",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "ROMNEY VICTORY, INC.",
+"candidate_ids": [
+"P80003353"
+],
+"committee_id": "C00431171",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2008,
+2010,
+2012,
+2014,
+2016,
+2018,
+2020
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "T",
+"first_f1_date": "2007-01-03",
+"first_file_date": "2007-01-03",
+"last_f1_date": "2017-01-23",
+"last_file_date": "2020-09-04",
+"name": "ROMNEY FOR PRESIDENT, INC.",
+"organization_type": null,
+"organization_type_full": null,
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"state": "MA",
+"treasurer_name": "CRATE, BRADLEY"
+}
+],
+"state": "US"
+}
+]

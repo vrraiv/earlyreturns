@@ -1,0 +1,943 @@
+[
+{
+"active_through": 2020,
+"candidate_id": "P00014241",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2020,
+2022,
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2019-11-07",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2019-11-07",
+"last_file_date": "2019-11-07",
+"load_date": "2021-12-08T06:50:50",
+"name": "ACKER, RYAN",
+"office": "P",
+"office_full": "President",
+"party": "NON",
+"party_full": "NON-PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P00014241"
+],
+"committee_id": "C00726448",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2020,
+2022,
+2024
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2019-11-08",
+"first_file_date": "2019-11-08",
+"last_f1_date": "2019-11-08",
+"last_file_date": "2023-06-15",
+"name": "COMMITTEE TO ELECT RYAN ACKER",
+"organization_type": null,
+"organization_type_full": null,
+"party": "NON",
+"party_full": "NON-PARTY",
+"state": "OH",
+"treasurer_name": "SCHMIDT, PAMELA JO"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2024,
+"candidate_id": "P00011395",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2020,
+2022,
+2024,
+2026
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00",
+"00"
+],
+"election_years": [
+2020,
+2024
+],
+"federal_funds_flag": false,
+"first_file_date": "2019-04-12",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2022-02-12",
+"last_file_date": "2024-04-16",
+"load_date": "2023-01-12T22:24:01",
+"name": "EHRENREICH, RYAN STEPHEN",
+"office": "P",
+"office_full": "President",
+"party": "REP",
+"party_full": "REPUBLICAN PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P00011395"
+],
+"committee_id": "C00703512",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2020,
+2022,
+2024,
+2026
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "Q",
+"first_f1_date": "2019-04-22",
+"first_file_date": "2019-04-22",
+"last_f1_date": "2019-04-22",
+"last_file_date": "2024-05-10",
+"name": "RYAN 4 PREZ",
+"organization_type": null,
+"organization_type_full": null,
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"state": "CA",
+"treasurer_name": "EHRENRIECH,RYAN,STEPHEN"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P00006981",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2018,
+2020,
+2022,
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2018-01-30",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2018-04-12",
+"last_file_date": "2018-04-12",
+"load_date": "2021-12-08T06:50:50",
+"name": "FARBER, RYAN ANDREW",
+"office": "P",
+"office_full": "President",
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P00006981"
+],
+"committee_id": "C00647644",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2018,
+2020,
+2022,
+2024
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2017-06-13",
+"first_file_date": "2017-06-13",
+"last_f1_date": "2017-06-13",
+"last_file_date": "2023-06-15",
+"name": "RYAN FARBER - STRENGTH IN NUMBERS",
+"organization_type": null,
+"organization_type_full": null,
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"state": "CA",
+"treasurer_name": "FARBER, RYAN"
+},
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P00006981"
+],
+"committee_id": "C00671610",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2018,
+2020
+],
+"designated_agent_city": "LITTLE ROCK",
+"designated_agent_first_name": "CHRIS",
+"designated_agent_last_name": "KINGSBY",
+"designated_agent_middle_name": null,
+"designated_agent_name": "KINGSBY, CHRIS",
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": "AR",
+"designated_agent_street1": "P.O. BOX 30912",
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": "72260",
+"designation": "A",
+"designation_full": "Authorized by a candidate",
+"filing_frequency": "T",
+"first_f1_date": "2018-02-28",
+"first_file_date": "2018-02-28",
+"last_f1_date": "2018-05-31",
+"last_file_date": "2019-05-09",
+"name": "RYAN A. FARBER FOR PRESIDENT",
+"organization_type": null,
+"organization_type_full": null,
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"state": "CA",
+"treasurer_name": "FARBER, JESSIE"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P00015818",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2020,
+2022,
+2024,
+2026
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2020-04-07",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2020-04-07",
+"last_file_date": "2020-04-13",
+"load_date": "2021-12-08T06:50:50",
+"name": "JACKSON, RYAN MR.",
+"office": "P",
+"office_full": "President",
+"party": "LIB",
+"party_full": "LIBERTARIAN PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P00015818"
+],
+"committee_id": "C00962613",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2026
+],
+"designated_agent_city": "SALT LAKE CITY",
+"designated_agent_first_name": "RYAN",
+"designated_agent_last_name": "JACKSON",
+"designated_agent_middle_name": null,
+"designated_agent_name": "JACKSON, RYAN",
+"designated_agent_phone_number": "8018310877",
+"designated_agent_prefix": null,
+"designated_agent_state": "UT",
+"designated_agent_street1": "1099 SOUTH WEST TEMPLE ST. APT D-1",
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": "84101",
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "Q",
+"first_f1_date": "2026-09-29",
+"first_file_date": "2026-09-29",
+"last_f1_date": "2026-09-29",
+"last_file_date": "2026-10-12",
+"name": "GETMO",
+"organization_type": null,
+"organization_type_full": null,
+"party": "NNE",
+"party_full": "NONE",
+"state": "UT",
+"treasurer_name": "JACKSON, RYAN"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P00005710",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2018,
+2020
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2017-02-27",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2017-02-27",
+"last_file_date": "2017-02-27",
+"load_date": "2019-01-28T21:05:11",
+"name": "MARKS, CHRISTOPHER RYAN",
+"office": "P",
+"office_full": "President",
+"party": "W",
+"party_full": "WRITE-IN",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P00015735",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2020,
+2022,
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2020-03-21",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2020-03-21",
+"last_file_date": "2020-03-21",
+"load_date": "2021-12-08T06:50:50",
+"name": "MCDOUGAL, RYAN",
+"office": "P",
+"office_full": "President",
+"party": "NNE",
+"party_full": "NONE",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P00015735"
+],
+"committee_id": "C00742676",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2020,
+2022,
+2024
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2020-03-21",
+"first_file_date": "2020-03-21",
+"last_f1_date": "2020-03-21",
+"last_file_date": "2023-06-15",
+"name": "FRIENDS OF RYAN MCDOUGAL",
+"organization_type": null,
+"organization_type_full": null,
+"party": "NNE",
+"party_full": "NONE",
+"state": "TN",
+"treasurer_name": "MCDOUGAL, RYAN"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P00010868",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2020
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2019-03-18",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2019-03-18",
+"last_file_date": "2019-03-18",
+"load_date": "2019-03-25T21:06:42",
+"name": "NYBERG, RYAN ERNST",
+"office": "P",
+"office_full": "President",
+"party": "OTH",
+"party_full": "OTHER",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P00008813",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2018,
+2020
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2018-11-17",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2018-11-17",
+"last_file_date": "2018-11-17",
+"load_date": "2019-01-28T21:05:11",
+"name": "OCAMPO, NICHOLAS RYAN",
+"office": "P",
+"office_full": "President",
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P00014993",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2020
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2019-12-31",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2019-12-31",
+"last_file_date": "2019-12-31",
+"load_date": "2020-01-03T21:09:36",
+"name": "RICHARDSON, TAMBRA D MS RYAN",
+"office": "P",
+"office_full": "President",
+"party": "IDP",
+"party_full": "INDEPENDENCE PARTY",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P00016972",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2020
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2020-08-03",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2020-08-03",
+"last_file_date": "2020-08-03",
+"load_date": "2020-08-21T01:04:24",
+"name": "RYAN, JAMES JOSEPH",
+"office": "P",
+"office_full": "President",
+"party": "NNE",
+"party_full": "NONE",
+"principal_committees": [],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P00011338",
+"candidate_inactive": false,
+"candidate_status": "C",
+"cycles": [
+2020
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2019-04-11",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2019-04-11",
+"last_file_date": "2019-04-11",
+"load_date": "2019-07-16T21:17:30",
+"name": "RYAN, TIMOTHY J.",
+"office": "P",
+"office_full": "President",
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P00011338"
+],
+"committee_id": "C00701979",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2020
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "T",
+"first_f1_date": "2019-04-11",
+"first_file_date": "2019-04-11",
+"last_f1_date": "2019-11-25",
+"last_file_date": "2020-01-13",
+"name": "TIM RYAN FOR AMERICA",
+"organization_type": null,
+"organization_type_full": null,
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"state": "MD",
+"treasurer_name": "RYAN, ALLEN"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P60014024",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2016,
+2018,
+2020,
+2022,
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00",
+"00"
+],
+"election_years": [
+2016,
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2015-08-30",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2018-07-27",
+"last_file_date": "2018-07-27",
+"load_date": "2021-12-08T06:50:50",
+"name": "SHEWBERT, DUSTIN RYAN MR SR",
+"office": "P",
+"office_full": "President",
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P60014024"
+],
+"committee_id": "C00585570",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2016,
+2018,
+2020
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "T",
+"first_f1_date": "2015-08-30",
+"first_file_date": "2015-08-30",
+"last_f1_date": "2018-07-27",
+"last_file_date": "2019-02-08",
+"name": "FRIENDS OF SHEWBERT FOR PRESIDENT",
+"organization_type": null,
+"organization_type_full": null,
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"state": "MD",
+"treasurer_name": "SHEWBERT, STEPHANIE LYNN MRS"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P00005363",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2016,
+2018,
+2020,
+2022,
+2024
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2016-11-15",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2016-11-15",
+"last_file_date": "2016-11-15",
+"load_date": "2021-12-08T06:50:50",
+"name": "SRAIL, JAMES RYAN MR.",
+"office": "P",
+"office_full": "President",
+"party": "IND",
+"party_full": "INDEPENDENT",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P00005363"
+],
+"committee_id": "C00628909",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2016,
+2018,
+2020,
+2022,
+2024
+],
+"designated_agent_city": "JOHNSTON",
+"designated_agent_first_name": "EDUARDO",
+"designated_agent_last_name": "TEIXEIRA",
+"designated_agent_middle_name": null,
+"designated_agent_name": "TEIXEIRA, EDUARDO MR.",
+"designated_agent_phone_number": null,
+"designated_agent_prefix": "MR.",
+"designated_agent_state": "IA",
+"designated_agent_street1": "6713 NW 93RD STREET",
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": "50131",
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2016-11-15",
+"first_file_date": "2016-11-15",
+"last_f1_date": "2016-11-15",
+"last_file_date": "2023-06-15",
+"name": "JAMES SRAIL FOR PRESIDENT",
+"organization_type": null,
+"organization_type_full": null,
+"party": "IND",
+"party_full": "INDEPENDENT",
+"state": "IA",
+"treasurer_name": "TEIXEIRA, FERNANDO MR."
+}
+],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P00008102",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2018,
+2020
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2018-08-09",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2018-08-09",
+"last_file_date": "2018-08-09",
+"load_date": "2019-01-28T21:05:11",
+"name": "VON BEVERN, RYAN NICHOLAS",
+"office": "P",
+"office_full": "President",
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": null,
+"candidate_ids": [
+"P00008102"
+],
+"committee_id": "C00684829",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2018,
+2020
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "T",
+"first_f1_date": "2018-08-09",
+"first_file_date": "2018-08-09",
+"last_f1_date": "2019-06-27",
+"last_file_date": "2020-07-30",
+"name": "RVB2020 COMMITTEE FOR RYAN VON BEVERN",
+"organization_type": null,
+"organization_type_full": null,
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"state": "KS",
+"treasurer_name": "MATTHEW FORTNER"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2020,
+"candidate_id": "P00005629",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2018,
+2020
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2017-02-06",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2017-02-06",
+"last_file_date": "2017-02-08",
+"load_date": "2019-01-28T21:05:11",
+"name": "YOLLIN, RYAN HUNTER",
+"office": "P",
+"office_full": "President",
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"principal_committees": [],
+"state": "US"
+}
+]

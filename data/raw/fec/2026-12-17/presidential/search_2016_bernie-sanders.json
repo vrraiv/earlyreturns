@@ -1,0 +1,129 @@
+[
+{
+"active_through": 2020,
+"candidate_id": "P60007168",
+"candidate_inactive": false,
+"candidate_status": "P",
+"cycles": [
+2016,
+2018,
+2020,
+2022,
+2024,
+2026
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00",
+"00"
+],
+"election_years": [
+2016,
+2020
+],
+"federal_funds_flag": false,
+"first_file_date": "2015-04-30",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2019-02-19",
+"last_file_date": "2019-02-19",
+"load_date": "2021-12-08T06:50:50",
+"name": "SANDERS, BERNARD",
+"office": "P",
+"office_full": "President",
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "NONE",
+"candidate_ids": [
+"P60007168"
+],
+"committee_id": "C00696948",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2020,
+2022,
+2024,
+2026
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "M",
+"first_f1_date": "2019-02-19",
+"first_file_date": "2019-02-19",
+"last_f1_date": "2025-11-13",
+"last_file_date": "2026-11-20",
+"name": "BERNIE 2020",
+"organization_type": null,
+"organization_type_full": null,
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"state": "VT",
+"treasurer_name": "HAGGARD, LORA"
+},
+{
+"affiliated_committee_name": "BERNIE VICTORY FUND",
+"candidate_ids": [
+"P60007168"
+],
+"committee_id": "C00577130",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2016,
+2018,
+2020,
+2022,
+2024,
+2026
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "Q",
+"first_f1_date": "2015-04-30",
+"first_file_date": "2015-04-30",
+"last_f1_date": "2025-12-11",
+"last_file_date": "2026-10-15",
+"name": "BERNIE 2016",
+"organization_type": null,
+"organization_type_full": null,
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"state": "VT",
+"treasurer_name": "JACKSON, SUSAN"
+}
+],
+"state": "US"
+}
+]

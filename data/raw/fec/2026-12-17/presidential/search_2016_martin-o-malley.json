@@ -1,0 +1,79 @@
+[
+{
+"active_through": 2016,
+"candidate_id": "P60007671",
+"candidate_inactive": false,
+"candidate_status": "P",
+"cycles": [
+2016,
+2018,
+2020
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2016
+],
+"federal_funds_flag": true,
+"first_file_date": "2015-05-29",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2015-05-29",
+"last_file_date": "2015-05-29",
+"load_date": "2018-02-17T09:16:20",
+"name": "O'MALLEY, MARTIN JOSEPH",
+"office": "P",
+"office_full": "President",
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": null,
+"candidate_ids": [
+"P60007671"
+],
+"committee_id": "C00578658",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2016,
+2018,
+2020
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "T",
+"first_f1_date": "2015-05-29",
+"first_file_date": "2015-05-29",
+"last_f1_date": "2015-05-29",
+"last_file_date": "2019-02-28",
+"name": "O'MALLEY FOR PRESIDENT",
+"organization_type": null,
+"organization_type_full": null,
+"party": "DEM",
+"party_full": "DEMOCRATIC PARTY",
+"state": "DC",
+"treasurer_name": "TERRY LEE LIERMAN"
+}
+],
+"state": "US"
+}
+]

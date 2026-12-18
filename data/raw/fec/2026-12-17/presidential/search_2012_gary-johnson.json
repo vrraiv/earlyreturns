@@ -1,0 +1,211 @@
+[
+{
+"active_through": 2012,
+"candidate_id": "P20004073",
+"candidate_inactive": false,
+"candidate_status": "N",
+"cycles": [
+2012,
+2014,
+2016
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00"
+],
+"election_years": [
+2012
+],
+"federal_funds_flag": false,
+"first_file_date": "2011-11-17",
+"has_raised_funds": false,
+"inactive_election_years": null,
+"incumbent_challenge": "C",
+"incumbent_challenge_full": "Challenger",
+"last_f2_date": "2011-11-17",
+"last_file_date": "2011-11-17",
+"load_date": "2016-11-17T06:10:48",
+"name": "JOHNSON, DALE LOREN SR",
+"office": "P",
+"office_full": "President",
+"party": "OTH",
+"party_full": "OTHER",
+"principal_committees": [
+{
+"affiliated_committee_name": null,
+"candidate_ids": [
+"P20004073"
+],
+"committee_id": "C00506071",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2012,
+2014,
+2016
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2011-11-17",
+"first_file_date": "2011-11-17",
+"last_f1_date": "2011-11-17",
+"last_file_date": "2015-08-06",
+"name": "FRIENDS OF D LOREN JOHNSON SR",
+"organization_type": null,
+"organization_type_full": null,
+"party": "OTH",
+"party_full": "OTHER",
+"state": "TN",
+"treasurer_name": "DALE LOREN JOHNSON SR"
+}
+],
+"state": "US"
+},
+{
+"active_through": 2016,
+"candidate_id": "P20002671",
+"candidate_inactive": false,
+"candidate_status": "P",
+"cycles": [
+2012,
+2014,
+2016,
+2018,
+2020,
+2022,
+2024,
+2026
+],
+"district": "00",
+"district_number": 0,
+"election_districts": [
+"00",
+"00"
+],
+"election_years": [
+2012,
+2016
+],
+"federal_funds_flag": true,
+"first_file_date": "2011-05-02",
+"has_raised_funds": true,
+"inactive_election_years": null,
+"incumbent_challenge": "O",
+"incumbent_challenge_full": "Open seat",
+"last_f2_date": "2016-06-13",
+"last_file_date": "2024-07-11",
+"load_date": "2021-12-08T06:50:50",
+"name": "JOHNSON, GARY / WILLIAM \"BILL\" WELD",
+"office": "P",
+"office_full": "President",
+"party": "LIB",
+"party_full": "LIBERTARIAN PARTY",
+"principal_committees": [
+{
+"affiliated_committee_name": "GARY JOHNSON 2016",
+"candidate_ids": [
+"P20002671"
+],
+"committee_id": "C00495622",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2012,
+2014,
+2016,
+2018,
+2020,
+2022,
+2024
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "P",
+"designation_full": "Principal campaign committee",
+"filing_frequency": "A",
+"first_f1_date": "2011-04-21",
+"first_file_date": "2011-04-21",
+"last_f1_date": "2021-03-20",
+"last_file_date": "2024-12-11",
+"name": "GARY JOHNSON 2012 INC",
+"organization_type": null,
+"organization_type_full": null,
+"party": "LIB",
+"party_full": "LIBERTARIAN PARTY",
+"state": "UT",
+"treasurer_name": "GARY JOHNSON"
+},
+{
+"affiliated_committee_name": null,
+"candidate_ids": [
+"P20002671"
+],
+"committee_id": "C00605568",
+"committee_type": "P",
+"committee_type_full": "Presidential",
+"cycles": [
+2016,
+2018,
+2020,
+2022,
+2024,
+2026
+],
+"designated_agent_city": null,
+"designated_agent_first_name": null,
+"designated_agent_last_name": null,
+"designated_agent_middle_name": null,
+"designated_agent_name": null,
+"designated_agent_phone_number": null,
+"designated_agent_prefix": null,
+"designated_agent_state": null,
+"designated_agent_street1": null,
+"designated_agent_street2": null,
+"designated_agent_suffix": null,
+"designated_agent_title": null,
+"designated_agent_zip": null,
+"designation": "A",
+"designation_full": "Authorized by a candidate",
+"filing_frequency": "A",
+"first_f1_date": "2016-01-19",
+"first_file_date": "2016-01-19",
+"last_f1_date": "2016-06-13",
+"last_file_date": "2026-05-13",
+"name": "GARY JOHNSON 2016",
+"organization_type": null,
+"organization_type_full": null,
+"party": "LIB",
+"party_full": "LIBERTARIAN PARTY",
+"state": "UT",
+"treasurer_name": "GARY JOHNSON"
+}
+],
+"state": "US"
+}
+]
