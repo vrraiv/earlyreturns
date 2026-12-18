@@ -53,6 +53,9 @@ BASELINE_POINT = (0.0, np.inf, 0.0)   # rule 18
 # "R" the card's candidate (rule 8). Set PRIMARY_TAPER before importing.
 TAPER = os.environ.get("PRIMARY_TAPER", "T")
 TAPER = "" if TAPER.lower() in ("off", "none", "") else TAPER
+# PP-15 (section 10, rule 12): a function of components() rows giving each row's momentum multiplier, or None (the
+# default, today's model). Set only by primary_pp15.py.
+MOMENTUM = None
 FADE = 14                                 # section 6, rule 2: days
 GRID_LAMBDA_R = sorted(GRID_LAMBDA + [0.05, 0.1, 0.25])   # section 6, rule 8
 
@@ -311,8 +314,11 @@ class Race:
                                  own_nr=ex.get("n_r", {}).get(c, 0.0), own_g=ex.get("g", 0.0),
                                  own_nr_place=ex.get("n_r_place", 0.0), own_fading=ex.get("fading", False)))
         out = pd.DataFrame(rows)
-        return out.sort_values(["date_known", "state", "candidate_key"], kind="stable").reset_index(drop=True) \
+        out = out.sort_values(["date_known", "state", "candidate_key"], kind="stable").reset_index(drop=True) \
             if len(out) else out
+        if MOMENTUM is not None and len(out):   # PP-15 (section 10, rule 12): off unless set by primary_pp15.py
+            out["mom"] = MOMENTUM(out)
+        return out
 
     # ---- draws and the table (rules 13, 17)
 
@@ -405,7 +411,10 @@ def shares(comp, beta, kappa, lam):
     prior = np.where(comp["in51"], beta * comp["level"] + shrink * comp["pattern"], 0.0)
     has = comp["own_r"].notna().to_numpy()
     w = np.where(has, own_weight(comp, lam), 0.0)                      # S13
-    raw = comp["nat"].to_numpy() * np.exp(w * comp["own_r"].fillna(0.0).to_numpy() + (1 - w) * prior)
+    nat = comp["nat"].to_numpy()
+    if "mom" in comp:   # PP-15, section 10, rule 12: n' replaces the national standing in the expected shares only
+        nat = nat * comp["mom"].to_numpy()
+    raw = nat * np.exp(w * comp["own_r"].fillna(0.0).to_numpy() + (1 - w) * prior)
     key = [comp[c] for c in ("cycle", "party", "as_of", "state")]
     return raw * (100 - comp["other"].to_numpy()) / pd.Series(raw).groupby([k.to_numpy() for k in key]).transform("sum").to_numpy()
 

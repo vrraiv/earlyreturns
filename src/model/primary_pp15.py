@@ -7,6 +7,13 @@ a time:
     python src/model/primary_pp15.py selftest        the line-search fitter on synthetic data with known values
     python src/model/primary_pp15.py exit-gate       readings: the current rule refitted with the line-search fitter
                                                      must equal primary_exit_values_pp14.csv in every fold
+    python src/model/primary_pp15.py momentum-inputs e, lambda_e and r on every forecast date of the seven open
+                                                     contests, frozen before any fit, with the leak test
+    python src/model/primary_pp15.py momentum-gate   readings: the switch on at gamma = (0, 0) must reproduce the
+                                                     committed state-model forecasts exactly
+    python src/model/primary_pp15.py momentum-fit    rule 13: the grid, each open contest left out
+    python src/model/primary_pp15.py momentum-table  the state-model forecasts with each fold's fitted pair, for PP-6's
+                                                     first reading (primary_backtest.py, PRIMARY_BACKTEST_SUFFIX=_pp15)
 
 Every output ends _pp15; no committed file is overwritten.
 """
@@ -150,5 +157,122 @@ def exit_gate():
     print("exit gate passed")
 
 
+# ---------------------------------------------------------------- momentum (rules 12 to 14)
+
+MOM_INPUTS = OUT / "primary_momentum_inputs_pp15.csv"
+MOM_VALUES = OUT / "primary_momentum_values_pp15.csv"
+GRID_G = [0.0, 0.025, 0.05, 0.1, 0.15, 0.2]
+KEY = ["cycle", "party", "as_of", "candidate_key"]
+
+
+def momentum_inputs():
+    frames = []
+    for cycle, party in pn.OPEN:
+        race = ps.Race(cycle, party)
+        for d in ps.forecast_dates(race):
+            field = list(race.field(d))
+            if not field:
+                continue
+            inp = pin.field_inputs(cycle, party, pd.Timestamp(d).date().isoformat(), field)
+            frames.append(inp[["candidate_key", "k", "points", "field_points", "lam_e", "e", "r", "r_defined",
+                               "r_fill", "latest_endorsement_read", "latest_filing_read"]]
+                          .assign(cycle=cycle, party=party, as_of=pd.Timestamp(d).date().isoformat()))
+        race.save_cache()
+        print(cycle, party, flush=True)
+    df = pd.concat(frames, ignore_index=True)
+    leak = int(((df.latest_endorsement_read.notna() & (df.latest_endorsement_read >= df.as_of))
+                | (df.latest_filing_read.notna() & (df.latest_filing_read >= df.as_of))).sum())
+    counts = {"rows": len(df), "dates": int(df.groupby(["cycle", "party", "as_of"]).ngroups), "leak": leak,
+              "e_undefined": int(df.e.isna().sum()), "lam_e_below_1": int((df.lam_e < 1).sum()),
+              "r_undefined": int((~df.r_defined).sum()), "r_fill": int(df.r_fill.sum())}
+    df[KEY + [c for c in df.columns if c not in KEY]].to_csv(MOM_INPUTS, index=False, float_format="%.6g")
+    (OUT / "primary_momentum_inputs_pp15_counts.json").write_text(json.dumps(counts, indent=1))
+    print(json.dumps(counts, indent=1))
+    if leak:
+        raise SystemExit("leak test failed")
+
+
+def _mom_parts(comp, inputs):
+    """Per components() row: L = min(h, 30) / 30, and the two log ratios of rule 12 (0 where the part is off)."""
+    c = comp[KEY + ["date_known", "nat"]].copy()
+    c["as_of"] = pd.to_datetime(c["as_of"]).dt.date.astype(str)
+    m = c.merge(inputs, on=KEY, how="left")
+    h = (pd.to_datetime(m["date_known"]) - pd.to_datetime(m["as_of"])).dt.days.clip(lower=0)
+    L = np.minimum(h, 30) / 30
+    n = np.maximum(m["nat"].to_numpy(float), 1.0)
+    le = np.where(m["e"].notna(), m["lam_e"].fillna(0) * np.log(np.maximum(m["e"].fillna(1.0), 1.0) / n), 0.0)
+    rdef = m["r_defined"].fillna(False).astype(bool).to_numpy()
+    lr = np.where(rdef, np.log(np.maximum(m["r"].fillna(1.0), 1.0) / n), 0.0)
+    return L.to_numpy(float), le, lr
+
+
+def _factor(L, le, lr, ge, gm):
+    return np.clip(np.exp(L * (ge * le + gm * lr)), 0.5, 2.0)
+
+
+def _inputs():
+    return pd.read_csv(MOM_INPUTS)
+
+
+def set_momentum(pairs):
+    """pairs: {(cycle, party): (gamma_e, gamma_m)}; other contests get 1 (no inputs)."""
+    inputs = _inputs()
+
+    def hook(comp):
+        L, le, lr = _mom_parts(comp, inputs)
+        out = np.ones(len(comp))
+        for (cy, pa_), (ge, gm) in pairs.items():
+            sel = ((comp["cycle"] == cy) & (comp["party"] == pa_)).to_numpy()
+            out[sel] = _factor(L[sel], le[sel], lr[sel], ge, gm)
+        return out
+    ps.MOMENTUM = hook
+
+
+def _state_rows(races, pairs):
+    vals = pd.read_csv(OUT / "primary_state_values.csv")
+    set_momentum(pairs)
+    out = []
+    for (cycle, party), race in races.items():
+        print(cycle, party, flush=True)
+        v = ps.values_for(vals, "state_model", cycle, party)
+        for d, only in ps.forecast_dates(race).items():
+            fc = race.forecast(d, v.to_dict(), only)
+            if len(fc):
+                out.append(fc.assign(model="state_model", values=v["left_out"]))
+        race.save_cache()
+    ps.MOMENTUM = None
+    out = pd.concat(out, ignore_index=True)
+    for col, places in (("W", 2), ("other", 2), ("share", 2), ("p10", 2), ("p90", 2), ("win", 4)):
+        out[col] = out[col].astype(float).round(places)
+    return out
+
+
+def momentum_gate():
+    import primary_avg as pa
+    races = {k: ps.Race(*k) for k in pa.CYCLES}
+    new = _state_rows(races, {k: (0.0, 0.0) for k in pn.OPEN})
+    tmp = OUT / "primary_state_forecasts_gate_pp15.csv"
+    new.to_csv(tmp, index=False, date_format="%Y-%m-%d")
+    new = pd.read_csv(tmp)
+    old = pd.read_csv(OUT / "primary_state_forecasts.csv")
+    old = old[old.model == "state_model"].reset_index(drop=True)
+    key = ["model", "cycle", "party", "as_of", "state", "candidate_key"]
+    m = old.merge(new, on=key, how="outer", suffixes=("_old", "_new"), indicator=True)
+    worst = {}
+    for col in old.columns:
+        if col in key:
+            continue
+        a_, b_ = m[f"{col}_old"], m[f"{col}_new"]
+        worst[col] = float((a_ - b_).abs().max()) if a_.dtype.kind in "fi" and b_.dtype.kind in "fi" \
+            else int((a_.astype(str) != b_.astype(str)).sum())
+    ok = (m["_merge"] == "both").all() and all(v == 0 for v in worst.values())
+    print("rows", len(old), len(new), m["_merge"].value_counts().to_dict(), worst)
+    print("momentum gate passed" if ok else "MOMENTUM GATE FAILED")
+    if not ok:
+        raise SystemExit(1)
+    tmp.unlink()
+
+
 if __name__ == "__main__":
-    {"exit-inputs": exit_inputs, "selftest": selftest, "exit-gate": exit_gate}[sys.argv[1]]()
+    {"exit-inputs": exit_inputs, "selftest": selftest, "exit-gate": exit_gate, "momentum-inputs": momentum_inputs,
+     "momentum-gate": momentum_gate}[sys.argv[1]]()
