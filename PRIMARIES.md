@@ -2642,3 +2642,34 @@ checks that no endorsement or money input in any fit row is dated on or after th
 18. **Reporting and adoption.** Every run is reported, and adoption is the owner's call, written here.
 19. **2028.** The FEC's filings continue. FiveThirtyEight's endorsement trackers do not, so an adopted endorsement term
     enters the 2028 forecast only once a collector for 2028 exists, built to the same definitions.
+
+### Readings for the build (December 18, 2026)
+
+Written after the rules were agreed and before any input was set beside a withdrawal, a poll or a result. They settle
+what the rules leave open, as PP-12's readings did for section 3.
+
+- **The live field.** For the exit rule, the candidates in `Race.field(d)` on the morning of d, the leader included.
+  The leader has no fit row, but their points and money count in every share. For momentum, the candidates in each
+  forecast's components, which is the same field on the forecast date.
+- **Points for 2020 and 2024.** Recomputed from the office column at 10, 5 and 1. FiveThirtyEight's own points there
+  are on its 2020 scale of 8, 6 and 3, and are not used.
+- **Endorsees.** Matched to the field by the table's `candidate_key`, including the hand match of Fred Thompson.
+  Endorsements of a candidate who is no longer live stay with that candidate and leave the live total.
+- **A campaign's start.** The earlier of the exploratory and announcement dates in `primary_candidates.csv`.
+- **The candidate's outstanding loans** (rule 3). Loans received less loans repaid, summed over the period figures of
+  the latest version of each report filed before d whose coverage ends on or after the campaign's start, skipping a
+  period that overlaps one already counted, latest first. Floored at zero. The other debts are the committee's debts
+  less those loans, also floored at zero, so a loan larger than the debts reported cannot raise the cash.
+- **The repayment field.** The table gains `repayments_loans_made_by_candidate_period` and the year-to-date field the
+  API names `repayments_loans_made_candidate_ytd`. Every existing column of the table must come out unchanged.
+- **h.** The days from the forecast date to the contest's date as known that day, from `Race.known()`, not the date it
+  was held. It is 0 on the voting day.
+- **Reproduction gates, before anything new is fitted.** With the momentum switch on and γ_e = γ_m = 0, the forecast
+  table and PP-6's reading must equal the committed tables under the taper exactly. The current exit rule, refitted
+  with the line-search fitter, must equal `primary_exit_values_pp14.csv` in every fold. If either fails, the build
+  stops and the failure is reported.
+- **Outputs.** Every new file ends `_pp15`, and no committed file is overwritten. The inputs for the exit rows and for
+  the scored forecasts are written and committed before any fit, with no withdrawal or result column, and the count of
+  values on each floor, cap, fill or bound is reported with them.
+- **The simulation.** PP-7's check, with the frozen-input rule and the new diagnostic, is built only if something is
+  recommended. If nothing is, there is nothing to rerun.
