@@ -2694,3 +2694,52 @@ The inputs of the 291 exit rows were then written and committed before any fit (
 leak test found nothing read on or after a row's day. Of the 291 rows, 59 have an endorsement share below 1 point and
 are floored, no field holds fewer than 20 points, 16 have a share of net receipts below 1 point, 18 have net cash of
 zero or less and 11 more sit on runway's floor, and 20 in 2020 D and 2024 R take the field's median small-dollar share.
+
+### The runs (December 18, 2026)
+
+Both gates of the readings were passed first. With the momentum switch on at γ_e = γ_m = 0, the 21,116 rows of the
+state model's forecasts came out equal to the committed table in every column, so PP-6's reading at zero is the
+committed one. The current exit rule, refitted with the line-search fitter, equalled `primary_exit_values_pp14.csv` in
+all seven folds and in the fit on all seven. The exit comparison was then run on synthetic withdrawals drawn so that
+only endorsements mattered, as a test of the code: endorsements passed and the other three inputs failed. Each real
+fit below was run once.
+
+#### Momentum, rules 12 to 14
+
+Neither part is recommended. γ_e is above 0 in one fold of seven (0.1, with 2016 D left
+out) and γ_m in two (0.025 with 2008 R left out, 0.05 with 2016 R left out), against the six that rule 14 asks. Fitted
+on all seven contests, both are 0. No forecast reached the bound of 0.5 or 2, and no fold landed on the grid's edge.
+The largest fall in squared error from momentum in any fold was 1.5 points, with 2016 D left out. Since no part
+passes, the forecast table was not rebuilt and PP-6's reading was not rerun (`primary_momentum_values_pp15.csv`).
+
+#### The exit rule, rules 6 to 11
+
+No input passes, and the recommendation is the current rule. Its pooled left-out
+log loss is 0.3695 per row over the 291 rows (0.4193 over the 207 rows of the five later contests).
+
+| Input | Pooled left-out log loss | Gain per row | Contests lower | Folds with b5 < 0 | Passes |
+|---|--:|--:|--:|--:|---|
+| Endorsement share, e | 0.3629 | 0.0066 | 5 of 7 | 0 of 7 | no |
+| Share of net receipts, r | 0.3766 | −0.0071 | 2 of 7 | 2 of 7 | no |
+| Months of runway, w | 0.3820 | −0.0125 | 4 of 7 | 7 of 7 | no |
+| Small-dollar share, s (five contests) | 0.4277 | −0.0083 | 3 of 5 | 4 of 5 | no |
+
+No fit needed the ridge, so no fold of the current rule was refitted with it. Rule 10's two-input rule did not run, as
+no input passed. The endorsement result needs a word. It is the only input with a pooled gain, but its slope is
+positive in every fold, from 0.12 to 0.28: once the polling average, delegates and results are in the rule, a larger
+share of the field's endorsements goes with a higher chance of leaving, not a lower one. That is the opposite of the
+expected sign, and the rule's other inputs, which already carry much of what endorsements measure, may explain it.
+Runway has the expected sign in every fold (−0.01 to −0.30) but makes the fit worse. The fits and scores by fold and
+contest are in `primary_exit_fits_pp15.csv`, `primary_exit_scores_pp15.csv` and `primary_exit_summary_pp15.json`.
+
+#### Description only, rule 17
+
+With FiveThirtyEight's wider scale for 2020 D and 2024 R, the endorsement rule gains
+0.0080 per row, is lower in five contests of seven, and its slope is again positive in all seven folds. The
+correlations of the four inputs over the 291 rows are all modest; the largest is between the endorsement share and the
+small-dollar share, −0.42.
+
+#### What follows
+
+With nothing recommended, rule 15's rerun of PP-7's check, and the frozen-input rule and diagnostic
+of rule 16, are not built. The model is unchanged. Adoption is the owner's call.

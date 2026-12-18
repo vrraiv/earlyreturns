@@ -457,7 +457,29 @@ def exit_fit(synthetic=False):
         OUT = out_real
 
 
+def exit_describe():
+    """Rule 17, description only: the endorsement rule with FiveThirtyEight's wider scale for 2020 D and 2024 R."""
+    tab = _exit_table()
+    for (cy, pa_) in [(2020, "D"), (2024, "R")]:
+        race = ps.Race(cy, pa_)
+        sel = (tab.cycle == cy) & (tab.party == pa_)
+        for day in tab.loc[sel, "day"].unique():
+            field = list(race.field(pd.Timestamp(day)))
+            pts, _ = pin.endorsement_points(cy, pa_, day, wide=True)
+            P = {c: pts.get(c, 0.0) for c in field}
+            tot = sum(P.values())
+            lam = min(1.0, tot / pin.THRESHOLD)
+            for i in tab.index[sel & (tab.day == day)]:
+                c, k = tab.at[i, "candidate_key"], len(field)
+                e = max(100.0 * P.get(c, 0.0) / tot, 1.0) if tot > 0 else 100.0 / k
+                tab.at[i, "x_e"] = lam * np.log(e) + (1 - lam) * np.log(100.0 / k)
+    res, fits, ll, bll = _compare(tab, ["x_e"], pn.OPEN, "e (wider scale for 2020 D and 2024 R)")
+    (OUT / "primary_exit_describe_pp15.json").write_text(json.dumps(res, indent=1, default=str))
+    print(json.dumps(res, indent=1, default=str))
+
+
 if __name__ == "__main__":
     {"exit-inputs": exit_inputs, "selftest": selftest, "exit-gate": exit_gate, "momentum-inputs": momentum_inputs,
      "momentum-gate": momentum_gate, "momentum-fit": momentum_fit, "momentum-table": momentum_table,
-     "exit-fit": exit_fit, "exit-fit-synthetic": lambda: exit_fit(synthetic=True)}[sys.argv[1]]()
+     "exit-fit": exit_fit, "exit-fit-synthetic": lambda: exit_fit(synthetic=True),
+     "exit-describe": exit_describe}[sys.argv[1]]()

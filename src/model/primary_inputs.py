@@ -47,8 +47,9 @@ def _starts(cycle, party):
     return out
 
 
-def endorsement_points(cycle, party, d):
-    """{candidate_key: points} from endorsements dated before d (rule 1), and the latest date read."""
+def endorsement_points(cycle, party, d, wide=False):
+    """{candidate_key: points} from endorsements dated before d (rule 1), and the latest date read. wide: rule 17's
+    description, FiveThirtyEight's own points over every category it tracked (2020 and 2024 only)."""
     e = _endorsements()
     e = e[(e.cycle == cycle) & (e.party == party) & (e.date < d)]
     pts = e[e.kind == "points"]
@@ -56,9 +57,12 @@ def endorsement_points(cycle, party, d):
         pts = pts[pts.entry != "closing"].sort_values("date")
         last = pts.groupby("candidate_key").tail(1)
         return dict(zip(last.candidate_key, last.running_total.astype(float))), (pts.date.max() if len(pts) else None)
-    n = e[(e.kind == "endorsement") & e.office.isin(list(PTS))]
+    n = e[e.kind == "endorsement"] if wide else e[(e.kind == "endorsement") & e.office.isin(list(PTS))]
     n = n.sort_values(["date", "last_seen"]).groupby(["endorser", "state"]).tail(1)   # the endorser's latest
-    out = n.groupby("candidate_key").office.apply(lambda o: float(sum(PTS[x] for x in o))).to_dict()
+    if wide:
+        out = n.groupby("candidate_key").points_538.sum().astype(float).to_dict()
+    else:
+        out = n.groupby("candidate_key").office.apply(lambda o: float(sum(PTS[x] for x in o))).to_dict()
     return out, (n.date.max() if len(n) else None)
 
 
