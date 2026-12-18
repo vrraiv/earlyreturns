@@ -20,6 +20,10 @@ Sources (planning/plan.js, SI-12):
                    races the poll comparison excludes keep the prior, as P1 gives them) and
                    senate_specials_races.csv (L1 with F1, the special set)
 
+  primary-endorsements  data/processed/primary_endorsement_cases.csv (src/model/primary_endorsement_cases.py, SI-13):
+                   two candidates' share of the live field's endorsement points beside their national average, every
+                   day, in 2008 D, 2016 R and 2020 D
+
 Words (headings, labels, notes) are in src/site/model.json under each model's `fit`; only numbers are here.
 """
 import json
@@ -112,6 +116,24 @@ def specials():
     return dict(house=house, senate=senate)
 
 
+def endorsement_cases():
+    d = pd.read_csv(P / "primary_endorsement_cases.csv")
+    names = pd.read_csv(ROOT / "data" / "interim" / "primary_candidates.csv")
+    out = []
+    for (cycle, party), g in d.groupby(["cycle", "party"], sort=False):
+        nm = names[(names.cycle == cycle) & (names.party == party)]
+        full = dict(zip(nm.candidate_key, nm.candidate))
+        days = sorted(g.day.unique())
+        series = []
+        for c in g.candidate_key.unique():
+            h = g[g.candidate_key == c].set_index("day").reindex(days)
+            r = lambda col: [round(float(v), 1) if pd.notna(v) else None for v in h[col]]   # noqa: E731
+            series.append(dict(key=c, name=full.get(c, c).split()[-1], full=full.get(c, c),
+                               endorsements=r("endorsement_share"), polls=r("national_average")))
+        out.append(dict(contest=f"{cycle} {party}", days=days, series=series))
+    return out
+
+
 def main():
     out = {
         "primaries": primaries(),
@@ -121,6 +143,7 @@ def main():
         "senate": calibration(races("senate")),
         "governors": calibration(governors()),
         "specials": specials(),
+        "primary-endorsements": endorsement_cases(),
     }
     assert all(p["year"] != 2024 for k in ("president", "president-joint") for p in out[k])
     OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

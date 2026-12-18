@@ -240,7 +240,70 @@ def specials(data, words):
             + table(["Chamber", "Race", "Date", "Forecast margin", "Result", "Polls"], rows, words["table"]))
 
 
-DRAW = {"primaries": primaries, "president": president, "calibration": calibration, "specials": specials}
+# ---------------------------------------------------------------- SI-13: endorsements beside the polls, three races
+
+PAIR = ("ochre", "teal")   # two candidates a panel; navy (--tint) reads too grey for a pair of lines (dataviz check)
+
+
+def endorsement_panel(c, words):
+    W, H, L, R, T, B = 380, 246, 30, 252, 32, 216
+    days = [date.fromisoformat(d) for d in c["days"]]
+    n0, n1 = days[0].toordinal(), days[-1].toordinal()
+    x = lambda d: L + (d.toordinal() - n0) / max(n1 - n0, 1) * (R - L)
+    y = lambda v: B - v / 100 * (B - T)
+    body = [yaxis(L, R, y, (0, 25, 50, 75, 100), lambda v: f"{v}%" if v in (0, 50, 100) else "")]
+    for yr in range(days[0].year, days[-1].year + 1):           # month ticks
+        for mo in range(1, 13):
+            d = date(yr, mo, 1)
+            if days[0] <= d <= days[-1]:
+                xx = x(d)
+                body.append(f'<line class="tick" x1="{xx:.1f}" x2="{xx:.1f}" y1="{B}" y2="{B + 4}"/>'
+                            f'<text class="ax" x="{xx:.1f}" y="{B + 15}" text-anchor="middle">{MONTHS[mo - 1]}</text>')
+    for k, ev in enumerate(words["events"].get(c["contest"], [])):   # the dates the text names, labels staggered
+        xx = x(date.fromisoformat(ev["date"]))
+        body.append(f'<line class="mark" x1="{xx:.1f}" x2="{xx:.1f}" y1="{T - (12 if k % 2 else 2)}" y2="{B}"/>'
+                    f'<text class="ax" x="{xx:.1f}" y="{T - (16 if k % 2 else 6)}" text-anchor="middle">{E(ev["label"])}</text>')
+    ends = []
+    for i, s in enumerate(c["series"]):
+        col = f"var(--{PAIR[i]})"
+        for kind, dash in (("endorsements", ""), ("polls", ' stroke-dasharray="4 3"')):
+            pts = [(x(d), y(v)) for d, v in zip(days, s[kind]) if v is not None]
+            if not pts:
+                continue
+            body.append(f'<path class="line" d="M' + "L".join(f"{a_:.1f},{b_:.1f}" for a_, b_ in pts) + f'" stroke="{col}"{dash}/>')
+            last = next(v for v in reversed(s[kind]) if v is not None)
+            ends.append((f'{s["name"]}, {words[kind]} {last:.0f}%', pts[-1][1]))
+    ys = spread([e[1] for e in ends], 12, T + 4, B)
+    for (text, _), yy in zip(ends, ys):
+        body.append(f'<text class="fend" x="{R + 6}" y="{yy + 4:.1f}">{E(text)}</text>')
+    pts = []
+    for k, d in enumerate(days):
+        parts = [f'{s["name"]}, {words["endorsements"]} {s["endorsements"][k]:.0f}%, {words["polls"]} {s["polls"][k]:.0f}%'
+                 for s in c["series"] if s["endorsements"][k] is not None and s["polls"][k] is not None]
+        pts.append((x(d), f'{d.day} {MONTHS[d.month - 1]} {d.year}: ' + "; ".join(parts)))
+    label = f'{words["contests"][c["contest"]]}: {words["alt"]}'
+    return (f'<figure class="fitpanel"><figcaption>{E(words["contests"][c["contest"]])}</figcaption>'
+            f'{frame(W, H, "".join(body), label, pts)}<p class="fitread" aria-live="polite"></p></figure>')
+
+
+def endorsements(data, words):
+    panels = "".join(endorsement_panel(c, words) for c in data)
+    key = (f'<div class="fitkey"><span><i style="background:var(--text-3)"></i>{E(words["solid"])}</span>'
+           f'<span><i class="dash"></i>{E(words["dashed"])}</span></div>')
+    rows = []
+    for c in data:
+        for k, d in enumerate(c["days"]):
+            if k % 7 == 0 or k == len(c["days"]) - 1:
+                for s in c["series"]:
+                    if s["endorsements"][k] is not None:
+                        rows.append([words["contests"][c["contest"]], d, s["full"], f'{s["endorsements"][k]:.1f}%',
+                                     f'{s["polls"][k]:.1f}%' if s["polls"][k] is not None else ""])
+    return (f'<div class="fitgrid">{panels}</div>{key}'
+            + table(["Race", "Day", "Candidate", words["table_e"], words["table_p"]], rows, words["table"]))
+
+
+DRAW = {"primaries": primaries, "president": president, "calibration": calibration, "specials": specials,
+        "endorsements": endorsements}
 
 # The pointer's readout: the nearest point's line under the chart, and a thin rule at it. Keys and touch both work.
 FIT_SCRIPT = """<script>(function(){document.querySelectorAll('svg.fitsvg').forEach(function(s){var d=JSON.parse(s.getAttribute('data-read')),

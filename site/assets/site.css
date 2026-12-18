@@ -601,6 +601,7 @@ dl.terms dd { margin: 0; font-size: .92rem; }
 .fitsvg .grid { stroke: var(--border); stroke-width: 1; }
 .fitsvg .tick { stroke: var(--border-strong); }
 .fitsvg .half { stroke: var(--text-3); stroke-width: 1; stroke-dasharray: 4 3; }
+.fitsvg .mark { stroke: var(--text-3); stroke-width: 1; stroke-dasharray: 1 3; }   /* SI-13: a dated event */
 .fitsvg .ax { font-size: 10px; fill: var(--text-3); }
 .fitsvg .fend { font-size: 10.5px; fill: var(--text); }
 .fitsvg .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
