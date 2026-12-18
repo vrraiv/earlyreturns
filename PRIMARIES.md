@@ -2754,4 +2754,9 @@ gain but not the sign, and the other three have neither.
 #### What follows
 
 With nothing recommended, rule 15's rerun of PP-7's check, and the frozen-input rule and diagnostic
-of rule 16, are not built. The model is unchanged. Adoption is the owner's call.
+of rule 16, are not built. The model is unchanged.
+
+#### The owner's decision (December 18, 2026)
+
+Not to adopt: neither momentum part and no exit-rule input enters the model, as rule 11 and rule 14 recommend. The
+current exit rule and the committed forecasts stand. PP-7 is marked done the same day, its wait for money data being over.
