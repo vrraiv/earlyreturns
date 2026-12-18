@@ -2673,3 +2673,24 @@ what the rules leave open, as PP-12's readings did for section 3.
   values on each floor, cap, fill or bound is reported with them.
 - **The simulation.** PP-7's check, with the frozen-input rule and the new diagnostic, is built only if something is
   recommended. If nothing is, there is nothing to rerun.
+
+### An amendment before the fit (December 18, 2026)
+
+Building the inputs found that the FEC's API gives no split of individual contributions into itemized and unitemized
+for any 2008 presidential report, though the totals are there. The small-dollar share of rule 4 therefore cannot be
+computed for 2008 D or 2008 R, 84 of the 291 exit rows. The owner chose, before any input was set beside a withdrawal,
+to fit and score the small-dollar rule on the five later contests only.
+
+- **The rows.** The small-dollar rule is fitted and scored on the 207 rows of 2012 R, 2016 D, 2016 R, 2020 D and 2024
+  R, each left out in turn. The current rule is refitted on the same five folds for its comparison.
+- **The bar.** As in rule 9, scaled to five contests: pooled left-out log loss at least 0.010 per row below the current
+  rule's on those rows, lower in at least three of the five contests, and b5 negative in all five folds.
+- **Choosing between inputs.** Where the small-dollar input passes beside another, rule 11 compares their margins
+  over the current rule, each on its own rows. A two-input rule with the small-dollar input, under rule 10, is fitted
+  on the five contests.
+- **The other inputs** keep all seven contests.
+
+The inputs of the 291 exit rows were then written and committed before any fit (`primary_exit_inputs_pp15.csv`). The
+leak test found nothing read on or after a row's day. Of the 291 rows, 59 have an endorsement share below 1 point and
+are floored, no field holds fewer than 20 points, 16 have a share of net receipts below 1 point, 18 have net cash of
+zero or less and 11 more sit on runway's floor, and 20 in 2020 D and 2024 R take the field's median small-dollar share.
