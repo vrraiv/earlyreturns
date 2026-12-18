@@ -2482,3 +2482,112 @@ Nothing was set beside a withdrawal or a result.
 - **Reports after a withdrawal.** 1,078 versions cover periods that began after the candidate withdrew, mostly the
   monthly reports of the rest of the election year and termination reports. They are flagged, and rule 4 keeps them
   out of any forecast made before the withdrawal.
+
+## 10. Money and endorsements in the model (PP-15)
+
+### Scope: the owner's choices, December 18, 2026, made before any rule below was drafted
+
+Four questions were put as options. The answers, as given:
+
+- **The exit rule's rework.** Inputs only. The rule keeps its form and its five values, and nested versions with
+  added inputs are compared against it. The structural problem the review found is not addressed here. That is the chance of leaving after every voting day,
+  which made Sanders leave in about 60% of 2016 D draws.
+- **Exits before the first contest.** Left out, as section 5, rule 6 has it.
+- **Momentum.** Money as well as endorsements, against the recommendation of endorsements alone.
+- **The money input to the exit rule.** All three measures offered, against the recommendation of one. They are the
+  share of net receipts, months of runway and the small-dollar share.
+
+These rules supersede the draft of section 8, which is kept as written. Nothing had been fitted. One count had been
+made, with the withdrawal column removed first. Every one of the 291 rows of the exit rule's fit, as section 5, rule 9
+builds them, has a money report and a defined endorsement share on the morning of its voting day.
+
+### What the data allows
+
+Seven contests and 39 withdrawals in those 291 rows are not much. The rule already has five values, and only the
+national average is clearly apart from noise. With four candidate inputs, the chance that one of them beats the
+current rule by luck is real, so each input is tried alone first, the bar is written down before any fit, and a
+choice between inputs that pass is declared as a selection.
+
+### Rules: a draft of December 18, 2026, not yet agreed
+
+#### The inputs, each as of the morning of day d
+
+Every input is read from what was public before d, that is, the endorsements of section 7 dated before d, as section
+8, rule 1 counts them, and the latest version of each FEC report filed before d, as section 9, rule 4 has it. Closing entries of the historical
+endorsement series fall on the suspension day, so they never enter a row that predicts that suspension. A test checks
+that no input in any fit row is dated on or after the row's day.
+
+1. **Endorsement share, e.** As in section 8, rules 1 to 3, a candidate's share of the 10, 5 and 1 points held by the
+   live field, defined when the field holds 20 points or more.
+2. **Share of net receipts, r.** For the latest report each live candidate had filed, net receipts are receipts less
+   the candidate's own contributions and loans and less transfers from the candidate's other committees, floored at
+   zero, divided by the days the report covers. Then
+
+       r_c(d) = 100 × ρ_c / Σ_live ρ
+
+   where ρ is that daily rate. The daily rate puts monthly and quarterly filers on one footing.
+3. **Months of runway, w.** Net cash, that is, cash on hand less debts owed by the committee, over the latest report's
+   spending per month, which is disbursements over the days covered, times 30.4. Floored at 0.1 month and capped at 24 months, so that
+   a campaign with debts larger than its cash, or one that has barely spent, does not dominate.
+4. **Small-dollar share, s.** Unitemized over all individual contributions, summed over every report known for the
+   cycle, clipped to between 0.01 and 0.99. The 15 published values outside 0 to 1 that section 9 found enter only through
+   these sums.
+5. **No report.** A live candidate with no report filed before d, such as Alan Keyes in 2008, takes the field's
+   median that day for r, w and s. Such rows are counted and reported.
+
+#### In the exit rule of section 5, rule 8
+
+6. **The candidates.** The current rule, with its five values, and four rules with one added value each:
+
+       logit p = a + b1 × g + b2 × log(v) + b3 × w_won + b4 × log(n) + b5 × x
+
+   where x is `log(e)`, `log(r)`, `log(w)` or `logit(s)`, with e and r floored at 1 point, and e set to an even share, 100 / k
+   among the k live candidates, where it is not defined. Here w_won is section 5's indicator of having won a contest, renamed
+   to keep it apart from runway. Expected sign: b5 < 0 for all four, so that more endorsements, more fundraising, more
+   runway or a broader donor base each make a candidate less likely to leave. For example, with b5 = −0.5, a candidate
+   at e = 5 has 2.8 times the odds of leaving of one at e = 40.
+7. **Fitting.** As in section 5, rule 9: by maximum likelihood on the same rows, with each open contest left out, and
+   the ridge fallback of rule 9 if a fit fails.
+8. **Scoring.** C4's left-out log loss, pooled over the 291 rows, for each rule. The current rule's run-1 figure in
+   section 5 is about 0.370 per row, and it is refitted on the same folds before the comparison.
+9. **Which inputs pass.** An input passes if its rule's pooled left-out log loss is at least 0.005 per row below the
+   current rule's, about 1.5 in total over the 291 rows, and b5 is negative in at least six of the seven folds.
+10. **Two inputs.** If endorsements and at least one money input pass, the rule with endorsements and the best-scoring
+    money input is fitted and scored the same way. It is recommended only if it beats both single-input rules by the
+    same margin.
+11. **The recommendation.** The best-scoring rule that passes, or the current rule if none does. Where more than one
+    passes, the choice is declared as a selection among four, and the margin over the next is reported.
+
+#### In the state model's momentum, section 3, rules 8 and 12
+
+12. **The term.** The national share used for a contest h days ahead is moved toward both shares:
+
+        n′_c = n_c × exp(min(h, 30) / 30 × [γ_e × log(e_c / n_c) + γ_m × log(r_c / n_c)])
+
+    then rescaled over the live candidates. Shares are floored at 1 point, and either part is off where its share is
+    not defined. Expected signs: γ_e > 0 and γ_m > 0. At γ_e = γ_m = 0 the model is today's.
+    - **The cap.** It is 30 days, not the 90 of section 8. Only the 30-day and 7-day forecasts are fitted, so a longer
+      horizon would extrapolate.
+    - **Examples.** With n = 20, e = 40, γ_e = 0.1 and γ_m = 0, the share moves to 21.4 at 30 days and 20.3 at 7 days.
+      At the extreme, a candidate polling 35 with e floored at 1 point and γ_e = 0.1 moves to 24.5 at 30 days, a factor
+      of 0.70. Such cases are listed in the report.
+13. **Fitting.** γ_e and γ_m on a grid of 0, 0.025, 0.05, 0.1, 0.15 and 0.2 each, 36 pairs in all, with the six values of
+    section 3 held at their committed values under section 6's taper, on rule 16's squared error, with each open
+    contest left out.
+14. **Adoption.** PP-6's first reading, in section 4, is rerun with the fitted pair, against γ_e = γ_m = 0. The term is
+    recommended if the pooled left-out squared error and log loss at 30 and 7 days are both lower. Each part counts
+    only if its γ is above 0 in at least six of the seven folds; a part that fails is set to 0 and the other refitted
+    alone.
+
+#### Order, draws, reporting and 2028
+
+15. **Order.** The momentum term first, then the exit rule, then PP-7's check of section 5, rule 19, rerun once with
+    whatever is recommended, beside the last run.
+16. **In the draws.** Money and endorsements cannot be simulated forward, so in a draw they stay as known on the
+    forecast date for every later voting day. C4 scores the inputs fresh on each voting day, while PP-7's other checks
+    use them as frozen. PP-7's check therefore reports its results by days from the forecast date to the voting day.
+17. **Description only.** The same exit-rule fits with the wider endorsement scale for 2020 D and 2024 R, and the four
+    inputs' correlations across the 291 rows.
+18. **Reporting and adoption.** Every run is reported, and adoption is the owner's call, written here.
+19. **2028.** The FEC's filings continue. FiveThirtyEight's endorsement trackers do not, so an adopted endorsement term
+    enters the 2028 forecast only once a collector for 2028 exists, built to the same definitions.
