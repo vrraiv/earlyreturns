@@ -14,6 +14,8 @@ a time:
     python src/model/primary_pp15.py momentum-fit    rule 13: the grid, each open contest left out
     python src/model/primary_pp15.py momentum-table  the state-model forecasts with each fold's fitted pair, for PP-6's
                                                      first reading (primary_backtest.py, PRIMARY_BACKTEST_SUFFIX=_pp15)
+    python src/model/primary_pp15.py exit-fit        rules 6 to 11 and 17: the four inputs, the two-input rule if due,
+                                                     the recommendation, and the inputs' correlations
 
 Every output ends _pp15; no committed file is overwritten.
 """
@@ -273,6 +275,189 @@ def momentum_gate():
     tmp.unlink()
 
 
+def _grid_fit(sc, inputs, vals, pairs_grid):
+    """Rule 13 for each fold: the pair with the least squared error over the six other races' contests, with fold
+    k's committed values held (and the all-seven values for 'all')."""
+    fk = ["cycle", "party", "state", "horizon"]
+    fid = sc.groupby(fk, sort=False).ngroup().to_numpy()
+    f = sc.drop_duplicates(fk)[fk].reset_index(drop=True)
+    L, le, lr = _mom_parts(sc, inputs)
+    actual = sc["actual"].to_numpy()
+    rows = []
+    for _, v in vals[vals.model == "state_model"].iterrows():
+        per = np.empty((fid.max() + 1, len(pairs_grid)))
+        for j, (ge, gm) in enumerate(pairs_grid):
+            s = ps.shares(sc.assign(mom=_factor(L, le, lr, ge, gm)), v["beta"], v["kappa"], v["lambda"])
+            per[:, j] = np.bincount(fid, (s - actual) ** 2) / np.bincount(fid)
+        contests, loss = ps._by_contest(f, per)
+        race = [f"{c} {p_}" for c, p_ in zip(contests["cycle"], contests["party"])]
+        keep = np.array([r != v["left_out"] for r in race]) if v["left_out"] != "all" else np.ones(len(race), bool)
+        j, mse = ps._argmin(loss, keep)
+        j0 = pairs_grid.index((0.0, 0.0))
+        ge, gm = pairs_grid[j]
+        rows.append({"left_out": v["left_out"], "gamma_e": ge, "gamma_m": gm, "fit_mse": mse,
+                     "fit_mse_at_zero": float(loss[keep, j0].mean()),
+                     "bound_rows": int(((_factor(L, le, lr, ge, gm) <= 0.5) | (_factor(L, le, lr, ge, gm) >= 2.0)).sum()),
+                     "on_grid_edge": ",".join(n for n, x in (("gamma_e", ge), ("gamma_m", gm)) if x == GRID_G[-1])})
+    return pd.DataFrame(rows)
+
+
+def momentum_fit():
+    races = {k: ps.Race(*k) for k in pn.OPEN}
+    sc, _ = ps.scored_set(races)
+    inputs = _inputs()
+    vals = pd.read_csv(OUT / "primary_state_values.csv")
+    joint = [(ge, gm) for ge in GRID_G for gm in GRID_G]   # ascending, gamma_e first: ties go to the smaller pair
+    res = _grid_fit(sc, inputs, vals, joint).assign(stage="joint")
+    folds = res[res.left_out != "all"]
+    passes = {p_: int((folds[f"gamma_{p_}"] > 0).sum()) >= 6 for p_ in ("e", "m")}
+    print(res.to_string(index=False)); print("parts above 0 in six of seven folds:", passes)
+    out = [res]
+    if passes["e"] != passes["m"]:   # rule 14: the failing part set to 0, the other refitted alone and tested again
+        keep_part = "e" if passes["e"] else "m"
+        alone = [(g, 0.0) if keep_part == "e" else (0.0, g) for g in GRID_G]
+        res2 = _grid_fit(sc, inputs, vals, alone).assign(stage=f"{keep_part} alone")
+        f2 = res2[res2.left_out != "all"]
+        ok = int((f2[f"gamma_{keep_part}"] > 0).sum()) >= 6
+        print(res2.to_string(index=False)); print(f"gamma_{keep_part} alone above 0 in six of seven folds:", ok)
+        out.append(res2.assign(final=ok))
+        final = f"{keep_part} alone" if ok else "none"
+    else:
+        final = "joint" if all(passes.values()) else "none"
+    df = pd.concat(out, ignore_index=True)
+    df["final_stage"] = final
+    df.to_csv(MOM_VALUES, index=False, float_format="%.6g")
+    print("final:", final)
+
+
+def momentum_table():
+    import primary_avg as pa
+    v = pd.read_csv(MOM_VALUES)
+    final = v.final_stage.iloc[0]
+    if final == "none":
+        raise SystemExit("no momentum part passed: nothing to rebuild")
+    v = v[v.stage == final].set_index("left_out")
+    pairs = {k: (float(v.loc[f"{k[0]} {k[1]}", "gamma_e"]), float(v.loc[f"{k[0]} {k[1]}", "gamma_m"])) for k in pn.OPEN}
+    races = {k: ps.Race(*k) for k in pa.CYCLES}
+    new = _state_rows(races, pairs)
+    old = pd.read_csv(OUT / "primary_state_forecasts.csv")
+    out = pd.concat([new, old[old.model == "baseline"]], ignore_index=True)
+    out = out[old.columns]
+    out.to_csv(OUT / "primary_state_forecasts_pp15.csv", index=False, date_format="%Y-%m-%d")
+    print(len(out), "rows -> primary_state_forecasts_pp15.csv")
+
+
+# ---------------------------------------------------------------- the exit rule's comparison (rules 6 to 11)
+
+X_COLS = {"e": "x_e", "r": "x_r", "w": "x_w", "s": "x_s"}
+LATER = [k for k in pn.OPEN if k[0] != 2008]          # the small-dollar rule's five contests (the amendment)
+BAR = 0.010
+
+
+def _exit_table():
+    rows = _all_exit_rows()
+    rows["day"] = pd.to_datetime(rows["day"]).dt.date.astype(str)
+    inp = pd.read_csv(EXIT_INPUTS)
+    m = rows.merge(inp[["cycle", "party", "day", "candidate_key"] + list(X_COLS.values())],
+                   on=["cycle", "party", "day", "candidate_key"], how="left", validate="one_to_one")
+    assert len(m) == len(rows)
+    return m
+
+
+def _logloss(y, p):
+    p = np.clip(p, 1e-12, 1 - 1e-12)
+    return -(y * np.log(p) + (1 - y) * np.log(1 - p))
+
+
+def evaluate(tab, cols, contests, force=None):
+    """Left-out fits of BASE + cols over the given contests. force: {fold: True} refits with the ridge (rule 7)."""
+    force = force or {}
+    sub = tab[[(c, p_) in contests for c, p_ in zip(tab.cycle, tab.party)]]
+    fits, ll = [], []
+    for k in contests:
+        lab = f"{k[0]} {k[1]}"
+        test = (sub.cycle == k[0]) & (sub.party == k[1])
+        tr, te = sub[~test], sub[test]
+        X = tr[BASE + cols].to_numpy(float)
+        a, s, info = fit_rule7(X, tr["event"].to_numpy(float), force_ridge=force.get(lab, False))
+        z = a + te[BASE + cols].to_numpy(float) @ s
+        y = te["event"].to_numpy(float)
+        l = _logloss(y, 1 / (1 + np.exp(-z)))
+        fits.append({"fold": lab, "a": a, **{f"b_{c}": v for c, v in zip(BASE + cols, s)},
+                     "fallback": info["fallback"], "rows": info["rows"], "events": info["events"]})
+        ll.append({"contest": lab, "rows": len(te), "withdrawals": int(y.sum()), "log_loss": float(l.mean()),
+                   "sum": float(l.sum())})
+    fits, ll = pd.DataFrame(fits), pd.DataFrame(ll)
+    return fits, ll, float(ll["sum"].sum() / ll["rows"].sum())
+
+
+def _compare(tab, cols, contests, label):
+    """A rule against the current rule on the same folds, the current refitted with the ridge where the rule fell back."""
+    fits, ll, pooled = evaluate(tab, cols, contests)
+    force = {f: True for f in fits.loc[fits.fallback != "", "fold"]}
+    bf, bll, bpooled = evaluate(tab, [], contests, force)
+    lower = int((ll["log_loss"].to_numpy() < bll["log_loss"].to_numpy()).sum())
+    slopes = {c: fits[f"b_{c}"].to_numpy() for c in cols}
+    neg = {c: int((v < 0).sum()) for c, v in slopes.items()}
+    need = 4 if len(contests) == 7 else 3
+    margin = bpooled - pooled
+    ok = margin >= BAR and lower >= need and all(n == len(contests) for n in neg.values())
+    return {"rule": label, "contests": len(contests), "rows": int(ll["rows"].sum()), "pooled": pooled,
+            "current_pooled": bpooled, "margin": margin, "contests_lower": lower, "need_lower": need,
+            "negative_folds": neg, "ridge_folds": sorted(force), "passes": bool(ok)}, fits, ll, bll
+
+
+def exit_fit(synthetic=False):
+    tab = _exit_table()
+    if synthetic:   # a code test only: the real withdrawals replaced by draws in which only endorsements matter
+        rng = np.random.default_rng(1515)
+        z = -0.5 - 0.8 * tab["logn"] - 1.5 * (tab["x_e"] - tab["x_e"].mean())
+        tab["event"] = (rng.random(len(tab)) < 1 / (1 + np.exp(-z))).astype(float)
+        global OUT
+        out_real, OUT = OUT, OUT / "synthetic_pp15"
+        OUT.mkdir(exist_ok=True)
+    assert not tab[[c for c in X_COLS.values() if c != "x_s"]].isna().any().any()
+    results, allfits, allll = [], [], []
+    for name, col in X_COLS.items():
+        contests = LATER if name == "s" else pn.OPEN
+        res, fits, ll, bll = _compare(tab, [col], contests, name)
+        results.append(res)
+        allfits.append(fits.assign(rule=name))
+        allll.append(ll.assign(rule=name, current_log_loss=bll["log_loss"].to_numpy()))
+    single = {r["rule"]: r for r in results}
+    money = [r for r in results if r["rule"] != "e" and r["passes"]]
+    if single["e"]["passes"] and money:   # rule 10
+        best = max(money, key=lambda r: r["margin"])["rule"]
+        contests = LATER if best == "s" else pn.OPEN
+        res, fits, ll, _ = _compare(tab, ["x_e", X_COLS[best]], contests, f"e+{best}")
+        # against both single-input rules, on the same contests
+        _, le_, pe = evaluate(tab, ["x_e"], contests)
+        _, lb_, pb = evaluate(tab, [X_COLS[best]], contests)
+        need = 4 if len(contests) == 7 else 3
+        better = min(pe, pb)
+        better_ll = (le_ if pe <= pb else lb_)["log_loss"].to_numpy()
+        res["margin_over_singles"] = min(pe, pb) - res["pooled"]
+        res["contests_lower_than_better_single"] = int((ll["log_loss"].to_numpy() < better_ll).sum())
+        res["passes"] = bool(res["margin_over_singles"] >= BAR and res["contests_lower_than_better_single"] >= need
+                             and all(n == len(contests) for n in res["negative_folds"].values()))
+        results.append(res)
+        allfits.append(fits.assign(rule=f"e+{best}"))
+        allll.append(ll.assign(rule=f"e+{best}"))
+    passing = [r for r in results if r["passes"]]
+    rec = max(passing, key=lambda r: r["margin"])["rule"] if passing else "current"
+    corr = tab[list(X_COLS.values())].corr().round(3)
+    summary = {"results": results, "recommendation": rec,
+               "selection_among": len(results) if len(passing) > 1 else None,
+               "correlations": corr.to_dict()}
+    pd.concat(allfits, ignore_index=True).to_csv(OUT / "primary_exit_fits_pp15.csv", index=False, float_format="%.6g")
+    pd.concat(allll, ignore_index=True).to_csv(OUT / "primary_exit_scores_pp15.csv", index=False, float_format="%.6g")
+    (OUT / "primary_exit_summary_pp15.json").write_text(json.dumps(summary, indent=1, default=str))
+    print(json.dumps(summary, indent=1, default=str))
+    if synthetic:
+        OUT = out_real
+
+
 if __name__ == "__main__":
     {"exit-inputs": exit_inputs, "selftest": selftest, "exit-gate": exit_gate, "momentum-inputs": momentum_inputs,
-     "momentum-gate": momentum_gate}[sys.argv[1]]()
+     "momentum-gate": momentum_gate, "momentum-fit": momentum_fit, "momentum-table": momentum_table,
+     "exit-fit": exit_fit, "exit-fit-synthetic": lambda: exit_fit(synthetic=True)}[sys.argv[1]]()
