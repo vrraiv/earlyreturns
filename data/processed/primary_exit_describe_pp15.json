@@ -1,0 +1,15 @@
+{
+ "rule": "e (wider scale for 2020 D and 2024 R)",
+ "contests": 7,
+ "rows": 291,
+ "pooled": 0.3615247451271708,
+ "current_pooled": 0.3694926647154103,
+ "margin": 0.007967919588239503,
+ "contests_lower": 5,
+ "need_lower": 4,
+ "negative_folds": {
+  "x_e": 0
+ },
+ "ridge_folds": [],
+ "passes": false
+}

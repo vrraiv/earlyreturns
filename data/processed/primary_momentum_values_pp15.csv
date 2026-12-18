@@ -1,0 +1,9 @@
+left_out,gamma_e,gamma_m,fit_mse,fit_mse_at_zero,bound_rows,on_grid_edge,stage,final_stage
+2008 D,0,0,157.5,157.5,0,,joint,none
+2008 R,0,0.025,158.435,158.468,0,,joint,none
+2012 R,0,0,167.631,167.631,0,,joint,none
+2016 D,0.1,0,148.948,150.435,0,,joint,none
+2016 R,0,0.05,158.131,158.419,0,,joint,none
+2020 D,0,0,160.426,160.426,0,,joint,none
+2024 R,0,0,164.779,164.779,0,,joint,none
+all,0,0,159.797,159.797,0,,joint,none

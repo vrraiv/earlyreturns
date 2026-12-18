@@ -2642,3 +2642,121 @@ checks that no endorsement or money input in any fit row is dated on or after th
 18. **Reporting and adoption.** Every run is reported, and adoption is the owner's call, written here.
 19. **2028.** The FEC's filings continue. FiveThirtyEight's endorsement trackers do not, so an adopted endorsement term
     enters the 2028 forecast only once a collector for 2028 exists, built to the same definitions.
+
+### Readings for the build (December 18, 2026)
+
+Written after the rules were agreed and before any input was set beside a withdrawal, a poll or a result. They settle
+what the rules leave open, as PP-12's readings did for section 3.
+
+- **The live field.** For the exit rule, the candidates in `Race.field(d)` on the morning of d, the leader included.
+  The leader has no fit row, but their points and money count in every share. For momentum, the candidates in each
+  forecast's components, which is the same field on the forecast date.
+- **Points for 2020 and 2024.** Recomputed from the office column at 10, 5 and 1. FiveThirtyEight's own points there
+  are on its 2020 scale of 8, 6 and 3, and are not used.
+- **Endorsees.** Matched to the field by the table's `candidate_key`, including the hand match of Fred Thompson.
+  Endorsements of a candidate who is no longer live stay with that candidate and leave the live total.
+- **A campaign's start.** The earlier of the exploratory and announcement dates in `primary_candidates.csv`.
+- **The candidate's outstanding loans** (rule 3). Loans received less loans repaid, summed over the period figures of
+  the latest version of each report filed before d whose coverage ends on or after the campaign's start, skipping a
+  period that overlaps one already counted, latest first. Floored at zero. The other debts are the committee's debts
+  less those loans, also floored at zero, so a loan larger than the debts reported cannot raise the cash.
+- **The repayment field.** The table gains `repayments_loans_made_by_candidate_period` and the year-to-date field the
+  API names `repayments_loans_made_candidate_ytd`. Every existing column of the table must come out unchanged.
+- **h.** The days from the forecast date to the contest's date as known that day, from `Race.known()`, not the date it
+  was held. It is 0 on the voting day.
+- **Reproduction gates, before anything new is fitted.** With the momentum switch on and γ_e = γ_m = 0, the forecast
+  table and PP-6's reading must equal the committed tables under the taper exactly. The current exit rule, refitted
+  with the line-search fitter, must equal `primary_exit_values_pp14.csv` in every fold. If either fails, the build
+  stops and the failure is reported.
+- **Outputs.** Every new file ends `_pp15`, and no committed file is overwritten. The inputs for the exit rows and for
+  the scored forecasts are written and committed before any fit, with no withdrawal or result column, and the count of
+  values on each floor, cap, fill or bound is reported with them.
+- **The simulation.** PP-7's check, with the frozen-input rule and the new diagnostic, is built only if something is
+  recommended. If nothing is, there is nothing to rerun.
+
+### An amendment before the fit (December 18, 2026)
+
+Building the inputs found that the FEC's API gives no split of individual contributions into itemized and unitemized
+for any 2008 presidential report, though the totals are there. The small-dollar share of rule 4 therefore cannot be
+computed for 2008 D or 2008 R, 84 of the 291 exit rows. The owner chose, before any input was set beside a withdrawal,
+to fit and score the small-dollar rule on the five later contests only.
+
+- **The rows.** The small-dollar rule is fitted and scored on the 207 rows of 2012 R, 2016 D, 2016 R, 2020 D and 2024
+  R, each left out in turn. The current rule is refitted on the same five folds for its comparison.
+- **The bar.** As in rule 9, scaled to five contests: pooled left-out log loss at least 0.010 per row below the current
+  rule's on those rows, lower in at least three of the five contests, and b5 negative in all five folds.
+- **Choosing between inputs.** Where the small-dollar input passes beside another, rule 11 compares their margins
+  over the current rule, each on its own rows. A two-input rule with the small-dollar input, under rule 10, is fitted
+  on the five contests.
+- **The other inputs** keep all seven contests.
+
+The inputs of the 291 exit rows were then written and committed before any fit (`primary_exit_inputs_pp15.csv`). The
+leak test found nothing read on or after a row's day. Of the 291 rows, 59 have an endorsement share below 1 point and
+are floored, no field holds fewer than 20 points, 16 have a share of net receipts below 1 point, 18 have net cash of
+zero or less and 11 more sit on runway's floor, and 20 in 2020 D and 2024 R take the field's median small-dollar share.
+
+### The runs (December 18, 2026)
+
+Both gates of the readings were passed first. With the momentum switch on at γ_e = γ_m = 0, the 21,116 rows of the
+state model's forecasts came out equal to the committed table in every column, so PP-6's reading at zero is the
+committed one. The current exit rule, refitted with the line-search fitter, equalled `primary_exit_values_pp14.csv` in
+all seven folds and in the fit on all seven. The exit comparison was then run on synthetic withdrawals drawn so that
+only endorsements mattered, as a test of the code: endorsements passed and the other three inputs failed. Each real
+fit below was run once.
+
+#### Momentum, rules 12 to 14
+
+Neither part is recommended. γ_e is above 0 in one fold of seven (0.1, with 2016 D left
+out) and γ_m in two (0.025 with 2008 R left out, 0.05 with 2016 R left out), against the six that rule 14 asks. Fitted
+on all seven contests, both are 0. No forecast reached the bound of 0.5 or 2, and no fold landed on the grid's edge.
+Every one of the 3,541 scored forecasts found its inputs, so the zeros are not an artefact of missing inputs. The
+largest fall in squared error from momentum on a fold's six training contests was 1.5 points, with 2016 D left out;
+no left-out score was computed, since none was due. Rule 14's refit of one part alone was not run, as both parts
+failed: the joint fit is at (0, 0) in four folds, and that point is in each part's own grid, so neither part alone
+could have been above 0 in more than three folds. Since no part passes, the forecast table was not rebuilt and PP-6's
+reading was not rerun (`primary_momentum_values_pp15.csv`).
+
+#### The exit rule, rules 6 to 11
+
+No input passes, and the recommendation is the current rule. Its pooled left-out
+log loss is 0.3695 per row over the 291 rows (0.4193 over the 207 rows of the five later contests).
+
+| Input | Pooled left-out log loss | Gain per row | Contests lower | Folds with b5 < 0 | Passes |
+|---|--:|--:|--:|--:|---|
+| Endorsement share, e | 0.3629 | 0.0066 | 5 of 7 | 0 of 7 | no |
+| Share of net receipts, r | 0.3766 | −0.0071 | 2 of 7 | 2 of 7 | no |
+| Months of runway, w | 0.3820 | −0.0125 | 4 of 7 | 7 of 7 | no |
+| Small-dollar share, s (five contests) | 0.4277 | −0.0083 | 3 of 5 | 4 of 5 | no |
+
+No fit needed the ridge, so no fold of the current rule was refitted with it. Rule 10's two-input rule did not run, as
+no input passed. The endorsement result needs a word. It is the only input with a pooled gain, but the gain, about 1.9
+over the 291 rows, is under the bar of 2.9, and the slope is positive in every fold, from 0.12 to 0.28. Once the
+polling average, delegates and results are in the rule, a larger share of the field's endorsements goes with a higher
+chance of leaving: at a slope of 0.22, a candidate at e = 40 has about 1.6 times the odds of leaving of one at e = 5.
+That is the opposite of the expected sign. Why is untested; a guess is that the rule's other inputs already carry much
+of what endorsements measure.
+Runway has the expected sign in every fold (−0.01 to −0.30) but makes the fit worse. The fits and scores by fold and
+contest are in `primary_exit_fits_pp15.csv`, `primary_exit_scores_pp15.csv` and `primary_exit_summary_pp15.json`.
+
+#### Description only, rule 17
+
+With FiveThirtyEight's wider scale for 2020 D and 2024 R, the endorsement rule gains
+0.0080 per row, is lower in five contests of seven, and its slope is again positive in all seven folds. The
+correlations of the four inputs over the 291 rows are all modest; the largest is between the endorsement share and the
+small-dollar share, −0.42.
+
+#### The bar
+
+The stricter bar agreed after the review decided nothing. Under the first draft's bar, a gain of 0.005 per row and the
+expected sign in six of seven folds, every input and both momentum parts fail as well: the endorsement share has the
+gain but not the sign, and the other three have neither.
+
+#### What follows
+
+With nothing recommended, rule 15's rerun of PP-7's check, and the frozen-input rule and diagnostic
+of rule 16, are not built. The model is unchanged.
+
+#### The owner's decision (December 18, 2026)
+
+Not to adopt: neither momentum part and no exit-rule input enters the model, as rule 11 and rule 14 recommend. The
+current exit rule and the committed forecasts stand. PP-7 is marked done the same day, its wait for money data being over.

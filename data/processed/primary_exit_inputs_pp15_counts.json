@@ -1,0 +1,19 @@
+{
+ "rows": 291,
+ "leak_endorsements": 0,
+ "leak_filings": 0,
+ "rows_missing_an_input": 84,
+ "lam_e_below_1": 0,
+ "e_floor": 59,
+ "r_undefined": 0,
+ "r_fill": 0,
+ "r_floor": 16,
+ "w_fill": 0,
+ "w_flags": {
+  "": 262,
+  "net cash <= 0": 18,
+  "floor": 11
+ },
+ "s_fill": 104,
+ "s_clip": 0
+}

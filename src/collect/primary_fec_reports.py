@@ -68,6 +68,9 @@ def build():
             for fld in FIELDS:
                 r[f"{fld}_period"] = x.get(f"{fld}_period")
                 r[f"{fld}_ytd"] = x.get(f"{fld}_ytd")
+            # PP-15 readings: the candidate's loan repayments (the API spells the year-to-date field differently)
+            r["repayments_loans_made_by_candidate_period"] = x.get("repayments_loans_made_by_candidate_period")
+            r["repayments_loans_made_by_candidate_ytd"] = x.get("repayments_loans_made_candidate_ytd")
             r["after_withdrawal"] = bool(sus and r["coverage_start"] > sus) or x["report_type"] == "TER"
             rows.append(r)
         # rule 5: a report with no original among the presidential reports counts from its earliest filing under any
