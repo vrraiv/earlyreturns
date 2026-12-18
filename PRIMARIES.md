@@ -2518,7 +2518,7 @@ national average is clearly apart from noise. With four candidate inputs, the ch
 current rule by luck is real. The bar is therefore written down before any fit, it asks for gains in most contests
 and the right sign in every fold, and a choice between inputs that pass is declared as a selection.
 
-### Rules: revised draft of December 18, 2026, not yet agreed
+### Rules: revised December 18, 2026, and agreed with the owner the same day, before anything was fitted
 
 #### The inputs, each as of the morning of day d
 
@@ -2617,7 +2617,7 @@ checks that no endorsement or money input in any fit row is dated on or after th
       the bound holds them at 17.5. Every forecast held by the bound is listed in the report.
 13. **Fitting.** γ_e and γ_m on a grid of 0, 0.025, 0.05, 0.1, 0.15 and 0.2 each, 36 pairs in all. In fold k, the six
     values of section 3 are held at fold k's committed left-out values under section 6's taper, never at the values
-    fitted on all seven. Fitted on rule 16's squared error. Ties go to the smaller pair, γ_e first. Any fold whose
+    fitted on all seven. Fitted on section 3, rule 16's squared error. Ties go to the smaller pair, γ_e first. Any fold whose
     value lands on 0.2 is reported.
 14. **Adoption.** PP-6's first reading, in section 4, is rerun with the fitted pair, against γ_e = γ_m = 0, on PP-6's
     headline set with the 30-day and 7-day forecasts pooled and weighted by contest as section 4 weighs them. The term
