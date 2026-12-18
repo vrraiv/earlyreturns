@@ -2111,6 +2111,10 @@ through DA-8 before anything from it is committed.
 - The full list of captures of the 2016 page's script, which was read only in part.
 - Whether the offices in the historical part can be recovered by date.
 
+The owner dropped the first two leads on December 18, 2026. They were worth checking only if FiveThirtyEight's data
+were too thin to fit the past contests, or if a new source were needed for later ones. Neither holds: the trackers
+cover all seven open contests, and PP-15 adopted no endorsement term that a 2028 source would have to feed.
+
 ### For the owner
 
 These questions are open. The first two have to be settled before any endorsement data is read.
