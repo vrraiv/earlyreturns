@@ -2415,7 +2415,7 @@ periods and 2,465 versions in all, from 290 versions for 2012 R to 537 for 2020 
 amendments only, with no original among the presidential reports. Each of the 33 has an earlier filing in the
 committee's list of filings, under some form. The raw copies take 42 MB.
 
-### Collection rules (proposed, December 18, 2026; to be agreed before the table is built)
+### Collection rules (agreed with the owner, December 18, 2026, before the table was built)
 
 1. **Candidates and committees.** The map above. Leadership PACs, joint fundraising committees and super PACs are
    out.
@@ -2425,6 +2425,10 @@ committee's list of filings, under some form. The raw copies take 42 MB.
    filed date, file number and amendment indicator, with the period and cycle-to-date figures as published for
    receipts, individual contributions, the candidate's contributions and loans, transfers from other authorized
    committees, federal funds, disbursements, cash on hand and debts.
+   - **The small-dollar share** (added at the owner's request): unitemized individual contributions over all
+     individual contributions, for the period and cumulatively. Committees itemize donors who give more than $200
+     over the cycle, so the share measures how much of the money comes from donors of $200 or less. It is a share of
+     dollars, not of donors.
 4. **Dates as known.** A forecast on the morning of day d sees, for each report, the latest version filed before d,
    ties broken by file number. A report whose first version was filed on or after d is not seen.
 5. **Reports with no original.** Where a report has amendments only, it counts from the earliest version filed under
@@ -2440,3 +2444,9 @@ committee's list of filings, under some form. The raw copies take 42 MB.
 8. **Terms (DA-8).** The FEC row in `DATA.md` gains the presidential reports before anything is committed.
 
 Nothing is compared with a withdrawal or a result.
+
+**Not collected (the owner's call, December 18, 2026).** Donor counts, average donations and the distribution of
+donations by size would need each committee's itemized receipts (Schedule A), with millions of rows for the larger
+campaigns, contributors' names to be tokenized, and only donors above $200 listed before the conduit platforms report
+every contribution (ActBlue for 2020 D, WinRed for 2024 R). The storage and the requests are not worth it now. The
+FEC's own size bands reflect the reports as amended today, not as filed, so they could not feed a forecast either.
