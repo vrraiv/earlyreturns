@@ -1,0 +1,29 @@
+{
+ "reports": 1266,
+ "reports_amended": 668,
+ "receipt_change_share_abs": {
+  "count": 619.0,
+  "mean": 6.1161,
+  "std": 124.7573,
+  "min": 0.0,
+  "50%": 0.0,
+  "90%": 0.0189,
+  "99%": 7.4319,
+  "max": 3061.372
+ },
+ "coh_compared": 2225,
+ "coh_gap_over_1_dollar": 325,
+ "staleness_age_days": {
+  "count": 529.0,
+  "mean": 55.7,
+  "std": 35.4,
+  "min": 8.0,
+  "50%": 40.0,
+  "90%": 111.4,
+  "max": 171.0
+ },
+ "live_candidate_days_with_no_report": 15,
+ "no_original_reports": 33,
+ "no_original_with_earlier_filing": 5,
+ "after_withdrawal_versions": 1078
+}

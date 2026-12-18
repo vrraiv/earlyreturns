@@ -2450,3 +2450,35 @@ donations by size would need each committee's itemized receipts (Schedule A), wi
 campaigns, contributors' names to be tokenized, and only donors above $200 listed before the conduit platforms report
 every contribution (ActBlue for 2020 D, WinRed for 2024 R). The storage and the requests are not worth it now. The
 FEC's own size bands reflect the reports as amended today, not as filed, so they could not feed a forecast either.
+
+### The build (December 18, 2026)
+
+The table was built once under the agreed rules (`src/collect/primary_fec_reports.py`). It has 2,465 versions of 1,266
+reports for all 105 candidates: 1,238 originals, 1,201 amendments and 26 termination reports. Six of the versions are
+earlier filings under another form, taken from the committees' lists of filings (rule 5). The function `as_known()`
+gives the view of a forecast made on a given morning (rule 4). The checks are in `data/interim/primary_fec_checks/`.
+Nothing was set beside a withdrawal or a result.
+
+- **Amendments.** 668 of the 1,266 reports were amended at least once. For most the change in receipts is small: the
+  median change between a report's first and last versions is zero and the 90th percentile under 2%. A few change a
+  great deal, mostly small committees whose first versions reported almost nothing.
+- **Reports with no original.** Thirty-three reports have amendments only. Five of them have an earlier filing under
+  another form, such as Perry Johnson's 2023 quarterlies filed first on the congressional form; the other 28 count from
+  their earliest amendment, so a forecast sees them later than they were first filed. All 33 are flagged.
+- **Cash on hand.** Of the 2,225 versions whose opening balance can be set beside the closing balance of the period
+  before, as both were known on the day of filing, 325 differ by more than a dollar. The median gap among those is
+  about $12,000. The largest come from the committees' own figures, among them $20 million in each of two reports by
+  John Anthony Castro, and Tim Scott's opening balance when his Senate committee became his presidential one. The gaps
+  are reported, not corrected.
+- **The small-dollar share.** It can be computed for 1,184 versions. Fifteen fall outside 0 to 1, where refunds or
+  reattributions make a period's unitemized or total individual contributions negative or tiny. They are kept as
+  published and need a floor or a cap before any use in PP-15.
+- **Age of the newest report.** On each voting day, the newest report a live candidate had filed covered a period
+  that ended a median of 40 days before, 111 days at the 90th percentile and 171 at most. Money is therefore well out
+  of date in the weeks around Iowa, when many candidates leave.
+- **Alan Keyes, 2008.** His own committee filed its first report on October 15, 2008, after the primaries, so he has
+  no report on any of his 15 voting days. A committee called "We Need Alan Keyes for President" filed presidential
+  reports in 2007 and 2008, but the FEC lists it as unauthorized, so rule 1 leaves it out.
+- **Reports after a withdrawal.** 1,078 versions cover periods that began after the candidate withdrew, mostly the
+  monthly reports of the rest of the election year and termination reports. They are flagged, and rule 4 keeps them
+  out of any forecast made before the withdrawal.
