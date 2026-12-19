@@ -292,7 +292,7 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|IL|H|7,Democratic,D,La Shawn Ford,89.32,187845.0,187845.0
 2026|IL|H|7,Republican,R,Chad Koppie,10.64,22379.0,22379.0
 2026|IL|H|7,Write-in,O,Write-in,0.04,90.0,90.0
-2026|IL|H|8,Democratic,D,Melissa Bean,66.41,140071.0,140071.0
+2026|IL|H|8,Democratic,D,Melissa Bean,64.41,140071.0,140071.0
 2026|IL|H|8,Republican,R,Jennifer Davis,35.56,77335.0,77335.0
 2026|IL|H|8,Write-in,O,Write-in,0.03,77.0,77.0
 2026|IL|H|9,Democratic,D,Daniel Biss,76.95,204450.0,204450.0
@@ -717,8 +717,8 @@ race_key,party,party_code,candidate,pct_first,votes_first,votes_final
 2026|NY|H|3,Total,O,Mike LiPetri,44.61,124539.0,124539.0
 2026|NY|H|3,Write-in,O,Write-in,0.27,749.0,749.0
 2026|NY|H|4,Democratic,D,Laura Gillen,56.41,165388.0,165388.0
-2026|NY|H|4,Republican,R,Jeanine Driscoll,39.95,103359.0,103359.0
-2026|NY|H|4,Conservative,O,Jeanine Driscoll,3.29,8519.0,8519.0
+2026|NY|H|4,Republican,R,Jeanine Driscoll,39.95,117137.0,117137.0
+2026|NY|H|4,Conservative,O,Jeanine Driscoll,3.29,9639.0,9639.0
 2026|NY|H|4,Total,O,Jeanine Driscoll,43.24,126776.0,126776.0
 2026|NY|H|4,Libertarian,O,Blay Tarnoff,0.25,747.0,747.0
 2026|NY|H|4,Write-in,O,Write-in,0.1,288.0,288.0

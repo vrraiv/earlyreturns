@@ -3,14 +3,14 @@
  "provisional": true,
  "sources": {
   "senate": {
-   "revision": 1392260967.0,
-   "page_modified": "2026-12-18T18:05:49Z",
-   "snapshot": "data/raw/wikipedia_results/2026-12-18/2026_United_States_Senate_elections.html"
+   "revision": 1392374347.0,
+   "page_modified": "2026-12-19T11:35:33Z",
+   "snapshot": "data/raw/wikipedia_results/2026-12-19/2026_United_States_Senate_elections.html"
   },
   "house": {
-   "revision": 1392268132.0,
-   "page_modified": "2026-12-18T19:12:23Z",
-   "snapshot": "data/raw/wikipedia_results/2026-12-18/2026_United_States_House_of_Representatives_elections.html"
+   "revision": 1392393638.0,
+   "page_modified": "2026-12-19T15:28:23Z",
+   "snapshot": "data/raw/wikipedia_results/2026-12-19/2026_United_States_House_of_Representatives_elections.html"
   }
  },
  "contested_rule": "any published model gave the D side between 2% and 98% (fixed from data/final/)",
@@ -21560,7 +21560,6 @@
    "2026|LA|H|5": "official margin differs from Wikipedia by -17.87",
    "2026|LA|H|6": "official margin differs from Wikipedia by -13.18",
    "2026|ME|H|2": "candidate votes 335,433 vs total 341,526",
-   "2026|NY|H|4": "official margin differs from Wikipedia by -6.08",
    "2026|NY|H|5": "official margin differs from Wikipedia by -0.97",
    "2026|WA|H|3": "box filed outside the General election section",
    "2026|WA|H|4": "box filed outside the General election section"
@@ -22140,17 +22139,17 @@
     },
     "senate": {
      "n": 27,
-     "slope": 0.15476128683671495,
+     "slope": 0.15476128683671492,
      "se": 0.06656464535399079,
-     "z_vs_assumed_sd": 1.5052241631881838,
+     "z_vs_assumed_sd": 1.5052241631881835,
      "p": 0.13226645489165823
     },
     "house": {
      "n": 162,
-     "slope": 0.014746445189076187,
+     "slope": 0.014746445189076194,
      "se": 0.0489226919776199,
-     "z_vs_assumed_sd": 0.15963124739680723,
-     "p": 0.8731715627472263
+     "z_vs_assumed_sd": 0.1596312473968073,
+     "p": 0.8731715627472262
     }
    },
    "coverage": {
@@ -23256,7 +23255,7 @@
         "value": -3.0555826301749667,
         "sd": 4.941409475179411,
         "z": -0.6183625634594927,
-        "p": 0.42690087770530377
+        "p": 0.4269008777053037
        }
       },
       "total": {
@@ -23299,7 +23298,7 @@
        "slope": {
         "contribution": -0.004453770976697531,
         "brier_alone": 0.08245376953703704,
-        "value": 0.054722713018709276
+        "value": 0.05472271301870928
        }
       },
       "race": {
@@ -23332,7 +23331,7 @@
        "slope": {
         "contribution": -0.0006415065189816191,
         "brier_alone": 0.13887999564876546,
-        "value": 0.054722713018709276
+        "value": 0.05472271301870928
        }
       },
       "race": {
