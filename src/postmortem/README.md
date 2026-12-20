@@ -60,6 +60,55 @@ estimates the state-cycle shared component by REML and by method of moments, wit
 a 2026 simulation (see the docstring). Mid-decade redraws are detected
 from breaks in district PVIs and checked by hand (`MID_DECADE`, with the dropped artifacts listed).
 
+### `error_split.py` (SC-3)
+
+The rules below were written on December 20, 2026, and agreed with the owner before the script first ran. Three
+gates had already passed on the frozen tables alone, without reading a 2026 result. First, the per-race pieces of
+the bias-adjusted gap add up to the frozen difference in expected margins, to about 1e-14. Second, the constants on
+the card match the frozen summaries. Third, `forecast.simulate()` run on the frozen tables reproduces the frozen
+probabilities within the seed noise in `data/checks/sim_noise.json`. The card describes and adopts nothing; whether
+any piece is kept is CM-7's. The output, `error_split.json`, is labelled as built after the election, and nothing is
+written outside `data/postmortem/`.
+
+1. **Chamber split, for all three versions:** The Brier half is the scorecard's existing split (`brier_attribution`
+   in `scorecard.json`), copied as it is. The margin half applies the same Shapley rule to the mean squared error of
+   the contested races with settled counts. With the layers in a set $S$ known, each race's error is
+   $e_i - \sum_{k \in S} \hat{\ell}_{ik}$, where $\hat{\ell}_{ik}$ is layer $k$'s realized 2026 value for race $i$
+   (national miss, region shock, slope times lean) from that version's residuals, as in `scorecard_margins.layers()`.
+   Each layer is credited its Shapley share of the fall in mean squared error, and what is left with all three known
+   is the race-specific part. No simulation is needed.
+2. **The bias-adjusted gap, in pieces:** The pieces go in the card's order and accumulate, from polls and
+   fundamentals to the bias-adjusted version. Each step is scored on mean error, RMSE and mean squared error, exactly
+   from the frozen tables, and on Brier through `forecast.simulate()` on the frozen tables with that step's change.
+   The Brier runs use 5 seeds (2026 to 2030) of 40,000 draws, with every step of a seed on the same draws, and report
+   the mean and the range across seeds. The two ends are compared with the reported scores.
+   - **House**, with shift $s = -2.55$, weights on polls $w_0 = 0.562$ and $w_1 = 0.747$, district weight on polls
+     $w_d$ and $g = 0.783$ district points per national point:
+     (1) the shift at the unadjusted weight, $\Delta\mu_d = (1 - w_d)\, g\, w_0 s$;
+     (2) the higher weight, $\Delta\mu_d = (1 - w_d)\, g\, (w_1 - w_0)(G_{polls} + s - F)$;
+     (3) the shift on district polls, $\Delta\mu_d = w_d s$ (70 districts);
+     (4) the national SD from 2.98 to 2.26, which moves no expected margin, so its margin share is zero by
+     construction.
+   - **Senate**, with the lean term $b \cdot \text{lean}_i$ ($b = 0.082$) on the poll averages of the 25 races that
+     carry it, and $\bar{L}$ the mean lean of those 25:
+     (1) the environment in the prior, $\Delta\mu_i = (1 - w_i)\,\Delta G$, with $\Delta G = -2.17$;
+     (2) the tilt, $\Delta\mu_i = w_i\, b\,(\text{lean}_i - \bar{L})$;
+     (3) the level, $\Delta\mu_i = w_i\, b\, \bar{L}$.
+3. **State clustering in the House:** The residual is the polls and fundamentals version's error less the House
+   national miss, the region shock and the slope times lean, using the layer values above. The statistic is the
+   between-state sum of squares within regions, $T = \sum_s n_s (\bar{r}_s - \bar{r}_{g(s)})^2$, where $g(s)$ is the
+   state's region. The residuals are shuffled within region 20,000 times (seed 20261220), and
+   $p = (1 + \#\{T^* \ge T\}) / 20{,}001$. A state with at least two races is an outlier if its own two-sided
+   permutation p-value for $|\bar{r}_s - \bar{r}_{g(s)}|$ is below 0.05. The main run uses the 162 contested races. A
+   secondary run uses every House race with a settled margin that was not uncontested, with the same layer values.
+   Each outlier is listed beside four measures: its mean weight on polls, its mean poll count, its mean lean, and
+   whether Loyola's redistricting site lists a finalized 2025-26 plan for it (from OP-6's watch file, not checked by
+   hand). These measures bear on three of the card's four explanations. The fourth, demographic swing, cannot be
+   separated before DA-4 adds district demographics.
+4. **Largest misses:** The 20 contested House races with the largest absolute error under polls and fundamentals,
+   with poll count, weight on polls, prior, lean, expected and actual margin, and the residual after the shared
+   layers.
+
 ## Findings
 
 - **National environment:** Every version scores best in the House at about D+15 and in the Senate at D+11 to D+14.
