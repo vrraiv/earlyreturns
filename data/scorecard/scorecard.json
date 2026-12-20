@@ -1,16 +1,16 @@
 {
- "stage": "winners and vote counts (provisional: counting continues)",
- "provisional": true,
+ "stage": "final: every race called and every scored count settled",
+ "provisional": false,
  "sources": {
   "senate": {
    "revision": 1392427511.0,
    "page_modified": "2026-12-19T20:46:33Z",
-   "snapshot": "data/raw/wikipedia_results/2026-12-19/2026_United_States_Senate_elections.html"
+   "snapshot": "data/raw/wikipedia_results/2026-12-20/2026_United_States_Senate_elections.html"
   },
   "house": {
-   "revision": 1392410846.0,
-   "page_modified": "2026-12-19T18:17:09Z",
-   "snapshot": "data/raw/wikipedia_results/2026-12-19/2026_United_States_House_of_Representatives_elections.html"
+   "revision": 1392474155.0,
+   "page_modified": "2026-12-20T03:05:56Z",
+   "snapshot": "data/raw/wikipedia_results/2026-12-20/2026_United_States_House_of_Representatives_elections.html"
   }
  },
  "contested_rule": "any published model gave the D side between 2% and 98% (fixed from data/final/)",
@@ -21547,7 +21547,7 @@
    },
    "house_all": {
     "counted": 418,
-    "settled": 416,
+    "settled": 418,
     "of": 435
    },
    "rule": "scores use settled counts: candidate votes moved less than 1% since an earlier day's snapshot, the source was updated in between (page edited or report re-issued), and nothing moved the way a count in progress can't (votes falling, a swing with no new votes); the count must also have held still for 5 days, or 7 in states that count mail ballots for weeks (CA, WA, OR, NV, AZ, UT, AK, NJ, NY, IL, MD, MS)"
@@ -21646,10 +21646,10 @@
       "mae": 7.202071784665869
      },
      "all": {
-      "n": 415,
-      "mean": 5.8057272029969615,
-      "rmse": 8.465406282030932,
-      "mae": 6.970751158019667
+      "n": 417,
+      "mean": 5.815830967971486,
+      "rmse": 8.462959265901254,
+      "mae": 6.975267278125977
      }
     },
     "polls_fundamentals": {
@@ -21660,10 +21660,10 @@
       "mae": 6.852646312497345
      },
      "all": {
-      "n": 415,
-      "mean": 5.3459585186308365,
-      "rmse": 8.161050063856006,
-      "mae": 6.671219314723713
+      "n": 417,
+      "mean": 5.3558964150050485,
+      "rmse": 8.157771526318891,
+      "mae": 6.674801044210191
      }
     },
     "polls_fundamentals_biasadj": {
@@ -21674,10 +21674,10 @@
       "mae": 8.427743173076196
      },
      "all": {
-      "n": 415,
-      "mean": 7.107607267134275,
-      "rmse": 9.417244144325872,
-      "mae": 7.916552284021854
+      "n": 417,
+      "mean": 7.117259276287012,
+      "rmse": 9.415948298006871,
+      "mae": 7.9223244609593015
      }
     },
     "pocket_senate_wide_shift": {
@@ -21688,10 +21688,10 @@
       "mae": 8.427743173076196
      },
      "all": {
-      "n": 415,
-      "mean": 7.107607267134275,
-      "rmse": 9.417244144325872,
-      "mae": 7.916552284021854
+      "n": 417,
+      "mean": 7.117259276287012,
+      "rmse": 9.415948298006871,
+      "mae": 7.9223244609593015
      }
     },
     "pocket_full_historical_bias": {
@@ -21702,17 +21702,17 @@
       "mae": 8.648785828375003
      },
      "all": {
-      "n": 415,
-      "mean": 7.33974604552288,
-      "rmse": 9.595231185580536,
-      "mae": 8.097475307856138
+      "n": 417,
+      "mean": 7.349345355567949,
+      "rmse": 9.59413403616167,
+      "mae": 8.10344042479649
      }
     }
    }
   },
   "national": {
    "districts_with_counts": 434,
-   "districts_count_stable": 432,
+   "districts_count_stable": 434,
    "of": 435,
    "ready": true,
    "dem_votes": 67252376.0,
@@ -23255,7 +23255,7 @@
         "value": -3.0555826301749667,
         "sd": 4.941409475179411,
         "z": -0.6183625634594927,
-        "p": 0.42690087770530377
+        "p": 0.4269008777053037
        }
       },
       "total": {
@@ -26198,9 +26198,7 @@
   ]
  },
  "final_rule": "final once every race is called, every Senate and contested House race is counted and settled, every House race with a margin is settled, and every House race has a count",
- "open_items": [
-  "house: 2 races with a margin not yet settled"
- ],
+ "open_items": [],
  "count_sources": {
   "senate": {
    "wikipedia": 27,
@@ -26208,7 +26206,7 @@
   },
   "house": {
    "wikipedia": 256,
-   "official": 66,
+   "official": 68,
    "official, certified": 48,
    "California SOS": 43,
    "wikipedia, matched to AP": 3
