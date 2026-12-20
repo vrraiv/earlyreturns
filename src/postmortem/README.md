@@ -86,16 +86,16 @@ written outside `data/postmortem/`.
    the mean and the range across seeds. The two ends are compared with the reported scores.
    - **House**, with shift $s = -2.55$, weights on polls $w_0 = 0.562$ and $w_1 = 0.747$, district weight on polls
      $w_d$ and $g = 0.783$ district points per national point:
-     (1) the shift at the unadjusted weight, $\Delta\mu_d = (1 - w_d)\, g\, w_0 s$;
-     (2) the higher weight, $\Delta\mu_d = (1 - w_d)\, g\, (w_1 - w_0)(G_{polls} + s - F)$;
+     (1) the shift at the unadjusted weight, $\Delta\mu_d = (1 - w_d)  g  w_0 s$;
+     (2) the higher weight, $\Delta\mu_d = (1 - w_d)  g  (w_1 - w_0)(G_{polls} + s - F)$;
      (3) the shift on district polls, $\Delta\mu_d = w_d s$ (70 districts);
      (4) the national SD from 2.98 to 2.26, which moves no expected margin, so its margin share is zero by
      construction.
    - **Senate**, with the lean term $b \cdot \text{lean}_i$ ($b = 0.082$) on the poll averages of the 25 races that
      carry it, and $\bar{L}$ the mean lean of those 25 (corrected below to 26):
-     (1) the environment in the prior, $\Delta\mu_i = (1 - w_i)\,\Delta G$, with $\Delta G = -2.17$;
-     (2) the tilt, $\Delta\mu_i = w_i\, b\,(\text{lean}_i - \bar{L})$;
-     (3) the level, $\Delta\mu_i = w_i\, b\, \bar{L}$.
+     (1) the environment in the prior, $\Delta\mu_i = (1 - w_i) \Delta G$, with $\Delta G = -2.17$;
+     (2) the tilt, $\Delta\mu_i = w_i  b (\text{lean}_i - \bar{L})$;
+     (3) the level, $\Delta\mu_i = w_i  b  \bar{L}$.
 
    **Correction, December 20, 2026:** The count of 25 was wrong. The model gave the term to every polled race but
    Montana's three-way race, which makes 26. Michigan, at a PVI of 0, carries it at zero, and a test for a nonzero
@@ -106,7 +106,7 @@ written outside `data/postmortem/`.
    national miss, the region shock and the slope times lean, using the layer values above. The statistic is the
    between-state sum of squares within regions, $T = \sum_s n_s (\bar{r}_s - \bar{r}_{g(s)})^2$, where $g(s)$ is the
    state's region. The residuals are shuffled within region 20,000 times (seed 20261220), and
-   $p = (1 + \#\{T^* \ge T\}) / 20{,}001$. A state with at least two races is an outlier if its own two-sided
+   $p = (1 + N) / (1 + 20000)$, where $N$ is the number of shuffles with $T^* \ge T$. A state with at least two races is an outlier if its own two-sided
    permutation p-value for $|\bar{r}_s - \bar{r}_{g(s)}|$ is below 0.05. The main run uses the 162 contested races. A
    secondary run uses every House race with a settled margin that was not uncontested, with the same layer values.
    Each outlier is listed beside four measures: its mean weight on polls, its mean poll count, its mean lean, and
@@ -205,9 +205,9 @@ nothing. There were four runs on December 20, 2026, and every one is reported he
 - **House pieces, in the card's order:** The four pieces add 0.0345 to the Brier score, against a reported gap of
   0.0347. Each figure is the mean across five seeds, and no seed's piece differs from it by more than 0.0001. The
   district change in each piece is $\Delta\mu_d$:
-  1. the shift at the unadjusted weight, $(1 - w_d)\,g\,w_0 s = -1.12$ points in an unpolled district: +0.0115
+  1. the shift at the unadjusted weight, $(1 - w_d) g w_0 s = -1.12$ points in an unpolled district: +0.0115
      Brier and +13.3 in mean squared error;
-  2. the higher weight on polls, $(1 - w_d)\,g\,(w_1 - w_0)(G_{polls} + s - F) = -0.58$ in an unpolled district:
+  2. the higher weight on polls, $(1 - w_d) g (w_1 - w_0)(G_{polls} + s - F) = -0.58$ in an unpolled district:
      +0.0064 Brier and +7.6;
   3. the shift on district polls, $w_d s$, from $-0.72$ at $w_d = 0.28$ to $-1.13$ at $w_d = 0.44$, in 70
      districts: +0.0153 Brier and +6.0;
@@ -218,9 +218,9 @@ nothing. There were four runs on December 20, 2026, and every one is reported he
   ones, so a 1-point move there shifts probabilities near 50%, where Brier is most sensitive.
 - **Senate pieces, in the card's order:** The three pieces add 0.0154, against a reported gap of 0.0159. The
   difference is Monte Carlo noise in the two ends, which reproduce the reported scores to within 0.0003 each.
-  1. The environment in the prior, $(1 - w_i)\,\Delta G$ with $\Delta G = -2.17$, adds +0.0030 Brier and +7.4 in
+  1. The environment in the prior, $(1 - w_i) \Delta G$ with $\Delta G = -2.17$, adds +0.0030 Brier and +7.4 in
      squared error. It is small in polled states because $1 - w_i$ averaged 0.15 there.
-  2. The lean term's tilt, $w_i\,b\,(\text{lean}_i - \bar{L})$ with $b = 0.082$ and $\bar{L} = -7.2$, adds +0.0041
+  2. The lean term's tilt, $w_i b (\text{lean}_i - \bar{L})$ with $b = 0.082$ and $\bar{L} = -7.2$, adds +0.0041
      Brier but lowers the squared error by 2.8. Its margin gains come from safe seats, where results landed even
      further toward the state's lean than the forecast had. Idaho's squared error fell by 35.2, with 36 points of
      Republican lean, and Illinois's by 27.6, with 12 points of Democratic lean. Neither Brier term moved by more
@@ -228,7 +228,7 @@ nothing. There were four runs on December 20, 2026, and every one is reported he
      that Democrats won, each pushed further toward the Republican. South Carolina's probability fell from 0.34 to
      0.30, which cost 0.049 in its Brier term, and Mississippi's from 0.15 to 0.13, which cost 0.038. These figures
      are five-seed means from the per-race table in `error_split.json`.
-  3. The level, $w_i\,b\,\bar{L} = -0.59 \times w_i$, adds +0.0083 Brier and +4.1 in squared error. It is a uniform
+  3. The level, $w_i b \bar{L} = -0.59 \times w_i$, adds +0.0083 Brier and +4.1 in squared error. It is a uniform
      move toward the Republicans in a year when Democrats outran their polls.
 
   Centred on 25 races instead, the tilt adds +0.0038 Brier and lowers the squared error by 3.0, and the level adds
