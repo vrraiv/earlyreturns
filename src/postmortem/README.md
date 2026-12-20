@@ -14,9 +14,9 @@ python src/postmortem/history_context.py         # seconds
 python src/postmortem/state_error.py             # ~5 min; --no-sim skips the 2026 simulations
 ```
 
-Everything that uses 2026 results is provisional until the scorecard is final, since the Brier score uses called
-contested races and the margins use settled counts only. Rerun all four once counting ends. The findings below are as
-of November 8, 2026.
+The findings below use the final scorecard of December 20, 2026, on which every race is called and every scored count
+is settled. They were first written on November 8, 2026, from provisional counts, and all four scripts were rerun once
+counting ended. "What changed with the final counts" lists the differences.
 
 `frozen.py` holds the shared loaders: the frozen error structure (t degrees of freedom, region SD, lean-slope SD,
 House national loading), each version's national inputs and race files, the scorecard, and `draw_wins()`, which
@@ -60,22 +60,22 @@ estimates the state-cycle shared component by REML and by method of moments, wit
 a 2026 simulation (see the docstring). Mid-decade redraws are detected
 from breaks in district PVIs and checked by hand (`MID_DECADE`, with the dropped artifacts listed).
 
-## Findings so far (provisional)
+## Findings
 
-- **National environment:** Every version scores best in the House at about D+15 and in the Senate at D+10 to D+13.
+- **National environment:** Every version scores best in the House at about D+15 and in the Senate at D+11 to D+14.
   One national draw cannot fit both: the model moved Senate races 0.83-1.45 points per point of House environment,
   but in 2026 House districts moved more than Senate races.
 - **Chamber coupling:** The model treated the Senate and House national errors as perfectly correlated. Historically
   the cycle-level correlation is 0.48 (13 cycles; 95% interval -0.10 to 0.81) and 0.13 in midterms (7 cycles). A
   lower correlation changes the joint distribution (explorer, House-and-Senate outcomes), not single-race
   probabilities.
-- **Extreme environment:** About D+13 puts 2026 with 1958, 1974 and 1982, not with 1994 or 2010, which were both about
+- **Extreme environment:** About D+14.5 puts 2026 with 1958, 1974 and 1982, not with 1994 or 2010, which were both about
   R+7, although 2010 had the biggest swing from the previous election. 2026 approval (35.6) and gas prices (+29%) were
   outside the fundamentals training range. The polling calibration starts in 1998, so no comparable polled midterm
   exists.
-- **Where the House missed:** There were 25 upsets against 20.4 expected, all to Democrats. The excess is in R+2 to
-  R+12 seats and mostly Republican incumbents: in that band they lost 22 of 74 against 10.1 expected (open seats 10 of
-  31 against 6.8). In North Carolina, 6 of 7 contested seats went to Democrats against 1.8 expected.
+- **Where the House missed:** There were 29 upsets against 22.2 expected, all to Democrats. The excess is in R+2 to
+  R+12 seats and mostly Republican incumbents: in that band they lost 26 of 86 against 11.5 expected (open seats 10 of
+  32 against 7.2). In North Carolina, 8 of 11 contested seats went to Democrats against 2.1 expected.
 - **State-level shared error (history 2006-2024):**
   - There is a state-cycle shock of about 3.3 points (3.0-3.6 by subset), which accounts for 11-17% of district
     residual variance and 21-36% since 2016. The placebo gives 0.7. The model's region shock was 0.48.
@@ -84,7 +84,7 @@ from breaks in district PVIs and checked by hand (`MID_DECADE`, with the dropped
     (2022-2024), alongside the incumbency premium (about 20 points in 2006, about 4 in 2022). These SDs come from a
     richer fit over all contested districts, so they are not comparable with the model's district SD of 7.4
     (competitive districts only, 2016-2024, simpler fit). Whether that 7.4 is too wide is a separate question; the
-    2026 coverage check (91% of House races inside their 80% intervals) suggests it may be.
+    2026 coverage check (87% of the 162 contested House races inside their 80% intervals) suggests it may be.
   - **Not a new-map effect:** The shock is smaller in the first cycle under a new map (2.6) than later (4.2).
     Mid-decade redraws give 1.4 against 2.4 for other states in the same years (8 cases).
   - **Not a band effect:** The shock is no larger in states with many lean-but-not-safe districts (3.7 against 3.7).
@@ -98,14 +98,14 @@ from breaks in district PVIs and checked by hand (`MID_DECADE`, with the dropped
     statewide polls carry little signal for the state's House districts.
   - **Persistent:** A state's shock correlates 0.37 with its next cycle's (0.39 on the same map, 0.28 across a
     redraw). Carrying 0.4 x last cycle's shock forward cuts the state-shock error by 18% out of sample.
-  - **2026:** Adding a 3.3 state shock leaves Brier unchanged and the seat range 2 seats wider. North Carolina's
-    result goes from 1-in-700 to 1-in-60 with the environment fixed at D+15, or 1-in-20 with a 5-point shock. North
-    Carolina stays a tail event.
+  - **2026:** Adding a 3.3 state shock leaves Brier unchanged and the seat range 1 seat wider with the environment
+    as forecast, or 2 seats wider with it fixed at D+15. With the environment fixed at D+15, North Carolina's result
+    goes from 1-in-770 to 1-in-40, or 1-in-13 with a 5-point shock. North Carolina stays a tail event.
 
 ## Deferred until counting ends
 
-Both items extend the history, which should include 2026, so they wait for the final scorecard. After that, rerun
-all four scripts.
+Both items extend the history, which should include 2026, so they waited for the final scorecard. Counting has now
+ended, so either can go ahead. After each, rerun all four scripts.
 
 1. **Popular-president midterms and 2026 in the House history:** `data/interim/house_history.csv` covers 2006-2024,
    and every midterm in it had approval 38.9-44.9. Extend it back to 1998 (Clinton, 64) and 2002 (Bush, 67) with the
@@ -115,6 +115,26 @@ all four scripts.
    court), and add `map_type` to `state_error.py`. The coding is manual and needs checking by hand. It would test
    whether the state shock or the wave nonlinearity is larger under partisan maps, which the redraw and lean-band
    proxies could not show.
+
+## What changed with the final counts
+
+The rerun on December 20, 2026 moved the 2026 numbers and none of the history. The House findings now rest on 162
+settled contested races rather than 23, and the Senate on 35 rather than 18. The results that rest on history alone
+read only data from before 2026, so the chamber correlation, the state shock and its tests and the wave nonlinearity
+did not change.
+
+- **Best environment:** the Senate's best fit rose by one point in every version, to D+11 to D+14. The House stayed at
+  D+15.
+- **Realized environment:** the House vote margin is D+14.5 on 434 of 435 districts, up from D+12.8 on 153. It still
+  sits with 1958, 1974 and 1982, and 2010's swing is still the largest.
+- **House upsets:** 29 against 22.2 expected, up from 25 against 20.4. The four new upsets went to Democrats, as all
+  the earlier ones did, and the pattern by band and seat type is unchanged.
+- **North Carolina:** 8 of 11 contested seats to Democrats against 2.1 expected, where 7 seats had been counted
+  before. The chance under a fixed D+15 environment with no state shock is 1 in 770, against 1 in 700 before.
+- **Coverage:** 87% of contested House races fell inside their 80% intervals, down from 91% of 23. The intervals
+  still look too wide, though by less.
+- **Seat range:** a 3.3 state shock widens the 80% seat range by 1 seat with the environment as forecast, the same
+  as before. The earlier "2 seats" was the figure with the environment fixed at D+15.
 
 ## Candidate model changes these point to
 
