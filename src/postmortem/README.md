@@ -12,6 +12,7 @@ python src/postmortem/whatif_environment.py      # ~1 min
 python src/postmortem/house_2026_breakdown.py    # seconds
 python src/postmortem/history_context.py         # seconds
 python src/postmortem/state_error.py             # ~5 min; --no-sim skips the 2026 simulations
+python src/postmortem/error_split.py             # ~5 min; --no-sim skips the Brier steps
 ```
 
 The findings below use the final scorecard of December 20, 2026, on which every race is called and every scored count
@@ -30,6 +31,7 @@ re-simulates races exactly as `forecast.simulate()` does, optionally with a stat
 | `house_2026_breakdown.py` | 2026 | Where did the House upsets fall: lean, state, seat type? | `house_2026_breakdown.json` |
 | `history_context.py` | history | How unusual was 2026? How are Senate and House errors linked? Does approval change incumbents' protection? | `history_context.json` |
 | `state_error.py` | both | Do districts in the same state share an error the model left out? What drives it? | `state_error.json` |
+| `error_split.py` | 2026 | How does each chamber's error split in Brier and in margin terms? Which pieces of the bias adjustment cost what? Do 2026 House residuals cluster by state? | `error_split.json` |
 
 ### `whatif_environment.py`
 
@@ -164,6 +166,69 @@ ended, so either can go ahead. After each, rerun all four scripts.
    court), and add `map_type` to `state_error.py`. The coding is manual and needs checking by hand. It would test
    whether the state shock or the wave nonlinearity is larger under partisan maps, which the redraw and lean-band
    proxies could not show.
+
+## Error splits and the bias adjustment (SC-3)
+
+These results come from `error_split.py`, run once on December 20, 2026, under the rules set out above. They describe
+the forecast and adopt nothing.
+
+- **The two scores weigh the layers differently:** For polls and fundamentals in the House, the national miss of
+  6.44 points accounts for 45.7 of the 71.7 points of mean squared margin error, or 64%, but only 0.030 of the
+  0.127 Brier score, or 24%. The race-specific part is the reverse, at 41% of the squared error and 83% of Brier. The reason
+  is in the scores themselves. A shared miss of $m$ adds roughly $m^2$ to every race's squared error, but it moves a
+  race's Brier term $(p_i - y_i)^2$ only where it flips a winner or pushes $p_i$ across a large part of its range.
+  Most House races sat far enough from even that a 6-point miss toward the Democrats changed no call. In the
+  Senate the national miss takes a similar share of both scores, 50% of squared error and 57% of Brier, since more
+  of its contested races were close.
+  The other two versions show the same pattern. Region and slope are small in both scores, and negative in Brier,
+  which means that knowing them would have made the score slightly worse.
+- **The bias-adjusted gap is almost all national:** The race-specific Brier is 0.106 to 0.107 in the House under
+  all three versions, and 0.038 to 0.039 in the Senate. What separates the bias-adjusted version from polls and
+  fundamentals is the national layer: 0.063 against 0.030 of House Brier, and 0.057 against 0.041 in the Senate.
+- **House pieces, in the card's order:** The four pieces add 0.0345 to the Brier score, against a reported gap of
+  0.0347. Each figure is the mean across five seeds, and no seed's piece differs from it by more than 0.0001. The
+  district change in each piece is $\Delta\mu_d$:
+  1. the shift at the unadjusted weight, $(1 - w_d)\,g\,w_0 s = -1.12$ points in an unpolled district: +0.0115
+     Brier and +13.3 in mean squared error;
+  2. the higher weight on polls, $(1 - w_d)\,g\,(w_1 - w_0)(G_{polls} + s - F) = -0.58$ in an unpolled district:
+     +0.0064 Brier and +7.6;
+  3. the shift on district polls, $w_d s$, from $-0.72$ at $w_d = 0.28$ to $-1.13$ at $w_d = 0.44$, in 70
+     districts: +0.0153 Brier and +6.0;
+  4. the narrower national spread, which moves no expected margin: +0.0013 Brier and no change in squared error.
+
+  The third piece costs the most Brier although it moves the fewest districts. The polled districts were the close
+  ones, so a 1-point move there shifts probabilities near 50%, where Brier is most sensitive.
+- **Senate pieces, in the card's order:** The three pieces add 0.0154, against a reported gap of 0.0159. The
+  difference is Monte Carlo noise in the two ends, which reproduce the reported scores to within 0.0003 each.
+  1. The environment in the prior, $(1 - w_i)\,\Delta G$ with $\Delta G = -2.17$, adds +0.0030 Brier and +7.4 in
+     squared error. It is small in polled states because $1 - w_i$ averaged 0.15 there.
+  2. The lean term's tilt, $w_i\,b\,(\text{lean}_i - \bar{L})$ with $b = 0.082$ and $\bar{L} = -7.5$, adds +0.0041
+     Brier but lowers the squared error by 2.9. Its margin gains come from safe seats, where results landed even
+     further toward the state's lean than the forecast had: Idaho, with 36 points of Republican lean, gained 34.9
+     in squared error, and Illinois, with 12 points of Democratic lean, gained 28.0. Neither Brier term moved by more than 0.003, since
+     their probabilities sat at about 0.06 and 0.97. Its Brier costs come from red-leaning states that Democrats won, each pushed
+     further toward the Republican. South Carolina went from 0.34 to 0.30 and Mississippi from 0.15 to 0.13.
+  3. The level, $w_i\,b\,\bar{L} = -0.62 \times w_i$, adds +0.0082 Brier and +4.1 in squared error. It is a uniform
+     move toward the Republicans in a year when Democrats outran their polls.
+- **House residuals cluster by state:** After the national miss, region shocks and slope, the between-state sum of
+  squares is 2,009 on the 162 contested races. No shuffle of residuals within region out of 20,000 reached it
+  ($p < 0.0001$), and the same holds on all 417 races with a settled margin that were not uncontested. Six states
+  stand out among the contested races. Florida's 21 races ran 5.1 points more Republican than the rest of their
+  region, and New York's 11 ran 4.0 points more Republican. New Jersey's 4 races ran 8.6 points more Democratic,
+  Texas's 23 ran 3.1, Indiana's 2 ran 6.4 and North Carolina's 11 ran 3.3, the last with $p = 0.04$.
+- **The four explanations, as far as the data go:** Three of the six states, Florida, Texas and North Carolina, have
+  a finalized 2025-26 plan on Loyola's redistricting site, which is consistent with a wrong lean on redrawn lines.
+  The redrawn states do not move one way, however: Florida went toward the Republicans, Texas and North Carolina
+  toward the Democrats. Of the 20 largest district misses, 15 are in states with such a plan and 16 had no polls.
+  New Jersey and New York, on unchanged maps, moved in opposite directions within one region. That looks more like a
+  state shock, or like candidates, than like anything in the lean. Too much weight on a stale lean prior does not
+  single out the outliers: their mean weight on polls, 0.08 to 0.22, is close to the 0.14 of all contested races,
+  so nearly every contested House race rested mostly on its prior. Demographic swing cannot be separated from the
+  others until DA-4 adds district demographics.
+- **Same-state correlation and the scores:** As the card notes, a state layer would change seat ranges and joint
+  outcomes, not per-race Brier. The clustering result bears on CM-2, not on these scores.
+
+Checklist item d, writing these results into the lessons list, belongs with SC-4, which starts that list.
 
 ## What changed with the final counts
 

@@ -1,0 +1,2076 @@
+{
+ "question": "SC-3: each chamber's 2026 error split in Brier and in margin terms; the bias-adjusted version's gap in pieces; state clustering of House residuals",
+ "built_after_election": true,
+ "scorecard_stage": "final: every race called and every scored count settled",
+ "rules": "src/postmortem/README.md, 'error_split.py (SC-3)', pre-registered 2026-12-20",
+ "chamber_split": {
+  "polls_only": {
+   "senate": {
+    "n": 27,
+    "margin": {
+     "mse": 51.302569863378764,
+     "rmse": 7.162581229094632,
+     "mean_error": 4.747116767290776,
+     "layers": {
+      "national": {
+       "contribution": 25.881901968682353,
+       "share": 0.5044952336229377
+      },
+      "region": {
+       "contribution": 2.4612228452959997,
+       "share": 0.0479746502339036
+      },
+      "slope": {
+       "contribution": 0.18810111914562272,
+       "share": 0.0036665048095357628
+      }
+     },
+     "race": {
+      "contribution": 22.771343930254787,
+      "share": 0.4438636113336229
+     }
+    },
+    "brier": {
+     "n": 27,
+     "reported": 0.0740406431712963,
+     "layers": {
+      "national": {
+       "contribution": 0.04235848133533951,
+       "share": 0.5720976955500142
+      },
+      "region": {
+       "contribution": -0.0022650321771604943,
+       "share": -0.030591740970162054
+      },
+      "slope": {
+       "contribution": -0.004453770976697531,
+       "share": -0.060153056293602625
+      }
+     },
+     "race": {
+      "contribution": 0.038013564370370366,
+      "share": 0.513414831937971
+     },
+     "mc_gap": 0.00038740061944445014
+    },
+    "layer_values": {
+     "national": 4.747116767290776,
+     "slope": 0.054722713018709276,
+     "region": {
+      "Midwest": -1.7606447061407513,
+      "Northeast": -0.8997520618934013,
+      "South": 1.01951050776639,
+      "West": 0.21813171608755935
+     }
+    }
+   },
+   "house": {
+    "n": 162,
+    "margin": {
+     "mse": 77.26808983384593,
+     "rmse": 8.7902269500762,
+     "mean_error": 6.866397678733796,
+     "layers": {
+      "national": {
+       "contribution": 51.396959951880824,
+       "share": 0.6651770486678614
+      },
+      "region": {
+       "contribution": 1.4453005511539314,
+       "share": 0.018705012046523282
+      },
+      "slope": {
+       "contribution": -4.768562928088383,
+       "share": -0.06171451809333583
+      }
+     },
+     "race": {
+      "contribution": 29.194392258899562,
+      "share": 0.37783245737895116
+     }
+    },
+    "brier": {
+     "n": 162,
+     "reported": 0.13180800472993826,
+     "layers": {
+      "national": {
+       "contribution": 0.03400762026165122,
+       "share": 0.25800876305903814
+      },
+      "region": {
+       "contribution": -0.007764744888966131,
+       "share": -0.05890950936458932
+      },
+      "slope": {
+       "contribution": -0.0006415065189816191,
+       "share": -0.004866976935854567
+      }
+     },
+     "race": {
+      "contribution": 0.10598199786358027,
+      "share": 0.8040634412206379
+     },
+     "mc_gap": 0.00022463801265451555
+    },
+    "layer_values": {
+     "national": 6.866397678733796,
+     "slope": 0.054722713018709276,
+     "region": {
+      "Midwest": -1.7606447061407513,
+      "Northeast": -0.8997520618934013,
+      "South": 1.01951050776639,
+      "West": 0.21813171608755935
+     }
+    }
+   }
+  },
+  "polls_fundamentals": {
+   "senate": {
+    "n": 27,
+    "margin": {
+     "mse": 49.288268414327796,
+     "rmse": 7.020560406002344,
+     "mean_error": 4.594486288727935,
+     "layers": {
+      "national": {
+       "contribution": 24.452424055044947,
+       "share": 0.4961104303663624
+      },
+      "region": {
+       "contribution": 2.3510356726341,
+       "share": 0.047699701131124914
+      },
+      "slope": {
+       "contribution": 0.2715386753123668,
+       "share": 0.005509194866205366
+      }
+     },
+     "race": {
+      "contribution": 22.21327001133638,
+      "share": 0.4506806736363073
+     }
+    },
+    "brier": {
+     "n": 27,
+     "reported": 0.07264133064814814,
+     "layers": {
+      "national": {
+       "contribution": 0.04139319494151234,
+       "share": 0.5698298003654149
+      },
+      "region": {
+       "contribution": -0.002124668227932093,
+       "share": -0.02924875148864385
+      },
+      "slope": {
+       "contribution": -0.00472264679320988,
+       "share": -0.06501321976169327
+      }
+     },
+     "race": {
+      "contribution": 0.03824452361944445,
+      "share": 0.5264843482106482
+     },
+     "mc_gap": -0.00014907289166668503
+    },
+    "layer_values": {
+     "national": 4.594486288727935,
+     "slope": 0.05744697614738213,
+     "region": {
+      "Midwest": -1.7291441603389102,
+      "Northeast": -0.908799430810764,
+      "South": 1.0020366965781433,
+      "West": 0.23436705886350942
+     }
+    }
+   },
+   "house": {
+    "n": 162,
+    "margin": {
+     "mse": 71.66009156469597,
+     "rmse": 8.465228382311725,
+     "mean_error": 6.442238693451147,
+     "layers": {
+      "national": {
+       "contribution": 45.701355345480245,
+       "share": 0.6377518413330558
+      },
+      "region": {
+       "contribution": 1.4182442639883353,
+       "share": 0.019791270608521615
+      },
+      "slope": {
+       "contribution": -4.726519224771901,
+       "share": -0.06595748235270837
+      }
+     },
+     "race": {
+      "contribution": 29.267011179999297,
+      "share": 0.4084143704111309
+     }
+    },
+    "brier": {
+     "n": 162,
+     "reported": 0.12733308912037036,
+     "layers": {
+      "national": {
+       "contribution": 0.030196625594650212,
+       "share": 0.2371467291279235
+      },
+      "region": {
+       "contribution": -0.007799235618081346,
+       "share": -0.06125065897607009
+      },
+      "slope": {
+       "contribution": -0.0007352928580503606,
+       "share": -0.005774562316282725
+      }
+     },
+     "race": {
+      "contribution": 0.105720829712963,
+      "share": 0.830269888552088
+     },
+     "mc_gap": -4.9837711111139216e-05
+    },
+    "layer_values": {
+     "national": 6.442238693451147,
+     "slope": 0.05744697614738213,
+     "region": {
+      "Midwest": -1.7291441603389102,
+      "Northeast": -0.908799430810764,
+      "South": 1.0020366965781433,
+      "West": 0.23436705886350942
+     }
+    }
+   }
+  },
+  "polls_fundamentals_biasadj": {
+   "senate": {
+    "n": 27,
+    "margin": {
+     "mse": 57.94451303852338,
+     "rmse": 7.612129336691763,
+     "mean_error": 5.6326465151957885,
+     "layers": {
+      "national": {
+       "contribution": 35.11163086765374,
+       "share": 0.6059526437699182
+      },
+      "region": {
+       "contribution": 2.7287980657357815,
+       "share": 0.04709329533793111
+      },
+      "slope": {
+       "contribution": -1.0903368470623147,
+       "share": -0.01881691276510381
+      }
+     },
+     "race": {
+      "contribution": 21.19442095219617,
+      "share": 0.3657709736572544
+     }
+    },
+    "brier": {
+     "n": 27,
+     "reported": 0.0884932081712963,
+     "layers": {
+      "national": {
+       "contribution": 0.057002113074691343,
+       "share": 0.6441411070141378
+      },
+      "region": {
+       "contribution": -0.0033151175910493776,
+       "share": -0.037461830795334085
+      },
+      "slope": {
+       "contribution": -0.004707928989197535,
+       "share": -0.05320102058097382
+      }
+     },
+     "race": {
+      "contribution": 0.03921192369444443,
+      "share": 0.44310658981355844
+     },
+     "mc_gap": 0.0003022179824074406
+    },
+    "layer_values": {
+     "national": 5.6326465151957885,
+     "slope": 0.04449544351134579,
+     "region": {
+      "Midwest": -1.730834208057398,
+      "Northeast": -0.9636909857819627,
+      "South": 1.0244005099292552,
+      "West": 0.21591000597368176
+     }
+    }
+   },
+   "house": {
+    "n": 162,
+    "margin": {
+     "mse": 98.58103445159642,
+     "rmse": 9.92879823803447,
+     "mean_error": 8.265263482443872,
+     "layers": {
+      "national": {
+       "contribution": 72.4357065153094,
+       "share": 0.7347833882882975
+      },
+      "region": {
+       "contribution": 1.3659214823733798,
+       "share": 0.01385582419551553
+      },
+      "slope": {
+       "contribution": -4.4489287079143445,
+       "share": -0.04512966142690237
+      }
+     },
+     "race": {
+      "contribution": 29.228335161827978,
+      "share": 0.2964904489430893
+     }
+    },
+    "brier": {
+     "n": 162,
+     "reported": 0.16200095809413578,
+     "layers": {
+      "national": {
+       "contribution": 0.06335489641334882,
+       "share": 0.39107729459559404
+      },
+      "region": {
+       "contribution": -0.007899686280632723,
+       "share": -0.04876320716598701
+      },
+      "slope": {
+       "contribution": -0.0009309716910494585,
+       "share": -0.005746704846699042
+      }
+     },
+     "race": {
+      "contribution": 0.10741418663009257,
+      "share": 0.6630466133890156
+     },
+     "mc_gap": 6.253302237657632e-05
+    },
+    "layer_values": {
+     "national": 8.265263482443872,
+     "slope": 0.04449544351134579,
+     "region": {
+      "Midwest": -1.730834208057398,
+      "Northeast": -0.9636909857819627,
+      "South": 1.0244005099292552,
+      "West": 0.21591000597368176
+     }
+    }
+   }
+  }
+ },
+ "bias_pieces": {
+  "constants": {
+   "shift": -2.5540952480150283,
+   "w0": 0.562255154699727,
+   "w1": 0.7469701289113803,
+   "G_polls": 8.989638452842437,
+   "F": 10.432312259621854,
+   "dG": -2.174316311676818,
+   "g_nat": 0.7827937700162915,
+   "lean_slope": 0.0820784840431592,
+   "sd_nat_house_pf": 2.977302993873907,
+   "sd_nat_house_ba": 2.2635933578150804,
+   "sd_nat_senate": 3.2922356210659323,
+   "sigma_region": 0.47638341360970904
+  },
+  "senate_lean": {
+   "n_with_term": 25,
+   "mean_lean": -7.52,
+   "level_on_poll_avg": -0.6172302000045572
+  },
+  "seeds": [
+   2026,
+   2027,
+   2028,
+   2029,
+   2030
+  ],
+  "nsim": 40000,
+  "house": {
+   "n_settled": 162,
+   "n_called": 162,
+   "steps": [
+    {
+     "step": "polls + fundamentals",
+     "mean_error": 6.442238693451147,
+     "rmse": 8.465228382311725,
+     "mse": 71.66009156469597,
+     "brier_mean": 0.1273930455285494,
+     "brier_min": 0.12718230561728394,
+     "brier_max": 0.12762982967978398
+    },
+    {
+     "step": "1 shift at the unadjusted weight",
+     "mean_error": 7.406755986598532,
+     "rmse": 9.217451226801806,
+     "mse": 84.96140711847012,
+     "brier_mean": 0.13886419217515433,
+     "brier_min": 0.1386482876427469,
+     "brier_max": 0.1390985981712963,
+     "d_mean_error": 0.9645172931473853,
+     "d_mse": 13.301315553774145,
+     "d_brier_mean": 0.011471146646604924,
+     "d_brier_min": 0.011420309131944445,
+     "d_brier_max": 0.011499903233024689
+    },
+    {
+     "step": "2 higher weight on polls",
+     "mean_error": 7.90260635667118,
+     "rmse": 9.620928553886335,
+     "mse": 92.5622662389854,
+     "brier_mean": 0.14529280501466052,
+     "brier_min": 0.14511340800540126,
+     "brier_max": 0.14552412687114197,
+     "d_mean_error": 0.495850370072648,
+     "d_mse": 7.600859120515281,
+     "d_brier_mean": 0.006428612839506187,
+     "d_brier_min": 0.00636784566743831,
+     "d_brier_max": 0.00646512036265437
+    },
+    {
+     "step": "3 shift on district polls",
+     "mean_error": 8.265263482443872,
+     "rmse": 9.92879823803447,
+     "mse": 98.58103445159642,
+     "brier_mean": 0.16060093003240739,
+     "brier_min": 0.16035982156249998,
+     "brier_max": 0.16090454360339504,
+     "d_mean_error": 0.36265712577269227,
+     "d_mse": 6.018768212611022,
+     "d_brier_mean": 0.015308125017746865,
+     "d_brier_min": 0.015243799185956752,
+     "d_brier_max": 0.015392173383487667
+    },
+    {
+     "step": "4 narrower national spread",
+     "mean_error": 8.265263482443872,
+     "rmse": 9.92879823803447,
+     "mse": 98.58103445159642,
+     "brier_mean": 0.16186371554552467,
+     "brier_min": 0.16165026711805555,
+     "brier_max": 0.16208838547839508,
+     "d_mean_error": 0.0,
+     "d_mse": 0.0,
+     "d_brier_mean": 0.0012627855131172872,
+     "d_brier_min": 0.0011838418750000357,
+     "d_brier_max": 0.0013004331404321001
+    }
+   ],
+   "reported_brier": {
+    "polls_fundamentals": 0.12733308912037036,
+    "polls_fundamentals_biasadj": 0.16200095809413578
+   },
+   "reported_gap": 0.03466786897376542
+  },
+  "senate": {
+   "n_settled": 27,
+   "n_called": 27,
+   "steps": [
+    {
+     "step": "polls + fundamentals",
+     "mean_error": 4.594486288727935,
+     "rmse": 7.020560406002344,
+     "mse": 49.288268414327796,
+     "brier_mean": 0.07290470207407407,
+     "brier_min": 0.07248023268518518,
+     "brier_max": 0.0731816212037037
+    },
+    {
+     "step": "1 environment in the prior",
+     "mean_error": 5.119988807945907,
+     "rmse": 7.529144118062279,
+     "mse": 56.6880111505518,
+     "brier_mean": 0.07593444162037036,
+     "brier_min": 0.07551609886574075,
+     "brier_max": 0.07631541817129629,
+     "d_mean_error": 0.5255025192179721,
+     "d_mse": 7.399742736224006,
+     "d_brier_mean": 0.0030297395462962895,
+     "d_brier_min": 0.0029150718518518443,
+     "d_brier_max": 0.0031337969675925975
+    },
+    {
+     "step": "2 lean term: tilt",
+     "mean_error": 5.208852493049591,
+     "rmse": 7.335810166115527,
+     "mse": 53.814110793283916,
+     "brier_mean": 0.08003802382407407,
+     "brier_min": 0.07952930870370371,
+     "brier_max": 0.08050101775462964,
+     "d_mean_error": 0.08886368510368392,
+     "d_mse": -2.8739003572678854,
+     "d_brier_mean": 0.004103582203703715,
+     "d_brier_min": 0.004013209837962967,
+     "d_brier_max": 0.004185599583333352
+    },
+    {
+     "step": "3 lean term: level",
+     "mean_error": 5.6326465151957885,
+     "rmse": 7.612129336691763,
+     "mse": 57.94451303852338,
+     "brier_mean": 0.08826375306018519,
+     "brier_min": 0.08776287773148148,
+     "brier_max": 0.08866836541666664,
+     "d_mean_error": 0.42379402214619777,
+     "d_mse": 4.130402245239466,
+     "d_brier_mean": 0.008225729236111118,
+     "d_brier_min": 0.008167347662037,
+     "d_brier_max": 0.008323089004629594
+    }
+   ],
+   "reported_brier": {
+    "polls_fundamentals": 0.07264133064814814,
+    "polls_fundamentals_biasadj": 0.0884932081712963
+   },
+   "reported_gap": 0.015851877523148164
+  }
+ },
+ "clustering": {
+  "version": "polls_fundamentals",
+  "n_perm": 20000,
+  "seed": 20261220,
+  "lls_2025_26_plan": [
+   "AL",
+   "CA",
+   "FL",
+   "LA",
+   "MO",
+   "NC",
+   "OH",
+   "TN",
+   "TX",
+   "UT",
+   "VA"
+  ],
+  "runs": {
+   "contested": {
+    "n": 162,
+    "n_states": 34,
+    "T": 2009.0823933653755,
+    "p": 4.999750012499375e-05,
+    "resid_sd": 5.387145753685421,
+    "outliers": [
+     {
+      "state": "FL",
+      "n": 21,
+      "mean_dev": -5.083694528474636,
+      "p": 4.999750012499375e-05,
+      "outlier": true,
+      "region": "South",
+      "poll_weight_mean": 0.11749869614947797,
+      "n_polls_mean": 0.38095238095238093,
+      "lean_mean": -14.095238095238095,
+      "lls_2025_26_plan": true
+     },
+     {
+      "state": "NJ",
+      "n": 4,
+      "mean_dev": 8.556014991855552,
+      "p": 0.0002999850007499625,
+      "outlier": true,
+      "region": "Northeast",
+      "poll_weight_mean": 0.10155142809392848,
+      "n_polls_mean": 0.25,
+      "lean_mean": -0.5,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "TX",
+      "n": 23,
+      "mean_dev": 3.097765759883125,
+      "p": 0.0012999350032498376,
+      "outlier": true,
+      "region": "South",
+      "poll_weight_mean": 0.09297170897872216,
+      "n_polls_mean": 0.4782608695652174,
+      "lean_mean": -18.26086956521739,
+      "lls_2025_26_plan": true
+     },
+     {
+      "state": "NY",
+      "n": 11,
+      "mean_dev": -3.95076760416576,
+      "p": 0.0016499175041247937,
+      "outlier": true,
+      "region": "Northeast",
+      "poll_weight_mean": 0.07726314903397369,
+      "n_polls_mean": 0.6363636363636364,
+      "lean_mean": -8.181818181818182,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "IN",
+      "n": 2,
+      "mean_dev": 6.3495257415456186,
+      "p": 0.0033498325083745812,
+      "outlier": true,
+      "region": "Midwest",
+      "poll_weight_mean": 0.21562075953250215,
+      "n_polls_mean": 1.0,
+      "lean_mean": -7.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "NC",
+      "n": 11,
+      "mean_dev": 3.2554650793871516,
+      "p": 0.041997900104994754,
+      "outlier": true,
+      "region": "South",
+      "poll_weight_mean": 0.11078337610246743,
+      "n_polls_mean": 0.2727272727272727,
+      "lean_mean": -15.272727272727273,
+      "lls_2025_26_plan": true
+     }
+    ],
+    "states": [
+     {
+      "state": "FL",
+      "n": 21,
+      "mean_dev": -5.083694528474636,
+      "p": 4.999750012499375e-05,
+      "outlier": true,
+      "region": "South",
+      "poll_weight_mean": 0.11749869614947797,
+      "n_polls_mean": 0.38095238095238093,
+      "lean_mean": -14.095238095238095,
+      "lls_2025_26_plan": true
+     },
+     {
+      "state": "NJ",
+      "n": 4,
+      "mean_dev": 8.556014991855552,
+      "p": 0.0002999850007499625,
+      "outlier": true,
+      "region": "Northeast",
+      "poll_weight_mean": 0.10155142809392848,
+      "n_polls_mean": 0.25,
+      "lean_mean": -0.5,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "TX",
+      "n": 23,
+      "mean_dev": 3.097765759883125,
+      "p": 0.0012999350032498376,
+      "outlier": true,
+      "region": "South",
+      "poll_weight_mean": 0.09297170897872216,
+      "n_polls_mean": 0.4782608695652174,
+      "lean_mean": -18.26086956521739,
+      "lls_2025_26_plan": true
+     },
+     {
+      "state": "NY",
+      "n": 11,
+      "mean_dev": -3.95076760416576,
+      "p": 0.0016499175041247937,
+      "outlier": true,
+      "region": "Northeast",
+      "poll_weight_mean": 0.07726314903397369,
+      "n_polls_mean": 0.6363636363636364,
+      "lean_mean": -8.181818181818182,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "IN",
+      "n": 2,
+      "mean_dev": 6.3495257415456186,
+      "p": 0.0033498325083745812,
+      "outlier": true,
+      "region": "Midwest",
+      "poll_weight_mean": 0.21562075953250215,
+      "n_polls_mean": 1.0,
+      "lean_mean": -7.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "NC",
+      "n": 11,
+      "mean_dev": 3.2554650793871516,
+      "p": 0.041997900104994754,
+      "outlier": true,
+      "region": "South",
+      "poll_weight_mean": 0.11078337610246743,
+      "n_polls_mean": 0.2727272727272727,
+      "lean_mean": -15.272727272727273,
+      "lls_2025_26_plan": true
+     },
+     {
+      "state": "CA",
+      "n": 6,
+      "mean_dev": 3.781000522425959,
+      "p": 0.05744712764361782,
+      "outlier": false,
+      "region": "West",
+      "poll_weight_mean": 0.13923225638074843,
+      "n_polls_mean": 0.5,
+      "lean_mean": -3.0,
+      "lls_2025_26_plan": true
+     },
+     {
+      "state": "WI",
+      "n": 6,
+      "mean_dev": -2.3898082967273635,
+      "p": 0.07904604769761511,
+      "outlier": false,
+      "region": "Midwest",
+      "poll_weight_mean": 0.07191143936399437,
+      "n_polls_mean": 0.3333333333333333,
+      "lean_mean": -14.333333333333334,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "TN",
+      "n": 6,
+      "mean_dev": 3.661673804996608,
+      "p": 0.10329483525823709,
+      "outlier": false,
+      "region": "South",
+      "poll_weight_mean": 0.06770095206261899,
+      "n_polls_mean": 0.16666666666666666,
+      "lean_mean": -21.333333333333332,
+      "lls_2025_26_plan": true
+     },
+     {
+      "state": "WA",
+      "n": 3,
+      "mean_dev": -4.828793049575462,
+      "p": 0.11574421278936053,
+      "outlier": false,
+      "region": "West",
+      "poll_weight_mean": 0.14117570795190562,
+      "n_polls_mean": 0.6666666666666666,
+      "lean_mean": -11.333333333333334,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "OH",
+      "n": 8,
+      "mean_dev": 1.5345812417177165,
+      "p": 0.18294085295735213,
+      "outlier": false,
+      "region": "Midwest",
+      "poll_weight_mean": 0.26126908957572087,
+      "n_polls_mean": 1.0,
+      "lean_mean": -9.0,
+      "lls_2025_26_plan": true
+     },
+     {
+      "state": "MN",
+      "n": 4,
+      "mean_dev": -2.2717756350112697,
+      "p": 0.19244037798110095,
+      "outlier": false,
+      "region": "Midwest",
+      "poll_weight_mean": 0.1100790288919398,
+      "n_polls_mean": 0.75,
+      "lean_mean": -10.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "GA",
+      "n": 5,
+      "mean_dev": -3.159337450100871,
+      "p": 0.1936903154842258,
+      "outlier": false,
+      "region": "South",
+      "poll_weight_mean": 0.0,
+      "n_polls_mean": 0.0,
+      "lean_mean": -19.6,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "MT",
+      "n": 1,
+      "mean_dev": -4.688416342710912,
+      "p": 0.20548972551372433,
+      "outlier": false,
+      "region": "West",
+      "poll_weight_mean": 0.4142198865019927,
+      "n_polls_mean": 4.0,
+      "lean_mean": -10.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "PA",
+      "n": 6,
+      "mean_dev": 2.7725538766441953,
+      "p": 0.2120393980300985,
+      "outlier": false,
+      "region": "Northeast",
+      "poll_weight_mean": 0.20799229810859887,
+      "n_polls_mean": 0.8333333333333334,
+      "lean_mean": -9.666666666666666,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "AZ",
+      "n": 5,
+      "mean_dev": -2.1751505480829083,
+      "p": 0.3392330383480826,
+      "outlier": false,
+      "region": "West",
+      "poll_weight_mean": 0.16731402130954937,
+      "n_polls_mean": 0.6,
+      "lean_mean": -10.4,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "NE",
+      "n": 2,
+      "mean_dev": -2.42368536580003,
+      "p": 0.37188140592970353,
+      "outlier": false,
+      "region": "Midwest",
+      "poll_weight_mean": 0.4270552467668936,
+      "n_polls_mean": 2.0,
+      "lean_mean": -3.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "MI",
+      "n": 5,
+      "mean_dev": -1.34194322165344,
+      "p": 0.38353082345882705,
+      "outlier": false,
+      "region": "Midwest",
+      "poll_weight_mean": 0.16724587451101347,
+      "n_polls_mean": 0.6,
+      "lean_mean": -7.2,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "VA",
+      "n": 4,
+      "mean_dev": -2.3961020575947147,
+      "p": 0.38953052347382633,
+      "outlier": false,
+      "region": "South",
+      "poll_weight_mean": 0.31088678014712023,
+      "n_polls_mean": 1.0,
+      "lean_mean": -3.5,
+      "lls_2025_26_plan": true
+     },
+     {
+      "state": "ME",
+      "n": 1,
+      "mean_dev": -5.439951238520542,
+      "p": 0.43242837858107097,
+      "outlier": false,
+      "region": "Northeast",
+      "poll_weight_mean": 0.4062057123757139,
+      "n_polls_mean": 1.0,
+      "lean_mean": -8.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "KS",
+      "n": 2,
+      "mean_dev": 1.8913658165474605,
+      "p": 0.46992650367481625,
+      "outlier": false,
+      "region": "Midwest",
+      "poll_weight_mean": 0.0,
+      "n_polls_mean": 0.0,
+      "lean_mean": -8.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "IA",
+      "n": 3,
+      "mean_dev": 1.4152840793989832,
+      "p": 0.49737513124343785,
+      "outlier": false,
+      "region": "Midwest",
+      "poll_weight_mean": 0.27816645747495256,
+      "n_polls_mean": 1.0,
+      "lean_mean": -6.666666666666667,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "CO",
+      "n": 4,
+      "mean_dev": 1.4802190455019557,
+      "p": 0.536073196340183,
+      "outlier": false,
+      "region": "West",
+      "poll_weight_mean": 0.20310285618785695,
+      "n_polls_mean": 0.5,
+      "lean_mean": -9.5,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "KY",
+      "n": 1,
+      "mean_dev": 3.208897003761643,
+      "p": 0.552222388880556,
+      "outlier": false,
+      "region": "South",
+      "poll_weight_mean": 0.4306637545798811,
+      "n_polls_mean": 2.0,
+      "lean_mean": -14.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "OK",
+      "n": 2,
+      "mean_dev": 2.194047578207493,
+      "p": 0.5622218889055547,
+      "outlier": false,
+      "region": "South",
+      "poll_weight_mean": 0.0,
+      "n_polls_mean": 0.0,
+      "lean_mean": -20.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "MO",
+      "n": 1,
+      "mean_dev": 1.6079324065998666,
+      "p": 0.6592170391480426,
+      "outlier": false,
+      "region": "Midwest",
+      "poll_weight_mean": 0.4399830012454873,
+      "n_polls_mean": 3.0,
+      "lean_mean": -8.0,
+      "lls_2025_26_plan": true
+     },
+     {
+      "state": "AR",
+      "n": 1,
+      "mean_dev": -2.609358625906766,
+      "p": 0.6797660116994151,
+      "outlier": false,
+      "region": "South",
+      "poll_weight_mean": 0.4291570927856559,
+      "n_polls_mean": 2.0,
+      "lean_mean": -16.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "NH",
+      "n": 1,
+      "mean_dev": -1.9609883429434707,
+      "p": 0.8231588420578971,
+      "outlier": false,
+      "region": "Northeast",
+      "poll_weight_mean": 0.4374198782344108,
+      "n_polls_mean": 3.0,
+      "lean_mean": 4.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "AL",
+      "n": 1,
+      "mean_dev": 1.0830875053645286,
+      "p": 0.8382580870956452,
+      "outlier": false,
+      "region": "South",
+      "poll_weight_mean": 0.4062057123757139,
+      "n_polls_mean": 1.0,
+      "lean_mean": -14.0,
+      "lls_2025_26_plan": true
+     },
+     {
+      "state": "SC",
+      "n": 4,
+      "mean_dev": -0.5208643531691628,
+      "p": 0.8435078246087696,
+      "outlier": false,
+      "region": "South",
+      "poll_weight_mean": 0.1055048711562306,
+      "n_polls_mean": 0.5,
+      "lean_mean": -17.5,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "MD",
+      "n": 1,
+      "mean_dev": -0.8773542286573603,
+      "p": 0.8674066296685166,
+      "outlier": false,
+      "region": "South",
+      "poll_weight_mean": 0.0,
+      "n_polls_mean": 0.0,
+      "lean_mean": -16.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "NM",
+      "n": 1,
+      "mean_dev": 0.8626915253815914,
+      "p": 0.9179541022948853,
+      "outlier": false,
+      "region": "West",
+      "poll_weight_mean": 0.4062057123757139,
+      "n_polls_mean": 1.0,
+      "lean_mean": 0.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "NV",
+      "n": 4,
+      "mean_dev": 0.14524434747666648,
+      "p": 0.9534023298835058,
+      "outlier": false,
+      "region": "West",
+      "poll_weight_mean": 0.10155142809392848,
+      "n_polls_mean": 0.25,
+      "lean_mean": -1.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "IL",
+      "n": 2,
+      "mean_dev": 0.18541073277590492,
+      "p": 0.9547022648867557,
+      "outlier": false,
+      "region": "Midwest",
+      "poll_weight_mean": 0.0,
+      "n_polls_mean": 0.0,
+      "lean_mean": -6.0,
+      "lls_2025_26_plan": false
+     }
+    ]
+   },
+   "all_not_uncontested": {
+    "n": 417,
+    "n_states": 50,
+    "T": 6518.2215237990995,
+    "p": 4.999750012499375e-05,
+    "resid_sd": 6.511895465930496,
+    "outliers": [
+     {
+      "state": "FL",
+      "n": 27,
+      "mean_dev": -4.057385615787246,
+      "p": 9.99950002499875e-05,
+      "outlier": true,
+      "region": "South",
+      "poll_weight_mean": 0.0913878747829273,
+      "n_polls_mean": 0.2962962962962963,
+      "lean_mean": -10.592592592592593,
+      "lls_2025_26_plan": true
+     },
+     {
+      "state": "IN",
+      "n": 9,
+      "mean_dev": 9.124624301904463,
+      "p": 9.99950002499875e-05,
+      "outlier": true,
+      "region": "Midwest",
+      "poll_weight_mean": 0.047915724340556035,
+      "n_polls_mean": 0.2222222222222222,
+      "lean_mean": -17.555555555555557,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "OR",
+      "n": 6,
+      "mean_dev": -10.090714847104673,
+      "p": 0.000599970001499925,
+      "outlier": true,
+      "region": "West",
+      "poll_weight_mean": 0.0,
+      "n_polls_mean": 0.0,
+      "lean_mean": 15.333333333333334,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "NJ",
+      "n": 11,
+      "mean_dev": 5.615209223219205,
+      "p": 0.0008999550022498875,
+      "outlier": true,
+      "region": "Northeast",
+      "poll_weight_mean": 0.03692779203415581,
+      "n_polls_mean": 0.09090909090909091,
+      "lean_mean": 9.090909090909092,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "TX",
+      "n": 38,
+      "mean_dev": 2.8156865013509567,
+      "p": 0.000999950002499875,
+      "outlier": true,
+      "region": "South",
+      "poll_weight_mean": 0.05627235017133183,
+      "n_polls_mean": 0.2894736842105263,
+      "lean_mean": -9.263157894736842,
+      "lls_2025_26_plan": true
+     },
+     {
+      "state": "MD",
+      "n": 8,
+      "mean_dev": -6.242746730243262,
+      "p": 0.003649817509124544,
+      "outlier": true,
+      "region": "South",
+      "poll_weight_mean": 0.0,
+      "n_polls_mean": 0.0,
+      "lean_mean": 33.5,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "MN",
+      "n": 8,
+      "mean_dev": -5.7060947474448,
+      "p": 0.0038498075096245186,
+      "outlier": true,
+      "region": "Midwest",
+      "poll_weight_mean": 0.0550395144459699,
+      "n_polls_mean": 0.375,
+      "lean_mean": 5.75,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "LA",
+      "n": 6,
+      "mean_dev": -6.607422688382633,
+      "p": 0.008949552522373882,
+      "outlier": true,
+      "region": "South",
+      "poll_weight_mean": 0.0,
+      "n_polls_mean": 0.0,
+      "lean_mean": -21.0,
+      "lls_2025_26_plan": true
+     },
+     {
+      "state": "WA",
+      "n": 10,
+      "mean_dev": -5.70820237881113,
+      "p": 0.0103994800259987,
+      "outlier": true,
+      "region": "West",
+      "poll_weight_mean": 0.042352712385571686,
+      "n_polls_mean": 0.2,
+      "lean_mean": 18.6,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "TN",
+      "n": 9,
+      "mean_dev": 4.888004953377191,
+      "p": 0.012499375031248438,
+      "outlier": true,
+      "region": "South",
+      "poll_weight_mean": 0.04513396804174599,
+      "n_polls_mean": 0.1111111111111111,
+      "lean_mean": -28.444444444444443,
+      "lls_2025_26_plan": true
+     },
+     {
+      "state": "WV",
+      "n": 2,
+      "mean_dev": 11.110639035056536,
+      "p": 0.018749062546872655,
+      "outlier": true,
+      "region": "South",
+      "poll_weight_mean": 0.0,
+      "n_polls_mean": 0.0,
+      "lean_mean": -42.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "MI",
+      "n": 13,
+      "mean_dev": -3.269403402505072,
+      "p": 0.02569871506424679,
+      "outlier": true,
+      "region": "Midwest",
+      "poll_weight_mean": 0.0643253363503898,
+      "n_polls_mean": 0.23076923076923078,
+      "lean_mean": 0.9230769230769231,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "PA",
+      "n": 16,
+      "mean_dev": 3.01326110620012,
+      "p": 0.026048697565121744,
+      "outlier": true,
+      "region": "Northeast",
+      "poll_weight_mean": 0.07799711179072458,
+      "n_polls_mean": 0.3125,
+      "lean_mean": -5.75,
+      "lls_2025_26_plan": false
+     }
+    ],
+    "states": [
+     {
+      "state": "FL",
+      "n": 27,
+      "mean_dev": -4.057385615787246,
+      "p": 9.99950002499875e-05,
+      "outlier": true,
+      "region": "South",
+      "poll_weight_mean": 0.0913878747829273,
+      "n_polls_mean": 0.2962962962962963,
+      "lean_mean": -10.592592592592593,
+      "lls_2025_26_plan": true
+     },
+     {
+      "state": "IN",
+      "n": 9,
+      "mean_dev": 9.124624301904463,
+      "p": 9.99950002499875e-05,
+      "outlier": true,
+      "region": "Midwest",
+      "poll_weight_mean": 0.047915724340556035,
+      "n_polls_mean": 0.2222222222222222,
+      "lean_mean": -17.555555555555557,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "OR",
+      "n": 6,
+      "mean_dev": -10.090714847104673,
+      "p": 0.000599970001499925,
+      "outlier": true,
+      "region": "West",
+      "poll_weight_mean": 0.0,
+      "n_polls_mean": 0.0,
+      "lean_mean": 15.333333333333334,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "NJ",
+      "n": 11,
+      "mean_dev": 5.615209223219205,
+      "p": 0.0008999550022498875,
+      "outlier": true,
+      "region": "Northeast",
+      "poll_weight_mean": 0.03692779203415581,
+      "n_polls_mean": 0.09090909090909091,
+      "lean_mean": 9.090909090909092,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "TX",
+      "n": 38,
+      "mean_dev": 2.8156865013509567,
+      "p": 0.000999950002499875,
+      "outlier": true,
+      "region": "South",
+      "poll_weight_mean": 0.05627235017133183,
+      "n_polls_mean": 0.2894736842105263,
+      "lean_mean": -9.263157894736842,
+      "lls_2025_26_plan": true
+     },
+     {
+      "state": "MD",
+      "n": 8,
+      "mean_dev": -6.242746730243262,
+      "p": 0.003649817509124544,
+      "outlier": true,
+      "region": "South",
+      "poll_weight_mean": 0.0,
+      "n_polls_mean": 0.0,
+      "lean_mean": 33.5,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "MN",
+      "n": 8,
+      "mean_dev": -5.7060947474448,
+      "p": 0.0038498075096245186,
+      "outlier": true,
+      "region": "Midwest",
+      "poll_weight_mean": 0.0550395144459699,
+      "n_polls_mean": 0.375,
+      "lean_mean": 5.75,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "LA",
+      "n": 6,
+      "mean_dev": -6.607422688382633,
+      "p": 0.008949552522373882,
+      "outlier": true,
+      "region": "South",
+      "poll_weight_mean": 0.0,
+      "n_polls_mean": 0.0,
+      "lean_mean": -21.0,
+      "lls_2025_26_plan": true
+     },
+     {
+      "state": "WA",
+      "n": 10,
+      "mean_dev": -5.70820237881113,
+      "p": 0.0103994800259987,
+      "outlier": true,
+      "region": "West",
+      "poll_weight_mean": 0.042352712385571686,
+      "n_polls_mean": 0.2,
+      "lean_mean": 18.6,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "TN",
+      "n": 9,
+      "mean_dev": 4.888004953377191,
+      "p": 0.012499375031248438,
+      "outlier": true,
+      "region": "South",
+      "poll_weight_mean": 0.04513396804174599,
+      "n_polls_mean": 0.1111111111111111,
+      "lean_mean": -28.444444444444443,
+      "lls_2025_26_plan": true
+     },
+     {
+      "state": "WV",
+      "n": 2,
+      "mean_dev": 11.110639035056536,
+      "p": 0.018749062546872655,
+      "outlier": true,
+      "region": "South",
+      "poll_weight_mean": 0.0,
+      "n_polls_mean": 0.0,
+      "lean_mean": -42.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "AK",
+      "n": 1,
+      "mean_dev": 18.744036696250266,
+      "p": 0.01929903504824759,
+      "outlier": false,
+      "region": "West",
+      "poll_weight_mean": 0.2830216715868583,
+      "n_polls_mean": 3.0,
+      "lean_mean": -12.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "MI",
+      "n": 13,
+      "mean_dev": -3.269403402505072,
+      "p": 0.02569871506424679,
+      "outlier": true,
+      "region": "Midwest",
+      "poll_weight_mean": 0.0643253363503898,
+      "n_polls_mean": 0.23076923076923078,
+      "lean_mean": 0.9230769230769231,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "PA",
+      "n": 16,
+      "mean_dev": 3.01326110620012,
+      "p": 0.026048697565121744,
+      "outlier": true,
+      "region": "Northeast",
+      "poll_weight_mean": 0.07799711179072458,
+      "n_polls_mean": 0.3125,
+      "lean_mean": -5.75,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "VT",
+      "n": 1,
+      "mean_dev": -12.445598369879939,
+      "p": 0.054597270136493174,
+      "outlier": false,
+      "region": "Northeast",
+      "poll_weight_mean": 0.428810772262184,
+      "n_polls_mean": 2.0,
+      "lean_mean": 34.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "NY",
+      "n": 26,
+      "mean_dev": -1.837082444450921,
+      "p": 0.06109694515274236,
+      "outlier": false,
+      "region": "Northeast",
+      "poll_weight_mean": 0.03268825536052733,
+      "n_polls_mean": 0.2692307692307692,
+      "lean_mean": 19.23076923076923,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "NE",
+      "n": 3,
+      "mean_dev": -5.955421359881197,
+      "p": 0.07009649517524123,
+      "outlier": false,
+      "region": "Midwest",
+      "poll_weight_mean": 0.28470349784459575,
+      "n_polls_mean": 1.3333333333333333,
+      "lean_mean": -20.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "NC",
+      "n": 14,
+      "mean_dev": 2.7245083829413885,
+      "p": 0.07169641517924104,
+      "outlier": false,
+      "region": "South",
+      "poll_weight_mean": 0.08704408122336726,
+      "n_polls_mean": 0.21428571428571427,
+      "lean_mean": -2.857142857142857,
+      "lls_2025_26_plan": true
+     },
+     {
+      "state": "AL",
+      "n": 7,
+      "mean_dev": 3.946750560374347,
+      "p": 0.07454627268636568,
+      "outlier": false,
+      "region": "South",
+      "poll_weight_mean": 0.05802938748224484,
+      "n_polls_mean": 0.14285714285714285,
+      "lean_mean": -29.142857142857142,
+      "lls_2025_26_plan": true
+     },
+     {
+      "state": "CT",
+      "n": 5,
+      "mean_dev": -4.216982405698997,
+      "p": 0.1176441177941103,
+      "outlier": false,
+      "region": "Northeast",
+      "poll_weight_mean": 0.0,
+      "n_polls_mean": 0.0,
+      "lean_mean": 16.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "SD",
+      "n": 1,
+      "mean_dev": -8.003906694170354,
+      "p": 0.12989350532473376,
+      "outlier": false,
+      "region": "Midwest",
+      "poll_weight_mean": 0.4062057123757139,
+      "n_polls_mean": 1.0,
+      "lean_mean": -30.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "UT",
+      "n": 4,
+      "mean_dev": 5.515392841988218,
+      "p": 0.13379331033448327,
+      "outlier": false,
+      "region": "West",
+      "poll_weight_mean": 0.4062057123757139,
+      "n_polls_mean": 1.0,
+      "lean_mean": -20.5,
+      "lls_2025_26_plan": true
+     },
+     {
+      "state": "VA",
+      "n": 11,
+      "mean_dev": -2.6216728390066555,
+      "p": 0.13394330283485825,
+      "outlier": false,
+      "region": "South",
+      "poll_weight_mean": 0.11304973823531644,
+      "n_polls_mean": 0.36363636363636365,
+      "lean_mean": 8.0,
+      "lls_2025_26_plan": true
+     },
+     {
+      "state": "MA",
+      "n": 5,
+      "mean_dev": -3.961395319813235,
+      "p": 0.1471426428678566,
+      "outlier": false,
+      "region": "Northeast",
+      "poll_weight_mean": 0.0,
+      "n_polls_mean": 0.0,
+      "lean_mean": 21.6,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "MO",
+      "n": 8,
+      "mean_dev": 2.7547252963670754,
+      "p": 0.15379231038448077,
+      "outlier": false,
+      "region": "Midwest",
+      "poll_weight_mean": 0.05499787515568591,
+      "n_polls_mean": 0.375,
+      "lean_mean": -16.0,
+      "lls_2025_26_plan": true
+     },
+     {
+      "state": "OK",
+      "n": 5,
+      "mean_dev": 3.4924945579148954,
+      "p": 0.17559122043897804,
+      "outlier": false,
+      "region": "South",
+      "poll_weight_mean": 0.0,
+      "n_polls_mean": 0.0,
+      "lean_mean": -35.2,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "AZ",
+      "n": 8,
+      "mean_dev": 3.3989987561503088,
+      "p": 0.18294085295735213,
+      "outlier": false,
+      "region": "West",
+      "poll_weight_mean": 0.10457126331846836,
+      "n_polls_mean": 0.375,
+      "lean_mean": -6.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "DE",
+      "n": 1,
+      "mean_dev": -6.775741395165622,
+      "p": 0.1846907654617269,
+      "outlier": false,
+      "region": "South",
+      "poll_weight_mean": 0.0,
+      "n_polls_mean": 0.0,
+      "lean_mean": 16.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "NV",
+      "n": 4,
+      "mean_dev": 4.830033620004474,
+      "p": 0.18774061296935154,
+      "outlier": false,
+      "region": "West",
+      "poll_weight_mean": 0.10155142809392848,
+      "n_polls_mean": 0.25,
+      "lean_mean": -1.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "WY",
+      "n": 1,
+      "mean_dev": 9.446130999852961,
+      "p": 0.1887905604719764,
+      "outlier": false,
+      "region": "West",
+      "poll_weight_mean": 0.0,
+      "n_polls_mean": 0.0,
+      "lean_mean": -46.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "GA",
+      "n": 14,
+      "mean_dev": -1.9438471331335687,
+      "p": 0.19474026298685065,
+      "outlier": false,
+      "region": "South",
+      "poll_weight_mean": 0.0,
+      "n_polls_mean": 0.0,
+      "lean_mean": -0.2857142857142857,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "ME",
+      "n": 2,
+      "mean_dev": -5.570170702322485,
+      "p": 0.20123993800309983,
+      "outlier": false,
+      "region": "Northeast",
+      "poll_weight_mean": 0.4062057123757139,
+      "n_polls_mean": 1.0,
+      "lean_mean": 7.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "WI",
+      "n": 7,
+      "mean_dev": -2.6092969064723937,
+      "p": 0.2112894355282236,
+      "outlier": false,
+      "region": "Midwest",
+      "poll_weight_mean": 0.06163837659770945,
+      "n_polls_mean": 0.2857142857142857,
+      "lean_mean": -4.857142857142857,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "CO",
+      "n": 8,
+      "mean_dev": 2.203689286113117,
+      "p": 0.38523073846307687,
+      "outlier": false,
+      "region": "West",
+      "poll_weight_mean": 0.10155142809392848,
+      "n_polls_mean": 0.25,
+      "lean_mean": 12.25,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "KY",
+      "n": 6,
+      "mean_dev": 1.8769293893523882,
+      "p": 0.4217289135543223,
+      "outlier": false,
+      "region": "South",
+      "poll_weight_mean": 0.07177729242998018,
+      "n_polls_mean": 0.3333333333333333,
+      "lean_mean": -30.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "KS",
+      "n": 4,
+      "mean_dev": 2.172965238213715,
+      "p": 0.42342882855857206,
+      "outlier": false,
+      "region": "Midwest",
+      "poll_weight_mean": 0.0,
+      "n_polls_mean": 0.0,
+      "lean_mean": -18.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "MS",
+      "n": 4,
+      "mean_dev": 2.008888385366068,
+      "p": 0.4703764811759412,
+      "outlier": false,
+      "region": "South",
+      "poll_weight_mean": 0.0,
+      "n_polls_mean": 0.0,
+      "lean_mean": -21.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "ND",
+      "n": 1,
+      "mean_dev": 3.635083310032805,
+      "p": 0.4735263236838158,
+      "outlier": false,
+      "region": "Midwest",
+      "poll_weight_mean": 0.0,
+      "n_polls_mean": 0.0,
+      "lean_mean": -36.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "NM",
+      "n": 3,
+      "mean_dev": 2.8506608951028762,
+      "p": 0.4981250937453127,
+      "outlier": false,
+      "region": "West",
+      "poll_weight_mean": 0.4062057123757139,
+      "n_polls_mean": 1.0,
+      "lean_mean": 6.666666666666667,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "AR",
+      "n": 4,
+      "mean_dev": -1.785138806194782,
+      "p": 0.5174241287935604,
+      "outlier": false,
+      "region": "South",
+      "poll_weight_mean": 0.10728927319641397,
+      "n_polls_mean": 0.5,
+      "lean_mean": -32.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "MT",
+      "n": 2,
+      "mean_dev": -3.3120542559030186,
+      "p": 0.5378231088445578,
+      "outlier": false,
+      "region": "West",
+      "poll_weight_mean": 0.4102127994388533,
+      "n_polls_mean": 2.5,
+      "lean_mean": -20.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "OH",
+      "n": 15,
+      "mean_dev": 0.7172388360138079,
+      "p": 0.5979701014949252,
+      "outlier": false,
+      "region": "Midwest",
+      "poll_weight_mean": 0.13934351444038445,
+      "n_polls_mean": 0.5333333333333333,
+      "lean_mean": -9.733333333333333,
+      "lls_2025_26_plan": true
+     },
+     {
+      "state": "HI",
+      "n": 2,
+      "mean_dev": 2.409931053564449,
+      "p": 0.6506174691265437,
+      "outlier": false,
+      "region": "West",
+      "poll_weight_mean": 0.0,
+      "n_polls_mean": 0.0,
+      "lean_mean": 25.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "RI",
+      "n": 2,
+      "mean_dev": 2.028858696583711,
+      "p": 0.6551172441377932,
+      "outlier": false,
+      "region": "Northeast",
+      "poll_weight_mean": 0.20310285618785695,
+      "n_polls_mean": 0.5,
+      "lean_mean": 16.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "SC",
+      "n": 7,
+      "mean_dev": -0.9478434773445156,
+      "p": 0.6618169091545423,
+      "outlier": false,
+      "region": "South",
+      "poll_weight_mean": 0.06028849780356034,
+      "n_polls_mean": 0.2857142857142857,
+      "lean_mean": -15.714285714285714,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "ID",
+      "n": 2,
+      "mean_dev": 1.8214148261507332,
+      "p": 0.7249637518124094,
+      "outlier": false,
+      "region": "West",
+      "poll_weight_mean": 0.0,
+      "n_polls_mean": 0.0,
+      "lean_mean": -35.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "NH",
+      "n": 2,
+      "mean_dev": -0.8976122949852763,
+      "p": 0.8266586670666467,
+      "outlier": false,
+      "region": "Northeast",
+      "poll_weight_mean": 0.4404947678009134,
+      "n_polls_mean": 3.5,
+      "lean_mean": 4.0,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "CA",
+      "n": 43,
+      "mean_dev": -0.16645653359011692,
+      "p": 0.8424578771061447,
+      "outlier": false,
+      "region": "West",
+      "poll_weight_mean": 0.028874401178144292,
+      "n_polls_mean": 0.09302325581395349,
+      "lean_mean": 19.348837209302324,
+      "lls_2025_26_plan": true
+     },
+     {
+      "state": "IL",
+      "n": 17,
+      "mean_dev": 0.20256331614582318,
+      "p": 0.8687065646717664,
+      "outlier": false,
+      "region": "Midwest",
+      "poll_weight_mean": 0.02389445366915964,
+      "n_polls_mean": 0.058823529411764705,
+      "lean_mean": 14.823529411764707,
+      "lls_2025_26_plan": false
+     },
+     {
+      "state": "IA",
+      "n": 4,
+      "mean_dev": 0.39943176639862044,
+      "p": 0.888155592220389,
+      "outlier": false,
+      "region": "Midwest",
+      "poll_weight_mean": 0.2086248431062144,
+      "n_polls_mean": 0.75,
+      "lean_mean": -12.5,
+      "lls_2025_26_plan": false
+     }
+    ]
+   }
+  },
+  "not_separable": "demographic swing: needs district demographics (DA-4)"
+ },
+ "largest_misses": [
+  {
+   "race": "2026|CA|H|22",
+   "state": "CA",
+   "n_polls": 1,
+   "poll_weight": 0.4062057123757139,
+   "prior": 5.5893760751841,
+   "lean": 2.0,
+   "mu": 7.463895833559946,
+   "actual": 36.40937506149678,
+   "error": 28.945479227936836,
+   "resid_after_layers": 22.15397952332742,
+   "lls_2025_26_plan": true
+  },
+  {
+   "race": "2026|TX|H|15",
+   "state": "TX",
+   "n_polls": 3,
+   "poll_weight": 0.4388174756594235,
+   "prior": -8.927059711623887,
+   "lean": -14.0,
+   "mu": -1.064478931096145,
+   "actual": 24.6514331884872,
+   "error": 25.715912119583344,
+   "resid_after_layers": 19.075894395617404,
+   "lls_2025_26_plan": true
+  },
+  {
+   "race": "2026|TX|H|28",
+   "state": "TX",
+   "n_polls": 2,
+   "poll_weight": 0.4273820100826383,
+   "prior": 7.345385988256424,
+   "lean": -6.0,
+   "mu": 12.416776400930914,
+   "actual": 37.87789621845936,
+   "error": 25.46111981752845,
+   "resid_after_layers": 18.36152628438345,
+   "lls_2025_26_plan": true
+  },
+  {
+   "race": "2026|TX|H|9",
+   "state": "TX",
+   "n_polls": 0,
+   "poll_weight": 0.0,
+   "prior": -8.049054755087724,
+   "lean": -18.0,
+   "mu": -8.049054755087724,
+   "actual": 15.104349659194716,
+   "error": 23.15340441428244,
+   "resid_after_layers": 16.74317459490603,
+   "lls_2025_26_plan": true
+  },
+  {
+   "race": "2026|NJ|H|9",
+   "state": "NJ",
+   "n_polls": 0,
+   "poll_weight": 0.0,
+   "prior": 16.418158355011414,
+   "lean": 4.0,
+   "mu": 16.418158355011414,
+   "actual": 36.10544417504246,
+   "error": 19.687285820031043,
+   "resid_after_layers": 13.924058652801131,
+   "lls_2025_26_plan": false
+  },
+  {
+   "race": "2026|TN|H|4",
+   "state": "TN",
+   "n_polls": 0,
+   "poll_weight": 0.0,
+   "prior": -16.185277605027878,
+   "lean": -22.0,
+   "mu": -16.185277605027878,
+   "actual": 0.1878745061098464,
+   "error": 16.373152111137724,
+   "resid_after_layers": 10.192710196350841,
+   "lls_2025_26_plan": true
+  },
+  {
+   "race": "2026|NC|H|6",
+   "state": "NC",
+   "n_polls": 0,
+   "poll_weight": 0.0,
+   "prior": -12.556168658325882,
+   "lean": -18.0,
+   "mu": -12.556168658325882,
+   "actual": 2.403114879371202,
+   "error": 14.959283537697084,
+   "resid_after_layers": 8.549053718320673,
+   "lls_2025_26_plan": true
+  },
+  {
+   "race": "2026|TN|H|7",
+   "state": "TN",
+   "n_polls": 0,
+   "poll_weight": 0.0,
+   "prior": -16.185277605027878,
+   "lean": -22.0,
+   "mu": -16.185277605027878,
+   "actual": -2.196245129295076,
+   "error": 13.989032475732802,
+   "resid_after_layers": 7.80859056094592,
+   "lls_2025_26_plan": true
+  },
+  {
+   "race": "2026|NC|H|11",
+   "state": "NC",
+   "n_polls": 1,
+   "poll_weight": 0.4062057123757139,
+   "prior": -5.29795076492189,
+   "lean": -10.0,
+   "mu": 2.1881215046082825,
+   "actual": 16.078050973271267,
+   "error": 13.889929468662984,
+   "resid_after_layers": 7.020123840107516,
+   "lls_2025_26_plan": true
+  },
+  {
+   "race": "2026|NC|H|13",
+   "state": "NC",
+   "n_polls": 0,
+   "poll_weight": 0.0,
+   "prior": -10.741614184974884,
+   "lean": -16.0,
+   "mu": -10.741614184974884,
+   "actual": 2.548410231890988,
+   "error": 13.290024416865872,
+   "resid_after_layers": 6.764900645194697,
+   "lls_2025_26_plan": true
+  },
+  {
+   "race": "2026|NJ|H|7",
+   "state": "NJ",
+   "n_polls": 0,
+   "poll_weight": 0.0,
+   "prior": 3.774821601833102,
+   "lean": 0.0,
+   "mu": 3.774821601833102,
+   "actual": 16.974668492903266,
+   "error": 13.199846891070164,
+   "resid_after_layers": 7.6664076284297815,
+   "lls_2025_26_plan": false
+  },
+  {
+   "race": "2026|NC|H|14",
+   "state": "NC",
+   "n_polls": 0,
+   "poll_weight": 0.0,
+   "prior": -10.741614184974884,
+   "lean": -16.0,
+   "mu": -10.741614184974884,
+   "actual": 2.2701738496161066,
+   "error": 13.01178803459099,
+   "resid_after_layers": 6.486664262919815,
+   "lls_2025_26_plan": true
+  },
+  {
+   "race": "2026|NC|H|5",
+   "state": "NC",
+   "n_polls": 0,
+   "poll_weight": 0.0,
+   "prior": -12.556168658325882,
+   "lean": -18.0,
+   "mu": -12.556168658325882,
+   "actual": 0.1181914558322111,
+   "error": 12.674360114158093,
+   "resid_after_layers": 6.2641302947816815,
+   "lls_2025_26_plan": true
+  },
+  {
+   "race": "2026|NC|H|8",
+   "state": "NC",
+   "n_polls": 0,
+   "poll_weight": 0.0,
+   "prior": -14.37072313167688,
+   "lean": -20.0,
+   "mu": -14.37072313167688,
+   "actual": -1.7275225755791126,
+   "error": 12.643200556097769,
+   "resid_after_layers": 6.347864689016122,
+   "lls_2025_26_plan": true
+  },
+  {
+   "race": "2026|NJ|H|5",
+   "state": "NJ",
+   "n_polls": 0,
+   "poll_weight": 0.0,
+   "prior": 16.418158355011414,
+   "lean": 4.0,
+   "mu": 16.418158355011414,
+   "actual": 29.031150007654023,
+   "error": 12.61299165264261,
+   "resid_after_layers": 6.849764485412698,
+   "lls_2025_26_plan": false
+  },
+  {
+   "race": "2026|TX|H|27",
+   "state": "TX",
+   "n_polls": 0,
+   "poll_weight": 0.0,
+   "prior": -14.37072313167688,
+   "lean": -20.0,
+   "mu": -14.37072313167688,
+   "actual": -2.296467109084828,
+   "error": 12.074256022592053,
+   "resid_after_layers": 5.778920155510406,
+   "lls_2025_26_plan": true
+  },
+  {
+   "race": "2026|PA|H|10",
+   "state": "PA",
+   "n_polls": 0,
+   "poll_weight": 0.0,
+   "prior": -1.6688418182198932,
+   "lean": -6.0,
+   "mu": -1.6688418182198932,
+   "actual": 10.371485817256197,
+   "error": 12.040327635476089,
+   "resid_after_layers": 6.851570229719999,
+   "lls_2025_26_plan": false
+  },
+  {
+   "race": "2026|TN|H|6",
+   "state": "TN",
+   "n_polls": 0,
+   "poll_weight": 0.0,
+   "prior": -15.307272648491717,
+   "lean": -26.0,
+   "mu": -15.307272648491717,
+   "actual": -3.289661733525028,
+   "error": 12.017610914966689,
+   "resid_after_layers": 6.066956904769334,
+   "lls_2025_26_plan": true
+  },
+  {
+   "race": "2026|TX|H|6",
+   "state": "TX",
+   "n_polls": 0,
+   "poll_weight": 0.0,
+   "prior": -16.185277605027878,
+   "lean": -22.0,
+   "mu": -16.185277605027878,
+   "actual": -4.318115137357434,
+   "error": 11.867162467670443,
+   "resid_after_layers": 5.6867205528835605,
+   "lls_2025_26_plan": true
+  },
+  {
+   "race": "2026|CO|H|8",
+   "state": "CO",
+   "n_polls": 0,
+   "poll_weight": 0.0,
+   "prior": 3.774821601833102,
+   "lean": 0.0,
+   "mu": 3.774821601833102,
+   "actual": 15.519048029167744,
+   "error": 11.744226427334642,
+   "resid_after_layers": 5.0676206750199855,
+   "lls_2025_26_plan": false
+  }
+ ]
+}
