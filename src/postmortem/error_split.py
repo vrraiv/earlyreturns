@@ -133,20 +133,28 @@ def piece_steps(C):
 
     w = sp.poll_weight.values
     lean_adj = (sb.poll_avg - sb.poll_avg_raw).fillna(0.0).values
-    has = lean_adj != 0
     lean = 2.0 * sp.pvi.values
-    Lbar = float(lean[has].mean())
-    tilt = np.where(has, C["lean_slope"] * (lean - Lbar), 0.0)
-    level = np.where(has, C["lean_slope"] * Lbar, 0.0)
-    assert np.allclose(tilt + level, lean_adj, atol=1e-9)
+    # the model gave the term to every polled race outside MULTI_CANDIDATE (forecast.senate_model); Michigan, at PVI 0,
+    # carries it at zero. Reported centring: those 26 races. Beside it, the 25-race centring first agreed, which left
+    # Michigan out of the mean on a miscount (README).
+    term = (sp.n_polls.values > 0) & ~sp.state.isin(forecast.MULTI_CANDIDATE).values
+    assert np.allclose(np.where(term, C["lean_slope"] * lean, 0.0), lean_adj, atol=1e-9)
     s_names = ["polls + fundamentals", "1 environment in the prior", "2 lean term: tilt", "3 lean term: level"]
-    s_add = [(1 - w) * C["dG"], w * tilt, w * level]
-    s_mu = [sp.mu.values]
-    for a in s_add:
-        s_mu.append(s_mu[-1] + a)
-    assert np.allclose(s_mu[-1], sb.mu.values, atol=1e-9), "Senate pieces do not reproduce the bias-adjusted table"
-    return {"house": (h_names, h_mu, h_sd), "senate": (s_names, s_mu),
-            "senate_lean": {"n_with_term": int(has.sum()), "mean_lean": Lbar, "level_on_poll_avg": C["lean_slope"] * Lbar}}
+    variants, info = {}, {}
+    for lab, centre in (("centred_26", term), ("centred_25", lean_adj != 0)):
+        Lbar = float(lean[centre].mean())
+        tilt = np.where(term, C["lean_slope"] * (lean - Lbar), 0.0)
+        level = np.where(term, C["lean_slope"] * Lbar, 0.0)
+        s_add = [(1 - w) * C["dG"], w * tilt, w * level]
+        s_mu = [sp.mu.values]
+        for a in s_add:
+            s_mu.append(s_mu[-1] + a)
+        assert np.allclose(s_mu[-1], sb.mu.values, atol=1e-9), "Senate pieces do not reproduce the bias-adjusted table"
+        variants[lab] = s_mu
+        info[lab] = {"n_in_centre": int(centre.sum()), "mean_lean": Lbar, "level_on_poll_avg": C["lean_slope"] * Lbar}
+    info["n_with_term"] = int(term.sum())
+    return {"house": (h_names, h_mu, h_sd), "senate": (s_names, variants["centred_26"]),
+            "senate_alt": (s_names, variants["centred_25"]), "senate_lean": info}
 
 
 def bias_pieces(sen, hou, sc, run_sim=True):
@@ -154,7 +162,7 @@ def bias_pieces(sen, hou, sc, run_sim=True):
     P = piece_steps(C)
     hp, sp = F.races(PF, "house"), F.races(PF, "senate")
     out = {"constants": C, "senate_lean": P["senate_lean"], "seeds": SEEDS if run_sim else [], "nsim": forecast.NSIM}
-    briers = {"house": [], "senate": []}
+    briers = {"house": [], "senate": [], "senate_alt": []}
     if run_sim:
         h_names, h_mu, h_sd = P["house"]
         s_names, s_mu = P["senate"]
@@ -167,12 +175,21 @@ def bias_pieces(sen, hou, sc, run_sim=True):
                 h2, s2, _ = forecast.simulate(h, s, h_sd[k], C["sd_nat_senate"], C["sigma_region"])
                 bh.append(dict(zip(h2.race_key, h2.p_dem)))
                 bs.append(dict(zip(s2.race_key, s2.p_dside)))
+            a_mu = P["senate_alt"][1]
+            ba_ = bs[:2]
+            for k in (2, 3):
+                h = hp.copy()
+                s = sp.copy(); s["mu"] = a_mu[k]
+                forecast.RNG = np.random.default_rng(seed)
+                _, s2, _ = forecast.simulate(h, s, h_sd[0], C["sd_nat_senate"], C["sigma_region"])
+                ba_.append(dict(zip(s2.race_key, s2.p_dside)))
             briers["house"].append(bh)
             briers["senate"].append(bs[:len(s_mu)])
+            briers["senate_alt"].append(ba_)
             print(f"  seed {seed} done")
-    for ch, df in (("house", hou), ("senate", sen)):
-        names, mus = (P["house"][0], P["house"][1]) if ch == "house" else P["senate"]
-        base = F.races(PF, ch)
+    for ch, df in (("house", hou), ("senate", sen), ("senate_alt", sen)):
+        names, mus = (P["house"][0], P["house"][1]) if ch == "house" else P[ch]
+        base = F.races(PF, "house" if ch == "house" else "senate")
         idx = {k: i for i, k in enumerate(base.race_key)}
         st = df[df.contested & df.actual.notna()]
         ii = st.race_key.map(idx).values
@@ -196,6 +213,22 @@ def bias_pieces(sen, hou, sc, run_sim=True):
         rep = {v: float(((cal[v] - cal.y) ** 2).mean()) for v in (PF, BA)}
         out[ch] = {"n_settled": int(len(st)), "n_called": int(len(cal)), "steps": steps, "reported_brier": rep,
                    "reported_gap": rep[BA] - rep[PF]}
+        if ch != "house":
+            # per-race table: expected margin, five-seed mean probability, and each step's change in squared error and Brier
+            rows = []
+            for _, r in st.iterrows():
+                j = idx[r.race_key]
+                row = {"race": r.race_key, "lean": float(r.lean), "poll_weight": float(r.poll_weight), "actual": float(r.actual),
+                       "y": None if pd.isna(r.y) else float(r.y), "mu": [float(m[j]) for m in mus]}
+                sq = [(r.actual - m[j]) ** 2 for m in mus]
+                row["d_sq"] = [float(sq[k] - sq[k - 1]) for k in range(1, len(mus))]
+                if run_sim and r.called:
+                    pk = [float(np.mean([seed_p[k][r.race_key] for seed_p in briers[ch]])) for k in range(len(mus))]
+                    bk = [float(np.mean([(seed_p[k][r.race_key] - r.y) ** 2 for seed_p in briers[ch]])) for k in range(len(mus))]
+                    row["p"] = pk
+                    row["d_brier"] = [bk[k] - bk[k - 1] for k in range(1, len(mus))]
+                rows.append(row)
+            out[ch]["races"] = rows
     return out
 
 
@@ -260,6 +293,9 @@ def largest_misses(hou):
     L = SM.layers(*_sen_hou_cache, PF)
     redraw = lls_flag()
     d = hou[hou.contested & hou.actual.notna()].copy()
+    global _base_rates
+    _base_rates = {"n_contested": int(len(d)), "share_lls_plan": float(d.state.isin(redraw).mean()),
+                   "share_unpolled": float((d.n_polls == 0).mean())}
     kv = known_values(d, L, "house", PF)
     d["error"] = d.actual - d[f"mu_{PF}"]
     d["resid"] = d.error - kv["national"] - kv["region"] - kv["slope"]
@@ -271,11 +307,16 @@ def largest_misses(hou):
 
 
 _sen_hou_cache = None
+_base_rates = None
 
 
 def main():
     global _sen_hou_cache
     run_sim = "--no-sim" not in sys.argv
+    # forecast reads its error parameters from data/processed, which later cards rewrite: they must equal the frozen ones
+    for name, a, b in (("df_t", forecast.DF_T, F.DF_T), ("sigma_region", forecast.SIGMA_REGION, F.SIGMA_REGION),
+                       ("sigma_lean_slope", forecast.SIGMA_LEAN_SLOPE, F.SIGMA_SLOPE), ("g_nat", forecast.H_G_NAT, F.G_NAT)):
+        assert abs(float(a) - float(b)) < 1e-12, f"forecast.{name} ({a}) differs from data/final ({b})"
     sen, hou, sc = frames()
     _sen_hou_cache = (sen, hou)
     if sc.get("provisional", True):
@@ -296,6 +337,14 @@ def main():
     print("clustering ...")
     out["clustering"] = clustering(hou, sc)
     out["largest_misses"] = largest_misses(hou)
+    m = out["largest_misses"]
+    out["largest_misses_base_rates"] = {**_base_rates, "n_misses": len(m),
+                                        "misses_lls_plan": sum(x["lls_2025_26_plan"] for x in m),
+                                        "misses_unpolled": sum(x["n_polls"] == 0 for x in m)}
+    runs = out["clustering"]["runs"]
+    for r in runs.values():
+        r["n_states_2plus"] = sum(1 for x in r["states"] if x["n"] >= 2)
+        r["expected_outliers_by_chance"] = 0.05 * r["n_states_2plus"]
     F.write("error_split.json", out)
     report(out)
 
@@ -309,7 +358,7 @@ def report(o):
                   " ".join(f"{k} {m['layers'][k]['share']:.0%}/{b['layers'][k]['share']:.0%}" for k in LAYERS) +
                   f" race {m['race']['share']:.0%}/{b['race']['share']:.0%}  (Brier {b['reported']:.4f})")
     bp = o["bias_pieces"]
-    for ch in ("house", "senate"):
+    for ch in ("house", "senate", "senate_alt"):
         print(f"\nbias pieces, {ch}: reported Brier PF {bp[ch]['reported_brier'][PF]:.4f} BA {bp[ch]['reported_brier'][BA]:.4f}")
         for s in bp[ch]["steps"]:
             print(f"  {s['step']:34s} mean err {s['mean_error']:+.2f} RMSE {s['rmse']:.3f}" +
