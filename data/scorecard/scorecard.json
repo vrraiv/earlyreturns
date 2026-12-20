@@ -3,14 +3,14 @@
  "provisional": true,
  "sources": {
   "senate": {
-   "revision": 1392260967.0,
-   "page_modified": "2026-12-18T18:05:49Z",
-   "snapshot": "data/raw/wikipedia_results/2026-12-18/2026_United_States_Senate_elections.html"
+   "revision": 1392427511.0,
+   "page_modified": "2026-12-19T20:46:33Z",
+   "snapshot": "data/raw/wikipedia_results/2026-12-19/2026_United_States_Senate_elections.html"
   },
   "house": {
-   "revision": 1392268132.0,
-   "page_modified": "2026-12-18T19:12:23Z",
-   "snapshot": "data/raw/wikipedia_results/2026-12-18/2026_United_States_House_of_Representatives_elections.html"
+   "revision": 1392410846.0,
+   "page_modified": "2026-12-19T18:17:09Z",
+   "snapshot": "data/raw/wikipedia_results/2026-12-19/2026_United_States_House_of_Representatives_elections.html"
   }
  },
  "contested_rule": "any published model gave the D side between 2% and 98% (fixed from data/final/)",
@@ -21560,7 +21560,6 @@
    "2026|LA|H|5": "official margin differs from Wikipedia by -17.87",
    "2026|LA|H|6": "official margin differs from Wikipedia by -13.18",
    "2026|ME|H|2": "candidate votes 335,433 vs total 341,526",
-   "2026|NY|H|4": "official margin differs from Wikipedia by -6.08",
    "2026|NY|H|5": "official margin differs from Wikipedia by -0.97",
    "2026|WA|H|3": "box filed outside the General election section",
    "2026|WA|H|4": "box filed outside the General election section"
