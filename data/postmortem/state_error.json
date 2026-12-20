@@ -7,91 +7,91 @@
     "subset": "all contested",
     "n": 3752,
     "state_cycles": 475,
-    "sd_state_reml": 3.2895520887322283,
-    "sd_idio_reml": 7.877915193128995,
-    "share_of_variance": 0.14847354496213286,
-    "sd_state_mom": 3.0901574403706826
+    "sd_state_reml": 3.289552088732226,
+    "sd_idio_reml": 7.877915193128994,
+    "share_of_variance": 0.1484735449621327,
+    "sd_state_mom": 3.0901574403706817
    },
    {
     "subset": "competitive (|fitted| <= 15)",
     "n": 848,
     "state_cycles": 283,
-    "sd_state_reml": 2.9450559293699157,
-    "sd_idio_reml": 8.37122688264211,
-    "share_of_variance": 0.1101367236102722,
-    "sd_state_mom": 2.4649948793733585
+    "sd_state_reml": 2.9450559293699103,
+    "sd_idio_reml": 8.371226882642112,
+    "share_of_variance": 0.11013672361027184,
+    "sd_state_mom": 2.4649948793733625
    },
    {
     "subset": "midterms",
     "n": 1872,
     "state_cycles": 239,
-    "sd_state_reml": 3.5380694582252854,
-    "sd_idio_reml": 7.832748083979196,
-    "share_of_variance": 0.16945926842785908,
-    "sd_state_mom": 3.286443219900623
+    "sd_state_reml": 3.538069458225278,
+    "sd_idio_reml": 7.832748083979198,
+    "share_of_variance": 0.1694592684278584,
+    "sd_state_mom": 3.2864432199006206
    },
    {
     "subset": "competitive midterms",
     "n": 443,
     "state_cycles": 139,
-    "sd_state_reml": 3.5768707944956897,
-    "sd_idio_reml": 7.909529891899615,
-    "share_of_variance": 0.16978383762421023,
-    "sd_state_mom": 3.002406702079366
+    "sd_state_reml": 3.5768707944956954,
+    "sd_idio_reml": 7.909529891899614,
+    "share_of_variance": 0.1697838376242107,
+    "sd_state_mom": 3.0024067020793668
    },
    {
     "subset": "year 2006",
     "n": 364,
     "state_cycles": 49,
-    "sd_state_reml": 3.638399607758673,
-    "sd_idio_reml": 11.005232104447646,
-    "share_of_variance": 0.09853105843043428,
-    "sd_state_mom": 3.453472975038492
+    "sd_state_reml": 3.638399607758626,
+    "sd_idio_reml": 11.005232104447652,
+    "share_of_variance": 0.09853105843043189,
+    "sd_state_mom": 3.4534729750385003
    },
    {
     "subset": "year 2008",
     "n": 365,
     "state_cycles": 47,
-    "sd_state_reml": 4.911253929566884,
-    "sd_idio_reml": 11.307140182767535,
-    "share_of_variance": 0.15871635211881685,
+    "sd_state_reml": 4.911253929566887,
+    "sd_idio_reml": 11.307140182767533,
+    "share_of_variance": 0.15871635211881704,
     "sd_state_mom": 4.289425755667649
    },
    {
     "subset": "year 2010",
     "n": 395,
     "state_cycles": 49,
-    "sd_state_reml": 3.2563007933952166,
+    "sd_state_reml": 3.256300793395212,
     "sd_idio_reml": 8.266486074709547,
-    "share_of_variance": 0.13432638680298817,
-    "sd_state_mom": 3.12886003214361
+    "share_of_variance": 0.1343263868029879,
+    "sd_state_mom": 3.128860032143607
    },
    {
     "subset": "year 2012",
     "n": 377,
     "state_cycles": 48,
-    "sd_state_reml": 1.552876224557466,
+    "sd_state_reml": 1.5528762245574665,
     "sd_idio_reml": 8.737457900606282,
-    "share_of_variance": 0.030619477691468788,
-    "sd_state_mom": 1.8528192655886162
+    "share_of_variance": 0.030619477691468795,
+    "sd_state_mom": 1.8528192655886193
    },
    {
     "subset": "year 2014",
     "n": 346,
     "state_cycles": 48,
-    "sd_state_reml": 4.625938765825776,
-    "sd_idio_reml": 8.068721819302038,
-    "share_of_variance": 0.24738061884680282,
-    "sd_state_mom": 4.012230848778468
+    "sd_state_reml": 4.6259387658257545,
+    "sd_idio_reml": 8.068721819302047,
+    "share_of_variance": 0.24738061884680074,
+    "sd_state_mom": 4.012230848778451
    },
    {
     "subset": "year 2016",
     "n": 359,
     "state_cycles": 47,
-    "sd_state_reml": 3.8084234065598785,
-    "sd_idio_reml": 7.270413202493144,
-    "share_of_variance": 0.21531240434917975,
-    "sd_state_mom": 3.482312406532201
+    "sd_state_reml": 3.8084234065598745,
+    "sd_idio_reml": 7.270413202493146,
+    "share_of_variance": 0.21531240434917923,
+    "sd_state_mom": 3.482312406532197
    },
    {
     "subset": "year 2018",
@@ -99,38 +99,38 @@
     "state_cycles": 48,
     "sd_state_reml": 2.717787914676717,
     "sd_idio_reml": 6.016571846847636,
-    "share_of_variance": 0.16946851140898395,
-    "sd_state_mom": 2.6879180158833536
+    "share_of_variance": 0.16946851140898392,
+    "sd_state_mom": 2.687918015883353
    },
    {
     "subset": "year 2020",
     "n": 395,
     "state_cycles": 47,
-    "sd_state_reml": 2.1443252518313085,
+    "sd_state_reml": 2.144325251831309,
     "sd_idio_reml": 6.118548639310587,
-    "share_of_variance": 0.10938875075244453,
-    "sd_state_mom": 2.1201190811897694
+    "share_of_variance": 0.10938875075244456,
+    "sd_state_mom": 2.120119081189769
    },
    {
     "subset": "year 2022",
     "n": 386,
     "state_cycles": 45,
-    "sd_state_reml": 3.3561608342800744,
+    "sd_state_reml": 3.356160834280073,
     "sd_idio_reml": 4.479332551655426,
-    "share_of_variance": 0.35954196942342476,
-    "sd_state_mom": 3.424703110810276
+    "share_of_variance": 0.3595419694234246,
+    "sd_state_mom": 3.4247031108102775
    },
    {
     "subset": "year 2024",
     "n": 384,
     "state_cycles": 47,
-    "sd_state_reml": 2.3990703370484576,
-    "sd_idio_reml": 4.6817227514961335,
-    "share_of_variance": 0.20797588609086995,
-    "sd_state_mom": 2.5255807139658906
+    "sd_state_reml": 2.3990703370484536,
+    "sd_idio_reml": 4.681722751496132,
+    "share_of_variance": 0.20797588609086956,
+    "sd_state_mom": 2.525580713965893
    }
   ],
-  "placebo_sd_state": 0.7113757714909673,
+  "placebo_sd_state": 0.7113757714958376,
   "model_region_sd": 0.47638341360970904,
   "largest_shocks_4plus_districts": [
    {
@@ -228,41 +228,41 @@
  "test_redraw": {
   "first_cycle_new_map": {
    "n_state_cycles": 90,
-   "sd_state": 2.62685796523973,
+   "sd_state": 2.626857965239735,
    "ci90": [
-    1.3651686209059455,
-    3.637414591134232
+    1.365168620905951,
+    3.637414591134238
    ]
   },
   "other_cycles": {
    "n_state_cycles": 321,
-   "sd_state": 4.232111616588795,
+   "sd_state": 4.23211161658879,
    "ci90": [
-    3.5822492076158112,
-    4.867014010279402
+    3.582249207615807,
+    4.867014010279395
    ]
   },
   "census_redraw_years": {
    "n_state_cycles": 82,
-   "sd_state": 2.71874373231404,
+   "sd_state": 2.718743732314044,
    "ci90": [
-    1.2256374639355962,
-    3.7714373353205337
+    1.2256374639356045,
+    3.771437335320543
    ]
   },
   "mid_decade_redraws": {
    "n_state_cycles": 8,
-   "sd_state": 1.3659207396095374,
+   "sd_state": 1.3659207396095483,
    "ci90": [
     0.0,
-    2.5516460174228683
+    2.5516460174228763
    ]
   },
   "same_years_not_redrawn": {
    "n_state_cycles": 156,
-   "sd_state": 2.442022688419175,
+   "sd_state": 2.442022688419173,
    "ci90": [
-    1.2024444211650367,
+    1.2024444211650371,
     3.360592278317138
    ]
   },
@@ -272,24 +272,24 @@
   "state_level": {
    "high_band_share": {
     "n_state_cycles": 197,
-    "sd_state": 3.673418176335693,
+    "sd_state": 3.6734181763356895,
     "ci90": [
-     2.86171935063175,
-     4.421722048803598
+     2.8617193506317493,
+     4.421722048803596
     ]
    },
    "low_band_share": {
     "n_state_cycles": 157,
-    "sd_state": 3.6618178056920927,
+    "sd_state": 3.6618178056920883,
     "ci90": [
-     2.827199713038076,
-     4.478163441493042
+     2.8271997130380755,
+     4.47816344149304
     ]
    },
    "wls_excess_on_band_share": {
-    "slope": 4.087332294148295,
-    "se": 8.631324017642426,
-    "p": 0.6361169691326635
+    "slope": 4.087332294148325,
+    "se": 8.631324017642402,
+    "p": 0.6361169691326602
    }
   },
   "district_resid_sd_by_abs_pvi": [
@@ -466,34 +466,35 @@
  "test_offices": {
   "Sen-G": {
    "n": 232,
-   "corr_house_shock_vs_result_resid": 0.22050559336149225,
-   "corr_house_shock_vs_poll_miss": 0.16582948423586027,
-   "house_shock_per_point_of_result_resid": 0.08195248938175796,
-   "se": 0.022294949127725915
+   "corr_house_shock_vs_result_resid": 0.220505593361492,
+   "corr_house_shock_vs_poll_miss": 0.16582948423586052,
+   "house_shock_per_point_of_result_resid": 0.08195248938175785,
+   "se": 0.02229494912772592
   },
   "Gov-G": {
    "n": 173,
-   "corr_house_shock_vs_result_resid": 0.08795127977207166,
-   "corr_house_shock_vs_poll_miss": 0.13630747799475532,
-   "house_shock_per_point_of_result_resid": 0.03722707187947928,
-   "se": 0.019394793145091026
+   "corr_house_shock_vs_result_resid": 0.08795127977207108,
+   "corr_house_shock_vs_poll_miss": 0.1363074779947558,
+   "house_shock_per_point_of_result_resid": 0.037227071879479226,
+   "se": 0.01939479314509103
   },
   "note": "result_resid: the race's result against lean + cycle + region (no polls). poll_miss: result minus the final poll average. If the House shock tracks result_resid but not poll_miss, the statewide race's polls already saw the state's shift, and could inform its House districts."
  },
  "test_persist": {
-  "corr_all": 0.37222851074846064,
+  "corr_all": 0.3722285107484615,
   "n_pairs": 362,
-  "corr_same_map": 0.39077538839303283,
+  "corr_same_map": 0.39077538839303383,
   "n_same_map": 273,
-  "corr_across_redraw": 0.2805391420239503,
+  "corr_across_redraw": 0.28053914202395075,
   "n_across_redraw": 89,
-  "loyo_mse_reduction": 0.1780755481106292,
-  "k_all": 0.39819344391498335
+  "loyo_mse_reduction": 0.17807554811062976,
+  "k_all": 0.39819344391498396
  },
  "sim_2026": {
   "actual_states_with_3plus_upsets": 2,
   "actual_upsets_by_state": {
-   "NC": 4,
+   "CO": 2,
+   "NC": 6,
    "OH": 2,
    "PA": 2,
    "TX": 3,
@@ -505,66 +506,66 @@
     "state_sd": 0.0,
     "house_d_p10": 224.0,
     "house_d_p90": 252.0,
-    "brier_called": 0.11472788041107383,
-    "p_NC_d_at_least_6_of_7": 0.001325,
+    "brier_called": 0.12723394132330246,
+    "p_NC_d_at_least_8_of_11": 0.00155,
     "p_OH_d_at_least_6_of_8": 0.08465,
     "p_TX_d_at_least_6_of_23": 0.1751,
-    "mean_states_with_3plus_upsets": 1.4767
+    "mean_states_with_3plus_upsets": 1.720075
    },
    {
     "environment": "as forecast",
     "state_sd": 3.3,
     "house_d_p10": 224.0,
     "house_d_p90": 253.0,
-    "brier_called": 0.11461225851090605,
-    "p_NC_d_at_least_6_of_7": 0.003825,
+    "brier_called": 0.12688653945601852,
+    "p_NC_d_at_least_8_of_11": 0.00575,
     "p_OH_d_at_least_6_of_8": 0.15935,
     "p_TX_d_at_least_6_of_23": 0.2281,
-    "mean_states_with_3plus_upsets": 1.58215
+    "mean_states_with_3plus_upsets": 1.826075
    },
    {
     "environment": "as forecast",
     "state_sd": 5.0,
     "house_d_p10": 223.0,
     "house_d_p90": 254.0,
-    "brier_called": 0.11451049828439598,
-    "p_NC_d_at_least_6_of_7": 0.0135,
+    "brier_called": 0.1265165567785494,
+    "p_NC_d_at_least_8_of_11": 0.020075,
     "p_OH_d_at_least_6_of_8": 0.23775,
     "p_TX_d_at_least_6_of_23": 0.253475,
-    "mean_states_with_3plus_upsets": 1.7304
+    "mean_states_with_3plus_upsets": 1.9961
    },
    {
     "environment": "fixed at D+15",
     "state_sd": 0.0,
     "house_d_p10": 249.0,
     "house_d_p90": 268.0,
-    "brier_called": 0.07881758334312082,
-    "p_NC_d_at_least_6_of_7": 0.001475,
+    "brier_called": 0.09434294280092592,
+    "p_NC_d_at_least_8_of_11": 0.0013,
     "p_OH_d_at_least_6_of_8": 0.3933,
     "p_TX_d_at_least_6_of_23": 0.64065,
-    "mean_states_with_3plus_upsets": 2.40955
+    "mean_states_with_3plus_upsets": 2.770825
    },
    {
     "environment": "fixed at D+15",
     "state_sd": 3.3,
     "house_d_p10": 248.0,
     "house_d_p90": 270.0,
-    "brier_called": 0.08028075236157718,
-    "p_NC_d_at_least_6_of_7": 0.017175,
+    "brier_called": 0.09543658188657407,
+    "p_NC_d_at_least_8_of_11": 0.02495,
     "p_OH_d_at_least_6_of_8": 0.442125,
     "p_TX_d_at_least_6_of_23": 0.567,
-    "mean_states_with_3plus_upsets": 2.4122
+    "mean_states_with_3plus_upsets": 2.887175
    },
    {
     "environment": "fixed at D+15",
     "state_sd": 5.0,
     "house_d_p10": 247.0,
     "house_d_p90": 272.0,
-    "brier_called": 0.0820493874580537,
-    "p_NC_d_at_least_6_of_7": 0.050925,
+    "brier_called": 0.09660637432098766,
+    "p_NC_d_at_least_8_of_11": 0.074325,
     "p_OH_d_at_least_6_of_8": 0.498425,
     "p_TX_d_at_least_6_of_23": 0.517275,
-    "mean_states_with_3plus_upsets": 2.46555
+    "mean_states_with_3plus_upsets": 3.031775
    }
   ],
   "note": "P+F House. The state shock is carved out of each district's race-level variance, so single-race probabilities (and Brier) barely move; what changes is how districts in one state move together."

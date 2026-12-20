@@ -227,9 +227,9 @@
   },
   "pred_2026_pres_party": -9.640040891183553,
   "realized_2026_partial": {
-   "house_vote_margin": 12.83113026770012,
-   "ready": false,
-   "districts_with_counts": 153,
+   "house_vote_margin": 14.523145280598103,
+   "ready": true,
+   "districts_with_counts": 434,
    "of": 435
   }
  },
