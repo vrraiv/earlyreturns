@@ -10,7 +10,9 @@ the House. Rules pre-registered in README.md ("error_split.py (SC-3)") before th
                   sum of squares within regions, residuals shuffled within region; outlier states named.
   largest_misses  the 20 contested House races with the largest absolute error (polls + fundamentals).
 
-Reads data/final/ and data/scorecard/ only; writes data/postmortem/error_split.json (built after the election).
+Reads data/final/, data/scorecard/ and data/interim/redistricting_watch.csv; importing forecast also reads its
+parameters from data/processed/, which main() checks against data/final/. Writes data/postmortem/error_split.json
+(built after the election).
 
     python src/postmortem/error_split.py              everything (a few minutes: 25 simulations)
     python src/postmortem/error_split.py --no-sim     skips the Brier steps of bias_pieces
@@ -143,8 +145,10 @@ def piece_steps(C):
     variants, info = {}, {}
     for lab, centre in (("centred_26", term), ("centred_25", lean_adj != 0)):
         Lbar = float(lean[centre].mean())
-        tilt = np.where(term, C["lean_slope"] * (lean - Lbar), 0.0)
-        level = np.where(term, C["lean_slope"] * Lbar, 0.0)
+        # both pieces only on the races in this centring's set, so the tilt has mean zero over them (the 25-race
+        # variant treats Michigan as carrying no term; its term is zero, so the end point is the same)
+        tilt = np.where(centre, C["lean_slope"] * (lean - Lbar), 0.0)
+        level = np.where(centre, C["lean_slope"] * Lbar, 0.0)
         s_add = [(1 - w) * C["dG"], w * tilt, w * level]
         s_mu = [sp.mu.values]
         for a in s_add:
@@ -317,6 +321,7 @@ def main():
     for name, a, b in (("df_t", forecast.DF_T, F.DF_T), ("sigma_region", forecast.SIGMA_REGION, F.SIGMA_REGION),
                        ("sigma_lean_slope", forecast.SIGMA_LEAN_SLOPE, F.SIGMA_SLOPE), ("g_nat", forecast.H_G_NAT, F.G_NAT)):
         assert abs(float(a) - float(b)) < 1e-12, f"forecast.{name} ({a}) differs from data/final ({b})"
+    assert forecast.STATE_REGION == F.STATE_REGION, "forecast.STATE_REGION differs from data/final"
     sen, hou, sc = frames()
     _sen_hou_cache = (sen, hou)
     if sc.get("provisional", True):

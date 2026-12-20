@@ -176,7 +176,7 @@ ended, so either can go ahead. After each, rerun all four scripts.
 ## Error splits and the bias adjustment (SC-3)
 
 These results come from `error_split.py` under the rules set out above. They describe the forecast and adopt
-nothing. There were four runs on December 20, 2026, and every one is reported here.
+nothing. There were five runs on December 20, 2026, and every one is reported here.
 
 1. A run without the simulations, to test the script. It showed the chamber split, the margin pieces, the
    clustering test and the largest misses.
@@ -188,6 +188,10 @@ nothing. There were four runs on December 20, 2026, and every one is reported he
    diagnostic; base rates beside the largest misses; and a check that the error parameters `forecast.py` reads equal
    the frozen ones. Compared with the second run, only the Senate tilt and level changed. Every other number in the
    output came out identical.
+5. A third full run after a code review by a Neon agent, which found that the 25-race variant applied its tilt and
+   level to Michigan as well. That moved Michigan by +0.58 and then -0.58, which cancel at the end but split the
+   total wrongly between the two steps. The run also extends the parameter check to the region map. Only the
+   25-race figures changed; the rest agree with the fourth run to within 1e-14, which is floating-point rounding.
 
 - **The two scores weigh the layers differently:** For polls and fundamentals in the House, the national miss of
   6.44 points accounts for 45.7 of the 71.7 points of mean squared margin error, or 64%, but only 0.030 of the
@@ -209,8 +213,9 @@ nothing. There were four runs on December 20, 2026, and every one is reported he
      Brier and +13.3 in mean squared error;
   2. the higher weight on polls, $(1 - w_d) g (w_1 - w_0)(G_{polls} + s - F) = -0.58$ in an unpolled district:
      +0.0064 Brier and +7.6;
-  3. the shift on district polls, $w_d s$, from $-0.72$ at $w_d = 0.28$ to $-1.13$ at $w_d = 0.44$, in 70
-     districts: +0.0153 Brier and +6.0;
+  3. the shift on district polls, $w_d s$, from $-0.72$ at $w_d = 0.28$ to $-1.13$ at $w_d = 0.44$ in the 70 polled
+     districts. Of these, 55 are among the scored contested races, with weights of 0.41 to 0.44, so they moved by
+     $-1.04$ to $-1.12$: +0.0153 Brier and +6.0;
   4. the narrower national spread, which moves no expected margin: +0.0013 Brier and no change in squared error.
 
   In this order, the third piece costs the most Brier although it moves the fewest districts. The pieces are
@@ -231,14 +236,18 @@ nothing. There were four runs on December 20, 2026, and every one is reported he
   3. The level, $w_i b \bar{L} = -0.59 \times w_i$, adds +0.0083 Brier and +4.1 in squared error. It is a uniform
      move toward the Republicans in a year when Democrats outran their polls.
 
-  Centred on 25 races instead, the tilt adds +0.0038 Brier and lowers the squared error by 3.0, and the level adds
-  +0.0086 and +4.2.
+  Centred on 25 races instead, the tilt adds +0.0041 Brier and lowers the squared error by 2.9, and the level adds
+  +0.0082 and +4.1. The two centrings differ in the fourth decimal of Brier.
 - **House residuals cluster by state:** After the national miss, region shocks and slope, the between-state sum of
   squares is 2,009 on the 162 contested races. No shuffle of residuals within region out of 20,000 reached it
   ($p < 0.0001$), and the same holds on all 417 races with a settled margin that were not uncontested. Six states
-  stand out among the contested races. Florida's 21 races ran 5.1 points more Republican than the rest of their
-  region, and New York's 11 ran 4.0 points more Republican. New Jersey's 4 races ran 8.6 points more Democratic,
-  Texas's 23 ran 3.1, Indiana's 2 ran 6.4 and North Carolina's 11 ran 3.3, the last with $p = 0.04$. With 25
+  stand out among the contested races. Each figure below is the gap between a state's mean residual and its
+  region's mean, the state included. Florida's 21 races ran 5.1 points more Republican than their region's mean,
+  and New York's 11 ran 4.0 points more Republican. New Jersey's 4 races ran 8.6 points more Democratic, Texas's 23
+  ran 3.1, Indiana's 2 ran 6.3 and North Carolina's 11 ran 3.3, the last with $p = 0.04$. Measured against the
+  rest of the region alone, the gaps are larger for states that make up much of their region: New York's is 7.6
+  (11 of the Northeast's 23 races) and Florida's 6.9. The p-values are the same either way, since one gap is a fixed
+  multiple of the other. With 25
   states holding two or more contested races, about 1.3 would fall below 0.05 by chance, so one or two of the six
   may be noise. North Carolina, close to the line, is the likeliest. In the run on all 417 races, 13 states are
   outliers against about 2.2 expected by chance.
@@ -247,9 +256,10 @@ nothing. There were four runs on December 20, 2026, and every one is reported he
   The redrawn states do not move one way, however: Florida went toward the Republicans, Texas and North Carolina
   toward the Democrats. Of the 20 largest district misses, 15 are in states with such a plan, against half of all
   162 contested races, and 16 had no polls, against two-thirds of all contested races. Were the 20 misses drawn
-  like any 20 contested races, 15 or more in such states would happen about 2% of the time, and 16 or more
-  unpolled about 14% of the time. Misses in one state are not independent, so the first figure likely overstates
-  how unusual the concentration is. New Jersey and New York, on unchanged maps, moved in opposite directions within one region. That looks more like a
+  at random from the 162 contested races, 15 or more in such states would happen about 1.5% of the time, and 16 or
+  more unpolled about 12% of the time. Misses in one state are not independent, so the first figure likely overstates
+  how unusual the concentration is. New Jersey and New York, on unchanged maps, moved in opposite directions within
+  one region. That looks more like a
   state shock, or like candidates, than like anything in the lean. Too much weight on a stale lean prior does not
   single out the outliers: their mean weight on polls, 0.08 to 0.22, is close to the 0.14 of all contested races,
   so nearly every contested House race rested mostly on its prior. Demographic swing cannot be separated from the
