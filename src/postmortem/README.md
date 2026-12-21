@@ -77,7 +77,7 @@ written outside `data/postmortem/`.
 1. **Chamber split, for all three versions:** The Brier half is the scorecard's existing split (`brier_attribution`
    in `scorecard.json`), copied as it is. The margin half applies the same Shapley rule to the mean squared error of
    the contested races with settled counts. With the layers in a set $S$ known, each race's error is
-   $e_i - \sum_{k \in S} \hat{\ell}_{ik}$, where $\hat{\ell}_{ik}$ is layer $k$'s realized 2026 value for race $i$
+   $`e_i - \sum_{k \in S} \hat{\ell}_{ik}`$, where $`\hat{\ell}_{ik}`$ is layer $k$'s realized 2026 value for race $i$
    (national miss, region shock, slope times lean) from that version's residuals, as in `scorecard_margins.layers()`.
    Each layer is credited its Shapley share of the fall in mean squared error, and what is left with all three known
    is the race-specific part. No simulation is needed.
@@ -106,10 +106,10 @@ written outside `data/postmortem/`.
    and the level.
 3. **State clustering in the House:** The residual is the polls and fundamentals version's error less the House
    national miss, the region shock and the slope times lean, using the layer values above. The statistic is the
-   between-state sum of squares within regions, $T = \sum_s n_s (\bar{r}_s - \bar{r}_{g(s)})^2$, where $g(s)$ is the
+   between-state sum of squares within regions, $`T = \sum_s n_s (\bar{r}_s - \bar{r}_{g(s)})^2`$, where $g(s)$ is the
    state's region. The residuals are shuffled within region 20,000 times (seed 20261220), and
    $p = (1 + N) / (1 + 20000)$, where $N$ is the number of shuffles with $T^* \ge T$. A state with at least two races is an outlier if its own two-sided
-   permutation p-value for $|\bar{r}_s - \bar{r}_{g(s)}|$ is below 0.05. The main run uses the 162 contested races. A
+   permutation p-value for $`|\bar{r}_s - \bar{r}_{g(s)}|`$ is below 0.05. The main run uses the 162 contested races. A
    secondary run uses every House race with a settled margin that was not uncontested, with the same layer values.
    Each outlier is listed beside four measures: its mean weight on polls, its mean poll count, its mean lean, and
    whether Loyola's redistricting site lists a finalized 2025-26 plan for it (from OP-6's watch file, not checked by
