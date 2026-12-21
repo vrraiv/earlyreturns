@@ -6,7 +6,7 @@
    A card that cannot go on for now carries `parked`: since when, why, what would unblock it, and when to look again
    (`revisit`, a month, every three months by default). The page's Parked list gathers them. */
 window.PLAN = {
-  version: "2026-12-18b",
+  version: "2026-12-20a",
 
   deadlines: [
     { id: "primaries", label: "Primaries model, first version", date: "2027-05-31", display: "May 2027", note: "Decided 2026-11-20 (PP-1): the track goes ahead, both parties." },
@@ -116,14 +116,18 @@ window.PLAN = {
             "The environment sat outside the range the fundamentals were trained on.",
             "Race-level spreads: check each layer's interval coverage, and whether each layer was needed at all.",
             "One poll source was not enough. The poll audit found gaps.",
-            "How the bias-adjusted version scored against face value."
+            "How the bias-adjusted version scored against face value.",
+            "Decided 2026-12-20: the list is an internal development note, `src/postmortem/LESSONS.md`, not a page for the site.",
+            "Each lesson gives the claim, the number, the source file and key, the track it points to, and what it rests on: a fact about the code or the pipeline, history together with 2026, or 2026 alone. A lesson found by reading the 2026 results is marked as suggested by 2026, since a change built on it is no longer blind on 2026.",
+            "A number that is not already in a committed file comes from `src/postmortem/lessons_checks.py`. Its rules are in the post-mortem README; they were written after the figures had been seen, and they say so.",
+            "Routing, decided the same day: the lessons go to the brainstorm (SC-5) and to the decision on changes (SC-6), and reach the other tracks from there. The track named on a lesson is a pointer for SC-6, not a hand-off. The post-mortem page (SI-4) and the electoral college freeze's check against the list (EC-9) now wait for SC-6."
           ],
           checklist: [
             { id: "a", text: "Each lesson has a number and a source file" },
             { id: "b", text: "Each lesson names the track it feeds" },
-            { id: "c", text: "Draft handed to the post-mortem page (SI-4)" }
+            { id: "c", text: "Draft handed to the post-mortem page (SI-4): moved to SC-6", done: true }
           ],
-          refs: ["src/postmortem/README.md"] },
+          refs: ["src/postmortem/README.md", "src/postmortem/LESSONS.md"] },
         { id: "SC-5", title: "Brainstorm: what to add to the model", kind: "session", phase: "p2", needs: ["SC-4"],
           why: "A wide list first, then a shortlist with a test for each idea.",
           details: [
@@ -142,7 +146,11 @@ window.PLAN = {
           why: "The brainstorm ends in a list of yes, no and test-first, not a wish list.",
           details: [
             "Rule: a change is adopted only if it beats the current model out of sample on history, with 2026 as a held-out check.",
-            "Record a yes, a no or a test-first for each candidate, with one line of reasoning."
+            "Record a yes, a no or a test-first for each candidate, with one line of reasoning.",
+            "From SC-4 (2026-12-20): the lessons reach the other tracks through this card. For each lesson, record the card that takes it, or that none does. The post-mortem page (SI-4) is written from the lessons list and these decisions."
+          ],
+          checklist: [
+            { id: "a", text: "Each lesson handed to a card, or closed" }
           ] }
       ]
     },
@@ -697,10 +705,11 @@ window.PLAN = {
             { id: "d", text: "Old links still load" }
           ],
           refs: ["src/site/build.py", "src/site/template.html", "data/final"] },
-        { id: "SI-4", title: "2026 post-mortem page", kind: "story", phase: "p2", needs: ["SC-4", "SI-2"],
+        { id: "SI-4", title: "2026 post-mortem page", kind: "story", phase: "p2", needs: ["SC-6", "SI-2"],
           why: "The lessons should be public and in plain terms.",
           details: [
             "What the forecast got right and wrong, drawn from the lessons list.",
+            "Moved 2026-12-20 from SC-4 to SC-6: the page is written after the decisions on the lessons, from the list (`src/postmortem/LESSONS.md`) and those decisions.",
             "Final numbers only.",
             "Decided at SI-1: not a page of its own. It is the written part of the scorecard page at `/2026/`."
           ],
@@ -890,12 +899,12 @@ window.PLAN = {
             "The five districts' 2024 winners are a display-only table in the site code, sourced from NBC News's results pages (National Election Pool data). The model never reads it, and the 2024 holdout stands. The board links to the primaries forecast once that is live."
           ],
           refs: ["ELECTORAL_COLLEGE.md", "src/site/landing.py"] },
-        { id: "EC-9", title: "Design freeze", kind: "milestone", phase: "p4", due: "May 2028", needs: ["EC-7", "EC-8", "EC-10", "EC-12", "SC-4"],
+        { id: "EC-9", title: "Design freeze", kind: "milestone", phase: "p4", due: "May 2028", needs: ["EC-7", "EC-8", "EC-10", "EC-12", "SC-6"],
           why: "After this the model only takes in new polls.",
           details: [
             "Backtest published on the site.",
             "Parameters frozen for the season.",
-            "Before the freeze, the design is checked against the 2026 lessons list (moved here from EC-1).",
+            "Before the freeze, the design is checked against the 2026 lessons list (moved here from EC-1). From SC-4 (2026-12-20): the check waits for the decisions on the lessons (SC-6), not for the list alone.",
             "From EC-4 (2026-11-21), to be scored once on 2024: the fixed weight on a state's polls, adopted provisionally, and a version of it with no pull in close states (prior within 10 points), which EC-4's results suggested. Each one's exact fit is written down before 2024 is opened (`ELECTORAL_COLLEGE.md`, section 13).",
             "Decided 2026-11-24: the joint Bayesian rival (EC-10) comes before the freeze. Both models meet 2024 at the same time, so neither is built after the other's 2024 score is known.",
             "From EC-7 (2026-11-24): 2024 is scored here, once, by the recipe EC-7 fixed and used on 2008 to 2020 (section 16 of the note), unchanged: the same scores, the same two benchmarks, the same six signs of a plainly wrong model, run by `src/model/pres_backtest.py`.",
