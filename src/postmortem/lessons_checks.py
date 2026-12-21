@@ -48,6 +48,7 @@ P_EDGES = [0.0, 0.02, 0.10, 0.50, 0.90, 0.98, 1.0001]   # 2% and 98% are the con
 COOK = {"Solid D": 3, "Safe D": 3, "Likely D": 2, "Lean D": 1, "Tilt D": 0.5, "Toss-up": 0, "Tossup": 0, "Tilt R": -0.5,
         "Lean R": -1, "Likely R": -2, "Solid R": -3, "Safe R": -3}   # as in scorecard_margins.py
 INDEPENDENT_SENATE = ["ID", "NE", "SD"]          # checked against dside == "I" in the frozen table
+THREE_WAY_SENATE = ["MT"]                        # forecast.py:86 MULTI_CANDIDATE: best non-Republican, raw polls, no prior
 
 
 def rnd(x, k=4):
@@ -80,7 +81,7 @@ def frames():
     sf = F.races(V, "senate")
     sm = pd.read_csv(F.SCORECARD / "margins_senate.csv")   # unrounded; scorecard.json's copy is to two decimals
     sr = pd.DataFrame(sc["senate"]["races"]).set_index("race_key")
-    sen = sf.merge(sm[["race_key", "margin", "settled"]], on="race_key", how="left")
+    sen = sf.merge(sm[["race_key", "margin", "settled", "dside_candidate"]], on="race_key", how="left")
     sen["actual"] = sen.margin.where(sen.settled.fillna(False).astype(bool))
     sen["contested"] = sen.race_key.map(sr.contested).astype(bool)
     sen["y"], sen["p"] = sen.race_key.map(sr.y), sen.race_key.map(sr[V])
@@ -218,6 +219,15 @@ def independents(sen, hou):
            "senate_negative_errors": c[c.err < 0].state.tolist(),
            "senate_slope_on_lean": {k: dict(zip(("slope", "se", "n"), (*map(rnd, slope(x)), int(len(x)))))
                                     for k, x in (("contested", c), ("without_independents", cd), ("without_idaho", c[c.state != "ID"]))}}
+    # added December 20, 2026, after the third run: the three-way race the forecast handled by its own rule. It stays
+    # inside "without_independents" above (its dside is D in the frozen table); no set defined in the rules changes.
+    tw = c[c.state.isin(THREE_WAY_SENATE)]
+    rest = cd[~cd.state.isin(THREE_WAY_SENATE)]
+    out["senate_three_way"] = {"races": [{"race": r.race_key, "democratic_nominee": r.dem, "scored_against": r.dside_candidate,
+                                          "prior": rnd(r.prior, 2), "poll_avg": rnd(r.poll_avg, 2), "n_polls": int(r.n_polls),
+                                          "poll_weight": rnd(r.poll_weight, 3), "mu": rnd(r.mu, 2), "actual": rnd(r.actual, 2),
+                                          "error": rnd(r.err, 2)} for r in tw.itertuples()],
+                               "other_races": {"n": int(len(rest)), "mean": rnd(rest.err.mean()), "sd": rnd(rest.err.std(ddof=1))}}
     es = F._j(F.OUT / "error_split.json")["bias_pieces"]["senate"]
     rr = pd.DataFrame(es["races"])
     rr["dside"] = rr.race.map(sen.set_index("race_key").dside)
@@ -436,7 +446,9 @@ def poll_audit(sen):
 
 def direction(sen, hou):
     out = {}
-    for ch, df in (("house", hou), ("senate", sen)):
+    # the House set is the races that were not fixed (chosen December 20, 2026, after the third run, which had counted
+    # the 18 fixed seats: they have no forecast to be right or wrong)
+    for ch, df in (("house", hou[hou.unfixed]), ("senate", sen)):
         d = df[df.y.notna() & df.p.notna()].copy()
         d["band"] = pd.cut(d.p, P_EDGES, right=False)
         out[ch] = {"n": int(len(d)),

@@ -19,6 +19,28 @@ Each lesson has five parts.
 A lesson marked *suggested by 2026* was found by reading the 2026 results. A change built on it is no longer blind
 on 2026, so it has to pass on the cycles before 2026, with 2026 as a check that has already been seen.
 
+| | Lesson | Rests on | Suggested by 2026 | Points to |
+|---|---|---|---|---|
+| 1 | The national miss, against the polls and against the historical bias | History and 2026 | Yes | CM-7, CM-6 |
+| 2 | The bias adjustment, piece by piece | 2026 alone | Yes | CM-7 |
+| 3 | House districts moved more than assumed | History and 2026 | Yes | CM-4, CM-6 |
+| 4 | The chambers moved alike without the independent races | 2026 alone, history for the correlation | Yes | CM-3, CM-8 |
+| 5 | Races with an independent | 2026 alone, code for the House rules | Yes | CM-9, CM-6, CM-7, OP-2 |
+| 6 | One-sided upsets, and incumbents | 2026 alone | Yes | CM-4 |
+| 7 | Same-state error in the House | History and 2026 | No | CM-2 |
+| 8 | Race-level spread by group | 2026 alone, some history | Yes | CM-6 |
+| 9 | District polls helped | 2026 alone | Yes | CM-6, CM-5 |
+| 10 | The fundamentals helped | History and 2026 | No | CM-6, EC-3 |
+| 11 | A second poll source | Code, 2026 alone for the scores | No | OP-2, DA-10 |
+| 12 | Scoring rules | Code | No | OP-4, OP-5 |
+| 13 | Two scores, and joint outcomes | Code | No | CM-1 |
+| 14 | What held up | 2026 alone | Yes | CM-10, CM-7 |
+
+The list covers the House and the Senate. It has nothing on governors, since the 2026 governor forecast has not been
+scored yet (GV-5). The electoral college design is checked against this list at its freeze (EC-9), after SC-6. A
+reviewer's reading, which SC-6 can confirm or drop, is that lessons 1, 2, 8, 10, 11 and 13 carry to a presidential
+model, and that lessons 3, 5, 6 and 7 concern districts, congressional incumbency or independents and do not.
+
 ## Limits of this list
 
 Before the lessons, it is necessary to make clear how much one cycle can show. There are three limits.
@@ -118,9 +140,11 @@ results.
 
 ### 5. The forecast has no good rule for a race between one major-party candidate and an independent
 
-- **Claim:** In the Senate, polls of an independent against a Republican overstated the independent in all three such
-  races, and the forecast trusted them as it would polls of a Democrat. In the House, the forecast has no rule for an
-  independent who is the main challenger, and in Alaska it modelled the wrong contest.
+- **Claim:** In the three Senate races with an independent against a Republican and no Democrat, the polls
+  overstated the independent, and the forecast trusted them as it would polls of a Democrat. A fourth race, with a
+  Democrat also on the ballot, went through the forecast's rule for three-way races and missed by little. In the
+  House, the forecast has no rule for an independent who is the main challenger, and in Alaska it modelled the wrong
+  contest.
 - **Numbers:** With $\mu_i = w_i \cdot \text{poll}_i + (1 - w_i) \cdot \text{prior}_i$:
 
   | Race | Prior | Poll average (polls) | $w$ | $\mu$ | Result | Error | Prior's error |
@@ -131,26 +155,32 @@ results.
 
   These are the only contested Senate races with a negative error, against a mean of $+6.06$ in the other 24. None of
   the three had a Democratic nominee, so whether the independent stood in for a party does not separate them. In
-  Alaska's House race the forecast matched the Democratic nominee, who finished third, and averaged three August
+  Montana an independent finished second and the Democratic nominee third. The forecast's rule for three-way races
+  took the raw poll margin of the best candidate who is not a Republican, at a weight of 1 and with no prior: six
+  polls at $-12.4$ against a result of $-10.4$, an error of $+2.0$. Montana's polls understated the independent by
+  2.0, where the polls in the three races above overstated theirs by 4.2 to 19.2, and where polls understated the
+  Democratic side by 5.4 on average in the other races with two or more polls. In Alaska's House race the forecast matched the Democratic nominee, who finished third, and averaged three August
   polls at $-65.9$. The frozen poll file held five two-candidate polls of the independent against the Republican,
   from $-14.0$ to $-2.0$. The forecast's expected margin was $-23.8$ and the scored margin $-2.7$, the sixth-largest
   error of the 417 House races that were not fixed, in a race left out of the contested set at a probability of
   0.3%. California's 6th, handled by hand as a special case, missed by 4.9. In two seats with no Republican, an
   independent finished second to a Democrat; the forecast had fixed both as Democratic.
-- **Source:** `checks` → `independents`; `src/model/forecast.py:245` and `:280` for the Senate rule, `:315` for the
-  House rule.
-- **Rests on:** 2026 alone for the Senate pattern, on three races. Code for the House rules. Suggested by 2026, and
-  raised by the owner. The three races also drive lesson 4, the Senate slope in lesson 8 and the tilt in lesson 2.
-- **Points to:** CM-9, which sets candidates and special cases for 2028, and CM-6, CM-7 and OP-2. A Senate rule needs a test on earlier
-  races with an independent, and whether the Senate history holds enough of them has not been checked.
+- **Source:** `checks` → `independents`, `polled`; `src/model/forecast.py:245` and `:280` for the Senate rule, `:86`
+  for the three-way rule, `:315` for the House rule.
+- **Rests on:** 2026 alone for the Senate pattern, on three races and one. Code for the House rules. Suggested by
+  2026, and raised by the owner. The three races also drive lesson 4, the Senate slope in lesson 8 and the tilt in
+  lesson 2.
+- **Points to:** CM-9, which sets candidates and special cases for 2028, and CM-6, CM-7 and OP-2. A Senate rule needs
+  a test on earlier races with an independent, and whether the Senate history holds enough of them has not been
+  checked.
 
-### 6. Every upset went to Democrats, and most of the excess is the shared shift, not incumbency
+### 6. Every upset went to Democrats, and Republican incumbents did only a little worse than open seats
 
 - **Claim:** The House upsets were one-sided because the whole map moved one way. Republican incumbents in modestly
   Republican seats lost far more often than expected, but in margin terms they did only a little worse than open
   seats in the same band.
-- **Numbers:** There were 29 upsets against 22.2 expected. All 231 Democratic favourites won, and 29 of the 204
-  Republican favourites lost. Districts given a Democratic chance of 2% to 10% went Democratic 9 times in 71 against
+- **Numbers:** There were 29 upsets against 22.2 expected. Among the 417 House races with a forecast, all 214
+  Democratic favourites won and 29 of the 203 Republican favourites lost. Districts given a Democratic chance of 2% to 10% went Democratic 9 times in 71 against
   3.4 expected. In contested seats from R+2 to R+12, Republican incumbents lost 26 of 86 against 11.5 expected, and
   open seats 10 of 32 against 7.2. In margin, those incumbents ran 1.7 points (SE 1.0) worse than the open seats.
   Across all two-party districts, Democratic incumbents ran 2.2 points (SE 0.8) worse against the forecast than open
@@ -210,7 +240,7 @@ results.
   for the plain poll average, and the three called 35, 38 and 38 winners. In the 27 with two or more polls the RMSEs
   are 11.63, 9.38 and 7.39 and the winners called 17, 18 and 22. The prior's errors have an SD of 7.8 in polled
   districts against 5.1 in unpolled ones. The poll average's error and the prior's correlate at 0.57, where the
-  forecast's blend assumes they are independent. The weight on district polls was 0.41 to 0.43. In the 24 Senate
+  forecast's blend assumes they are independent. The weight on district polls averaged 0.41 with one poll and 0.43 with two or more. In the 24 Senate
   races with two or more polls, the forecast and the plain poll average are level at 6.31 and 6.38.
 - **Source:** `checks` → `polled`; `scorecard` → `margins.by_polls`.
 - **Rests on:** 2026 alone, on 55 and 27 districts. Suggested by 2026. No weight on polls was fitted to these
@@ -224,7 +254,8 @@ results.
 - **Numbers:** The fundamentals put the national margin at D+10.4 and the polls at D+9.0, against D+14.5: misses of
   4.09 and 5.53. Over the 13 cycles from 1998 to 2022 the fundamentals' leave-one-out error and the generic-ballot
   miss correlate at 0.05, and the blend's RMSE is 3.06 against 3.97 for the polls and the 2.98 the forecast assumed.
-  Approval, at 35.6, was inside the fitted range of 29.6 to 67.2. Gas prices, at +29.3%, were outside a maximum of
+  Approval, at 35.6 once the aggregators' 36.8 is put on Gallup's scale, was inside the fitted range of 29.6 to
+  67.2. Gas prices, at +29.3%, were outside a maximum of
   +25.5%, and the specification with gas prices was closer, at D+10.8, than the one without, at D+8.6.
 - **Source:** `checks` → `fundamentals`; `data/final/national_inputs.json`; `data/final/fundamentals.json` →
   `all_1962_2022.range_check`, `top`.
@@ -289,7 +320,7 @@ results.
   - **Version:** polls and fundamentals scored best of the three in both chambers, narrowly: 0.0726 against 0.0740 in
     the Senate and 0.127 against 0.132 in the House.
   - **Senate upsets:** 3 against 3.9 expected, all three to Democrats.
-  - **Safe calls:** all 294 races given a chance below 2% or above 98% went as called.
+  - **Safe calls:** all 276 forecast races given a chance below 2% or above 98% went as called.
   - **Ordering:** on tau-b the forecast is at 0.869, level with Cook's ratings at 0.874 and well ahead of lean
     alone at 0.761. The scorecard's lead in pairs ordered correctly, 93.4% against 90.3%, comes from Cook's 52 tied pairs,
     which count as half. Cook had 8 pairs wrong and the forecast 23.

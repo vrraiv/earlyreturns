@@ -231,6 +231,15 @@ Every run of the script is reported in this README. The scratch figures from the
 script's in the results, and a difference between them is reported, not tuned away. A definition above changes only
 with the owner's agreement, and the change is recorded with its date.
 
+Two additions were made on December 20, 2026, after the third run, when a review of the draft lessons list found two
+gaps. Both are reported as the fourth run. First, block 1 also reports Montana's three-way race, in which an
+independent finished second and the Democratic nominee third. The forecast handled that race by its own rule
+(`forecast.py:86`): the best candidate who is not a Republican against the Republican, on raw polls, with no prior.
+Montana stays inside the 24 races "without an independent", since the frozen table codes its Democratic side as `D`,
+and no set defined above changes. Second, block 10's House counts are restricted to the 417 races that were not
+fixed. Rule 10 had not named the set, and the third run had counted the 18 fixed seats, which have no forecast to be
+right or wrong.
+
 ## Findings
 
 - **National environment:** Every version scores best in the House at about D+15 and in the Senate at D+11 to D+14.
@@ -408,7 +417,7 @@ of [`LESSONS.md`](LESSONS.md).
 ## Checks for the lessons list (SC-4)
 
 These results come from `lessons_checks.py` under the rules set out above. They describe the forecast and adopt
-nothing, and the lessons drawn from them are in [`LESSONS.md`](LESSONS.md). There were three runs on December 20,
+nothing, and the lessons drawn from them are in [`LESSONS.md`](LESSONS.md). There were four runs on December 20,
 2026.
 
 1. The first run stopped at the gates and wrote nothing. Five comparisons failed for two reasons, both in how the
@@ -417,17 +426,21 @@ nothing, and the lessons drawn from them are in [`LESSONS.md`](LESSONS.md). Ther
    computed. The script now reads `margins_senate.csv` and `poll_audit.json`.
 2. The second run passed all 23 comparisons behind the eight gates and wrote `lessons_checks.json`.
 3. The first two runs used the machine's own Python. A third, in the project's environment, wrote an identical file.
+4. A fourth run followed the two additions recorded under the rules: Montana's row in block 1, and block 10's House
+   counts on the 417 races that were not fixed. Block 10's House counts changed, and nothing else in the output did.
 
-Of the 79 scratch figures from the two reviews, 73 agree with the script at the precision they were quoted to. The
-six that differ are listed in the `scratch` block of the output. Three are rounding in the last digit. The other
-three are these:
+Of the 79 scratch figures from the two reviews, 72 agree with the script at the precision they were quoted to. The
+seven that differ are listed in the `scratch` block of the output. Three are rounding in the last digit. The other
+four are these:
 
 - The residual RMS of the 24 Senate races without an independent is 3.21 about their own mean. The scratch figure,
   3.28, was their SD with a divisor of 23, which block 1 also reports.
 - The standard error on Republican incumbents from R+2 to R+12 is 1.01, not 0.99, since the script's clustered errors
   carry a small-sample correction that the scratch computation did not.
-- All 231 Democratic favourites in the House won. The scratch figure was 235, and the set behind it could not be
-  reconstructed.
+- All 214 Democratic favourites among the House races with a forecast won. The scratch figure was 235, and the set
+  behind it could not be reconstructed. With the 17 seats fixed as Democratic the count is 231.
+- Beyond 2% and 98%, 276 calls across the two chambers were right. The scratch figure, 294, counted the 18 fixed
+  House seats.
 
 The standard errors on the 2026 lean bands are clustered by state, as the rules say, and are larger than the simple
 ones a review had quoted.
@@ -449,6 +462,14 @@ ones a review had quoted.
   not fixed, in a race the contested rule left out at a probability of 0.3%. California's 6th, which the forecast
   handled as a special case, missed by 4.9. Massachusetts's 1st and Pennsylvania's 3rd were fixed as Democratic, and
   Democrats won both.
+- **Montana:** The Senate had a fourth race in which an independent was the main challenger. In Montana the
+  independent finished second and the Democratic nominee third, and the forecast used its rule for three-way races:
+  the raw poll margin of the best candidate who is not a Republican, at a weight of 1 and with no prior. Its six polls
+  averaged $-12.4$ and the result, scored against the independent, was $-10.4$, an error of $+2.0$. The other 23
+  races with a Democrat on the Democratic side missed by 6.24 on average. Montana's polls understated the
+  independent by 2.0. In the races with two or more polls and no independent on the Democratic side, the polls
+  understated the Democratic side by 5.4 on average, and in the three two-candidate races they overstated the
+  independent by 4.2 to 19.2.
 - **Chamber scale:** With $E = 4.90$ the error on the national House margin, the Senate races without an independent
   moved $6.06 / 4.90 = 1.24$ points per point of $E$, against an assumed 1.11. Contested House districts moved
   $6.44 / 4.90 = 1.31$ against an assumed 0.78, and all districts that were not fixed moved 1.09. The Senate was close
@@ -497,15 +518,17 @@ ones a review had quoted.
   at least that one is partly an artifact of the rule. Of the 115 House margins with both an official and a Wikipedia
   figure, 111 agree within 0.5 points. The others are the two Louisiana runoffs, Alabama's 5th, where the two totals
   differ by exactly 10,000 votes, and New York's 5th. A scripted official source was found for 8 of the 17 Senate
-  states tried, and 49 House counts carry a certified flag.
+  states tried. In `margins_house.csv`, 49 House counts carry a certified flag; the scorecard's tally of sources
+  lists 48 as official and certified.
 - **Poll audit by race:** Adding the probable gaps lowers the summed squared error over the 35 Senate races by 358.
   Idaho accounts for 139 of that, Louisiana for 85, Rhode Island for 70 and Kentucky for 61, together 99.4%. Louisiana
   and Kentucky had no polls in VoteHub and Idaho had one. With Idaho's change left out, the RMSE is 6.81, not 6.51.
   Removing the blocklisted polls raises the RMSE from 7.26 to 7.34, since the fabricated polls happened to pull
   Mississippi toward its result.
-- **Direction and ordering:** Every miss went one way. All 231 Democratic favourites in the House won, and 29 of the
-  204 Republican favourites lost. Districts given a Democratic chance of 2% to 10% went Democratic 9 times in 71,
-  against 3.4 expected. Beyond 2% and 98%, all 294 calls across the two chambers were right. In the Senate ordering,
+- **Direction and ordering:** Every miss went one way. Among the 417 House races with a forecast, all 214
+  Democratic favourites won, and 29 of the 203 Republican favourites lost. Districts given a Democratic chance of 2%
+  to 10% went Democratic 9 times in 71, against 3.4 expected. Beyond 2% and 98%, all 276 calls across the two
+  chambers were right. In the Senate ordering,
   the forecast got 328 of 351 pairs right and 23 wrong. Cook's ratings got 291 right and 8 wrong, with 52 tied, and
   the scorecard's measure counts a tie as half. The 93.4% against 90.3% is therefore an effect of the ties. On tau-b,
   which adjusts for them, Cook is at 0.874, the forecast at 0.869 and lean alone at 0.761.
