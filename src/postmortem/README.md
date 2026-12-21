@@ -13,7 +13,7 @@ python src/postmortem/house_2026_breakdown.py    # seconds
 python src/postmortem/history_context.py         # seconds
 python src/postmortem/state_error.py             # ~5 min; --no-sim skips the 2026 simulations
 python src/postmortem/error_split.py             # ~5 min; --no-sim skips the Brier steps
-python src/postmortem/lessons_checks.py          # seconds; stops if a stored number fails to reproduce
+python src/postmortem/lessons_checks.py          # ~1 min; stops if a stored number fails to reproduce
 ```
 
 The findings below use the final scorecard of December 20, 2026, on which every race is called and every scored count
@@ -437,8 +437,7 @@ of [`LESSONS.md`](LESSONS.md).
 ## Checks for the lessons list (SC-4)
 
 These results come from `lessons_checks.py` under the rules set out above. They describe the forecast and adopt
-nothing, and the lessons drawn from them are in [`LESSONS.md`](LESSONS.md). There were four runs on December 20,
-2026.
+nothing, and the lessons drawn from them are in [`LESSONS.md`](LESSONS.md). There were four runs on December 20, 2026 and two more on December 21.
 
 1. The first run stopped at the gates and wrote nothing. Five comparisons failed for two reasons, both in how the
    script read its inputs. It took the Senate margins from `scorecard.json`, which holds them to two decimals, and it
@@ -448,6 +447,10 @@ nothing, and the lessons drawn from them are in [`LESSONS.md`](LESSONS.md). Ther
 3. The first two runs used the machine's own Python. A third, in the project's environment, wrote an identical file.
 4. A fourth run followed the two additions recorded under the rules: Montana's row in block 1, and block 10's House
    counts on the 417 races that were not fixed. Block 10's House counts changed, and nothing else in the output did.
+5. A fifth run on December 21, 2026 added the outlier audit. The other blocks did not change.
+6. A sixth run the same day added four figures that the corrected list quotes: the poll audit's gross fall and rise and
+   the four races' share of the fall, and the interval and leave-one-cycle-out range of the fundamentals'
+   correlation. Nothing else changed.
 
 Of the 79 scratch figures from the two reviews, 72 agree with the script at the precision they were quoted to. The
 seven that differ are listed in the `scratch` block of the output. Three are rounding in the last digit. The other
@@ -487,20 +490,24 @@ ones a review had quoted.
   the raw poll margin of the best candidate who is not a Republican, at a weight of 1 and with no prior. Its six polls
   averaged $-12.4$ and the result, scored against the independent, was $-10.4$, an error of $+2.0$. The other 23
   races with a Democrat on the Democratic side missed by 6.24 on average. Montana's polls understated the
-  independent by 2.0. In the races with two or more polls and no independent on the Democratic side, the polls
-  understated the Democratic side by 5.4 on average, and in the three two-candidate races they overstated the
-  independent by 4.2 to 19.2.
+  independent by 2.0. In the races with two or more polls and no independent on the Democratic side, the polls understated the Democratic side by 5.4 on average, or 5.6 without Montana itself, and in the three
+  two-candidate races they overstated the independent by 4.2 to 19.2. Montana's prior missed by only 0.1.
 - **Chamber scale:** With $E = 4.90$ the error on the national House margin, the Senate races without an independent
   moved $6.06 / 4.90 = 1.24$ points per point of $E$, against an assumed 1.11. Contested House districts moved
-  $6.44 / 4.90 = 1.31$ against an assumed 0.78, and all districts that were not fixed moved 1.09. The Senate was close
-  to its assumed scale and the House was not. The Senate's mean miss was 0.94 of the contested House's, where the
-  forecast assumed 1.41.
+  $6.44 / 4.90 = 1.31$ against an assumed 0.78, and all districts that were not fixed moved 1.09. The Senate's mean miss was 0.94 of the contested House's, where the forecast assumed 1.41.
+
+  **Correction, December 21, 2026:** These ratios are not responses to the national error, as this paragraph first
+  implied. They divide each chamber's whole miss by $E$, and part of the House's miss, the term $c$ below, would be
+  there at $E = 0$. Unpolled contested districts would have missed by 2.4 points with the national margin known
+  exactly.
 - **The House's shared error:** The mean House error splits as $\bar{e}_H = g E + c$. On the contested races that is
   $6.44 = 0.783 \times 4.90 + 2.60$, and on all races that were not fixed $5.36 = 3.84 + 1.52$. The simulation draws
   only the first term. In history the district model's mean residual by cycle, given the true national vote, has an SD
   of 1.73 in sample and 1.55 leaving each year out, over ten cycles. Had it been drawn, the shared House SD would have
-  been $\sqrt{(0.783 \times 2.98)^2 + 1.55^2} = 2.80$, not 2.33, and the miss on all districts 1.9 SDs, not 2.3. The
-  2026 value of $c$ on all districts, 1.52, is about one SD of that series.
+  been $\sqrt{(0.783 \times 2.98)^2 + 1.55^2} = 2.80$, not 2.33, and the miss on all districts 1.9 SDs, not 2.3. The 2026 value of $c$ on all districts, 1.52, is about one SD of that series.
+
+  **Correction, December 21, 2026:** The in-sample 1.73 comes from the version of the district fit that holds the
+  national slope at 1, not from the fit the forecast used. The 1.55 is from the free fit and stands.
 - **Loading by lean:** Refitted on history, the national loading is 0.94 (SE 0.09) in the 1,906 district-elections
   with a lean of 20 points or less, and 0.61 (SE 0.05) in the 1,846 beyond it. The cut at 20 was chosen after the
   results. At 12 the two are 0.93 and 0.71, and at 30 they are 0.86 and 0.56, so the direction does not depend on the
@@ -521,6 +528,11 @@ ones a review had quoted.
   the unpolled ones, where the prior is the forecast. The polled districts missed by more because they are the
   districts in which the prior is weakest, not because the polls misled. In the 24 Senate races with two or more polls the forecast and the plain poll average are level, at 6.31
   and 6.38.
+
+  **Correction, December 21, 2026:** The last reading above rests on three districts, California's 22nd and Texas's
+  15th and 28th. Without them the prior's error SD in polled districts is 5.3, the RMSEs are 8.20, 6.92 and 6.68, and
+  the residual RMS is 4.1 against an assumed 5.7. On the median absolute deviation, polled and unpolled districts are
+  level at 5.4 and 5.3 with nothing left out.
 - **Fundamentals against polls:** Over the 13 cycles from 1998 to 2022, the fundamentals' leave-one-out error and the
   generic-ballot miss correlate at 0.05, and at $-0.10$ over the 7 midterms. The RMSEs are 3.97 for the polls, 4.35
   for the fundamentals and 3.06 for the blend at the frozen weight, against the 2.98 the forecast assumed for the
@@ -552,6 +564,15 @@ ones a review had quoted.
   the forecast got 328 of 351 pairs right and 23 wrong. Cook's ratings got 291 right and 8 wrong, with 52 tied, and
   the scorecard's measure counts a tie as half. The 93.4% against 90.3% is therefore an effect of the ties. On tau-b,
   which adjusts for them, Cook is at 0.874, the forecast at 0.869 and lean alone at 0.761.
+
+- **Outlier audit:** Of 34 findings, 19 hold, 10 are fragile and 5 are unresolved. The scratch run that came first had 38
+  findings; four that no lesson uses were left out here, and the verdicts agree on all but one. The bias-adjusted
+  version's worse squared error in the Senate moved from unresolved to holding, with the lower end of its interval at
+  $+0.3$ in place of $-0.3$, so it is borderline. The two chambers' misses, the House's leftover error, the
+  bias-adjusted version's worse Brier and the state clustering all hold. The clustering's $p$ stays below 0.001 without
+  the nine largest residuals and is 0.016 without Florida, its highest value on leaving out one state. The findings on
+  polled districts, upsets and incumbents mostly do not hold. Three districts, California's 22nd and Texas's 15th and
+  28th, carry 25% of the House's squared error about its mean and all of its excess kurtosis.
 
 ## What changed with the final counts
 

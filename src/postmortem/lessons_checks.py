@@ -13,6 +13,7 @@ computations, and agreed with the owner before this script was written. Describe
   scoring          scored margins against party-total margins; official against Wikipedia counts; Louisiana's row
   poll_audit       the Senate poll audit's change in squared error, by race
   direction        Democratic wins against expected by probability band; ordering pairs for the forecast and for Cook
+  outliers         does each finding rest on a few races? outlier_audit.py, about a minute (added December 21, 2026)
   scratch          the reviews' scratch figures beside this script's (a difference is reported, not tuned away)
 
 Reads data/final/, data/scorecard/, data/postmortem/, data/interim/ and the frozen VoteHub snapshot. No simulation and
@@ -34,6 +35,7 @@ from scipy import stats
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import frozen as F  # noqa: E402
+import outlier_audit  # noqa: E402
 
 V = "polls_fundamentals"
 TOL = 1e-6
@@ -371,9 +373,13 @@ def fundamentals(fd, loo, spec, sc):
     ni = F._j(F.FINAL / "national_inputs.json")
     w = ni["fund_weight_on_polls"]
     mt = j[j.midterm == 1]
+    r_all = j.fund_err_d.corr(j.poll_miss)
+    one_out = [j[j.year != y].fund_err_d.corr(j[j.year != y].poll_miss) for y in j.year]
+    half = 1.96 / np.sqrt(len(j) - 3)                    # Fisher z
     actual = sc["margins"]["national"]["house_vote_margin"]
     return {"elections_fitted": int(len(fd)), "specifications": [{"vars": t["vars"], "loo_rmse": rnd(t["loo_rmse"], 3)} for t in loo],
-            "cycles": int(len(j)), "corr": rnd(j.fund_err_d.corr(j.poll_miss), 3),
+            "cycles": int(len(j)), "corr": rnd(r_all, 3),
+            "corr_interval_95": [rnd(np.tanh(np.arctanh(r_all) + k * half), 3) for k in (-1, 1)], "corr_leaving_one_cycle_out": [rnd(min(one_out), 3), rnd(max(one_out), 3)],
             "midterms": int(len(mt)), "corr_midterms": rnd(mt.fund_err_d.corr(mt.poll_miss), 3),
             "rmse": {"polls": rnd(rmse(j.poll_miss), 3), "fundamentals": rnd(rmse(j.fund_err_d), 3),
                      "blend": rnd(rmse(w * j.poll_miss + (1 - w) * j.fund_err_d), 3), "weight_on_polls": rnd(w, 3),
@@ -437,7 +443,8 @@ def poll_audit(sen):
     return {"n": int(n), "sum_sq_change_with_gaps": rnd(tot, 1),
             "largest_four": [{"race": r.race, "change": rnd(r.d_gaps, 1), "share": rnd(r.d_gaps / tot, 3), "n_votehub": int(r.n_votehub),
                               "n_wikipedia": int(r.n_wikipedia)} for r in top.itertuples()],
-            "largest_four_share": rnd(top.d_gaps.sum() / tot, 3),
+            "largest_four_share": rnd(top.d_gaps.sum() / tot, 3), "gross_fall": rnd(a.d_gaps[a.d_gaps < 0].sum(), 1), "gross_rise": rnd(a.d_gaps[a.d_gaps > 0].sum(), 1),
+            "largest_four_share_of_gross_fall": rnd(top.d_gaps.sum() / a.d_gaps[a.d_gaps < 0].sum(), 3),
             "rmse": {"as_frozen": rnd(np.sqrt(base / n), 3), "with_gaps": rnd(np.sqrt((base + tot) / n), 3),
                      "with_gaps_idaho_unchanged": rnd(np.sqrt((base + a[a.race != "2026|ID|S|regular"].d_gaps.sum()) / n), 3),
                      "without_blocklisted": rnd(np.sqrt((base + a.d_blocklist.sum()) / n), 3)},
@@ -583,6 +590,8 @@ def main():
          "house_shared": house_shared(hou, sc, hist), "spread": spread(sen, hou), "polled": polled(sen, hou),
          "fundamentals": fundamentals(fd, loo, spec, sc), "national_miss": national_miss(sc), "scoring": scoring(hou, sc),
          "poll_audit": poll_audit(sen), "direction": direction(sen, hou)}
+    print("outlier audit:")
+    R["outliers"] = outlier_audit.run(sen, hou, sc, audit_races(), LEFT_OUT)
     R["scratch"] = scratch(R)
     diff = [r for r in R["scratch"] if not r["agrees_at_scratch_precision"]]
     print(f"scratch figures: {len(R['scratch'])} compared, {len(diff)} differ")
