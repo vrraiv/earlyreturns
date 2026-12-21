@@ -1,10 +1,14 @@
 """Watch for changes to the states' congressional maps before 2028 (OP-6; SPECIALS.md, section 6).
 
 Two sources, checked weekly:
-  - Wikipedia's "2027–2028 United States redistricting" and "2025–2026 United States redistricting" pages: each
-    state's own section (its text with the references taken out), the group of sections it sits in
-    ("Finalized redistricting plans", "Potential expansion", ...), and what the page says of the state outside
-    that section (every paragraph line and table row that names it);
+  - Wikipedia's "2025–2026 United States redistricting" page: each state's own section (its text with the references
+    taken out), the group of sections it sits in ("Finalized redistricting plans", ...), and what the page says of
+    the state outside that section (every paragraph line and table row that names it);
+  - Wikipedia's "2028 United States House of Representatives elections" page, its section "Mid-decade redistricting
+    changes" alone: each state's row in the section's table, the row's status ("Pending legislative action", ...) as
+    its group, and what the rest of the section says of the state. Until December 15, 2026 this was a page of its
+    own, "2027–2028 United States redistricting", which Wikipedia's editors then took down (its columns keep the
+    prefix w2728);
   - All About Redistricting (Loyola Law School): the time each state's page was last modified. Only the times and
     the links are kept, never its text: the site states no licence for reuse.
 
@@ -47,7 +51,8 @@ OUT = ROOT / "data/interim/redistricting_watch.csv"
 CI = ROOT / "ci_out"
 SOURCE = "redistricting_watch"
 WIKI_API = "https://en.wikipedia.org/w/api.php"
-PAGES = {"w2728": "2027–2028 United States redistricting", "w2526": "2025–2026 United States redistricting"}
+PAGES = {"w2728": "2028 United States House of Representatives elections", "w2526": "2025–2026 United States redistricting"}
+SECTION = {"w2728": "Mid-decade redistricting changes"}                  # read this level-2 section only, by table row
 LLS_API = "https://redistricting.lls.edu/wp-json/wp/v2/state?per_page=100&_fields=slug,modified,link"
 STATES = [s for s in STATE_ABBR if s != "District of Columbia"]
 STATUSES = ("2026_lines", "in_doubt", "new_lines")
@@ -102,6 +107,46 @@ def state_sections(wikitext):
     return out
 
 
+def section_text(wikitext, heading):
+    """One level-2 section's wikitext, or None if the page has no such section."""
+    m = re.search(rf"^==\s*{re.escape(heading)}\s*==\s*$(.*?)(?=^==[^=]|\Z)", wikitext, flags=re.S | re.M)
+    return m.group(1) if m else None
+
+
+def row_state(row):
+    """The state a table row is about: the one its first cell, a row header, links to or names."""
+    if not row or not row[0].startswith("!"):
+        return None
+    head = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]|]*)\]\]", r"\1", prose(row[0]))
+    head = head.lstrip("!").split("|")[-1].strip()
+    return head if head in STATES else None
+
+
+def cell_text(cell):
+    """What a table cell shows: its attributes, links and templates reduced to their last part."""
+    t = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]|]*)\]\]", r"\1", prose(cell).lstrip("|"))
+    while re.search(r"\{\{[^{}]*\}\}", t):
+        t = re.sub(r"\{\{([^{}]*)\}\}", lambda m: m.group(1).split("|")[-1], t)
+    return re.sub(r"^\s*(?:[\w-]+\s*=\s*(?:\"[^\"]*\"|\S+)\s*)+\|?", "", t).strip()
+
+
+def state_rows(wikitext):
+    """{state: (status, text)}: every table row headed by a state's name, with its second cell as the status."""
+    out, row, in_table = {}, [], False
+    for line in wikitext.split("\n"):
+        s = line.strip()
+        if s.startswith("{|"):
+            in_table, row = True, []
+        elif in_table and (s.startswith("|-") or s.startswith("|}")):
+            state = row_state(row)
+            if state:
+                out[state] = (cell_text(row[1]) if len(row) > 1 else "", prose(" ".join(row)))
+            row, in_table = [], not s.startswith("|}")
+        elif in_table and s:
+            row.append(s)
+    return out
+
+
 def name_pattern(state):
     """The state's name as a whole word; not Virginia in West Virginia, nor Washington, D.C."""
     core = r"\b" + re.escape(state) + r"\b"
@@ -115,10 +160,11 @@ def name_pattern(state):
 NAMES = {s: name_pattern(s) for s in STATES}
 
 
-def mentions(wikitext):
+def mentions(wikitext, own_rows=False):
     """{state: text}: what the page says of a state outside the state's own section: every paragraph line and every
     whole table row that names it, in page order. A state can pass a plan and for months appear only in the page's
-    table of passed plans (Ohio did, from October 2025 to May 2026), so its own section is not enough."""
+    table of passed plans (Ohio did, from October 2025 to May 2026), so its own section is not enough. With own_rows, a
+    table row headed by a state counts as that state's own entry, not as a mention (state_rows reads it)."""
     units, owner, level, row, in_table = [], None, 0, [], False
     for line in wikitext.split("\n"):
         m = re.match(r"^(={2,6})\s*(.*?)\s*\1\s*$", line)
@@ -134,7 +180,7 @@ def mentions(wikitext):
             in_table, row = True, []
         elif in_table and (s.startswith("|-") or s.startswith("|}")):
             if row:
-                units.append((owner, " ".join(row)))
+                units.append(((row_state(row) if own_rows else None) or owner, " ".join(row)))
             row, in_table = [], not s.startswith("|}")
         elif in_table:
             row.append(s)
@@ -161,10 +207,18 @@ def wiki_page(key):
     d = json.loads(path.read_text(encoding="utf-8"))
     if "parse" not in d:
         raise RuntimeError(f"Wikipedia gave no page for {title!r}: {str(d)[:200]}")
-    secs = state_sections(d["parse"]["wikitext"])
+    text, part = d["parse"]["wikitext"], SECTION.get(key)
+    moved = re.match(r"\s*#REDIRECT\s*\[\[(.*?)\]\]", text, flags=re.I)
+    if moved:
+        raise RuntimeError(f"{title!r} is now a redirect to {moved.group(1)!r}: find where its content went and set PAGES")
+    if part:
+        text = section_text(text, part)
+        if text is None:
+            raise RuntimeError(f"{title!r} has no section {part!r}: the page's layout has changed")
+    secs = state_rows(text) if part else state_sections(text)
     if not secs:
-        raise RuntimeError(f"no state sections found on {title!r}: the page's layout has changed")
-    return secs, mentions(d["parse"]["wikitext"]), d["parse"]["revid"]
+        raise RuntimeError(f"no states found on {title!r}: the page's layout has changed")
+    return secs, mentions(text, own_rows=bool(part)), d["parse"]["revid"]
 
 
 def lls_states():

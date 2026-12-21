@@ -1,0 +1,17 @@
+{
+  "w2728.json": {
+    "url": "https://en.wikipedia.org/w/api.php?action=parse&page=2028+United+States+House+of+Representatives+elections&prop=wikitext%7Crevid&format=json&formatversion=2",
+    "retrieved": "2026-12-21T16:41:23",
+    "bytes": 184974
+  },
+  "w2526.json": {
+    "url": "https://en.wikipedia.org/w/api.php?action=parse&page=2025%E2%80%932026+United+States+redistricting&prop=wikitext%7Crevid&format=json&formatversion=2",
+    "retrieved": "2026-12-21T16:41:23",
+    "bytes": 114517
+  },
+  "lls_states.json": {
+    "url": "https://redistricting.lls.edu/wp-json/wp/v2/state?per_page=100&_fields=slug,modified,link",
+    "retrieved": "2026-12-21T16:41:23",
+    "bytes": 5808
+  }
+}

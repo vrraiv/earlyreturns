@@ -1050,3 +1050,20 @@ there would be widely reported and needs no code.
   a newer time at All About Redistricting), with a dry run leaving the file alone; the lookup returns the 2026 lean
   for a state on its 2026 lines, warns for one `in_doubt`, and refuses one on `new_lines` or missing from the file.
 - **Not yet seen:** a run on GitHub Actions. Only that will show whether both sources answer GitHub's runners.
+
+### Source change (2026-12-21)
+
+The runs of December 15 and 21, 2026 failed, as rule 7 asks, because one of the two Wikipedia pages was gone. After a
+deletion discussion, editors moved "2027–2028 United States redistricting" to draft space on December 15 and left a
+redirect to a section of "2028 United States House of Representatives elections", "Mid-decade redistricting changes".
+The watch now reads that section and nothing else on the page, whose state sections are about candidates.
+
+- **What stands for a state's section** is its row in the section's table, and the row's status ("Pending legislative
+  action", "Districts left in place") stands for the group. What the rest of the section says of a state is read as
+  before.
+- **It covers fewer states.** On December 21 the table had five states and the text named seven more, where the old
+  page had sections for thirteen states. Kansas, New Jersey and Washington are no longer named. For a state the section
+  leaves out, the 2025–2026 page and All About Redistricting's dates are what is left.
+- **A redirect now fails with its target named**, so the next move is quicker to trace.
+- **Rule 8's replay was not rerun**, because the reading of the 2025–2026 page is unchanged: the old and new code give
+  the same result on that day's page.
