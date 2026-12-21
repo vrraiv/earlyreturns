@@ -238,7 +238,7 @@ independent finished second and the Democratic nominee third. The forecast handl
 Montana stays inside the 24 races "without an independent", since the frozen table codes its Democratic side as `D`,
 and no set defined above changes. Second, block 10's House counts are restricted to the 417 races that were not
 fixed. Rule 10 had not named the set, and the third run had counted the 18 fixed seats, which have no forecast to be
-right or wrong.
+right or wrong. The owner accepted both additions on December 21, 2026, after seeing the fourth run.
 
 ## Findings
 
