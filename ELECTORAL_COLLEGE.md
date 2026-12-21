@@ -292,8 +292,8 @@ is written down. Choices first made in the build are marked; the owner confirmed
 1. Whether the popular vote should be pulled toward the national polls (the alternative in section 4).
 2. What to show before the nominees are known (EC-8): decided November 24, 2026 (section 17).
 3. Third candidates: a state where one polls in double digits needs a rule, as for governors.
-4. The check against the 2026 lessons list is done at the design freeze (EC-9). The list (SC-4) waits for the final
-   scorecard; the build does not wait for it.
+4. The check against the 2026 lessons list is done at the design freeze (EC-9). The list is written
+   (SC-4, `src/postmortem/LESSONS.md`), and the check waits for the decisions on it (SC-6). The build does not.
 
 ## 11. From today's polls to election day: evaluation plan (EC-2)
 
