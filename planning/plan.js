@@ -6,7 +6,7 @@
    A card that cannot go on for now carries `parked`: since when, why, what would unblock it, and when to look again
    (`revisit`, a month, every three months by default). The page's Parked list gathers them. */
 window.PLAN = {
-  version: "2026-12-20a",
+  version: "2026-12-21a",
 
   deadlines: [
     { id: "primaries", label: "Primaries model, first version", date: "2027-05-31", display: "May 2027", note: "Decided 2026-11-20 (PP-1): the track goes ahead, both parties." },
@@ -117,6 +117,8 @@ window.PLAN = {
             "Race-level spreads: check each layer's interval coverage, and whether each layer was needed at all.",
             "One poll source was not enough. The poll audit found gaps.",
             "How the bias-adjusted version scored against face value.",
+            "Two of these starting points did not survive the final counts. The chambers moved almost alike once three Senate races with an independent are set aside, and approval was inside the range the fundamentals were fitted on; only gas prices were outside.",
+            "Corrected 2026-12-21 after a second look: `src/postmortem/outlier_audit.py` checks whether each finding rests on a few races, and the list carries the result for each lesson.",
             "Decided 2026-12-20: the list is an internal development note, `src/postmortem/LESSONS.md`, not a page for the site.",
             "Each lesson gives the claim, the number, the source file and key, the track it points to, and what it rests on: a fact about the code or the pipeline, history together with 2026, or 2026 alone. A lesson found by reading the 2026 results is marked as suggested by 2026, since a change built on it is no longer blind on 2026.",
             "A number that is not already in a committed file comes from `src/postmortem/lessons_checks.py`. Its rules are in the post-mortem README; they were written after the figures had been seen, and they say so.",
@@ -128,7 +130,27 @@ window.PLAN = {
             { id: "c", text: "Draft handed to the post-mortem page (SI-4): moved to SC-6", done: true }
           ],
           refs: ["src/postmortem/README.md", "src/postmortem/LESSONS.md"] },
-        { id: "SC-5", title: "Brainstorm: what to add to the model", kind: "session", phase: "p2", needs: ["SC-4"],
+        { id: "SC-7", title: "The same scorecard on earlier cycles: failure or noise", kind: "story", phase: "p2", needs: ["SC-4", "CM-1"],
+          why: "One cycle cannot tell a fault in the model from a bad draw. The same findings, scored the same way on 2006 to 2024, can start to.",
+          details: [
+            "Asked for by the project owner on 2026-12-21, after the outlier audit of the lessons list.",
+            "The backtest (`src/model/backtest_asof.py`) already holds every race forecast for 2006 to 2024, each fitted on earlier cycles only. Five of the ten cycles are midterms.",
+            "Three questions for each lesson. Does it recur in earlier cycles? Is 2026 outside their range? Is anything left of it once the national miss is taken out?",
+            "The third comes first. Several findings may be one finding, the national miss, seen through different scores. For the bias adjustment, the change in squared error splits exactly into the miss, the size of the shift and the pattern across races.",
+            "First, 2026 goes through the harness, which is the part of CM-1 still to build. The harness differs from the published model (a 21-day poll window, a simpler bias adjustment, a higher weight on district polls), so the published 2026 forecast is not like for like with the earlier cycles.",
+            "Leftover terms are tested against the national error and the national margin, not against the miss they are part of.",
+            "Limits to state with any result: five midterms, a state shock already estimated on the same cycles, and rules written after a scratch pilot had been seen.",
+            "The output is a label on each lesson: standing fault, particular to 2026, the national miss again, or cannot tell. A standing fault is a candidate for SC-5. It adopts nothing."
+          ],
+          checklist: [
+            { id: "a", text: "Rules written down and agreed, with the pilot disclosed" },
+            { id: "b", text: "2026 scored through the harness" },
+            { id: "c", text: "Each lesson scored on the ten earlier cycles" },
+            { id: "d", text: "Each lesson scored with the national miss taken out" },
+            { id: "e", text: "Labels written into the lessons list" }
+          ],
+          refs: ["src/model/backtest_asof.py", "BACKTEST.md", "src/postmortem/LESSONS.md", "src/postmortem/outlier_audit.py"] },
+        { id: "SC-5", title: "Brainstorm: what to add to the model", kind: "session", phase: "p2", needs: ["SC-4", "SC-7"],
           why: "A wide list first, then a shortlist with a test for each idea.",
           details: [
             "Collect candidates on the Ideas page before and during the session.",
@@ -248,7 +270,8 @@ window.PLAN = {
             "Re-estimate each layer's spread and tail shape.",
             "Report whether each layer was needed, not only whether it was fitted correctly.",
             "Race-level tails: check whether pooling thinly polled and well-polled races fattens them.",
-            "Test a wider national spread when the fundamentals inputs leave their training range."
+            "Test a wider national spread when a fundamentals input leaves its training range. In 2026 that was gas prices alone (SC-4).",
+            "From SC-4 (2026-12-21): all of the excess kurtosis in 2026's contested House errors comes from three districts, so check any tail shape with and without them."
           ],
           checklist: [
             { id: "a", text: "Layer estimates updated" },
@@ -463,6 +486,7 @@ window.PLAN = {
           details: [
             "Added 2026-11-21 from EC-2's pollster-quality test, which passed in 2024 and was deferred (`ELECTORAL_COLLEGE.md`, section 11).",
             "Build quality tiers for the firms that polled 2026's Senate, governor and House races, from their accuracy against the final results, and check them against 538's last ratings where both exist.",
+            "Disclosed 2026-12-21: a review for SC-4 computed 2026 district-poll misses by sponsor group, with three pollsters named, before this card's method was written. No accuracy by pollster was computed.",
             "Then, if a 2028 rater is found, compare the two. Whichever is used goes through the pollster-quality test's rule again, written down first; 2024 is not used a second time."
           ],
           checklist: [
