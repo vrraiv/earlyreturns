@@ -241,6 +241,12 @@ with the owner's agreement, and the change is recorded with its date.
   R+7, although 2010 had the biggest swing from the previous election. 2026 approval (35.6) and gas prices (+29%) were
   outside the fundamentals training range. The polling calibration starts in 1998, so no comparable polled midterm
   exists.
+
+  **Correction, December 20, 2026:** The range above is the midterms' alone (approval from 38.9 to 67.2), which is
+  the set `history_context.py` checks. The forecast fitted the fundamentals on every election from 1962 to 2022
+  (`forecast.py:122`), in which approval runs from 29.6 to 67.2, so 35.6 was inside the range the model was trained
+  on. Gas prices were outside both sets, at +29.3% against a maximum of +25.5%. A review for SC-4 found the
+  difference.
 - **Where the House missed:** There were 29 upsets against 22.2 expected, all to Democrats. The excess is in R+2 to
   R+12 seats and mostly Republican incumbents: in that band they lost 26 of 86 against 11.5 expected (open seats 10 of
   32 against 7.2). In North Carolina, 8 of 11 contested seats went to Democrats against 2.1 expected.
