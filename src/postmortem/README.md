@@ -236,6 +236,13 @@ with the owner's agreement, and the change is recorded with its date.
 - **National environment:** Every version scores best in the House at about D+15 and in the Senate at D+11 to D+14.
   One national draw cannot fit both: the model moved Senate races 0.83-1.45 points per point of House environment,
   but in 2026 House districts moved more than Senate races.
+
+  **Correction, December 20, 2026:** In margin terms the two chambers moved almost alike. The Senate's mean
+  contested error is 6.06 without the three races that had an independent on the Democratic side, against 6.44 in
+  the House. Per point of error on the national House margin, the Senate moved 1.24 against an assumed 1.11, and
+  contested House districts 1.31 against an assumed 0.78. The scale that did not fit is therefore the House's. The
+  best-fit environments above were not recomputed without the three races. The figures are in "Checks for the
+  lessons list (SC-4)" below.
 - **Chamber coupling:** The model treated the Senate and House national errors as perfectly correlated. Historically
   the cycle-level correlation is 0.48 (13 cycles; 95% interval -0.10 to 0.81) and 0.13 in midterms (7 cycles). A
   lower correlation changes the joint distribution (explorer, House-and-Senate outcomes), not single-race
@@ -353,6 +360,11 @@ nothing. There were five runs on December 20, 2026, and every one is reported he
      that Democrats won, each pushed further toward the Republican. South Carolina's probability fell from 0.34 to
      0.30, which cost 0.049 in its Brier term, and Mississippi's from 0.15 to 0.13, which cost 0.038. These figures
      are five-seed means from the per-race table in `error_split.json`.
+
+     **Correction, December 20, 2026:** Idaho is not a safe seat in the sense this paragraph implies. Its Democratic
+     side was an independent, whose one poll ran far ahead of the result. Of the 76.4 points of squared error the
+     tilt removed over the 27 races, 56.2 came from the three races with an independent: Idaho, South Dakota and
+     Nebraska. Over the other 24 the tilt lowers the mean squared error by 0.84 and raises Brier by 0.0056.
   3. The level, $w_i b \bar{L} = -0.59 \times w_i$, adds +0.0083 Brier and +4.1 in squared error. It is a uniform
      move toward the Republicans in a year when Democrats outran their polls.
 
@@ -371,6 +383,9 @@ nothing. There were five runs on December 20, 2026, and every one is reported he
   states holding two or more contested races, about 1.3 would fall below 0.05 by chance, so one or two of the six
   may be noise. North Carolina, close to the line, is the likeliest. In the run on all 417 races, 13 states are
   outliers against about 2.2 expected by chance.
+
+  **Correction, December 20, 2026:** Louisiana is one of the 13, and its place is at least partly an artifact of how
+  four of its six races are scored. The detail is under "Scoring rules and count sources" in the SC-4 checks below.
 - **The four explanations, as far as the data go:** Three of the six states, Florida, Texas and North Carolina, have
   a finalized 2025-26 plan on Loyola's redistricting site, which is consistent with a wrong lean on redrawn lines.
   The redrawn states do not move one way, however: Florida went toward the Republicans, Texas and North Carolina
@@ -387,18 +402,21 @@ nothing. There were five runs on December 20, 2026, and every one is reported he
 - **Same-state correlation and the scores:** As the card notes, a state layer would change seat ranges and joint
   outcomes, not per-race Brier. The clustering result bears on CM-2, not on these scores.
 
-Checklist item d, writing these results into the lessons list, belongs with SC-4, which starts that list.
+Checklist item d, writing these results into the lessons list, was done under SC-4. They are lessons 2, 7 and 13
+of [`LESSONS.md`](LESSONS.md).
 
 ## Checks for the lessons list (SC-4)
 
 These results come from `lessons_checks.py` under the rules set out above. They describe the forecast and adopt
-nothing, and the lessons drawn from them are in [`LESSONS.md`](LESSONS.md). There were two runs on December 20, 2026.
+nothing, and the lessons drawn from them are in [`LESSONS.md`](LESSONS.md). There were three runs on December 20,
+2026.
 
 1. The first run stopped at the gates and wrote nothing. Five comparisons failed for two reasons, both in how the
    script read its inputs. It took the Senate margins from `scorecard.json`, which holds them to two decimals, and it
    took the poll audit from the copy inside `scorecard.json`, which lists 28 of the 35 races. No block had been
    computed. The script now reads `margins_senate.csv` and `poll_audit.json`.
 2. The second run passed all 23 comparisons behind the eight gates and wrote `lessons_checks.json`.
+3. The first two runs used the machine's own Python. A third, in the project's environment, wrote an identical file.
 
 Of the 79 scratch figures from the two reviews, 73 agree with the script at the precision they were quoted to. The
 six that differ are listed in the `scratch` block of the output. Three are rounding in the last digit. The other
