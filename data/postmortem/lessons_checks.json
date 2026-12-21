@@ -1,0 +1,1878 @@
+{
+ "question": "The figures the SC-4 lessons list quotes that no other committed file holds.",
+ "built_after_election": true,
+ "scorecard_stage": "final: every race called and every scored count settled",
+ "version": "polls_fundamentals",
+ "rules": "src/postmortem/README.md, 'lessons_checks.py (SC-4)': written after the figures had been seen; not blind",
+ "chosen_after_results": {
+  "lean_cut": 20,
+  "lean_cuts_beside": [
+   12,
+   30
+  ],
+  "score_gap": 5.0,
+  "official_gap": 0.5,
+  "probability_edges": [
+   0.1,
+   0.9
+  ]
+ },
+ "gates": [
+  {
+   "gate": "mean error, Senate contested",
+   "script": 4.594486288727935,
+   "stored": 4.594486288727935,
+   "ok": true
+  },
+  {
+   "gate": "mean error, House contested",
+   "script": 6.442238693451147,
+   "stored": 6.442238693451147,
+   "ok": true
+  },
+  {
+   "gate": "mean error, House all not fixed",
+   "script": 5.3558964150050485,
+   "stored": 5.3558964150050485,
+   "ok": true
+  },
+  {
+   "gate": "Senate slope on lean",
+   "script": 0.15476128683671495,
+   "stored": 0.15476128683671495,
+   "ok": true
+  },
+  {
+   "gate": "Senate slope on lean, SE",
+   "script": 0.06656464535399079,
+   "stored": 0.06656464535399079,
+   "ok": true
+  },
+  {
+   "gate": "share inside 80%, senate",
+   "script": 0.9259259259259259,
+   "stored": 0.9259259259259259,
+   "ok": true
+  },
+  {
+   "gate": "share inside 80%, house",
+   "script": 0.8703703703703703,
+   "stored": 0.8703703703703703,
+   "ok": true
+  },
+  {
+   "gate": "House 0 polls: residual RMS",
+   "script": 5.072409642963655,
+   "stored": 5.072409642963655,
+   "ok": true
+  },
+  {
+   "gate": "House 0 polls: forecast SD",
+   "script": 7.441072580549008,
+   "stored": 7.441072580549008,
+   "ok": true
+  },
+  {
+   "gate": "House 1 poll: residual RMS",
+   "script": 6.174838063231198,
+   "stored": 6.174838063231198,
+   "ok": true
+  },
+  {
+   "gate": "House 1 poll: forecast SD",
+   "script": 5.733945336200789,
+   "stored": 5.733945336200789,
+   "ok": true
+  },
+  {
+   "gate": "House 2+ polls: residual RMS",
+   "script": 6.280182866720666,
+   "stored": 6.280182866720666,
+   "ok": true
+  },
+  {
+   "gate": "House 2+ polls: forecast SD",
+   "script": 5.614473864639325,
+   "stored": 5.614473864639325,
+   "ok": true
+  },
+  {
+   "gate": "Senate pairs right, forecast",
+   "script": 0.9344729344729344,
+   "stored": 0.9344729344729344,
+   "ok": true
+  },
+  {
+   "gate": "Senate pairs right, Cook",
+   "script": 0.9031339031339032,
+   "stored": 0.9031339031339032,
+   "ok": true
+  },
+  {
+   "gate": "poll audit RMSE, as_frozen",
+   "script": 7.256460055485232,
+   "stored": 7.256460055485232,
+   "ok": true
+  },
+  {
+   "gate": "poll audit RMSE, plus_probable_gaps",
+   "script": 6.51303723077283,
+   "stored": 6.51303723077283,
+   "ok": true
+  },
+  {
+   "gate": "fundamentals LOO RMSE, approval+prev+gas+midterm",
+   "script": 3.8808737933878983,
+   "stored": 3.8808737933878987,
+   "ok": true
+  },
+  {
+   "gate": "fundamentals LOO RMSE, approval+prev+midterm",
+   "script": 3.900495303364859,
+   "stored": 3.900495303364856,
+   "ok": true
+  },
+  {
+   "gate": "fundamentals LOO RMSE, approval+prev+gas+rdi+midterm",
+   "script": 4.033903785968075,
+   "stored": 4.033903785968078,
+   "ok": true
+  },
+  {
+   "gate": "fundamentals LOO RMSE, approval+prev+gas+unemp+midterm",
+   "script": 4.0376932634837805,
+   "stored": 4.037693263483775,
+   "ok": true
+  },
+  {
+   "gate": "fundamentals LOO RMSE, approval+prev+gas+unemp_level+midterm",
+   "script": 4.05205164909364,
+   "stored": 4.052051649093641,
+   "ok": true
+  },
+  {
+   "gate": "House national loading g",
+   "script": 0.7827937700162917,
+   "stored": 0.7827937700162915,
+   "ok": true
+  }
+ ],
+ "independents": {
+  "senate_races": [
+   {
+    "race": "2026|ID|S|regular",
+    "candidate": "Todd Achilles",
+    "prior": -28.38,
+    "poll_avg": -6.25,
+    "n_polls": 1,
+    "poll_weight": 0.689,
+    "mu": -13.14,
+    "sd_race": 10.41,
+    "p": 0.0873,
+    "actual": -25.46,
+    "error": -12.32,
+    "error_poll_avg": -19.21,
+    "error_prior": 2.92,
+    "contested": true
+   },
+   {
+    "race": "2026|NE|S|regular",
+    "candidate": "Dan Osborn",
+    "prior": -12.38,
+    "poll_avg": -1.81,
+    "n_polls": 4,
+    "poll_weight": 0.844,
+    "mu": -3.46,
+    "sd_race": 7.38,
+    "p": 0.3012,
+    "actual": -6.05,
+    "error": -2.59,
+    "error_poll_avg": -4.24,
+    "error_prior": 6.32,
+    "contested": true
+   },
+   {
+    "race": "2026|SD|S|regular",
+    "candidate": "Brian Bengs",
+    "prior": -22.38,
+    "poll_avg": -13.24,
+    "n_polls": 4,
+    "poll_weight": 0.868,
+    "mu": -14.45,
+    "sd_race": 6.77,
+    "p": 0.0255,
+    "actual": -21.0,
+    "error": -6.56,
+    "error_poll_avg": -7.76,
+    "error_prior": 1.38,
+    "contested": true
+   }
+  ],
+  "senate_mean_error": {
+   "contested": {
+    "n": 27,
+    "mean": 4.5945,
+    "sd": 5.4095
+   },
+   "without_independents": {
+    "n": 24,
+    "mean": 6.0635,
+    "sd": 3.2759
+   },
+   "independents": {
+    "n": 3,
+    "mean": -7.1577,
+    "sd": 4.8926
+   }
+  },
+  "senate_negative_errors": [
+   "ID",
+   "NE",
+   "SD"
+  ],
+  "senate_slope_on_lean": {
+   "contested": {
+    "slope": 0.1548,
+    "se": 0.0666,
+    "n": 27
+   },
+   "without_independents": {
+    "slope": 0.0118,
+    "se": 0.0509,
+    "n": 24
+   },
+   "without_idaho": {
+    "slope": 0.084,
+    "se": 0.0602,
+    "n": 26
+   }
+  },
+  "senate_three_way": {
+   "races": [
+    {
+     "race": "2026|MT|S|regular",
+     "democratic_nominee": "Alani Bankhead",
+     "scored_against": "Seth Bodnar",
+     "prior": -10.38,
+     "poll_avg": -12.44,
+     "n_polls": 6,
+     "poll_weight": 1.0,
+     "mu": -12.44,
+     "actual": -10.45,
+     "error": 1.99
+    }
+   ],
+   "other_races": {
+    "n": 23,
+    "mean": 6.2405,
+    "sd": 3.23
+   }
+  },
+  "lean_tilt": {
+   "contested": {
+    "n": 27,
+    "sum_sq_change": -76.42,
+    "mse_change": -2.83,
+    "brier_change": 0.00408
+   },
+   "without_independents": {
+    "n": 24,
+    "sum_sq_change": -20.26,
+    "mse_change": -0.844,
+    "brier_change": 0.00561
+   },
+   "independents": {
+    "n": 3,
+    "sum_sq_change": -56.16,
+    "mse_change": -18.72,
+    "brier_change": -0.00817
+   }
+  },
+  "house_races": [
+   {
+    "race": "2026|AK|H|0",
+    "independent": "Bill Hill",
+    "share": 43.7,
+    "rank": 2,
+    "mu": -23.75,
+    "p_dem": 0.0029,
+    "fixed": null,
+    "scored_margin": -2.69,
+    "scored_against": "Bill Hill (I)",
+    "contested": false
+   },
+   {
+    "race": "2026|CA|H|6",
+    "independent": "Kevin Kiley",
+    "share": 41.1,
+    "rank": 2,
+    "mu": 12.85,
+    "p_dem": 0.9585,
+    "fixed": null,
+    "scored_margin": 17.76,
+    "scored_against": "Richard Pan",
+    "contested": true
+   },
+   {
+    "race": "2026|MA|H|1",
+    "independent": "Nadia Milleron",
+    "share": 34.2,
+    "rank": 2,
+    "mu": 27.31,
+    "p_dem": 1.0,
+    "fixed": "D",
+    "scored_margin": null,
+    "scored_against": null,
+    "contested": false
+   },
+   {
+    "race": "2026|PA|H|3",
+    "independent": "Dennis Mahoney",
+    "share": 6.4,
+    "rank": 2,
+    "mu": 80.86,
+    "p_dem": 1.0,
+    "fixed": "D",
+    "scored_margin": null,
+    "scored_against": null,
+    "contested": false
+   }
+  ],
+  "alaska": {
+   "prior": -7.11,
+   "poll_avg": -65.89,
+   "n_polls_frozen": 3,
+   "mu": -23.75,
+   "scored_margin": -2.69,
+   "error": 21.05,
+   "abs_error_rank": 6,
+   "of": 417,
+   "polls_in_window": 9,
+   "matched_by_forecast": 3,
+   "naming_independent": 9,
+   "head_to_head": 5,
+   "polls": [
+    {
+     "end": "2026-07-16",
+     "pollster": "The Bullfinch Group",
+     "answers": {
+      "Matt Schultz": 32.0,
+      "Bill Hill": 20.0,
+      "Nick Begich III": 46.0
+     },
+     "matched_by_forecast": false,
+     "names_independent": true,
+     "independent_minus_republican": -39.39,
+     "head_to_head": false
+    },
+    {
+     "end": "2026-08-05",
+     "pollster": "Alaska Survey Research",
+     "answers": {
+      "Eric Hafner": 14.7,
+      "Bill Hill": 33.2,
+      "Clay Strickland": 4.2,
+      "Nick Begich III": 47.9
+     },
+     "matched_by_forecast": true,
+     "names_independent": true,
+     "independent_minus_republican": -18.13,
+     "head_to_head": false
+    },
+    {
+     "end": "2026-08-05",
+     "pollster": "Alaska Survey Research",
+     "answers": {
+      "Bill Hill": 34.4,
+      "Eric Hafner": 15.2,
+      "Nick Begich III": 50.4
+     },
+     "matched_by_forecast": true,
+     "names_independent": true,
+     "independent_minus_republican": -18.87,
+     "head_to_head": false
+    },
+    {
+     "end": "2026-08-05",
+     "pollster": "Alaska Survey Research",
+     "answers": {
+      "Bill Hill": 46.5,
+      "Nick Begich III": 53.5
+     },
+     "matched_by_forecast": false,
+     "names_independent": true,
+     "independent_minus_republican": -7.0,
+     "head_to_head": true
+    },
+    {
+     "end": "2026-08-23",
+     "pollster": "Alaska Survey Research",
+     "answers": {
+      "Nick Begich": 50.6,
+      "Bill Hill": 39.1,
+      "Eric Hafner": 4.6,
+      "John Williams": 5.7
+     },
+     "matched_by_forecast": true,
+     "names_independent": true,
+     "independent_minus_republican": -12.82,
+     "head_to_head": false
+    },
+    {
+     "end": "2026-09-06",
+     "pollster": "The Bullfinch Group",
+     "answers": {
+      "Nick Begich": 50.3,
+      "Bill Hill": 46.5
+     },
+     "matched_by_forecast": false,
+     "names_independent": true,
+     "independent_minus_republican": -3.93,
+     "head_to_head": true
+    },
+    {
+     "end": "2026-09-11",
+     "pollster": "Fabrizio, Lee & Associates/Impact Research",
+     "answers": {
+      "Nick Begich": 57.0,
+      "Bill Hill": 43.0
+     },
+     "matched_by_forecast": false,
+     "names_independent": true,
+     "independent_minus_republican": -14.0,
+     "head_to_head": true
+    },
+    {
+     "end": "2026-10-16",
+     "pollster": "Data for Progress",
+     "answers": {
+      "Nick Begich": 51.0,
+      "Bill Hill": 49.0
+     },
+     "matched_by_forecast": false,
+     "names_independent": true,
+     "independent_minus_republican": -2.0,
+     "head_to_head": true
+    },
+    {
+     "end": "2026-10-30",
+     "pollster": "The New York Times/Siena University",
+     "answers": {
+      "Nick Begich": 52.0,
+      "Bill Hill": 48.0
+     },
+     "matched_by_forecast": false,
+     "names_independent": true,
+     "independent_minus_republican": -4.0,
+     "head_to_head": true
+    }
+   ]
+  }
+ },
+ "chamber_scale": {
+  "E_national_house_margin": 4.902,
+  "assumed": {
+   "senate_per_point": 1.1058,
+   "house_per_point": 0.7828,
+   "senate_over_house": 1.4126
+  },
+  "realised": {
+   "senate_contested": {
+    "mean_error": 4.5945,
+    "per_point_of_E": 0.9373
+   },
+   "senate_without_independents": {
+    "mean_error": 6.0635,
+    "per_point_of_E": 1.2369
+   },
+   "house_contested": {
+    "mean_error": 6.4422,
+    "per_point_of_E": 1.3142
+   },
+   "house_all_not_fixed": {
+    "mean_error": 5.3559,
+    "per_point_of_E": 1.0926
+   }
+  },
+  "senate_over_house_realised": {
+   "with_independents": 0.7132,
+   "without_independents": 0.9412
+  }
+ },
+ "house_shared": {
+  "g": 0.7828,
+  "E": 4.902,
+  "g_times_E": 3.8372,
+  "sd_national_used": 2.9773,
+  "z_E": 1.646,
+  "split": {
+   "contested": {
+    "n": 162,
+    "mean_error": 6.4422,
+    "c": 2.605,
+    "z_as_drawn": 2.764,
+    "z_with_c_drawn": 2.3
+   },
+   "all_not_fixed": {
+    "n": 417,
+    "mean_error": 5.3559,
+    "c": 1.5187,
+    "z_as_drawn": 2.298,
+    "z_with_c_drawn": 1.912
+   }
+  },
+  "history_c": {
+   "cycles": 10,
+   "sd_in_sample": 1.729,
+   "sd_leave_one_year_out": 1.555,
+   "in_sample": {
+    "2006": -1.22,
+    "2008": -3.23,
+    "2010": 1.04,
+    "2012": 2.03,
+    "2014": 1.6,
+    "2016": 0.74,
+    "2018": -0.87,
+    "2020": -1.99,
+    "2022": 1.13,
+    "2024": 0.82
+   },
+   "leave_one_year_out": {
+    "2006": 0.733,
+    "2008": -1.851,
+    "2010": -1.71,
+    "2012": 2.625,
+    "2014": 0.111,
+    "2016": 0.803,
+    "2018": 0.964,
+    "2020": -2.515,
+    "2022": 0.276,
+    "2024": 0.08
+   }
+  },
+  "sd_shared_as_drawn": 2.331,
+  "sd_shared_with_c": 2.801,
+  "loading_by_lean": {
+   "pooled": {
+    "n": 3752,
+    "nat": 0.783,
+    "se": 0.054
+   },
+   "chosen_after_results": "cut_20",
+   "cut_20": {
+    "at_or_below": {
+     "n": 1906,
+     "nat": 0.942,
+     "se": 0.093
+    },
+    "above": {
+     "n": 1846,
+     "nat": 0.612,
+     "se": 0.052
+    }
+   },
+   "cut_12": {
+    "at_or_below": {
+     "n": 1170,
+     "nat": 0.93,
+     "se": 0.131
+    },
+    "above": {
+     "n": 2582,
+     "nat": 0.714,
+     "se": 0.03
+    }
+   },
+   "cut_30": {
+    "at_or_below": {
+     "n": 2681,
+     "nat": 0.863,
+     "se": 0.076
+    },
+    "above": {
+     "n": 1071,
+     "nat": 0.564,
+     "se": 0.081
+    }
+   }
+  },
+  "by_lean_2026": {
+   "n": 411,
+   "mean_error": 5.414,
+   "left_out": [
+    "2026|LA|H|3",
+    "2026|LA|H|4",
+    "2026|LA|H|5",
+    "2026|LA|H|6",
+    "2026|AK|H|0"
+   ],
+   "bands": [
+    {
+     "lean": "(-80, -24]",
+     "n": 88,
+     "mean_dev": 0.68,
+     "se": 0.926
+    },
+    {
+     "lean": "(-24, -16]",
+     "n": 70,
+     "mean_dev": 1.162,
+     "se": 1.127
+    },
+    {
+     "lean": "(-16, -10]",
+     "n": 35,
+     "mean_dev": 0.31,
+     "se": 1.315
+    },
+    {
+     "lean": "(-10, -4]",
+     "n": 21,
+     "mean_dev": 0.699,
+     "se": 1.7
+    },
+    {
+     "lean": "(-4, 4]",
+     "n": 30,
+     "mean_dev": 1.686,
+     "se": 1.675
+    },
+    {
+     "lean": "(4, 16]",
+     "n": 50,
+     "mean_dev": -2.065,
+     "se": 1.102
+    },
+    {
+     "lean": "(16, 80]",
+     "n": 117,
+     "mean_dev": -0.974,
+     "se": 0.97
+    }
+   ]
+  },
+  "by_incumbency_2026": {
+   "two_party_set": {
+    "n": 411,
+    "n_inc_r": 172,
+    "n_inc_d": 166,
+    "Intercept": {
+     "coef": 5.998,
+     "se": 0.818
+    },
+    "inc_r": {
+     "coef": 0.712,
+     "se": 0.896
+    },
+    "inc_d": {
+     "coef": -2.184,
+     "se": 0.846
+    }
+   },
+   "contested_R2_to_R12": {
+    "n": 127,
+    "n_inc_r": 86,
+    "n_inc_d": 9,
+    "Intercept": {
+     "coef": 5.025,
+     "se": 1.283
+    },
+    "inc_r": {
+     "coef": 1.736,
+     "se": 1.014
+    },
+    "inc_d": {
+     "coef": 0.483,
+     "se": 2.359
+    }
+   }
+  }
+ },
+ "spread": {
+  "senate_without_independents": {
+   "n": 24,
+   "centre": 4.5945,
+   "residual_rms": 3.527,
+   "assumed_sd": 7.523,
+   "ratio": 0.469,
+   "inside": {
+    "50": 0.667,
+    "80": 1.0,
+    "95": 1.0
+   }
+  },
+  "senate_without_independents_own_mean": {
+   "n": 24,
+   "centre": 6.0635,
+   "residual_rms": 3.207,
+   "assumed_sd": 7.523,
+   "ratio": 0.426,
+   "inside": {
+    "50": 0.625,
+    "80": 1.0,
+    "95": 1.0
+   }
+  },
+  "senate_independents": {
+   "n": 3,
+   "centre": 4.5945,
+   "residual_rms": 12.413,
+   "assumed_sd": 8.342,
+   "ratio": 1.488,
+   "inside": {
+    "50": 0.0,
+    "80": 0.333,
+    "95": 1.0
+   }
+  },
+  "house_unpolled": {
+   "n": 107,
+   "centre": 6.4422,
+   "residual_rms": 5.072,
+   "assumed_sd": 7.441,
+   "ratio": 0.682,
+   "inside": {
+    "50": 0.551,
+    "80": 0.897,
+    "95": 0.991
+   }
+  },
+  "house_polled": {
+   "n": 55,
+   "centre": 6.4422,
+   "residual_rms": 6.227,
+   "assumed_sd": 5.676,
+   "ratio": 1.097,
+   "inside": {
+    "50": 0.382,
+    "80": 0.818,
+    "95": 0.945
+   }
+  }
+ },
+ "polled": {
+  "house_1plus_polls": {
+   "n": 55,
+   "forecast": {
+    "rmse": 9.183,
+    "mean_error": 6.756,
+    "sd_error": 6.276,
+    "winners_called": 38
+   },
+   "poll_average": {
+    "rmse": 8.094,
+    "mean_error": 5.494,
+    "sd_error": 5.999,
+    "winners_called": 38
+   },
+   "prior": {
+    "rmse": 10.875,
+    "mean_error": 7.691,
+    "sd_error": 7.759,
+    "winners_called": 35
+   },
+   "corr_poll_error_prior_error": 0.573
+  },
+  "house_2plus_polls": {
+   "n": 27,
+   "forecast": {
+    "rmse": 9.379,
+    "mean_error": 6.988,
+    "sd_error": 6.376,
+    "winners_called": 18
+   },
+   "poll_average": {
+    "rmse": 7.386,
+    "mean_error": 5.115,
+    "sd_error": 5.43,
+    "winners_called": 22
+   },
+   "prior": {
+    "rmse": 11.629,
+    "mean_error": 8.415,
+    "sd_error": 8.18,
+    "winners_called": 17
+   },
+   "corr_poll_error_prior_error": 0.63
+  },
+  "senate_2plus_polls": {
+   "n": 24,
+   "forecast": {
+    "rmse": 6.312,
+    "mean_error": 4.673,
+    "sd_error": 4.334,
+    "winners_called": 21
+   },
+   "poll_average": {
+    "rmse": 6.384,
+    "mean_error": 4.442,
+    "sd_error": 4.683,
+    "winners_called": 22
+   },
+   "prior": {
+    "rmse": 8.888,
+    "mean_error": 5.64,
+    "sd_error": 7.016,
+    "winners_called": 17
+   },
+   "corr_poll_error_prior_error": 0.272
+  },
+  "senate_2plus_polls_without_independents": {
+   "n": 22,
+   "forecast": {
+    "rmse": 6.419,
+    "mean_error": 5.514,
+    "sd_error": 3.364,
+    "winners_called": 19
+   },
+   "poll_average": {
+    "rmse": 6.396,
+    "mean_error": 5.392,
+    "sd_error": 3.521,
+    "winners_called": 20
+   },
+   "prior": {
+    "rmse": 9.18,
+    "mean_error": 5.803,
+    "sd_error": 7.28,
+    "winners_called": 15
+   },
+   "corr_poll_error_prior_error": 0.289
+  }
+ },
+ "fundamentals": {
+  "elections_fitted": 29,
+  "specifications": [
+   {
+    "vars": [
+     "approval",
+     "prev",
+     "gas",
+     "midterm"
+    ],
+    "loo_rmse": 3.881
+   },
+   {
+    "vars": [
+     "approval",
+     "prev",
+     "midterm"
+    ],
+    "loo_rmse": 3.9
+   },
+   {
+    "vars": [
+     "approval",
+     "prev",
+     "gas",
+     "rdi",
+     "midterm"
+    ],
+    "loo_rmse": 4.034
+   },
+   {
+    "vars": [
+     "approval",
+     "prev",
+     "gas",
+     "unemp",
+     "midterm"
+    ],
+    "loo_rmse": 4.038
+   },
+   {
+    "vars": [
+     "approval",
+     "prev",
+     "gas",
+     "unemp_level",
+     "midterm"
+    ],
+    "loo_rmse": 4.052
+   }
+  ],
+  "cycles": 13,
+  "corr": 0.048,
+  "midterms": 7,
+  "corr_midterms": -0.099,
+  "rmse": {
+   "polls": 3.971,
+   "fundamentals": 4.347,
+   "blend": 3.056,
+   "weight_on_polls": 0.562,
+   "blend_sd_assumed": 2.977
+  },
+  "by_cycle": [
+   {
+    "year": 1998,
+    "fundamentals_error": 0.9,
+    "poll_miss": -2.56
+   },
+   {
+    "year": 2000,
+    "fundamentals_error": -3.49,
+    "poll_miss": -2.94
+   },
+   {
+    "year": 2002,
+    "fundamentals_error": -7.79,
+    "poll_miss": -6.06
+   },
+   {
+    "year": 2004,
+    "fundamentals_error": 3.64,
+    "poll_miss": -5.52
+   },
+   {
+    "year": 2006,
+    "fundamentals_error": 2.1,
+    "poll_miss": -5.65
+   },
+   {
+    "year": 2008,
+    "fundamentals_error": -0.7,
+    "poll_miss": 1.07
+   },
+   {
+    "year": 2010,
+    "fundamentals_error": -8.6,
+    "poll_miss": -0.93
+   },
+   {
+    "year": 2012,
+    "fundamentals_error": 6.19,
+    "poll_miss": 0.13
+   },
+   {
+    "year": 2014,
+    "fundamentals_error": 2.14,
+    "poll_miss": -4.66
+   },
+   {
+    "year": 2016,
+    "fundamentals_error": 0.25,
+    "poll_miss": -5.58
+   },
+   {
+    "year": 2018,
+    "fundamentals_error": 0.03,
+    "poll_miss": 0.46
+   },
+   {
+    "year": 2020,
+    "fundamentals_error": -3.61,
+    "poll_miss": -4.73
+   },
+   {
+    "year": 2022,
+    "fundamentals_error": 4.87,
+    "poll_miss": -3.63
+   }
+  ],
+  "miss_2026": {
+   "polls": 5.534,
+   "fundamentals": 4.091,
+   "blend": 4.902
+  },
+  "fundamentals_2026_by_spec": [
+   {
+    "vars": [
+     "approval",
+     "prev",
+     "gas",
+     "midterm"
+    ],
+    "pred_d_margin": 10.83
+   },
+   {
+    "vars": [
+     "approval",
+     "prev",
+     "midterm"
+    ],
+    "pred_d_margin": 8.63
+   },
+   {
+    "vars": [
+     "approval",
+     "prev",
+     "gas",
+     "rdi",
+     "midterm"
+    ],
+    "pred_d_margin": 11.79
+   },
+   {
+    "vars": [
+     "approval",
+     "prev",
+     "gas",
+     "unemp",
+     "midterm"
+    ],
+    "pred_d_margin": 10.76
+   },
+   {
+    "vars": [
+     "approval",
+     "prev",
+     "gas",
+     "unemp_level",
+     "midterm"
+    ],
+    "pred_d_margin": 10.25
+   }
+  ]
+ },
+ "national_miss": {
+  "by_version": {
+   "polls_only": {
+    "G_error": 5.5335,
+    "sd_national_used": 3.9706,
+    "z": 1.394
+   },
+   "polls_fundamentals": {
+    "G_error": 4.902,
+    "sd_national_used": 2.9773,
+    "z": 1.646
+   },
+   "polls_fundamentals_biasadj": {
+    "G_error": 7.0763,
+    "sd_national_used": 2.2636,
+    "z": 3.126
+   }
+  },
+  "raw_series": {
+   "cycles": 14,
+   "mean": -3.094,
+   "sd": 2.454,
+   "predictive_sd": 2.541,
+   "miss_2026": 5.534,
+   "t": 3.396,
+   "df": 13,
+   "p_two_sided": 0.0048,
+   "zero_centred_rmse": 3.971,
+   "miss_over_zero_centred_rmse": 1.394
+  }
+ },
+ "scoring": {
+  "scored_against_party_totals": [
+   {
+    "race": "2026|AK|H|0",
+    "scored_margin": -2.69,
+    "party_total_margin": -71.43,
+    "mu": -23.75,
+    "scored_against": "Bill Hill (I)",
+    "contested": false
+   },
+   {
+    "race": "2026|LA|H|3",
+    "scored_margin": -44.87,
+    "party_total_margin": -25.54,
+    "mu": -28.89,
+    "scored_against": "John Day",
+    "contested": false
+   },
+   {
+    "race": "2026|LA|H|4",
+    "scored_margin": -43.62,
+    "party_total_margin": -25.54,
+    "mu": -27.07,
+    "scored_against": "Conrad Cable",
+    "contested": false
+   }
+  ],
+  "official_against_wikipedia": {
+   "compared": 115,
+   "within": 111,
+   "exceptions": [
+    {
+     "race": "2026|LA|H|5",
+     "diff": -17.87,
+     "official_votes": 144219.0,
+     "wikipedia_votes": 227923.0
+    },
+    {
+     "race": "2026|LA|H|6",
+     "diff": -13.18,
+     "official_votes": 142302.0,
+     "wikipedia_votes": 262590.0
+    },
+    {
+     "race": "2026|AL|H|5",
+     "diff": 3.37,
+     "official_votes": 267991.0,
+     "wikipedia_votes": 277991.0
+    },
+    {
+     "race": "2026|NY|H|5",
+     "diff": -0.97,
+     "official_votes": 167972.0,
+     "wikipedia_votes": 166969.0
+    }
+   ]
+  },
+  "house_counts_certified": 49,
+  "house_count_sources": {
+   "wikipedia": 256,
+   "official": 68,
+   "official, certified": 48,
+   "California SOS": 43,
+   "wikipedia, matched to AP": 3
+  },
+  "senate_official": {
+   "states_tried": 17,
+   "scripted": 8
+  },
+  "louisiana_in_clustering_all_races": {
+   "state": "LA",
+   "n": 6,
+   "mean_dev": -6.607422688382633,
+   "p": 0.008949552522373882,
+   "outlier": true,
+   "region": "South",
+   "poll_weight_mean": 0.0,
+   "n_polls_mean": 0.0,
+   "lean_mean": -21.0,
+   "lls_2025_26_plan": true
+  },
+  "outlier_states_all_races": 13
+ },
+ "poll_audit": {
+  "n": 35,
+  "sum_sq_change_with_gaps": -358.3,
+  "largest_four": [
+   {
+    "race": "2026|ID|S|regular",
+    "change": -139.2,
+    "share": 0.388,
+    "n_votehub": 1,
+    "n_wikipedia": 8
+   },
+   {
+    "race": "2026|LA|S|regular",
+    "change": -85.4,
+    "share": 0.238,
+    "n_votehub": 0,
+    "n_wikipedia": 4
+   },
+   {
+    "race": "2026|RI|S|regular",
+    "change": -70.4,
+    "share": 0.196,
+    "n_votehub": 5,
+    "n_wikipedia": 6
+   },
+   {
+    "race": "2026|KY|S|regular",
+    "change": -61.3,
+    "share": 0.171,
+    "n_votehub": 0,
+    "n_wikipedia": 1
+   }
+  ],
+  "largest_four_share": 0.994,
+  "rmse": {
+   "as_frozen": 7.256,
+   "with_gaps": 6.513,
+   "with_gaps_idaho_unchanged": 6.811,
+   "without_blocklisted": 7.343
+  },
+  "mississippi_without_blocklisted": 43.6
+ },
+ "direction": {
+  "house": {
+   "n": 417,
+   "bands": [
+    {
+     "p_dem": "0.00 to 0.02",
+     "n": 93,
+     "dem_wins": 0,
+     "expected": 0.46
+    },
+    {
+     "p_dem": "0.02 to 0.10",
+     "n": 71,
+     "dem_wins": 9,
+     "expected": 3.44
+    },
+    {
+     "p_dem": "0.10 to 0.50",
+     "n": 39,
+     "dem_wins": 20,
+     "expected": 10.82
+    },
+    {
+     "p_dem": "0.50 to 0.90",
+     "n": 23,
+     "dem_wins": 23,
+     "expected": 16.01
+    },
+    {
+     "p_dem": "0.90 to 0.98",
+     "n": 16,
+     "dem_wins": 16,
+     "expected": 15.27
+    },
+    {
+     "p_dem": "0.98 to 1.00",
+     "n": 175,
+     "dem_wins": 175,
+     "expected": 174.34
+    }
+   ],
+   "dem_favourites": {
+    "n": 214,
+    "won": 214
+   },
+   "rep_favourites": {
+    "n": 203,
+    "won": 174
+   },
+   "at_or_beyond_2_and_98": {
+    "n": 268,
+    "right": 268
+   }
+  },
+  "senate": {
+   "n": 35,
+   "bands": [
+    {
+     "p_dem": "0.00 to 0.02",
+     "n": 4,
+     "dem_wins": 0,
+     "expected": 0.03
+    },
+    {
+     "p_dem": "0.02 to 0.10",
+     "n": 7,
+     "dem_wins": 0,
+     "expected": 0.33
+    },
+    {
+     "p_dem": "0.10 to 0.50",
+     "n": 5,
+     "dem_wins": 3,
+     "expected": 1.45
+    },
+    {
+     "p_dem": "0.50 to 0.90",
+     "n": 7,
+     "dem_wins": 7,
+     "expected": 5.28
+    },
+    {
+     "p_dem": "0.90 to 0.98",
+     "n": 8,
+     "dem_wins": 8,
+     "expected": 7.67
+    },
+    {
+     "p_dem": "0.98 to 1.00",
+     "n": 4,
+     "dem_wins": 4,
+     "expected": 3.98
+    }
+   ],
+   "dem_favourites": {
+    "n": 19,
+    "won": 19
+   },
+   "rep_favourites": {
+    "n": 16,
+    "won": 13
+   },
+   "at_or_beyond_2_and_98": {
+    "n": 8,
+    "right": 8
+   }
+  },
+  "senate_ordering_contested": {
+   "n": 27,
+   "forecast": {
+    "pairs": 351,
+    "concordant": 328,
+    "discordant": 23,
+    "tied": 0,
+    "share_right": 0.9344729344729344,
+    "share_right_untied": 0.9344729344729344
+   },
+   "cook": {
+    "pairs": 351,
+    "concordant": 291,
+    "discordant": 8,
+    "tied": 52,
+    "share_right": 0.9031339031339032,
+    "share_right_untied": 0.9732441471571907
+   },
+   "lean": {
+    "pairs": 351,
+    "concordant": 298,
+    "discordant": 37,
+    "tied": 16,
+    "share_right": 0.8717948717948718,
+    "share_right_untied": 0.8895522388059701
+   },
+   "tau_b": {
+    "forecast": 0.8689,
+    "cook": 0.8736,
+    "lean": 0.7611
+   }
+  }
+ },
+ "scratch": [
+  {
+   "figure": "Senate mean error without the independents",
+   "source": "A",
+   "scratch": 6.06,
+   "script": 6.0635,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "its SD",
+   "source": "A",
+   "scratch": 3.28,
+   "script": 3.2759,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "Senate mean error, the three independents",
+   "source": "A",
+   "scratch": -7.15,
+   "script": -7.1577,
+   "agrees_at_scratch_precision": false
+  },
+  {
+   "figure": "Senate slope without the independents",
+   "source": "A",
+   "scratch": 0.012,
+   "script": 0.0118,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "Senate slope without Idaho",
+   "source": "A",
+   "scratch": 0.084,
+   "script": 0.084,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "Tilt, squared-error change, all 27",
+   "source": "A",
+   "scratch": -76.4,
+   "script": -76.42,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "Tilt, squared-error change, the three independents",
+   "source": "A",
+   "scratch": -56.2,
+   "script": -56.16,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "Tilt, MSE change without the independents",
+   "source": "A",
+   "scratch": -0.84,
+   "script": -0.844,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "Tilt, Brier change without the independents",
+   "source": "A",
+   "scratch": 0.0056,
+   "script": 0.00561,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "Alaska, error",
+   "source": "M",
+   "scratch": 21.1,
+   "script": 21.05,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "Alaska, rank of absolute error",
+   "source": "M",
+   "scratch": 6,
+   "script": 6,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "Alaska, polls naming both Begich and Hill alone",
+   "source": "M",
+   "scratch": 5,
+   "script": 5,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "Senate per point of E, without the independents",
+   "source": "M",
+   "scratch": 1.24,
+   "script": 1.2369,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "House contested per point of E",
+   "source": "M",
+   "scratch": 1.31,
+   "script": 1.3142,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "House all not fixed per point of E",
+   "source": "M",
+   "scratch": 1.09,
+   "script": 1.0926,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "Senate over House, without the independents",
+   "source": "A",
+   "scratch": 0.94,
+   "script": 0.9412,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "c, contested",
+   "source": "A",
+   "scratch": 2.6,
+   "script": 2.605,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "c, all not fixed",
+   "source": "A",
+   "scratch": 1.52,
+   "script": 1.5187,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "SD of c, in sample",
+   "source": "A",
+   "scratch": 1.73,
+   "script": 1.729,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "SD of c, leave one year out",
+   "source": "A",
+   "scratch": 1.55,
+   "script": 1.555,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "Shared House SD with c drawn",
+   "source": "A",
+   "scratch": 2.8,
+   "script": 2.801,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "z of E alone",
+   "source": "A",
+   "scratch": 1.65,
+   "script": 1.646,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "Loading, lean at or below 20",
+   "source": "N",
+   "scratch": 0.942,
+   "script": 0.942,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "its SE",
+   "source": "N",
+   "scratch": 0.093,
+   "script": 0.093,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "Loading, lean above 20",
+   "source": "N",
+   "scratch": 0.612,
+   "script": 0.612,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "its SE",
+   "source": "N",
+   "scratch": 0.052,
+   "script": 0.052,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "2026 by lean, districts in the set",
+   "source": "A",
+   "scratch": 411,
+   "script": 411,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "2026 by lean, -4 to 4",
+   "source": "A",
+   "scratch": 1.69,
+   "script": 1.686,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "2026 by lean, 4 to 16",
+   "source": "A",
+   "scratch": -2.07,
+   "script": -2.065,
+   "agrees_at_scratch_precision": false
+  },
+  {
+   "figure": "2026 by lean, 16 to 80",
+   "source": "A",
+   "scratch": -0.97,
+   "script": -0.974,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "Republican incumbents against open seats, two-party set",
+   "source": "A",
+   "scratch": 0.71,
+   "script": 0.712,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "Democratic incumbents against open seats, two-party set",
+   "source": "A",
+   "scratch": -2.18,
+   "script": -2.184,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "Republican incumbents against open seats, R+2 to R+12",
+   "source": "A",
+   "scratch": 1.74,
+   "script": 1.736,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "its SE",
+   "source": "A",
+   "scratch": 0.99,
+   "script": 1.014,
+   "agrees_at_scratch_precision": false
+  },
+  {
+   "figure": "Senate residual RMS without the independents, own mean",
+   "source": "A",
+   "scratch": 3.28,
+   "script": 3.207,
+   "agrees_at_scratch_precision": false
+  },
+  {
+   "figure": "assumed SD",
+   "source": "A",
+   "scratch": 7.52,
+   "script": 7.523,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "share inside 80%",
+   "source": "A",
+   "scratch": 1.0,
+   "script": 1.0,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "House unpolled, share inside 80%",
+   "source": "N",
+   "scratch": 0.897,
+   "script": 0.897,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "House polled, share inside 50%",
+   "source": "N",
+   "scratch": 0.382,
+   "script": 0.382,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "House polled, share inside 80%",
+   "source": "N",
+   "scratch": 0.818,
+   "script": 0.818,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "House 1+ polls, RMSE forecast",
+   "source": "A",
+   "scratch": 9.18,
+   "script": 9.183,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "House 1+ polls, RMSE poll average",
+   "source": "A",
+   "scratch": 8.09,
+   "script": 8.094,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "House 1+ polls, RMSE prior",
+   "source": "A",
+   "scratch": 10.87,
+   "script": 10.875,
+   "agrees_at_scratch_precision": false
+  },
+  {
+   "figure": "House 1+ polls, corr of poll and prior errors",
+   "source": "A",
+   "scratch": 0.57,
+   "script": 0.573,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "House 2+ polls, winners called by forecast",
+   "source": "A",
+   "scratch": 18,
+   "script": 18,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "House 2+ polls, winners called by poll average",
+   "source": "A",
+   "scratch": 22,
+   "script": 22,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "House 2+ polls, winners called by prior",
+   "source": "A",
+   "scratch": 17,
+   "script": 17,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "Senate 2+ polls, RMSE forecast",
+   "source": "A",
+   "scratch": 6.31,
+   "script": 6.312,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "Senate 2+ polls, RMSE poll average",
+   "source": "A",
+   "scratch": 6.38,
+   "script": 6.384,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "Fundamentals against polls, correlation",
+   "source": "N",
+   "scratch": 0.048,
+   "script": 0.048,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "midterms",
+   "source": "N",
+   "scratch": -0.099,
+   "script": -0.099,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "blend RMSE",
+   "source": "N",
+   "scratch": 3.06,
+   "script": 3.056,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "2026 miss against the 1998-2024 series, t",
+   "source": "N",
+   "scratch": 3.4,
+   "script": 3.396,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "p",
+   "source": "N",
+   "scratch": 0.0048,
+   "script": 0.0048,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "2026 miss over the zero-centred RMSE",
+   "source": "N",
+   "scratch": 1.39,
+   "script": 1.394,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "LA-3 scored margin",
+   "source": "A",
+   "scratch": -44.9,
+   "script": -44.87,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "LA-3 party-total margin",
+   "source": "A",
+   "scratch": -25.5,
+   "script": -25.54,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "LA-4 scored margin",
+   "source": "A",
+   "scratch": -43.6,
+   "script": -43.62,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "Official against Wikipedia, compared",
+   "source": "A",
+   "scratch": 115,
+   "script": 115,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "within 0.5",
+   "source": "A",
+   "scratch": 111,
+   "script": 111,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "House counts certified",
+   "source": "A",
+   "scratch": 49,
+   "script": 49,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "Senate states with a scripted source",
+   "source": "A",
+   "scratch": 8,
+   "script": 8,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "Poll audit, total squared-error change",
+   "source": "A",
+   "scratch": -358,
+   "script": -358.3,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "Idaho",
+   "source": "A",
+   "scratch": -139,
+   "script": -139.2,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "Louisiana",
+   "source": "A",
+   "scratch": -85,
+   "script": -85.4,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "Rhode Island",
+   "source": "A",
+   "scratch": -70,
+   "script": -70.4,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "Kentucky",
+   "source": "A",
+   "scratch": -61,
+   "script": -61.3,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "share of the four",
+   "source": "N",
+   "scratch": 0.994,
+   "script": 0.994,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "RMSE with Idaho unchanged",
+   "source": "A",
+   "scratch": 6.81,
+   "script": 6.811,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "Mississippi without the blocklisted polls",
+   "source": "A",
+   "scratch": 43.6,
+   "script": 43.6,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "House 2% to 10%: races",
+   "source": "A",
+   "scratch": 71,
+   "script": 71,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "House 2% to 10%: Democratic wins",
+   "source": "A",
+   "scratch": 9,
+   "script": 9,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "House 2% to 10%: expected",
+   "source": "A",
+   "scratch": 3.4,
+   "script": 3.44,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "Democratic favourites that won, House",
+   "source": "A",
+   "scratch": 235,
+   "script": 214,
+   "agrees_at_scratch_precision": false
+  },
+  {
+   "figure": "Races at or beyond 2% and 98% called right, both chambers",
+   "source": "N",
+   "scratch": 294,
+   "script": 276,
+   "agrees_at_scratch_precision": false
+  },
+  {
+   "figure": "Cook: concordant pairs",
+   "source": "N",
+   "scratch": 291,
+   "script": 291,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "Cook: discordant pairs",
+   "source": "N",
+   "scratch": 8,
+   "script": 8,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "Cook: tied pairs",
+   "source": "N",
+   "scratch": 52,
+   "script": 52,
+   "agrees_at_scratch_precision": true
+  },
+  {
+   "figure": "Forecast: discordant pairs",
+   "source": "N",
+   "scratch": 23,
+   "script": 23,
+   "agrees_at_scratch_precision": true
+  }
+ ]
+}
