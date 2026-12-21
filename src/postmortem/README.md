@@ -240,6 +240,26 @@ and no set defined above changes. Second, block 10's House counts are restricted
 fixed. Rule 10 had not named the set, and the third run had counted the 18 fixed seats, which have no forecast to be
 right or wrong. The owner accepted both additions on December 21, 2026, after seeing the fourth run.
 
+A third addition was agreed on December 21, 2026: an outlier audit, in `outlier_audit.py`, which `lessons_checks.py`
+runs and writes as its `outliers` block. A second look at the merged list had found that three districts drove two of
+its lessons. The rule was fixed before the audit first ran as a scratch computation, and the owner agreed to it after
+seeing those results. Each finding is written as a statistic whose sign carries the claim, and it goes through four
+checks.
+
+1. **Races:** Races are dropped one at a time, each time the one whose removal moves the statistic most toward zero,
+   until the sign reverses.
+2. **States:** Each state is left out in turn.
+3. **Robust version:** Where one exists, the statistic is recomputed with medians, the median absolute deviation, a
+   rank correlation or a Theil-Sen slope.
+4. **Interval:** States are redrawn with replacement 2,000 times, which gives a 95% interval.
+
+A finding is *fragile* if its sign reverses on dropping at most 5% of its races (rounded up), on leaving out any one
+state, or under the robust version. It is *unresolved* if it is not fragile and its interval includes zero. Otherwise
+it *holds*. A finding that holds does not depend on a few races. It may still be particular to 2026, since every race
+shared one national environment. A claim that two things are equal comes out as fragile by construction, since a
+statistic near zero changes sign easily. Findings that need a simulation or the full historical fit are not covered:
+the House pieces of the bias adjustment, the seat totals, the best-fit environments and the state shock's size.
+
 ## Findings
 
 - **National environment:** Every version scores best in the House at about D+15 and in the Senate at D+11 to D+14.
