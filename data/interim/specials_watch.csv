@@ -21,5 +21,6 @@ congress,chamber,state,seat,vacated_by,party,reason,vacancy_date,successor,seate
 119,Senate,South Carolina,class 2,Lindsey Graham,R,died,2026-07-11,Darline Graham,2026-07-14,,filled,,,
 119,Senate,Ohio,class 3,Jon Husted,R,appointee lost special,2026-11-03,Sherrod Brown,2026-12-15,2026-11-03,filled,,,
 119,Senate,Oklahoma,class 2,Alan Armstrong,R,other,2026-11-03,Kevin Hern,2026-11-30,2026-11-03,filled,,,
-120,Senate,Minnesota,class 1,Amy Klobuchar,DFL,resigned,2027-01,,,2027-11,announced,yes,,
+120,House,Minnesota,3,Kelly Morrison,DFL,resigned,2027-01,,,,announced,,,Wikipedia mentions a special election with no date the check can read
+120,Senate,Minnesota,class 1,Amy Klobuchar,DFL,resigned,2027-01,Kelly Morrison,,2027-11,announced,yes,,
 120,Senate,Tennessee,class 1,Marsha Blackburn,R,resigned,2027-01,,,2028-11,announced,,,
