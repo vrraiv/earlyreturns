@@ -150,11 +150,13 @@ The output has ten blocks:
    count, weight on polls, expected margin, result and error. It then gives three figures with the three races and
    without them. The first is the mean and SD of the contested Senate errors. The second is the Senate slope of
    error on lean, with a third version that drops Idaho alone. The third is the change in squared error and in
-   Brier from the lean term's tilt, summed from the per-race table in `error_split.json`. The House set is every race in which an independent finished in
-   the top two of the final count. For each, the block gives the expected margin, whether the seat was fixed, the
-   scored margin and whether the race was in the contested set. For Alaska it also lists the polls in the frozen
-   VoteHub snapshot from July 1, 2026, marking the ones the forecast matched and the ones that name the independent,
-   and it gives the rank of Alaska's absolute error among the House races that were not fixed.
+   Brier from the lean term's tilt, summed from the per-race table in `error_split.json`. The House set is every
+   race in which a candidate with the party code `I` in `candidates_house.csv` finished in the top two of the final
+   count. Lines coded `O`, which include New York's and Connecticut's fusion lines, do not count. For each race, the
+   block gives the expected margin, whether the seat was fixed, the scored margin and whether the race was in the
+   contested set. For Alaska it also lists the polls in the frozen VoteHub snapshot from July 1, 2026, marking the
+   ones the forecast matched and the ones that name the independent, and it gives the rank of Alaska's absolute
+   error among the House races that were not fixed.
 2. **Chamber scale:** With $E$ the error of the national House margin (`G_error`), the block gives $\bar{e}_S / E$
    for the Senate, with and without the three independent races, and $\bar{e}_H / E$ for the House, on the
    contested races and on all races that were not fixed. Beside them go the forecast's assumed values, the Senate
@@ -163,31 +165,33 @@ The output has ten blocks:
    races and on all races that were not fixed. For history it takes the district model's mean residual by cycle,
    given the true national vote, from `house_structure.json`: the SD of the ten in-sample values and of the ten
    leave-one-year-out values. It then gives $\sqrt{(g \sigma_G)^2 + \sigma_c^2}$, the shared House SD had that
-   residual been drawn, with $\sigma_G$ the national SD the version used. Three descriptive cuts follow.
+   residual been drawn, with $\sigma_G$ the national SD the version used. Three descriptive cuts follow. In all
+   three, lean is twice the PVI, in points of margin, and positive is Democratic.
    - **Loading by lean:** The frozen regression of margin on lean, national margin and incumbency
      (`house_history.csv`, contested races, 2006 to 2024) is refitted on the districts with a lean of 20 points or
-     less in absolute value and on the rest, with standard errors clustered by year. The cut at 20 was chosen after
-     the results. Cuts at 12 and 30 are reported beside it.
-   - **2026 by lean:** The mean error less the all-district mean, in the lean bands `state_error.py` already uses
-     for the wave test, with standard errors clustered by state. The set is the districts with both parties on the
-     ballot, less Louisiana's 3rd to 6th and Alaska's seat, which blocks 8 and 1 cover.
+     less in absolute value, that is, a PVI of 10 or less, and on the rest. Standard errors are clustered by year.
+     The cut at 20 was chosen after the results. Cuts at 12 and 30 are reported beside it.
+   - **2026 by lean:** The mean error less the all-district mean, in bands of lean with edges at -24, -16, -10, -4,
+     4 and 16. These are the edges `state_error.py` uses for lean measured toward the wave, and the 2026 wave ran
+     toward the Democrats, so the sign is unchanged. Standard errors are clustered by state. The set is the
+     districts with both parties on the ballot that were not fixed, less Louisiana's 3rd to 6th and Alaska's seat,
+     which blocks 8 and 1 cover.
    - **2026 by incumbency:** The error regressed on indicators for a Republican and a Democratic incumbent, with
-     open seats as the base, on that set and on the contested districts from R+2 to R+12, the band
+     open seats as the base, on that set and on the contested districts with a PVI from R+2 to R+12, the band
      `house_2026_breakdown.py` uses. Standard errors are clustered by state.
 4. **Spread by group:** There are four groups: contested Senate races with a Democrat on the Democratic side, the
    three independent races, unpolled contested House districts and polled ones. For each, the block compares the
-   residual RMS
-   $\sqrt{\text{mean}(r_i^2)}$ with the assumed race SD $\sqrt{\text{mean}(\sigma_i^2)}$, where
+   residual RMS $\sqrt{\text{mean}(r_i^2)}$ with the assumed race SD $\sqrt{\text{mean}(\sigma_i^2)}$, where
    $r_i = e_i - \bar{e}$ and $\bar{e}$ is the chamber's mean contested error, as on the scorecard. For the first
    group it also uses that group's own mean. It gives each group's share inside the 50%, 80% and 95% intervals by
    the scorecard's formula.
 5. **Polled districts:** For the contested House districts with at least one poll, and those with two or more, the
    block gives the RMSE, the mean error and the SD of the error for the forecast, the plain poll average and the
    prior. It adds the correlation between the poll average's error and the prior's, and the number of winners each
-   of the three called. The same figures are given for the Senate races with two or more polls, with and without
-   the independent races. No weight on polls is fitted to 2026.
+   of the three called. The same figures are given for the Senate races with two or more polls, out of all 35 and
+   not the contested races alone, with and without the independent races. No weight on polls is fitted to 2026.
 6. **Fundamentals against polls:** Each of the five specifications is refitted leaving one election out, over the
-   29 elections from 1962 to 2022, and the five errors are averaged with the stored weights and signed toward the
+   29 elections from 1962 to 2022 in `data/interim/fundamentals_dataset.csv`, and the five errors are averaged with the stored weights and signed toward the
    Democrats. The block gives the correlation of that error with the generic-ballot miss by cycle
    (`House-G-US` in `calibration.json`) over the 13 cycles from 1998 to 2022 and over the 7 midterms. It gives the
    RMSE of the polls, of the fundamentals and of the blend at the frozen weight on polls of 0.562. The 2026 misses
@@ -217,8 +221,12 @@ Four things the reviews computed are left out of the script on purpose, because 
 first look at data another card has rules for. First, no weight on district polls is fitted to the 2026 results.
 Second, no accuracy is computed by pollster or by sponsor, which belongs to DA-10. Third, the correlation between a
 state's Senate polls and its House districts is not computed. Fourth, the largest misses are not read by district
-demographics, which waits on DA-4. The last two go to the brainstorm (SC-5) as ideas. The best-fit environments are not recomputed without the
-independent races, since that needs a simulation.
+demographics, which waits on DA-4. The last two go to the brainstorm (SC-5) as ideas. The best-fit environments are
+not recomputed without the independent races, since that needs a simulation.
+
+Every run of the script is reported in this README. The scratch figures from the two reviews are set beside the
+script's in the results, and a difference between them is reported, not tuned away. A definition above changes only
+with the owner's agreement, and the change is recorded with its date.
 
 ## Findings
 
