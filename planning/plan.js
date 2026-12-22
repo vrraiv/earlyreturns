@@ -6,7 +6,7 @@
    A card that cannot go on for now carries `parked`: since when, why, what would unblock it, and when to look again
    (`revisit`, a month, every three months by default). The page's Parked list gathers them. */
 window.PLAN = {
-  version: "2026-12-21a",
+  version: "2026-12-21b",
 
   deadlines: [
     { id: "primaries", label: "Primaries model, first version", date: "2027-05-31", display: "May 2027", note: "Decided 2026-11-20 (PP-1): the track goes ahead, both parties." },
@@ -140,7 +140,10 @@ window.PLAN = {
             "First, 2026 goes through the harness, which is the part of CM-1 still to build. The harness differs from the published model (a 21-day poll window, a simpler bias adjustment, a higher weight on district polls), so the published 2026 forecast is not like for like with the earlier cycles.",
             "Leftover terms are tested against the national error and the national margin, not against the miss they are part of.",
             "Limits to state with any result: five midterms, a state shock already estimated on the same cycles, and rules written after a scratch pilot had been seen.",
-            "The output is a label on each lesson: standing fault, particular to 2026, the national miss again, or cannot tell. A standing fault is a candidate for SC-5. It adopts nothing."
+            "The output is a label on each lesson: standing fault, particular to 2026, the national miss again, or cannot tell. A standing fault is a candidate for SC-5. It adopts nothing.",
+            "Rules agreed 2026-12-21 after two reviews, then run once the same day (PR #236). A fifth label was added, within chance, for a finding the model expects and earlier cycles do not repeat. Lessons 1, 5, 11, 12 and 13 were left out by the rules: they are the miss itself, races the harness does not cover, or facts about the code.",
+            "Three standing faults: the House's leftover error (lesson 3), same-state error (lesson 7) and a spread that is too wide in unpolled districts (lesson 8). The other tested faults cannot be told, and none is particular to 2026. The rules find large faults and miss small ones, so cannot tell is a weak statement.",
+            "The national miss: 41% of the bias-adjusted version's extra House Brier in 2026 is the national error, and 96% is the House's whole mean miss, which includes the leftover error."
           ],
           checklist: [
             { id: "a", text: "Rules written down and agreed, with the pilot disclosed" },
@@ -149,12 +152,14 @@ window.PLAN = {
             { id: "d", text: "Each lesson scored with the national miss taken out" },
             { id: "e", text: "Labels written into the lessons list" }
           ],
-          refs: ["src/model/backtest_asof.py", "BACKTEST.md", "src/postmortem/LESSONS.md", "src/postmortem/outlier_audit.py"] },
+          refs: ["src/model/backtest_asof.py", "BACKTEST.md", "src/postmortem/LESSONS.md", "src/postmortem/outlier_audit.py", "src/model/backtest_2026.py", "src/postmortem/cross_cycle.py"] },
         { id: "SC-5", title: "Brainstorm: what to add to the model", kind: "session", phase: "p2", needs: ["SC-4", "SC-7"],
           why: "A wide list first, then a shortlist with a test for each idea.",
           details: [
             "Collect candidates on the Ideas page before and during the session.",
             "Start from the four candidate changes in the post-mortem README and the ideas already logged.",
+            "From SC-7 (2026-12-21), three standing faults to start from: the House's leftover error, same-state error, and the spread in unpolled districts. Since 2016 the last appears to be mainly a five-cycle fit that lags a falling spread.",
+            "Also from SC-7: House districts had thinner tails than the forecast assumes in all ten earlier cycles, and the incumbency premium may be slow to fall. With the national error known, the House seat count still fell outside its 80% range in 5 of 11 cycles.",
             "For each idea: what it would fix, what data it needs, how it would be tested, and what it costs.",
             "Sort every idea into shortlist, park or drop."
           ],
@@ -197,7 +202,7 @@ window.PLAN = {
             "House districts for 1998 to 2004 come from Gary Jacobson's House elections file, which arrived the same day (DA-3). It is used with credit to him and is not in the repo, so a clone without it scores the House from 2012 only. Districts from 2006 stay on `house_history.csv`.",
             "The polls now set the start, not district lean. Jacobson's file runs back to 1946, but fitting on years before 1998 is DA-2's and CM-4's question.",
             "Governors are in the harness: the first governor model re-estimated as of each cycle, even years 2004 to 2024, 239 races. Odd years and 2025 stay in `governor_model.py`'s own backtest. GV-3 built their environment as of each date and tested it on the prior alone; putting the odd-year races themselves through the harness is not done.",
-            "Still to build: scoring 2026. The 2026 polls and results have to be put in the harness's shape, and that waits for the final scorecard (SC-1)."
+            "2026 was put in the harness's shape and scored on 2026-12-21, under SC-7: `src/model/backtest_2026.py`, written up in BACKTEST.md. These are the baseline scores that a change passing the adoption rule is compared with."
           ],
           checklist: [
             { id: "a", text: "House districts in the backtest" },
