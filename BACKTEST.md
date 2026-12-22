@@ -63,10 +63,8 @@ The 2024 cycle is in the test. 538's `raw_polls.csv` stops in 2022, so the 2024 
 archived 538 poll files. On 2018 to 2022, where both exist, the rebuilt race averages differ from `raw_polls` by a mean
 absolute difference of 0.7 points for Senate races, 0.3 for House districts and 0.2 for the generic ballot.
 
-The 2026 cycle is in no fit (`HELD_OUT`) and is not scored here yet. Scoring it is work still to do, not a switch,
-because the 2026 polls come from VoteHub and the results from the scorecard. Both have to be put in this script's shape: late
-polls per race, a district table like `house_history.csv` and Senate results. That work waits for the final scorecard
-(SC-1). Until then, the 2026 step of the adoption rule cannot be run.
+The 2026 cycle is in no fit (`HELD_OUT`), and this script does not score it. `backtest_2026.py` does ("2026 in the
+harness" below), since the 2026 polls come from VoteHub and the results from the scorecard.
 
 There are two checks on the test itself. First, scrambling every result at or after the target cycle leaves that
 cycle's forecasts unchanged to the last digit in 2004, 2006, 2008, 2012, 2018 and 2024, so no fit sees its own or a
@@ -133,6 +131,51 @@ model did. The rest differ for known reasons:
 - **The seat count covers modelled and fixed seats:** 418 to 432 of the 435 House seats from 2006, and 404 in 2004.
   The rest are all-party or three-way contests, rows the page parser skips (ranked-choice seats), or, in 2004, redrawn
   districts with no lean known beforehand.
+
+### 2026 in the harness
+
+`src/model/backtest_2026.py` puts 2026 in this script's shape (SC-7). Run without a flag, it makes the forecast and
+reads no result. With `--score`, it attaches the settled margins and writes `backtest_asof_2026.json` and
+`backtest_asof_2026_races.csv`. It was scored once, on December 21, 2026.
+
+- **Fit:** Every parameter is fitted by the same code as the other cycles, so Jacobson's file is required. The House
+  districts and the fundamentals run to 2024. Everything fitted to polls runs to 2022, because the harness holds no
+  results for its 2024 polls.
+- **Polls:** The frozen VoteHub snapshot and supplement, with polls ending in the final 21 days. Fabricated polls
+  stay in, as they did in the published forecast. A poll counts as sponsored where VoteHub flags it for a party,
+  since earlier cycles use 538's party flag. The governor freeze (GV-4) asked for a listed sponsor as well, which
+  would miss polls by a party committee itself, such as the DCCC's. The
+  owner agreed this change on December 21, 2026. The generic ballot is the published D+9.0, an
+  average of aggregators where earlier cycles take a plain mean of late polls, because the snapshot holds only one
+  late poll. The 21 days run to a poll's end date, as in 2024. Through 2022 they run to the middle of its field
+  dates, which is about two days earlier.
+- **Senate:** The 31 races between a Democrat and a Republican. Idaho, Nebraska and South Dakota had no Democrat, and
+  Montana was a three-way race. Elected senators count as incumbents and appointed ones (Florida, Ohio and South
+  Carolina) do not. The harness's surname match would have missed Georgia's, who won in a runoff, and would have
+  taken South Carolina's appointee for the 2020 winner of the same surname.
+- **House:** The 409 districts with one Democrat and one Republican, and 18 fixed seats. Alaska, California's 6th and
+  Louisiana's six districts are out.
+- **Dropped at scoring:** By the rules used for earlier cycles, this step drops a Senate race with a second candidate
+  of either party at 5% or more, a district where other candidates took 15% or more, and a district decided in
+  ranked-choice rounds. It dropped one race, Maine's 2nd.
+
+The table below compares it with the published forecast, for the polls and fundamentals version, on the races that were scored.
+
+| | Harness | Published |
+|---|---|---|
+| National environment | D+9.57 | D+9.62 |
+| National SD, House | 2.92 | 2.98 |
+| National SD, Senate | 3.16 | 3.29 |
+| Senate races with a poll, of 31 | 19 | 23 |
+| Mean Senate race SD | 7.74 | 7.55 |
+| Districts with a poll, of 408 | 38 | 68 |
+| Mean district SD | 7.20 | 7.15 |
+
+The expected margins differ by 1.5 points (RMS) in the Senate and 1.0 in the House. The largest gaps are Colorado, at
+6.0 points, and Utah's 1st, at 8.2, where the published forecast used polls older than 21 days.
+
+On competitive races, the 2026 baseline scores are a Brier of 0.163 and a log loss of 0.513 on 131 districts, and
+0.108 and 0.347 on 16 Senate races. These are what a change that passes the adoption rule is compared with in step 5.
 
 ### Found on the way
 
