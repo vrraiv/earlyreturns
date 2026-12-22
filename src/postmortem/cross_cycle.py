@@ -218,9 +218,11 @@ def evaluate(c, eH, eS, E, rng, k=K, second=False):
             u, z = pit(x, t)
             o[r] = {"u": u, "z": z, "mean": float(x.mean()), "sds": float((t - x.mean()) / x.std()) if x.std() > 1e-9 else 0.0}
         ex = t - o["free"]["mean"]
-        invariant = np.allclose(sims["free"][j], sims["nat"][j])
         for r in ("nat", "mean"):
-            o["share_" + r] = 0.0 if invariant else float((o[r]["mean"] - o["free"]["mean"]) / ex) if ex > 0 else None
+            same = np.allclose(sims["free"][j], sims[r][j])
+            o["share_" + r] = 0.0 if same else float((o[r]["mean"] - o["free"]["mean"]) / ex) if ex > 0 else None
+        if FAULTS[j][2] == "nat":                # built on the chamber means, which the mean-fixed run copies from the results
+            o["share_mean"] = None
         out[j] = o
     return out
 
@@ -325,6 +327,42 @@ def seats(c, rng):
     return out
 
 
+def spread_steps(cs):
+    """After the review of the results, December 21, 2026. The assumed district SD is fitted on fitted margins within 15
+    points, and the contested set reaches further, so the realised SD is also given within 15 points. From 2016, when the
+    whole five-cycle window is in house_history.csv: that fit's SD, the same with cycle effects and an incumbency term by
+    cycle, and the last cycle's alone."""
+    import statsmodels.formula.api as smf
+    h, out = _HIST[_HIST.fit], {}
+    sd = lambda d, f: (lambda m: float((d.margin - m.fittedvalues)[m.fittedvalues.abs() <= B.COMP].std()))(smf.ols(f, d).fit())  # noqa: E731
+    for c in cs:
+        u = c.allH[(c.allH.n_polls == 0) & (c.allH.mu.abs() <= B.COMP)]
+        o = {"assumed": float(c.allH.sd_race[c.allH.n_polls == 0].mean()), "realised": float((u.actual - u.mu).std())}
+        if c.y >= 2016:
+            w = h[h.year.isin(range(c.y - 10, c.y, 2))]
+            o |= {"window": sd(w, "margin ~ lean2 + nat + inc"), "window_with_cycle_effects": sd(w, "margin ~ lean2 + C(year) + inc:C(year)"),
+                  "last_cycle": sd(w[w.year == c.y - 2], "margin ~ lean2 + inc")}
+        out[c.y] = o
+    t = pd.DataFrame(out).T
+    late = t[t.index >= 2016]
+    return {"by_cycle": out, "realised_over_assumed": {"2006-2014": float((t.realised / t.assumed)[t.index < 2016].mean()), "2016-2026": float((late.realised / late.assumed).mean())},
+            "2016-2026": {"cycle_effects_over_assumed": float((late.window_with_cycle_effects / late.assumed).mean()), "last_cycle_over_assumed": float((late.last_cycle / late.assumed).mean()),
+                          "realised_over_last_cycle": float((late.realised / late.last_cycle).mean())}}
+
+
+def slope_without_one(cs):
+    """The regression of the leftover error on G and E, leaving out each cycle: the slope on E and its 95% interval."""
+    c_ = np.array([real(c)[0].mean() - c.g * c.E for c in cs])
+    X, out = np.column_stack([np.ones(len(cs)), [c.G for c in cs], [c.E for c in cs]]), {}
+    for i, c in enumerate(cs):
+        x, y = np.delete(X, i, 0), np.delete(c_, i)
+        b = np.linalg.lstsq(x, y, rcond=None)[0]
+        n = len(y) - 3
+        half = stats.t.ppf(0.975, n) * np.sqrt(((y - x @ b) ** 2).sum() / n * np.linalg.inv(x.T @ x)[2, 2])
+        out[c.y] = [float(b[2]), float(b[2] - half), float(b[2] + half)]
+    return out
+
+
 def after_the_fact(cs):
     """Not in the agreed rules: added on December 21, 2026 after the scores were read, to see whether two standing faults
     are fitted values that lag behind a trend. Decides no label.
@@ -343,7 +381,8 @@ def after_the_fact(cs):
     t = pd.DataFrame(out).T
     k = [y for y in out if out[y]["sd_cycle_before"]]
     return {"by_cycle": out, "mean_ratio_to_assumed": float((t.unpolled_sd / t.assumed_sd)[k].mean()), "mean_ratio_to_cycle_before": float((t.unpolled_sd / t.sd_cycle_before)[k].astype(float).mean()),
-            "ratio_cycles": k, "mean_2006_2024": {c: float(t[c][PAST].mean()) for c in ("worse_if_miss_against", "worse_if_miss_for")}}
+            "ratio_cycles": k, "spread_same_districts": spread_steps(cs), "leftover_slope_without_one_cycle": slope_without_one(cs[:-1]),
+            "senate_leftover": {c.y: float(real(c)[1].mean() - c.sS / c.sH * c.E) for c in cs}, "mean_2006_2024": {c: float(t[c][PAST].mean()) for c in ("worse_if_miss_against", "worse_if_miss_for")}}
 
 
 def independents():
@@ -430,7 +469,7 @@ def main(check_only):
             l2, p2 = label({y: ev2[y][j] for y in past}, ev2[2026][j], run)
             o["second_reference"] = {"label": l2, "pooled": p2, "z_2026": ev2[2026][j][run]["z"], "z_by_cycle": {y: ev2[y][j][run]["z"] for y in past}}
             if l2 != lab:
-                o["label"] = "cannot tell"
+                o["label"], o["depends_on"] = "cannot tell", "lesson 8 (race spread) or lesson 7 (state error), which the second reference changes"
         zp = evp[j][run]["z"]
         o["published"] = {"T": evp[j]["T"], "z": zp, "flag": bool(np.sign(zp) != np.sign(ev[2026][j][run]["z"]) or abs(zp - ev[2026][j][run]["z"]) > 1)}
         if o["published"]["flag"] and o["label"] in ("the national miss again", "the House's leftover error again", "particular to 2026", "within chance"):

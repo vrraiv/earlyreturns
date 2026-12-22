@@ -59,21 +59,21 @@ gives the rules and the results, and the source is `data/postmortem/cross_cycle.
 | 1 | The national miss | Not tested | It is the miss itself |
 | 2 | The bias adjustment cost Brier | Cannot tell | Worse in 7 of 10 cycles, by little. In 2026, 41% of the gap is the national error and 96% the House's whole miss |
 | 3 | The House's leftover error | **Standing fault** | SD of 2.4 points over ten cycles, 3.0 points in 2026 |
-| 4 | The chambers off the assumed ratio | Cannot tell | Just short of the bar |
+| 4 | The chambers off the assumed ratio | Cannot tell | Just short of the bar. In 2026 the gap is the House's leftover error |
 | 5 | Races with an independent | Not tested | Three earlier races. The polls overstated the independent in each, by 1.1 to 11.6 points |
-| 6 | More upsets than expected | Cannot tell | Earlier cycles had fewer than expected, which appears to follow from lesson 8 |
+| 6 | More upsets than expected | Cannot tell | Two references disagree. In 2026, 71% of the excess is the national error. Earlier cycles had fewer than expected, which appears to follow from lesson 8 |
 | 7 | Same-state error | **Standing fault** | Above its expected value in 10 of 10 cycles |
-| 8 | Spread too wide, unpolled districts | **Standing fault** | Too wide in 10 of 10 cycles, probably because the fit lags a falling spread |
+| 8 | Spread too wide, unpolled districts | **Standing fault** | Too wide in 10 of 10 cycles. Since 2016 mainly a fit that lags a falling spread, before that partly the choice of districts it is fitted on |
 | 9 | The plain poll average's lead | Cannot tell | District polls did improve on the prior in 10 of 10 cycles |
 | 10 | The fundamentals helped | Cannot tell | Better national margin in 7 of 10 cycles, by 0.5 points on average |
 | 11, 12, 13 | Poll sources, scoring rules, two scores | Not tested | Facts about the code, the sources or the scores |
 | 14 | What held up | Recurs for the Senate ordering | Ahead of lean in 10 of 10 cycles. The gain from fundamentals on Brier cannot be told |
 
 No finding came out as particular to 2026. Two points are new and were not lessons before. First, House districts
-have thinner tails than the forecast assumes, in all ten earlier cycles. Second, incumbents of both parties did worse
-than the harness expected, which suggests an incumbency premium that is slow to fall. "Cannot tell" is a weak
-statement: a fault of half an SD per cycle would be missed about three times in four. The three standing faults go to
-SC-5 as candidates, and nothing is adopted here.
+have thinner tails than the forecast assumes, in all ten earlier cycles. Second, incumbents did worse than the
+harness expected, which may be an incumbency premium that is slow to fall, although a wave effect cannot be ruled
+out. "Cannot tell" is a weak statement: a fault of half an SD per cycle would be missed about three times in four.
+The three standing faults go to SC-5 as candidates, and nothing is adopted here.
 
 ## Limits of this list
 
