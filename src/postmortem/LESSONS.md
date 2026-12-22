@@ -48,6 +48,33 @@ scored yet (GV-5). The electoral college design is checked against this list at 
 reviewer's reading, which SC-6 can confirm or drop, is that lessons 1, 2, 8, 10, 11 and 13 carry to a presidential
 model, and that lessons 3, 5, 6 and 7 concern districts, congressional incumbency or independents and do not.
 
+## Failure or noise: the lessons on earlier cycles (SC-7)
+
+Added December 21, 2026. `cross_cycle.py` scored each lesson's main finding on the ten cycles from 2006 to 2024 and
+on 2026, all in the as-of harness. A *standing fault* recurs in the earlier cycles and shows in 2026. The README
+gives the rules and the results, and the source is `data/postmortem/cross_cycle.json`.
+
+| | Main finding | Label | What it rests on |
+|---|---|---|---|
+| 1 | The national miss | Not tested | It is the miss itself |
+| 2 | The bias adjustment cost Brier | Cannot tell | Worse in 7 of 10 cycles, by little. In 2026, 41% of the gap is the national error and 96% the House's whole miss |
+| 3 | The House's leftover error | **Standing fault** | SD of 2.4 points over ten cycles, 3.0 points in 2026 |
+| 4 | The chambers off the assumed ratio | Cannot tell | Just short of the bar |
+| 5 | Races with an independent | Not tested | Three earlier races. The polls overstated the independent in each, by 1.1 to 11.6 points |
+| 6 | More upsets than expected | Cannot tell | Earlier cycles had fewer than expected, which appears to follow from lesson 8 |
+| 7 | Same-state error | **Standing fault** | Above its expected value in 10 of 10 cycles |
+| 8 | Spread too wide, unpolled districts | **Standing fault** | Too wide in 10 of 10 cycles, probably because the fit lags a falling spread |
+| 9 | The plain poll average's lead | Cannot tell | District polls did improve on the prior in 10 of 10 cycles |
+| 10 | The fundamentals helped | Cannot tell | Better national margin in 7 of 10 cycles, by 0.5 points on average |
+| 11, 12, 13 | Poll sources, scoring rules, two scores | Not tested | Facts about the code, the sources or the scores |
+| 14 | What held up | Recurs for the Senate ordering | Ahead of lean in 10 of 10 cycles. The gain from fundamentals on Brier cannot be told |
+
+No finding came out as particular to 2026. Two points are new and were not lessons before. First, House districts
+have thinner tails than the forecast assumes, in all ten earlier cycles. Second, incumbents of both parties did worse
+than the harness expected, which suggests an incumbency premium that is slow to fall. "Cannot tell" is a weak
+statement: a fault of half an SD per cycle would be missed about three times in four. The three standing faults go to
+SC-5 as candidates, and nothing is adopted here.
+
 ## Limits of this list
 
 Before the lessons, it is necessary to make clear how much one cycle can show. There are three limits.

@@ -14,6 +14,7 @@ python src/postmortem/history_context.py         # seconds
 python src/postmortem/state_error.py             # ~5 min; --no-sim skips the 2026 simulations
 python src/postmortem/error_split.py             # ~5 min; --no-sim skips the Brier steps
 python src/postmortem/lessons_checks.py          # ~1 min; stops if a stored number fails to reproduce
+python src/postmortem/cross_cycle.py             # ~2 min; --check runs its checks on simulated results only
 ```
 
 The findings below use the final scorecard of December 20, 2026, on which every race is called and every scored count
@@ -34,6 +35,7 @@ re-simulates races exactly as `forecast.simulate()` does, optionally with a stat
 | `state_error.py` | both | Do districts in the same state share an error the model left out? What drives it? | `state_error.json` |
 | `error_split.py` | 2026 | How does each chamber's error split in Brier and in margin terms? Which pieces of the bias adjustment cost what? Do 2026 House residuals cluster by state? | `error_split.json` |
 | `lessons_checks.py` | 2026 | Which figures behind the lessons list hold under fixed definitions? | `lessons_checks.json` |
+| `cross_cycle.py` | 2026 | Which 2026 findings recur in the ten earlier cycles, and which are the draw? | `cross_cycle.json` |
 
 ### `whatif_environment.py`
 
@@ -752,6 +754,67 @@ ones a review had quoted.
   the nine largest residuals and is 0.016 without Florida, its highest value on leaving out one state. The findings on
   polled districts, upsets and incumbents mostly do not hold. Three districts, California's 22nd and Texas's 15th and
   28th, carry 25% of the House's squared error about its mean and all of its excess kurtosis.
+
+## The findings on earlier cycles (SC-7)
+
+`cross_cycle.py` was run on December 21, 2026, under the rules above. Which 2026 findings are faults in the model?
+Three lessons have a deciding finding that recurs in earlier cycles, none is particular to 2026, and the rest cannot
+be told. The figures below are from `cross_cycle.json`, on the harness forecast, with 152 contested districts and 24
+Senate races in 2026.
+
+| Lesson | Deciding finding | Earlier cycles | 2026 | Label |
+|---|---|---|---|---|
+| 2 | Bias-adjusted version worse, House Brier | Worse in 7 of 10, $t = 0.5$ | +0.030 | Cannot tell |
+| 3 | The House's leftover error | $Z = 3.8$ | $z = 3.5$ | **Standing fault** |
+| 4 | Chambers off the assumed ratio | $Z = 2.3$, $t = 1.7$ | $z = 2.0$ | Cannot tell |
+| 6 | More House upsets than expected | $Z = -3.7$ | $z = -2.6$ | Cannot tell, depends on lesson 8 |
+| 7 | House errors cluster by state | $Z = 6.5$ | $z = 2.8$ | **Standing fault** |
+| 8 | Spread too wide, unpolled districts | $Z = 8.3$ | $z = 3.3$ | **Standing fault** |
+| 9 | Plain poll average ahead of the forecast | $Z = 1.3$ | $z = 2.2$ | Cannot tell |
+
+Four of the secondary findings also have a clear answer. Incumbents the miss ran against did worse than open seats,
+which is labelled a standing fault ($Z = 2.9$). The narrow spread in polled districts *reverses*: in earlier cycles
+that spread was too wide ($Z = -2.8$). So do the fat House tails ($Z = -6.6$). And the leftover error runs in the
+direction of the national error ($Z = 3.7$).
+
+**The national miss.** The idea behind this card was that several findings may be the national miss again. That holds
+only if the miss includes the House's leftover error. In 2026 the bias-adjusted version's extra squared error in the
+House was 24.1 points: 2.6 from the size of the shift, 11.7 from the national error, 9.6 from the leftover error and
+0.3 from the pattern across races. Taking the national error out removes 41% of the Brier gap, which is under the bar
+of half, and taking out the House's whole mean miss removes 96%. Upsets are similar. There were 10.7 more than
+expected, where the national error alone would add 7.6 and the whole miss 20.4. So lessons 2 and 6 are mostly lesson
+3 and the national miss, but neither earns the label.
+
+**The leftover error.** Its SD is 2.4 points over the ten cycles, and it was 3.0 in 2026. With the environment and
+the national error in one regression, the slope on the error is 0.66 (95% interval 0.05 to 1.27) and the slope on the
+forecast environment 0.15 ($-0.08$ to 0.39). This leans toward a House that moves by more than the forecast allows
+when the nation surprises, and away from a loading that is too low throughout. But the two slopes do not differ
+conclusively ($p = 0.08$), on ten cycles.
+
+**What worked.** The forecast beat the prior alone in polled districts in 10 of 10 cycles, and it ordered the Senate
+races better than lean did in 10 of 10. The fundamentals improved the national margin in 7 of 10 and the Brier score
+in 5 (House) and 6 (Senate), which cannot be told from no gain.
+
+**Two faults may be the harness's lag.** After the scores were read, we added a block to the script that is not in
+the agreed rules and decides no label (`after_the_fact`).
+
+- **Spread:** The error in unpolled districts had an SD 0.72 times the one assumed, but 0.93 times the SD of the
+  cycle before. The assumed spread is fitted on five cycles, and the real one fell from 10.8 points in 2006 to 5.1 in
+  2026. So most of this fault appears to be the long window and not the shape of the model. The published 2026
+  forecast has the same lag.
+- **Incumbents:** They did worse than open seats whether the miss ran against them (1.7 points) or for them (2.4
+  points). That does not suggest a wave effect. More likely, the assumed premium lagged: it fell from 23 points in
+  2006 to 4.5 in 2026.
+
+**The tails.** The forecast gives House districts the t distribution fitted on statewide races, whose excess kurtosis
+averages 4.4 in the simulations for 2026. In the earlier cycles the real figure ran from $-0.4$ to 1.3. In 2026 it
+was 5.8, which is lesson 8's three districts. This finding was not in the lessons list.
+
+**What to keep in mind.** The checks in the rules passed for every deciding finding. Two secondary findings have a
+small tilt, because the direction of the miss is read from the same results: "the Senate moves less than assumed"
+scores 0.18 too high per cycle, and "upsets run one way" scores too high unless the whole miss is taken out. Neither
+decides a label. Maine's 2nd was dropped, since it was decided in ranked-choice rounds. Lessons 3, 7 and 8 confirm
+what the pilot had already shown on the same cycles, and lesson 7's shock was first estimated on them.
 
 ## What changed with the final counts
 

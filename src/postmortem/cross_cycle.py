@@ -90,7 +90,7 @@ def cycle(y):
     S["lean"] = [_LEAN[(B.prior_pres(y), s)] for s in S.state] if lean_s is None else lean_s.reindex(S.index).astype(float)
     assert H[["lean", "inc"]].notna().all().all() and S.lean.notna().all()
     return NS(y=y, H=contested(H), S=contested(S), allH=H, allS=S, g=par["h_g_nat"], sH=nat[V]["sd_nat"], sS=par["sd_nat_senate"], df=par["df_t"],
-              s_region=par["sigma_region"], s_slope=par["sigma_lean_slope"], G=nat[V]["G"], E=act - nat[V]["G"], margin=act,
+              s_region=par["sigma_region"], s_slope=par["sigma_lean_slope"], G=nat[V]["G"], E=act - nat[V]["G"], margin=act, premium=par["h_inc"],
               nat={v: {"E": act - nat[v]["G"], "sd": nat[v]["sd_nat"], "E_polls": act - nat[v]["G_polls"]} for v in B.VARIANTS})
 
 
@@ -325,6 +325,27 @@ def seats(c, rng):
     return out
 
 
+def after_the_fact(cs):
+    """Not in the agreed rules: added on December 21, 2026 after the scores were read, to see whether two standing faults
+    are fitted values that lag behind a trend. Decides no label.
+    spread     SD of the error in unpolled contested districts, beside the SD assumed and the cycle before's own SD
+    incumbents how much worse incumbents did for their own party than open seats, by whether the miss ran against them"""
+    out, before = {}, None
+    for c in cs:
+        H, e = c.H, real(c)[0]
+        s, un = (1.0 if e.mean() > 0 else -1.0), H.n_polls.values == 0
+        X = np.column_stack([np.ones(len(H)), (H.inc == -s).astype(float), (H.inc == s).astype(float), H.lean])
+        b = np.linalg.lstsq(X, s * e, rcond=None)[0]
+        sd = float(e[un].std(ddof=1))
+        out[c.y] = {"unpolled_sd": sd, "assumed_sd": float(H.sd_race.values[un].mean()), "sd_cycle_before": before, "incumbent_premium_assumed": c.premium,
+                    "worse_if_miss_against": float(b[1]), "worse_if_miss_for": float(-b[2])}
+        before = sd
+    t = pd.DataFrame(out).T
+    k = [y for y in out if out[y]["sd_cycle_before"]]
+    return {"by_cycle": out, "mean_ratio_to_assumed": float((t.unpolled_sd / t.assumed_sd)[k].mean()), "mean_ratio_to_cycle_before": float((t.unpolled_sd / t.sd_cycle_before)[k].astype(float).mean()),
+            "ratio_cycles": k, "mean_2006_2024": {c: float(t[c][PAST].mean()) for c in ("worse_if_miss_against", "worse_if_miss_for")}}
+
+
 def independents():
     """Lesson 5: the three closest earlier races, plain 21-day averages against the result (independent less Republican)."""
     r = pd.read_csv(latest("538_github", "raw_polls.csv"), low_memory=False)
@@ -439,7 +460,8 @@ def main(check_only):
            "published_2026": {"contested_house": len(pub.H), "polled": int((pub.H.n_polls > 0).sum()), "contested_senate": len(pub.S), "E": pub.E, "mean_error_house": float(real(pub)[0].mean())},
            "faults": faults, "comparisons": comps, "lesson_2": lesson2,
            "leftover_regression": {"all_contested": leftover_regression(cs, now, True), "unpolled": leftover_regression(cs, now, False)},
-           "seats_given_national_error": {c.y: seats(c, np.random.default_rng(SEED + 30000 + c.y)) for c in cs + [now]}, "independents": independents()}
+           "seats_given_national_error": {c.y: seats(c, np.random.default_rng(SEED + 30000 + c.y)) for c in cs + [now]}, "independents": independents(),
+           "after_the_fact": after_the_fact(cs + [now])}
     F.write("cross_cycle.json", res)
     print("\nFAULTS")
     print(pd.DataFrame([{"lesson": o["lesson"], "finding": ("* " if o["decides"] else "  ") + j, "Z": o["pooled"]["Z"], "t": o["pooled"]["t"], "Z mid": o["midterms_Z"],
