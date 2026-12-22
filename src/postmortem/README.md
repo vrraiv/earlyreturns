@@ -306,7 +306,7 @@ $\sigma_H$ the national SD, $\sigma_S$ the Senate's shared SD and $g$ the House 
 
 Findings about races are scored with the mean fixed, and findings about a whole chamber with the national error
 fixed. The share of a finding that a run explains is
-$(\bar{T}_{fixed} - \bar{T}_{free}) / (T_{obs} - \bar{T}_{free})$. An excess of 0.035 that falls to 0.003 is 91%
+$`(\bar{T}_{fixed} - \bar{T}_{free}) / (T_{obs} - \bar{T}_{free})`$. An excess of 0.035 that falls to 0.003 is 91%
 explained. For 2026, $g E = 3.84$ and $c = 2.60$ on the published forecast, so the two fixed runs can give different
 answers. A constant shift does not change a statistic built on deviations from the mean, so for lessons 7 and 8 the
 runs agree and the share is zero.
@@ -369,7 +369,7 @@ fixed in the simulations. The finding in bold decides the lesson's label, and th
 | 6 | **More House upsets than expected** | Upsets less $\sum_i \min(p_i, 1 - p_i)$, with $p_i$ from the committed file |
 | 6 | Upsets run one way | Upsets toward the miss less upsets against it |
 | 6 | Incumbents the miss ran against did worse than open seats | Coefficient on those incumbents in a regression of $s e_i$ on the two parties' incumbents and lean |
-| 7 | **House errors cluster by state** | $\sum_s n_s (\bar{r}_s - \bar{r}_{g(s)})^2 / \sum_i (r_i - \bar{r}_{g(i)})^2$, with $g(\cdot)$ the region, after removing a fitted slope on lean |
+| 7 | **House errors cluster by state** | $`\sum_s n_s (\bar{r}_s - \bar{r}_{g(s)})^2 / \sum_i (r_i - \bar{r}_{g(i)})^2`$, with $g(\cdot)$ the region, after removing a fitted slope on lean |
 | 8 | **Spread too wide, unpolled districts** | $-\ln \text{RMS}(r_i / \sigma_i)$ |
 | 8 | Spread too wide, Senate | The same |
 | 8 | Spread too narrow, polled districts | $+\ln \text{RMS}(r_i / \sigma_i)$ |
