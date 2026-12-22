@@ -260,6 +260,185 @@ shared one national environment. A claim that two things are equal comes out as 
 statistic near zero changes sign easily. Findings that need a simulation or the full historical fit are not covered:
 the House pieces of the bias adjustment, the seat totals, the best-fit environments and the state shock's size.
 
+### `cross_cycle.py` (SC-7)
+
+*Written December 21, 2026, and agreed with the owner that day after two reviews, before the script was written and
+before 2026 was scored in the harness.*
+
+Which of the lessons in `LESSONS.md` describe a fault in the model, and which describe the draw it got in 2026? This
+script scores the same findings on the ten cycles from 2006 to 2024 and on 2026, all through the as-of harness, and
+gives each one a label. It describes and adopts nothing.
+
+**What had been seen when the rules were written.** These rules are not blind. A scratch pilot on December 21, 2026
+had already scored most of these findings on the same ten cycles, against the published 2026 forecast. It found that
+the spread in unpolled districts was too wide in all ten cycles, that House errors clustered by state in eight, and
+that the House had a leftover error of about 2.4 points. It also found that the narrow spread in polled districts and
+the plain poll average's lead did not recur, and that 87% of the bias adjustment's extra squared error was the
+House's mean miss. The output marks these findings as confirming the pilot.
+
+**2026 in the harness.** `src/model/backtest_2026.py` makes the forecast that the harness would have made for 2026.
+BACKTEST.md, "2026 in the harness", gives its rules and compares it with the published forecast.
+
+There are two kinds of finding, and they need different tests. A *fault* says that results did not behave as the
+forecast said they would. A *comparison* says that one forecast scored better than another.
+
+**Faults: the test.** Let $T$ be a finding written as a statistic that is larger when there is more of what the
+lesson claims. For each cycle $y$, the polls and fundamentals forecast is simulated 10,000 times with the layers of
+`backtest_asof.simulate()`, and $T$ is computed on each simulated set of results. The score is
+
+```math
+z_y = \Phi^{-1}(u_y), \qquad u_y = P(T_{sim} < T_{obs}) + \tfrac{1}{2} P(T_{sim} = T_{obs}).
+```
+
+In other words, $z_y$ says how unusual the finding was if the forecast was right. At $u = 0.50$, $z = 0$; at
+$u = 0.95$, $z = 1.64$; at $u = 0.975$, $z = 1.96$. For pooling, $z_y$ is held to the range from $-3$ to $3$.
+
+**Taking the miss out.** The same 10,000 draws are used three times. With $E$ the error on the national margin,
+$\sigma_H$ the national SD, $\sigma_S$ the Senate's shared SD and $g$ the House loading, the three runs are:
+
+- **Free:** the national error is drawn as the model draws it.
+- **National error fixed:** the draw is set to the real $E$. The House moves by $g E$ and the Senate by
+  $(\sigma_S / \sigma_H) E$.
+- **Mean fixed:** each simulated set of results is shifted by a constant so that the chamber's mean contested error
+  equals the real one. This also takes out the House's leftover error $c$ (lesson 3).
+
+Findings about races are scored with the mean fixed, and findings about a whole chamber with the national error
+fixed. The share of a finding that a run explains is
+$(\bar{T}_{fixed} - \bar{T}_{free}) / (T_{obs} - \bar{T}_{free})$. An excess of 0.035 that falls to 0.003 is 91%
+explained. For 2026, $g E = 3.84$ and $c = 2.60$ on the published forecast, so the two fixed runs can give different
+answers. A constant shift does not change a statistic built on deviations from the mean, so for lessons 7 and 8 the
+runs agree and the share is zero.
+
+**Pooling the earlier cycles.** The $m$ earlier scores combine as $Z = \sum_y z_y / \sqrt{m}$, where $m$ is ten
+unless a cycle has fewer than five races for that statistic. A fault that moves every cycle by $\delta$ SDs moves $Z$
+by $\delta \sqrt{m}$: 1.6 at $\delta = 0.5$ and 3.2 at $\delta = 1$. A fault *recurs* if three conditions hold:
+
+- $Z \ge 1.96$;
+- $\sum_{j \ne y} z_j / \sqrt{m - 1} \ge 1.64$ for every cycle $y$ left out;
+- the ten scores have $t \ge 1.83$, which guards against scores that vary more than the model allows.
+
+It *reverses* if the mirror image holds.
+
+**Labels for faults.** Each finding takes the first that fits, with $z$ standing for 2026's score.
+
+1. **Standing fault:** it recurs, and $z > 0$. If $z \le 0$, the label is "recurs, but not in 2026".
+2. **Reverses:** earlier cycles show the opposite.
+3. **The national miss again:** 2026's score in the free run is at least 1, the national error explains at least half
+   of the excess, and the score with the national error fixed is between $-1.64$ and 1.64. If only the run with the
+   mean fixed meets the last two conditions, the label is "the House's leftover error again", which refers back to
+   lesson 3.
+4. **Particular to 2026:** $z \ge 1.96$, above all ten earlier scores before they are capped, and $Z < 1$.
+5. **Within chance:** $z$ is between $-1.64$ and 1.64, and $Z$ between $-1$ and 1.
+6. **Cannot tell:** everything else.
+
+The table below shows how often each label comes up on simulated scores, with label 3 left out.
+
+| True state | Standing | Recurs, not in 2026 | Reverses | Particular to 2026 | Within chance | Cannot tell |
+|---|---|---|---|---|---|---|
+| No fault | 0.6% | 0.6% | 1.2% | 1.9% | 62% | 34% |
+| 0.5 SD in every cycle | 17% | 8% | 0% | 2% | 24% | 50% |
+| 1 SD in every cycle | 68% | 13% | 0% | 0% | 1% | 18% |
+| 2 SD in 2026 alone | 1% | 0% | 1% | 41% | 25% | 32% |
+| 3 SD in 2026 alone | 1% | 0% | 1% | 69% | 6% | 22% |
+
+So the test finds large faults and misses small ones. These rates assume independent cycles. The fits overlap, and a
+correlation of 0.1 between cycles would raise the false rate for a fault that recurs from 1.2% to about 5%.
+
+**A second reference.** One fault can pass for another. If the assumed spread is too wide, expected upsets are too
+many, which hides an excess. If districts in a state share an error, the House's mean moves by more than the model
+allows even when there is no leftover error of its own. In a simulated check, a state shock of 3.3 points made a
+leftover error that did not exist look like a recurring fault 27% of the time. Lessons 3, 6 and 9 are therefore
+scored a second time, with the race SD in polled and in unpolled districts rescaled to what that cycle showed, and
+with a state shock of 3.3 points taken out of the race variance. If the label does not hold there too, it becomes
+"cannot tell", and the output names the lesson it depends on.
+
+**Definitions.** All faults use contested races, that is, races that any of the three versions gave strictly between
+2% and 98% in the committed file. This set is the same in every simulation. With $a_i$ the result, $\mu_i$ the
+expected margin and $\sigma_i$ the race SD, the error is $e_i = a_i - \mu_i$, and $r_i = e_i - \bar{e}$ takes out the
+chamber's mean. "Toward the miss" means multiplied by $s$, the sign of the House's real mean error that cycle, held
+fixed in the simulations. The finding in bold decides the lesson's label, and the others are reported beside it.
+
+| Lesson | Finding | Statistic $T$ |
+|---|---|---|
+| 3 | **Size of the House's leftover error** | $c^2$, with $c = \bar{e}_H - g E$ |
+| 3 | Leftover error in the direction of the national error | $c$ times the sign of $E$ |
+| 4 | **The chambers do not move in the assumed ratio** | $(\rho \bar{e}_H - \bar{e}_S)^2$, with $\rho = \sigma_S / (g \sigma_H)$ |
+| 4 | The Senate moves less than assumed | $s (\rho \bar{e}_H - \bar{e}_S)$ |
+| 6 | **More House upsets than expected** | Upsets less $\sum_i \min(p_i, 1 - p_i)$, with $p_i$ from the committed file |
+| 6 | Upsets run one way | Upsets toward the miss less upsets against it |
+| 6 | Incumbents the miss ran against did worse than open seats | Coefficient on those incumbents in a regression of $s e_i$ on the two parties' incumbents and lean |
+| 7 | **House errors cluster by state** | $\sum_s n_s (\bar{r}_s - \bar{r}_{g(s)})^2 / \sum_i (r_i - \bar{r}_{g(i)})^2$, with $g(\cdot)$ the region, after removing a fitted slope on lean |
+| 8 | **Spread too wide, unpolled districts** | $-\ln \text{RMS}(r_i / \sigma_i)$ |
+| 8 | Spread too wide, Senate | The same |
+| 8 | Spread too narrow, polled districts | $+\ln \text{RMS}(r_i / \sigma_i)$ |
+| 8 | House tails too fat | Excess kurtosis of $r_i / \sigma_i$, not bias-corrected |
+| 8 | Senate errors rise with lean | Least-squares slope of $e_i$ on lean |
+| 9 | **The forecast should have beaten the plain poll average by more** | RMSE of $e_i$ less RMSE of the poll average's error, polled districts |
+
+**Comparisons.** For these, each cycle gives one difference $d_y$, signed so that the claim is positive. The claim
+*recurs* if $d_y > 0$ in at least 8 of the 10 cycles and their mean has $t \ge 1.83$. It is *reversed* if the mirror
+image holds, and otherwise it cannot be told. With no real difference, 3% would recur; if one or two cycles dominate,
+it could be about 11%, so the differences are listed by cycle. The nine comparisons are:
+
+- **Lesson 2:** the bias-adjusted version less polls and fundamentals, on **House Brier**, House squared error, and
+  the same two in the Senate. The first draft tested these as faults. That was wrong, because a forecast that is
+  right cannot reveal that another one is worse: a wrong shift of 2 points raised Brier in a simulation, and its mean
+  $z$ was zero.
+- **Lesson 9:** the prior's RMSE less the forecast's, in polled districts.
+- **Lesson 10:** $|E|$ for the polls alone less $|E|$ for the blend with fundamentals.
+- **Lesson 14:** polls only less polls and fundamentals on Brier, in each chamber, and the forecast's Kendall tau-b
+  with the Senate results less lean's.
+
+For lesson 2, the change in squared error splits exactly. With $\delta_i$ the bias-adjusted margin less the other,
+
+```math
+\frac{1}{n} \sum_i (e_i - \delta_i)^2 - \frac{1}{n} \sum_i e_i^2
+= \overline{\delta^2} - 2 \bar{\delta} \bar{e} - 2 \, \text{Cov}(\delta_i, e_i),
+```
+
+which are the size of the shift, the miss and the pattern across races. With a uniform shift of $-2$, the first term
+is 4, and the second is 0 at $\bar{e} = 0$ and 24 at $\bar{e} = 6$. The miss term is divided again into $g E$ and
+$c$. Each Brier gap is also recomputed with the results moved by $-g E$ and by $-\bar{e}$. If the House Brier claim
+does not recur and moving the results by $-g E$ removes at least half of 2026's gap, lesson 2 is "the national miss
+again". The Senate's lean term is zero before 2012, so its comparisons are also given for 2012 to 2024.
+
+**The leftover House error.** Lesson 3 gives three explanations for $c$. Over the ten cycles, $c$ is regressed on the
+forecast environment $G$ and the national error $E$ together. If the loading is too low, $c$ should follow the
+national margin $G + E$, so the two slopes should be equal. If $c$ responds to the error alone, the slope on $G$
+should be zero. The same regression is run on unpolled districts, where the loading acts in full. It is not run
+against the House's mean miss, because $c$ is part of that miss. With ten cycles and two slopes, the regression may
+well not separate the explanations, and 2026 is only set beside its prediction interval.
+
+**Not tested.** Lesson 1 is the national miss itself, so each version's $E / \sigma$ is only listed by cycle. Lesson
+5 concerns races that the harness leaves out. The three closest earlier races are Kansas in 2014, Utah in 2022 and
+Nebraska in 2024, and the output lists their poll averages and results. Lessons 11, 12 and 13 are facts about the
+code, the poll sources or the scores. Each chamber's seat count is placed in its simulated distribution with the
+national error fixed, without a label.
+
+**Carrying a label over to the published forecast.** The 2026 statistics are computed again on the published
+forecast, simulated the same way from its own tables, on the races that both cover. The output flags any finding
+whose 2026 score there has the other sign or differs by more than 1. The flag changes "the national miss again",
+"particular to 2026" and "within chance" to "cannot tell", since those rest on 2026. It does not change a label that
+rests on the ten earlier cycles.
+
+**Limits.** There are five.
+
+- Five of the ten cycles are midterms. Each finding is also pooled over those five, and a label is marked if the two
+  pools have opposite signs.
+- The harness is not the published model. Its weight on district polls is about 0.67, against about 0.46 in the
+  published fit. Its spread in unpolled districts is fitted on the five latest cycles while that spread was falling,
+  so a spread that is too wide may be that lag and not the design.
+- The state shock behind lesson 7 was estimated on the same cycles, so recurrence there confirms little.
+- Every finding was picked because it stood out in 2026, so 2026's own scores are too high, and "particular to 2026"
+  is the label most exposed to that. The earlier cycles' scores do not have this problem.
+- With 14 faults and 9 comparisons, chance alone would produce about 0.2 recurring faults and 0.3 recurring
+  comparisons.
+
+**Checks before any score is read.** The harness reproduces the committed forecasts exactly, which needs Jacobson's
+file. The simulation reproduces each race's committed win probability within 0.02. On simulated results, each
+statistic's $u$ is uniform in all three runs. `cross_cycle.py` itself reads committed files only and writes
+`data/postmortem/cross_cycle.json`.
+
 ## Findings
 
 - **National environment:** Every version scores best in the House at about D+15 and in the Senate at D+11 to D+14.
