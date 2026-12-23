@@ -351,6 +351,51 @@ Then 2026, once:
 A change to the harness itself (a new score, a wider poll window, new cycles from DA-2) is not a model change: it is
 made first, the baseline is rerun and recorded, and candidates are compared with the new baseline.
 
+### Changes from the 2026 brainstorm (SC-5), and errors that races share
+
+*Approved by the owner on December 23, 2026, after a review by a Neon agent and before any of these changes was scored. The simulated figures are from simulated elections built on the
+committed forecasts of 2006 to 2024. No real result was used to set this rule.*
+
+**The bar.** The brainstorm read the elections of 2006 to 2026 closely, and most of its ideas were noticed there. For these ideas, rule 1 asks for a gain above 1.5 standard deviations over
+redrawn cycles in place of 1. An idea that passed a test fixed beforehand on elections before 2006 (`src/postmortem/HOUSE_HISTORY_TESTS.md`) keeps the bar of 1. Rules 2 to 4 stand.
+
+**Errors that races share.** A shared error changes how races move together, and log loss on single races barely sees it. In simulated elections with a real House-wide error of 2.4 points, log
+loss falls by about 0.0007 on average, against the 0.005 that rule 1 asks. For these changes, rule 1 uses the continuous ranked probability score of a seat total:
+
+```math
+\text{CRPS}_y = E\,|S - s_y| - \tfrac{1}{2}\, E\,|S - S'|
+```
+
+Here $s_y$ is the number of seats won in cycle $y$, and $S$ and $S'$ are two independent draws from the simulated totals. The score is in seats, is never negative, and is lower for a better
+forecast. A miss in either direction counts the same. With a range 23 seats wide centred on 216, a result of 241 scores 20.0 and one of 218 scores 2.3. With a range 34 seats
+wide, they score 17.8 and 3.2. The gain in a cycle is the current model's score less the new one's, averaged over the 11 cycles without rescaling.
+
+- **What is scored:** A House-wide error is scored on the House total. A state layer is scored on each state's seats, over states with two or more modelled districts, and a region layer on
+  each region's. State and region layers are tested with the House-wide error already in the two models compared. Without it, a region layer that does not exist passes a bar of 1 in 38% of
+  simulated histories.
+- **A layer already established** by a test fixed beforehand goes in unless the backtest shows harm. Eleven seat totals are too few to prove such a layer, since a real House-wide error of 2.4
+  points passes a bar of 1 in only 36% of simulated histories. Harm means a mean loss above one standard deviation, log loss up by more than 0.005, or a breach of rule 3. This keeps
+  a real error of 2.4 in 93% of simulated histories. It also lets in one that does not exist in 52%, so it applies only where the evidence comes from elsewhere. Two layers qualify: the plain
+  House-wide error, and the state layer.
+- **Any other layer** needs a mean gain above 1.5 standard deviations, with log loss up by no more than 0.005 and rules 3 and 4 met.
+- **A refinement of a layer,** such as a link to the national error or a fade in safe seats, has to beat the plain version by 1.5 standard deviations. If the two cannot be told apart, the
+  plain one stays.
+
+The state layer was a judgement by the owner. Its clustering passed tests fixed beforehand (SC-3 and SC-7), but on the years that would score it. It also shows in every scored election from 1962 to 2004, and
+a layer that is carved out of the race spread leaves single-race odds almost unchanged.
+
+**Sizes are estimated, not searched.** The size of every layer is fitted as of each cycle on earlier ones. No size is chosen by its score, since the score can favour a range that is too wide.
+
+**Added or carved out.** A House-wide error is added to each race's spread. State and region layers are carved out of it, as the region layer is now, since the spread fitted between districts
+already holds them.
+
+**Order.** Changes are taken in the order of the shortlist (`src/postmortem/SC5_SHORTLIST.md`), and each is scored on top of those already in. Changes to the district spread come after the shared
+errors, under rule 1 for single races, and must not worsen the House CRPS by more than one standard deviation. At the end, the whole set is compared with the original model and must show no harm.
+
+**Details.** The polls-and-fundamentals version is scored on 2004 to 2024, with 20,000 draws at each of five seeds and the gain averaged over seeds. Every new layer has a random stream of its own, so
+that the other draws do not move. The standard deviation is over 4,000 redraws of the cycles, as in `--compare`. Upset counts, their direction and the winners called beside a plain poll average are reported and decide
+nothing. 2026 is scored once, after adoption, as in step 5.
+
 ## Candidates
 
 Each entry is written before its first run, and every candidate that was run is reported, pass or fail.
