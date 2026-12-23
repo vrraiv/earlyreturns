@@ -34,7 +34,36 @@ There are three points to keep in mind.
 - T1's slope is negative from 1962 to 2004 and positive from 2006 to 2024. The pattern that suggested a higher loading did not hold in the earlier years. The test is weak, but the
   sign is against the idea.
 - T3's gain is small before 2006, and larger since. Its margin over the pass mark is thin.
-- T6 passes on every period but 2026, in which three districts missed by 25 to 29 points.
+- T6 passes, but in 2026 the t with fat tails did better, a year in which three districts missed by 25 to 29 points.
+
+## Is the error shared by all kinds of seats?
+
+*Exploratory. The owner asked this after T0 had been read, so the years were already seen. The reading was fixed before the script ran. Script: `house_error_groups.py`.
+Output: `data/postmortem/house_error_groups.json`.*
+
+T0 shows that the average seat misses by more than state and district errors explain. It does not show that every kind of seat misses together. For groups of seats $A$ and
+$B$ with mean errors $c_{A,y}$ and $c_{B,y}$ in cycle $y$, the variance that they share is the mean over cycles of $c_{A,y} \times c_{B,y}$, since an error that belongs to
+one group averages out of the product. An error counts as shared if that variance exceeds the groups' own, net of state and district noise, and the groups correlate above 0.5.
+
+| Split, 1984 to 2024 | Shared SD | Groups' own SD | Mean correlation |
+|---|---|---|---|
+| State size: up to 5 seats, 6 to 15, 16 or more | 3.2 | 1.0 | 0.71 |
+| State type: close, leaning, safe | 3.4 | 0.0 | 0.74 |
+| Region | 3.1 | 2.3 | 0.56 |
+| District lean: from near even to over 35 points | 3.1 | 2.3 | 0.65 |
+
+The error is mostly shared, with two exceptions.
+
+First, regions have an error of their own. Part of it is lasting: from 1984 to 2024 the South ran 1.9 points more Democratic than the other regions against the model, and the Northeast 2.2
+points more Republican. Without these offsets the regional SD is 1.8, where the forecast assumed 0.48. From 1984 to 2004 alone, the correlation between regions is 0.48, just under the mark.
+
+Second, the error fades in safe seats. From 2006 to 2024, seats within 10 points of even moved 1.9 points for each point of the other groups' error, and seats beyond 35 points moved 0.1. That split
+does not meet the mark from 2006 to 2024 alone, for the same reason.
+
+Before 1984 the splits by state still show a shared error, while those by region and by district lean do not.
+
+These results suggest the form $e_i = f(\text{lean}_i) \times H_y + r_{g(i),y} + s_{\text{state}(i),y} + \varepsilon_i$, with a House-wide error $H$ that fades with lean, a wider region layer $r$, a state
+layer $s$ and a district error. The sizes above are descriptions. CM-6 would estimate them as of each cycle.
 
 ## Why these years
 
