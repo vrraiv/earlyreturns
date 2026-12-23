@@ -6,7 +6,7 @@
    A card that cannot go on for now carries `parked`: since when, why, what would unblock it, and when to look again
    (`revisit`, a month, every three months by default). The page's Parked list gathers them. */
 window.PLAN = {
-  version: "2026-12-21b",
+  version: "2026-12-23a",
 
   deadlines: [
     { id: "primaries", label: "Primaries model, first version", date: "2027-05-31", display: "May 2027", note: "Decided 2026-11-20 (PP-1): the track goes ahead, both parties." },
@@ -161,20 +161,25 @@ window.PLAN = {
             "From SC-7 (2026-12-21), three standing faults to start from: the House's leftover error, same-state error, and the spread in unpolled districts. Since 2016 the last appears to be mainly a five-cycle fit that lags a falling spread.",
             "Also from SC-7: House districts had thinner tails than the forecast assumes in all ten earlier cycles, and the incumbency premium may be slow to fall. With the national error known, the House seat count still fell outside its 80% range in 5 of 11 cycles.",
             "For each idea: what it would fix, what data it needs, how it would be tested, and what it costs.",
-            "Sort every idea into shortlist, park or drop."
+            "Sort every idea into shortlist, park or drop.",
+            "Held 2026-12-22 and 23, over ten findings from SC-3 and SC-7. The shortlist, with a test for each item and what was dropped and why, is `src/postmortem/SC5_SHORTLIST.md`.",
+            "The ideas were found by reading 2006 to 2026, so the House ones that need no polls were tested on 1954 to 2004, with rules fixed beforehand (`src/postmortem/HOUSE_HISTORY_TESTS.md`). The House's leftover error is a standing feature of House elections. Last result against par, normal tails and a three-cycle spread passed. A higher loading, a two-cycle premium, a carried state miss, unopposed seats and fitting around breaks failed.",
+            "The adoption rule was amended before anything was scored (`BACKTEST.md`, \"Changes from the 2026 brainstorm\"): seat-total scores for errors that races share, and a higher bar for ideas found on the cycles that score them."
           ],
           checklist: [
             { id: "a", text: "Ideas collected on the Ideas page" },
             { id: "b", text: "Session held" },
             { id: "c", text: "Each shortlisted idea has a test written down" },
             { id: "d", text: "Shortlist turned into cards in the rework and data tracks" }
-          ] },
+          ],
+          refs: ["src/postmortem/SC5_SHORTLIST.md", "src/postmortem/HOUSE_HISTORY_TESTS.md", "BACKTEST.md"] },
         { id: "SC-6", title: "Which changes go forward", kind: "decision", phase: "p2", needs: ["SC-5"],
           why: "The brainstorm ends in a list of yes, no and test-first, not a wish list.",
           details: [
             "Rule: a change is adopted only if it beats the current model out of sample on history, with 2026 as a held-out check.",
             "Record a yes, a no or a test-first for each candidate, with one line of reasoning.",
-            "From SC-4 (2026-12-20): the lessons reach the other tracks through this card. For each lesson, record the card that takes it, or that none does. The post-mortem page (SI-4) is written from the lessons list and these decisions."
+            "From SC-4 (2026-12-20): the lessons reach the other tracks through this card. For each lesson, record the card that takes it, or that none does. The post-mortem page (SI-4) is written from the lessons list and these decisions.",
+            "From SC-5 (2026-12-23): the candidates are in `src/postmortem/SC5_SHORTLIST.md`, with the route each one takes. Record a yes, a no or a test-first for each."
           ],
           checklist: [
             { id: "a", text: "Each lesson handed to a card, or closed" }
@@ -202,7 +207,9 @@ window.PLAN = {
             "House districts for 1998 to 2004 come from Gary Jacobson's House elections file, which arrived the same day (DA-3). It is used with credit to him and is not in the repo, so a clone without it scores the House from 2012 only. Districts from 2006 stay on `house_history.csv`.",
             "The polls now set the start, not district lean. Jacobson's file runs back to 1946, but fitting on years before 1998 is DA-2's and CM-4's question.",
             "Governors are in the harness: the first governor model re-estimated as of each cycle, even years 2004 to 2024, 239 races. Odd years and 2025 stay in `governor_model.py`'s own backtest. GV-3 built their environment as of each date and tested it on the prior alone; putting the odd-year races themselves through the harness is not done.",
-            "2026 was put in the harness's shape and scored on 2026-12-21, under SC-7: `src/model/backtest_2026.py`, written up in BACKTEST.md. These are the baseline scores that a change passing the adoption rule is compared with."
+            "2026 was put in the harness's shape and scored on 2026-12-21, under SC-7: `src/model/backtest_2026.py`, written up in BACKTEST.md. These are the baseline scores that a change passing the adoption rule is compared with.",
+            "From SC-5 (2026-12-23), two repairs to make before any candidate, with the baseline rerun and recorded: Minnesota is missing from the House fit, and polled House districts take the national error at full weight, where the governor model scales it by the weight on the prior.",
+            "The seat-total score (CRPS) for shared errors, by chamber, region and state, is added to the harness with them."
           ],
           checklist: [
             { id: "a", text: "House districts in the backtest" },
@@ -212,13 +219,15 @@ window.PLAN = {
             { id: "c", text: "Adoption rule written down, before any candidate change is scored" }
           ],
           refs: ["BACKTEST.md", "src/model/backtest_asof.py", "src/model/backtest.py", "src/model/house_structure.py", "src/model/governor_model.py"] },
-        { id: "CM-2", title: "State-level House error and a carried state intercept", kind: "story", phase: "p4", needs: ["CM-1", "SC-6"],
+        { id: "CM-2", title: "State-level House error", kind: "story", phase: "p4", needs: ["CM-1", "SC-6", "CM-12"],
           why: "History shows a shared state shock of about 3.3 points that the model left out.",
           details: [
             "Adds a state layer between the region and the district.",
             "Carrying 0.4 of a state's last shock forward cut the state-shock error by 18% out of sample.",
             "It widens seat ranges and changes joint outcomes more than single-race odds.",
-            "Only weakly shared with the same state's Senate and governor races."
+            "Only weakly shared with the same state's Senate and governor races.",
+            "From SC-5 (2026-12-23): the carried miss is dropped. It failed on 1954 to 2004 by one cycle (6 of 9, where 7 were needed), so step b closes without a run. The state layer itself counts as established and goes in unless the backtest shows harm, scored on state delegations with the House-wide error already in.",
+            "The layer is carved out of the race spread, so single-race odds stay almost the same."
           ],
           checklist: [
             { id: "a", text: "State shock estimated without the test cycle" },
@@ -233,7 +242,9 @@ window.PLAN = {
             "Two national factors: statewide polls (Senate, governor, president by state) and the generic ballot with district structure.",
             "Changes joint outcomes, such as the chance of winning both chambers, not single-race odds.",
             "The governors model already uses this structure.",
-            "The mean gap between the generic ballot and district results, and the spread around it, are CM-7's; this card takes the correlation between the two national factors."
+            "The mean gap between the generic ballot and district results, and the spread around it, are CM-7's; this card takes the correlation between the two national factors.",
+            "From SC-5 (2026-12-23): the House's leftover error is the House's alone (it correlates at -0.10 with the Senate's over 11 cycles), so it is not applied to the Senate. With it in the model, the two chambers' implied correlation falls to about 0.6 with nothing tuned.",
+            "A small error shared by Senate races only (about 1.5 since 2014, a split chosen after seeing it) is tested here on joint House and Senate outcomes. Its rule is written on this card first, since no single chamber's seats can see it."
           ],
           checklist: [
             { id: "a", text: "Correlation estimated with 2026 added" },
@@ -248,7 +259,8 @@ window.PLAN = {
             "Test year type (midterm or presidential, and the president's party) as an interaction term, not by picking analog years.",
             "The pull of lean and incumbency has drifted over time, so older or same-type years can't simply be pooled.",
             "Split incumbency by whether the incumbent is in the president's party.",
-            "Needs more midterms than 2006 to 2024 offers."
+            "Needs more midterms than 2006 to 2024 offers.",
+            "From SC-5 (2026-12-23): uniform swing in competitive seats is dropped. On 1962 to 2004 the slope has the wrong sign, and on 2006 to 2024 a refit makes log loss slightly worse. The test is weak, so a year-type or wave term is still open."
           ],
           checklist: [
             { id: "a", text: "Year-type test on the national series" },
@@ -261,7 +273,9 @@ window.PLAN = {
           details: [
             "Test education, race and ethnicity, age and urban share as shifts to the district prior.",
             "Compare against the state shock. Covariates move the expected margin. A shock only widens the joint spread.",
-            "Also test a lower weight on the lean prior where the lean is stale, as on newly drawn lines."
+            "Also test a lower weight on the lean prior where the lean is stale, as on newly drawn lines.",
+            "From SC-5 (2026-12-23): DA-4 has the traits by district for every election from 2006 to 2026. In sample, five together remove 13% of the state error's variance (Latino share of citizens, white share of citizens, degree, 65 and over, rural), and most of Texas's 2026 miss. The bar is 1.5 standard deviations.",
+            "Also tested here, as region constants: lasting tilts against the model, about 1.9 points Democratic in the South and 2.2 Republican in the Northeast from 1984 to 2024. Exploratory."
           ],
           checklist: [
             { id: "a", text: "Covariates joined to the district history" },
@@ -269,14 +283,18 @@ window.PLAN = {
             { id: "c", text: "Stale-lean weight tested" },
             { id: "d", text: "Adopt or drop recorded" }
           ] },
-        { id: "CM-6", title: "Re-estimate the error layers with 2026 added", kind: "story", phase: "p4", needs: ["SC-1", "CM-1"],
+        { id: "CM-6", title: "Re-estimate the error layers with 2026 added", kind: "story", phase: "p4", needs: ["SC-1", "CM-1", "CM-12"],
           why: "2026 adds one national draw, four region shocks and a few hundred race-level errors.",
           details: [
             "Re-estimate each layer's spread and tail shape.",
             "Report whether each layer was needed, not only whether it was fitted correctly.",
             "Race-level tails: check whether pooling thinly polled and well-polled races fattens them.",
             "Test a wider national spread when a fundamentals input leaves its training range. In 2026 that was gas prices alone (SC-4).",
-            "From SC-4 (2026-12-21): all of the excess kurtosis in 2026's contested House errors comes from three districts, so check any tail shape with and without them."
+            "From SC-4 (2026-12-21): all of the excess kurtosis in 2026's contested House errors comes from three districts, so check any tail shape with and without them.",
+            "From SC-5 (2026-12-23): the region layer is re-estimated with the House-wide error in both models. Exploratory work puts it near 1.8 points, where the forecast assumed 0.48. Scored on region delegations, at a bar of 1.5.",
+            "The House district spread comes from the last three cycles, not five, with normal tails. Both passed on 1954 to 2004. They are tested only after the shared errors are in, since a narrower spread alone makes the seat range worse.",
+            "The premium is not an alarm for the spread. That link came from how the districts were chosen.",
+            "Checks on the finished set: the number of House upsets and how one-sided they are."
           ],
           checklist: [
             { id: "a", text: "Layer estimates updated" },
@@ -299,7 +317,9 @@ window.PLAN = {
             "Not testable from this repo yet: whether the aggregators' own final averages missed by as much as a plain average of polls. Needs their final figures by cycle (DA).",
             "Each candidate is judged by the adoption rule in `BACKTEST.md`, written down before its run, then scored on 2026 once.",
             "Then decide whether 2028 computes an adjusted version at all. SI-11 settled how 2026's three versions are shown, not this.",
-            "The spread around a shift is decided here, with the shift. The House-Senate correlation is CM-3's and the other layers' spreads are CM-6's."
+            "The spread around a shift is decided here, with the shift. The House-Senate correlation is CM-3's and the other layers' spreads are CM-6's.",
+            "SC-5's recommendation (2026-12-23): retire all four pieces. Past misses give the size of the next one and not its direction: the last miss does not predict the next (0.04 over 1998 to 2024), and there is no sign by firm that pollsters overcorrect. Centre on the polls and keep the national spread wide, since a narrower one makes a House range worse that is already too narrow.",
+            "The idea in its place is a reader's tool: what if the polls miss by a given amount (SI-7)."
           ],
           refs: ["src/model/bias_realtime.py", "src/model/bias_decay.py", "src/model/bias_confidence.py", "src/model/backtest_asof.py", "BACKTEST.md"] },
         { id: "CM-8", title: "One simulation for president, Senate, House and governors", kind: "story", phase: "p4", needs: ["CM-3", "EC-1"],
@@ -329,7 +349,54 @@ window.PLAN = {
             { id: "c", text: "Candidate collectors pointed at the 2028 pages" }
           ],
           refs: ["src/collect"] },
-        { id: "CM-10", title: "Design freeze", kind: "milestone", phase: "p4", due: "May 2028", needs: ["CM-2", "CM-3", "CM-4", "CM-5", "CM-6", "CM-7", "CM-8", "CM-9"],
+        { id: "CM-11", title: "House: last result against par, and the weight on district polls", kind: "story", phase: "p4", needs: ["CM-1", "SC-6"],
+          why: "An incumbent's last race, measured against what the district predicts, says something about the next one that the model leaves out.",
+          details: [
+            "From SC-5 (2026-12-23). Par is what lean, the national margin and incumbency predict for the race.",
+            "It passed on 1954 to 2004 by the widest margin of the ideas tested: better in all 8 cycles from 1984 that could be scored. It covers returning incumbents on the same lines. Members in their first term are left out, since beating an incumbent flatters their last result.",
+            "Much of it may be a stale lean and not the member's own strength, since open seats carry part of it too.",
+            "In the harness: one coefficient, fitted as of each cycle, at a bar of 1 standard deviation.",
+            "Second, the weight on district polls. The published forecast averaged about 0.41 where the harness has 0.56 to 0.75. Find the cause first, then test one corrected estimate at a bar of 1.5. This is the level of the weight, not a weight that rises with the number of polls."
+          ],
+          checklist: [
+            { id: "a", text: "Last result against par tested in the harness" },
+            { id: "b", text: "Cause of the lower published poll weight found" },
+            { id: "c", text: "Corrected poll weight tested" },
+            { id: "d", text: "Adopt or drop recorded" }
+          ],
+          refs: ["src/postmortem/HOUSE_HISTORY_TESTS.md", "src/model/house_structure.py", "BACKTEST.md"] },
+        { id: "CM-12", title: "A House-wide error", kind: "story", phase: "p4", needs: ["CM-1", "SC-6", "CM-5", "CM-11"],
+          why: "House districts miss together by about 3 points even when the national margin is known, and the model has no term for it.",
+          details: [
+            "From SC-5 (2026-12-23). The error is 3.2 points from 1984 to 2004, 4.3 from 1962 to 1982 and 3.4 from 2006 to 2024, so it is a standing feature of House elections and not a fault of recent years.",
+            "It is shared by states of different size and type. Regions add an error of their own (CM-6), and it appears to fade in safe seats.",
+            "It is why House seat ranges are too narrow: with the national error known, the count fell outside its 80% range in 5 of 11 cycles.",
+            "The plain version goes in unless the backtest shows harm. Eleven seat totals are too few to prove it, and the older elections already show that it exists.",
+            "Then two refinements, each of which has to beat the plain version by 1.5 standard deviations on the seat total: a link to the national error, and a fade in safe seats.",
+            "It is added to each race's spread, and its size is fitted as of each cycle. The House range gets wider, by about half in exploratory runs. Changes to expected margins come first (CM-5, CM-11), so that it covers only what they leave."
+          ],
+          checklist: [
+            { id: "a", text: "Plain version scored, with the harm check" },
+            { id: "b", text: "Two refinements tested against it" },
+            { id: "c", text: "Seat-range coverage compared with the current model" },
+            { id: "d", text: "Adopt or drop recorded" }
+          ],
+          refs: ["src/postmortem/HOUSE_HISTORY_TESTS.md", "src/postmortem/house_error_groups.py", "BACKTEST.md"] },
+        { id: "CM-13", title: "A fitted incumbency premium in the Senate", kind: "story", phase: "p4", needs: ["CM-1", "SC-6"],
+          why: "The Senate prior gives incumbents 2 points, a constant that was never estimated.",
+          details: [
+            "From SC-5 (2026-12-23). The constant is in `src/model/forecast.py:98` and the harness copies it.",
+            "On the model's own terms, with a lean slope of 1, results show 4.4 points for 2014 to 2024 and 2.9 for 2018 to 2024, down from about 13 for 2006 to 2012.",
+            "Polls already hold most of it, so it matters in races without polls and in early forecasts.",
+            "Test one premium fitted on a recent window, as of each cycle, at a bar of 1.5 standard deviations. A free lean slope is a different change and would need its own test."
+          ],
+          checklist: [
+            { id: "a", text: "Window fixed before the run" },
+            { id: "b", text: "Tested in the harness" },
+            { id: "c", text: "Adopt or drop recorded" }
+          ],
+          refs: ["src/model/forecast.py", "src/model/backtest_asof.py", "BACKTEST.md"] },
+        { id: "CM-10", title: "Design freeze", kind: "milestone", phase: "p4", due: "May 2028", needs: ["CM-2", "CM-3", "CM-4", "CM-5", "CM-6", "CM-7", "CM-8", "CM-9", "CM-11", "CM-12", "CM-13"],
           why: "After this the model only takes in new data.",
           details: [
             "Every adopted change merged.",
@@ -408,7 +475,8 @@ window.PLAN = {
             "Needs a free Census API key, which you create.",
             "Decide how far back to go. District tables from the yearly survey start in the mid-2000s.",
             "A start without the Census: The Downballot publishes education and income, race by age and citizenship, and urban-rural classifications by district for 2016 to 2022 (store-and-link, OP-8).",
-            "The state half, by election year, was split out as DA-11 on 2026-11-21 for the electoral college track. This card keeps the districts and whatever the House rework needs by state."
+            "The state half, by election year, was split out as DA-11 on 2026-11-21 for the electoral college track. This card keeps the districts and whatever the House rework needs by state.",
+            "Built 2026-12-22, ahead of DA-1, since SC-5 needed it: every House district at each election from 2006 to 2026, on the lines that election used, with citizens of voting age by ethnicity (`data/interim/house_district_demographics.csv`)."
           ],
           checklist: [
             { id: "a", text: "API key in `.env`" },
@@ -492,7 +560,8 @@ window.PLAN = {
             "Added 2026-11-21 from EC-2's pollster-quality test, which passed in 2024 and was deferred (`ELECTORAL_COLLEGE.md`, section 11).",
             "Build quality tiers for the firms that polled 2026's Senate, governor and House races, from their accuracy against the final results, and check them against 538's last ratings where both exist.",
             "Disclosed 2026-12-21: a review for SC-4 computed 2026 district-poll misses by sponsor group, with three pollsters named, before this card's method was written. No accuracy by pollster was computed.",
-            "Then, if a 2028 rater is found, compare the two. Whichever is used goes through the pollster-quality test's rule again, written down first; 2024 is not used a second time."
+            "Then, if a 2028 rater is found, compare the two. Whichever is used goes through the pollster-quality test's rule again, written down first; 2024 is not used a second time.",
+            "An idea from SC-5 (2026-12-23), for the method: did firms that took up newer fixes, such as weighting by recalled vote, miss by more in 2026 than those that did not? It is written down with the rest before any accuracy by firm is read."
           ],
           checklist: [
             { id: "a", text: "Method for the tiers written down before the results are read" },
@@ -784,7 +853,8 @@ window.PLAN = {
             "The what-if explorer extended to the electoral college.",
             "From SI-5 (2026-11-27): the per-draw file's format and writer exist (`pres_sim.py draws`; `ELECTORAL_COLLEGE.md`, section 18), and the model page already runs an explorer on a past election. The 2028 file is written here, in that format, once there is a forecast; the model page's explorer then moves to 2028 or links here.",
             "Under `/2028/` (SI-1).",
-            "From EC-8 (2026-11-24): until both nominees are presumptive, `/2028/` shows the board before the nominees (section 17 of `ELECTORAL_COLLEGE.md`). The forecast replaces it then; the board's code is `board` and `board_data` in `src/site/landing.py`."
+            "From EC-8 (2026-11-24): until both nominees are presumptive, `/2028/` shows the board before the nominees (section 17 of `ELECTORAL_COLLEGE.md`). The forecast replaces it then; the board's code is `board` and `board_data` in `src/site/landing.py`.",
+            "From SC-5 (2026-12-23): a reader's tool that shows the forecast if the polls miss by a chosen amount, in place of a bias-adjusted version (CM-7)."
           ] },
         { id: "SI-10", title: "Model pages after the freeze", kind: "story", phase: "p5", needs: ["EC-9", "SI-5"],
           why: "Once the designs are frozen, the model page can say what was settled and why, at more length than a section allows.",
