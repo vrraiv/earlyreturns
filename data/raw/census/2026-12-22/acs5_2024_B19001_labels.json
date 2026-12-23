@@ -1,0 +1,212 @@
+{
+ "B19001_001E": {
+  "label": "Estimate!!Total:"
+ },
+ "B19001_001EA": {
+  "label": "Annotation of Estimate!!Total:"
+ },
+ "B19001_001M": {
+  "label": "Margin of Error!!Total:"
+ },
+ "B19001_001MA": {
+  "label": "Annotation of Margin of Error!!Total:"
+ },
+ "B19001_002E": {
+  "label": "Estimate!!Total:!!Less than $10,000"
+ },
+ "B19001_002EA": {
+  "label": "Annotation of Estimate!!Total:!!Less than $10,000"
+ },
+ "B19001_002M": {
+  "label": "Margin of Error!!Total:!!Less than $10,000"
+ },
+ "B19001_002MA": {
+  "label": "Annotation of Margin of Error!!Total:!!Less than $10,000"
+ },
+ "B19001_003E": {
+  "label": "Estimate!!Total:!!$10,000 to $14,999"
+ },
+ "B19001_003EA": {
+  "label": "Annotation of Estimate!!Total:!!$10,000 to $14,999"
+ },
+ "B19001_003M": {
+  "label": "Margin of Error!!Total:!!$10,000 to $14,999"
+ },
+ "B19001_003MA": {
+  "label": "Annotation of Margin of Error!!Total:!!$10,000 to $14,999"
+ },
+ "B19001_004E": {
+  "label": "Estimate!!Total:!!$15,000 to $19,999"
+ },
+ "B19001_004EA": {
+  "label": "Annotation of Estimate!!Total:!!$15,000 to $19,999"
+ },
+ "B19001_004M": {
+  "label": "Margin of Error!!Total:!!$15,000 to $19,999"
+ },
+ "B19001_004MA": {
+  "label": "Annotation of Margin of Error!!Total:!!$15,000 to $19,999"
+ },
+ "B19001_005E": {
+  "label": "Estimate!!Total:!!$20,000 to $24,999"
+ },
+ "B19001_005EA": {
+  "label": "Annotation of Estimate!!Total:!!$20,000 to $24,999"
+ },
+ "B19001_005M": {
+  "label": "Margin of Error!!Total:!!$20,000 to $24,999"
+ },
+ "B19001_005MA": {
+  "label": "Annotation of Margin of Error!!Total:!!$20,000 to $24,999"
+ },
+ "B19001_006E": {
+  "label": "Estimate!!Total:!!$25,000 to $29,999"
+ },
+ "B19001_006EA": {
+  "label": "Annotation of Estimate!!Total:!!$25,000 to $29,999"
+ },
+ "B19001_006M": {
+  "label": "Margin of Error!!Total:!!$25,000 to $29,999"
+ },
+ "B19001_006MA": {
+  "label": "Annotation of Margin of Error!!Total:!!$25,000 to $29,999"
+ },
+ "B19001_007E": {
+  "label": "Estimate!!Total:!!$30,000 to $34,999"
+ },
+ "B19001_007EA": {
+  "label": "Annotation of Estimate!!Total:!!$30,000 to $34,999"
+ },
+ "B19001_007M": {
+  "label": "Margin of Error!!Total:!!$30,000 to $34,999"
+ },
+ "B19001_007MA": {
+  "label": "Annotation of Margin of Error!!Total:!!$30,000 to $34,999"
+ },
+ "B19001_008E": {
+  "label": "Estimate!!Total:!!$35,000 to $39,999"
+ },
+ "B19001_008EA": {
+  "label": "Annotation of Estimate!!Total:!!$35,000 to $39,999"
+ },
+ "B19001_008M": {
+  "label": "Margin of Error!!Total:!!$35,000 to $39,999"
+ },
+ "B19001_008MA": {
+  "label": "Annotation of Margin of Error!!Total:!!$35,000 to $39,999"
+ },
+ "B19001_009E": {
+  "label": "Estimate!!Total:!!$40,000 to $44,999"
+ },
+ "B19001_009EA": {
+  "label": "Annotation of Estimate!!Total:!!$40,000 to $44,999"
+ },
+ "B19001_009M": {
+  "label": "Margin of Error!!Total:!!$40,000 to $44,999"
+ },
+ "B19001_009MA": {
+  "label": "Annotation of Margin of Error!!Total:!!$40,000 to $44,999"
+ },
+ "B19001_010E": {
+  "label": "Estimate!!Total:!!$45,000 to $49,999"
+ },
+ "B19001_010EA": {
+  "label": "Annotation of Estimate!!Total:!!$45,000 to $49,999"
+ },
+ "B19001_010M": {
+  "label": "Margin of Error!!Total:!!$45,000 to $49,999"
+ },
+ "B19001_010MA": {
+  "label": "Annotation of Margin of Error!!Total:!!$45,000 to $49,999"
+ },
+ "B19001_011E": {
+  "label": "Estimate!!Total:!!$50,000 to $59,999"
+ },
+ "B19001_011EA": {
+  "label": "Annotation of Estimate!!Total:!!$50,000 to $59,999"
+ },
+ "B19001_011M": {
+  "label": "Margin of Error!!Total:!!$50,000 to $59,999"
+ },
+ "B19001_011MA": {
+  "label": "Annotation of Margin of Error!!Total:!!$50,000 to $59,999"
+ },
+ "B19001_012E": {
+  "label": "Estimate!!Total:!!$60,000 to $74,999"
+ },
+ "B19001_012EA": {
+  "label": "Annotation of Estimate!!Total:!!$60,000 to $74,999"
+ },
+ "B19001_012M": {
+  "label": "Margin of Error!!Total:!!$60,000 to $74,999"
+ },
+ "B19001_012MA": {
+  "label": "Annotation of Margin of Error!!Total:!!$60,000 to $74,999"
+ },
+ "B19001_013E": {
+  "label": "Estimate!!Total:!!$75,000 to $99,999"
+ },
+ "B19001_013EA": {
+  "label": "Annotation of Estimate!!Total:!!$75,000 to $99,999"
+ },
+ "B19001_013M": {
+  "label": "Margin of Error!!Total:!!$75,000 to $99,999"
+ },
+ "B19001_013MA": {
+  "label": "Annotation of Margin of Error!!Total:!!$75,000 to $99,999"
+ },
+ "B19001_014E": {
+  "label": "Estimate!!Total:!!$100,000 to $124,999"
+ },
+ "B19001_014EA": {
+  "label": "Annotation of Estimate!!Total:!!$100,000 to $124,999"
+ },
+ "B19001_014M": {
+  "label": "Margin of Error!!Total:!!$100,000 to $124,999"
+ },
+ "B19001_014MA": {
+  "label": "Annotation of Margin of Error!!Total:!!$100,000 to $124,999"
+ },
+ "B19001_015E": {
+  "label": "Estimate!!Total:!!$125,000 to $149,999"
+ },
+ "B19001_015EA": {
+  "label": "Annotation of Estimate!!Total:!!$125,000 to $149,999"
+ },
+ "B19001_015M": {
+  "label": "Margin of Error!!Total:!!$125,000 to $149,999"
+ },
+ "B19001_015MA": {
+  "label": "Annotation of Margin of Error!!Total:!!$125,000 to $149,999"
+ },
+ "B19001_016E": {
+  "label": "Estimate!!Total:!!$150,000 to $199,999"
+ },
+ "B19001_016EA": {
+  "label": "Annotation of Estimate!!Total:!!$150,000 to $199,999"
+ },
+ "B19001_016M": {
+  "label": "Margin of Error!!Total:!!$150,000 to $199,999"
+ },
+ "B19001_016MA": {
+  "label": "Annotation of Margin of Error!!Total:!!$150,000 to $199,999"
+ },
+ "B19001_017E": {
+  "label": "Estimate!!Total:!!$200,000 or more"
+ },
+ "B19001_017EA": {
+  "label": "Annotation of Estimate!!Total:!!$200,000 or more"
+ },
+ "B19001_017M": {
+  "label": "Margin of Error!!Total:!!$200,000 or more"
+ },
+ "B19001_017MA": {
+  "label": "Annotation of Margin of Error!!Total:!!$200,000 or more"
+ },
+ "GEO_ID": {
+  "label": "Geography"
+ },
+ "NAME": {
+  "label": "Geographic Area Name"
+ }
+}

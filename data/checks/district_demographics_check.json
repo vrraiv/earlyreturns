@@ -1,0 +1,253 @@
+{
+ "note": "Differences across districts. Counts and income in percent, everything else in points.",
+ "built_2024_lines_minus_published": {
+  "districts": 173,
+  "median_percent_in_split_block_groups": 2.8,
+  "degree_share": {
+   "mean": 0.0,
+   "mean_abs": 0.04,
+   "max_abs": 0.26,
+   "worst": "TX-18",
+   "corr": 1.0
+  },
+  "white_degree_share": {
+   "mean": 0.01,
+   "mean_abs": 0.1,
+   "max_abs": 0.78,
+   "worst": "CA-46",
+   "corr": 0.9999
+  },
+  "white_no_degree_share": {
+   "mean": 0.0,
+   "mean_abs": 0.05,
+   "max_abs": 0.22,
+   "worst": "FL-6",
+   "corr": 1.0
+  },
+  "white_share": {
+   "mean": -0.0,
+   "mean_abs": 0.06,
+   "max_abs": 0.47,
+   "worst": "TX-33",
+   "corr": 1.0
+  },
+  "black_share": {
+   "mean": -0.0,
+   "mean_abs": 0.04,
+   "max_abs": 0.27,
+   "worst": "LA-6",
+   "corr": 1.0
+  },
+  "latino_share": {
+   "mean": 0.0,
+   "mean_abs": 0.05,
+   "max_abs": 0.6,
+   "worst": "TX-33",
+   "corr": 1.0
+  },
+  "asian_share": {
+   "mean": 0.0,
+   "mean_abs": 0.02,
+   "max_abs": 0.18,
+   "worst": "CA-45",
+   "corr": 1.0
+  },
+  "age_18_29_share": {
+   "mean": 0.0,
+   "mean_abs": 0.03,
+   "max_abs": 0.14,
+   "worst": "TX-35",
+   "corr": 0.9999
+  },
+  "age_65_plus_share": {
+   "mean": -0.0,
+   "mean_abs": 0.03,
+   "max_abs": 0.19,
+   "worst": "TX-33",
+   "corr": 1.0
+  },
+  "white_citizen_share": {
+   "mean": 0.01,
+   "mean_abs": 0.06,
+   "max_abs": 0.3,
+   "worst": "CA-45",
+   "corr": 1.0
+  },
+  "latino_citizen_share": {
+   "mean": -0.0,
+   "mean_abs": 0.05,
+   "max_abs": 0.51,
+   "worst": "TX-29",
+   "corr": 1.0
+  },
+  "population": {
+   "mean": 0.0,
+   "mean_abs": 0.08,
+   "max_abs": 0.57,
+   "worst": "TX-38",
+   "corr": 0.9995
+  },
+  "adults_25_plus": {
+   "mean": 0.0,
+   "mean_abs": 0.08,
+   "max_abs": 0.53,
+   "worst": "TX-38",
+   "corr": 0.9998
+  },
+  "citizens_18_plus": {
+   "mean": 0.0,
+   "mean_abs": 0.14,
+   "max_abs": 0.92,
+   "worst": "TX-33",
+   "corr": 0.9998
+  },
+  "median_household_income": {
+   "mean": 0.39,
+   "mean_abs": 0.45,
+   "max_abs": 1.81,
+   "worst": "FL-23",
+   "corr": 0.9999
+  },
+  "rural_share": {
+   "mean": 0.0,
+   "mean_abs": 0.0,
+   "max_abs": 0.0,
+   "worst": "AL-1",
+   "corr": 1.0
+  }
+ },
+ "redrawn_states_2026_minus_published_state": {
+  "degree_share": 0.002,
+  "latino_share": 0.002,
+  "white_share": 0.001,
+  "latino_citizen_share": 0.001
+ },
+ "nc_2020_lines_2010_census_population": {
+  "smallest": 733498,
+  "largest": 733499,
+  "note": "the plan was drawn to equal population"
+ },
+ "redrawn_2026_population_spread_percent": 5.8,
+ "one_year_2024_minus_five_year": {
+  "degree_share": {
+   "mean": 1.14,
+   "mean_abs": 1.2,
+   "max_abs": 3.92,
+   "worst": "CO-2",
+   "corr": 0.997
+  },
+  "white_degree_share": {
+   "mean": 1.36,
+   "mean_abs": 1.5,
+   "max_abs": 7.47,
+   "worst": "CA-44",
+   "corr": 0.9954
+  },
+  "white_no_degree_share": {
+   "mean": -1.5,
+   "mean_abs": 1.52,
+   "max_abs": 4.05,
+   "worst": "CA-20",
+   "corr": 0.999
+  },
+  "white_share": {
+   "mean": -1.12,
+   "mean_abs": 1.19,
+   "max_abs": 4.16,
+   "worst": "TX-36",
+   "corr": 0.9992
+  },
+  "black_share": {
+   "mean": -0.14,
+   "mean_abs": 0.46,
+   "max_abs": 4.22,
+   "worst": "IL-7",
+   "corr": 0.9988
+  },
+  "latino_share": {
+   "mean": 0.63,
+   "mean_abs": 0.74,
+   "max_abs": 3.03,
+   "worst": "IL-7",
+   "corr": 0.9992
+  },
+  "asian_share": {
+   "mean": 0.32,
+   "mean_abs": 0.41,
+   "max_abs": 3.02,
+   "worst": "CA-45",
+   "corr": 0.9977
+  },
+  "age_18_29_share": {
+   "mean": -0.21,
+   "mean_abs": 0.45,
+   "max_abs": 2.27,
+   "worst": "CA-31",
+   "corr": 0.9832
+  },
+  "age_65_plus_share": {
+   "mean": 0.89,
+   "mean_abs": 0.93,
+   "max_abs": 2.86,
+   "worst": "CA-19",
+   "corr": 0.9909
+  },
+  "white_citizen_share": {
+   "mean": -1.14,
+   "mean_abs": 1.21,
+   "max_abs": 4.73,
+   "worst": "TX-36",
+   "corr": 0.9991
+  },
+  "latino_citizen_share": {
+   "mean": 0.53,
+   "mean_abs": 0.67,
+   "max_abs": 3.11,
+   "worst": "TX-36",
+   "corr": 0.999
+  },
+  "median_household_income": {
+   "mean": 1.36,
+   "mean_abs": 2.49,
+   "max_abs": 11.44,
+   "worst": "FL-24",
+   "corr": 0.994
+  }
+ },
+ "races_without_a_row": [],
+ "blank_cells_by_election": {
+  "2006": {
+   "latino_citizen_share": 12
+  },
+  "2008": {
+   "white_citizen_share": 1,
+   "latino_citizen_share": 7
+  },
+  "2010": {
+   "white_citizen_share": 1,
+   "latino_citizen_share": 5
+  },
+  "2012": {
+   "latino_citizen_share": 1
+  },
+  "2014": {},
+  "2016": {
+   "latino_citizen_share": 2
+  },
+  "2018": {
+   "latino_citizen_share": 3
+  },
+  "2020": {
+   "white_citizen_share": 1,
+   "latino_citizen_share": 2
+  },
+  "2022": {},
+  "2024": {},
+  "2026": {}
+ },
+ "largest_difference_from_ec6_table": {
+  "degree_share": 0.0,
+  "white_degree_share": 0.0,
+  "white_no_degree_share": 0.0
+ }
+}

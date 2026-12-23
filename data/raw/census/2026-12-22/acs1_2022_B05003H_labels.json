@@ -1,0 +1,284 @@
+{
+ "B05003H_001E": {
+  "label": "Estimate!!Total:"
+ },
+ "B05003H_001EA": {
+  "label": "Annotation of Estimate!!Total:"
+ },
+ "B05003H_001M": {
+  "label": "Margin of Error!!Total:"
+ },
+ "B05003H_001MA": {
+  "label": "Annotation of Margin of Error!!Total:"
+ },
+ "B05003H_002E": {
+  "label": "Estimate!!Total:!!Male:"
+ },
+ "B05003H_002EA": {
+  "label": "Annotation of Estimate!!Total:!!Male:"
+ },
+ "B05003H_002M": {
+  "label": "Margin of Error!!Total:!!Male:"
+ },
+ "B05003H_002MA": {
+  "label": "Annotation of Margin of Error!!Total:!!Male:"
+ },
+ "B05003H_003E": {
+  "label": "Estimate!!Total:!!Male:!!Under 18 years:"
+ },
+ "B05003H_003EA": {
+  "label": "Annotation of Estimate!!Total:!!Male:!!Under 18 years:"
+ },
+ "B05003H_003M": {
+  "label": "Margin of Error!!Total:!!Male:!!Under 18 years:"
+ },
+ "B05003H_003MA": {
+  "label": "Annotation of Margin of Error!!Total:!!Male:!!Under 18 years:"
+ },
+ "B05003H_004E": {
+  "label": "Estimate!!Total:!!Male:!!Under 18 years:!!Native"
+ },
+ "B05003H_004EA": {
+  "label": "Annotation of Estimate!!Total:!!Male:!!Under 18 years:!!Native"
+ },
+ "B05003H_004M": {
+  "label": "Margin of Error!!Total:!!Male:!!Under 18 years:!!Native"
+ },
+ "B05003H_004MA": {
+  "label": "Annotation of Margin of Error!!Total:!!Male:!!Under 18 years:!!Native"
+ },
+ "B05003H_005E": {
+  "label": "Estimate!!Total:!!Male:!!Under 18 years:!!Foreign born:"
+ },
+ "B05003H_005EA": {
+  "label": "Annotation of Estimate!!Total:!!Male:!!Under 18 years:!!Foreign born:"
+ },
+ "B05003H_005M": {
+  "label": "Margin of Error!!Total:!!Male:!!Under 18 years:!!Foreign born:"
+ },
+ "B05003H_005MA": {
+  "label": "Annotation of Margin of Error!!Total:!!Male:!!Under 18 years:!!Foreign born:"
+ },
+ "B05003H_006E": {
+  "label": "Estimate!!Total:!!Male:!!Under 18 years:!!Foreign born:!!Naturalized U.S. citizen"
+ },
+ "B05003H_006EA": {
+  "label": "Annotation of Estimate!!Total:!!Male:!!Under 18 years:!!Foreign born:!!Naturalized U.S. citizen"
+ },
+ "B05003H_006M": {
+  "label": "Margin of Error!!Total:!!Male:!!Under 18 years:!!Foreign born:!!Naturalized U.S. citizen"
+ },
+ "B05003H_006MA": {
+  "label": "Annotation of Margin of Error!!Total:!!Male:!!Under 18 years:!!Foreign born:!!Naturalized U.S. citizen"
+ },
+ "B05003H_007E": {
+  "label": "Estimate!!Total:!!Male:!!Under 18 years:!!Foreign born:!!Not a U.S. citizen"
+ },
+ "B05003H_007EA": {
+  "label": "Annotation of Estimate!!Total:!!Male:!!Under 18 years:!!Foreign born:!!Not a U.S. citizen"
+ },
+ "B05003H_007M": {
+  "label": "Margin of Error!!Total:!!Male:!!Under 18 years:!!Foreign born:!!Not a U.S. citizen"
+ },
+ "B05003H_007MA": {
+  "label": "Annotation of Margin of Error!!Total:!!Male:!!Under 18 years:!!Foreign born:!!Not a U.S. citizen"
+ },
+ "B05003H_008E": {
+  "label": "Estimate!!Total:!!Male:!!18 years and over:"
+ },
+ "B05003H_008EA": {
+  "label": "Annotation of Estimate!!Total:!!Male:!!18 years and over:"
+ },
+ "B05003H_008M": {
+  "label": "Margin of Error!!Total:!!Male:!!18 years and over:"
+ },
+ "B05003H_008MA": {
+  "label": "Annotation of Margin of Error!!Total:!!Male:!!18 years and over:"
+ },
+ "B05003H_009E": {
+  "label": "Estimate!!Total:!!Male:!!18 years and over:!!Native"
+ },
+ "B05003H_009EA": {
+  "label": "Annotation of Estimate!!Total:!!Male:!!18 years and over:!!Native"
+ },
+ "B05003H_009M": {
+  "label": "Margin of Error!!Total:!!Male:!!18 years and over:!!Native"
+ },
+ "B05003H_009MA": {
+  "label": "Annotation of Margin of Error!!Total:!!Male:!!18 years and over:!!Native"
+ },
+ "B05003H_010E": {
+  "label": "Estimate!!Total:!!Male:!!18 years and over:!!Foreign born:"
+ },
+ "B05003H_010EA": {
+  "label": "Annotation of Estimate!!Total:!!Male:!!18 years and over:!!Foreign born:"
+ },
+ "B05003H_010M": {
+  "label": "Margin of Error!!Total:!!Male:!!18 years and over:!!Foreign born:"
+ },
+ "B05003H_010MA": {
+  "label": "Annotation of Margin of Error!!Total:!!Male:!!18 years and over:!!Foreign born:"
+ },
+ "B05003H_011E": {
+  "label": "Estimate!!Total:!!Male:!!18 years and over:!!Foreign born:!!Naturalized U.S. citizen"
+ },
+ "B05003H_011EA": {
+  "label": "Annotation of Estimate!!Total:!!Male:!!18 years and over:!!Foreign born:!!Naturalized U.S. citizen"
+ },
+ "B05003H_011M": {
+  "label": "Margin of Error!!Total:!!Male:!!18 years and over:!!Foreign born:!!Naturalized U.S. citizen"
+ },
+ "B05003H_011MA": {
+  "label": "Annotation of Margin of Error!!Total:!!Male:!!18 years and over:!!Foreign born:!!Naturalized U.S. citizen"
+ },
+ "B05003H_012E": {
+  "label": "Estimate!!Total:!!Male:!!18 years and over:!!Foreign born:!!Not a U.S. citizen"
+ },
+ "B05003H_012EA": {
+  "label": "Annotation of Estimate!!Total:!!Male:!!18 years and over:!!Foreign born:!!Not a U.S. citizen"
+ },
+ "B05003H_012M": {
+  "label": "Margin of Error!!Total:!!Male:!!18 years and over:!!Foreign born:!!Not a U.S. citizen"
+ },
+ "B05003H_012MA": {
+  "label": "Annotation of Margin of Error!!Total:!!Male:!!18 years and over:!!Foreign born:!!Not a U.S. citizen"
+ },
+ "B05003H_013E": {
+  "label": "Estimate!!Total:!!Female:"
+ },
+ "B05003H_013EA": {
+  "label": "Annotation of Estimate!!Total:!!Female:"
+ },
+ "B05003H_013M": {
+  "label": "Margin of Error!!Total:!!Female:"
+ },
+ "B05003H_013MA": {
+  "label": "Annotation of Margin of Error!!Total:!!Female:"
+ },
+ "B05003H_014E": {
+  "label": "Estimate!!Total:!!Female:!!Under 18 years:"
+ },
+ "B05003H_014EA": {
+  "label": "Annotation of Estimate!!Total:!!Female:!!Under 18 years:"
+ },
+ "B05003H_014M": {
+  "label": "Margin of Error!!Total:!!Female:!!Under 18 years:"
+ },
+ "B05003H_014MA": {
+  "label": "Annotation of Margin of Error!!Total:!!Female:!!Under 18 years:"
+ },
+ "B05003H_015E": {
+  "label": "Estimate!!Total:!!Female:!!Under 18 years:!!Native"
+ },
+ "B05003H_015EA": {
+  "label": "Annotation of Estimate!!Total:!!Female:!!Under 18 years:!!Native"
+ },
+ "B05003H_015M": {
+  "label": "Margin of Error!!Total:!!Female:!!Under 18 years:!!Native"
+ },
+ "B05003H_015MA": {
+  "label": "Annotation of Margin of Error!!Total:!!Female:!!Under 18 years:!!Native"
+ },
+ "B05003H_016E": {
+  "label": "Estimate!!Total:!!Female:!!Under 18 years:!!Foreign born:"
+ },
+ "B05003H_016EA": {
+  "label": "Annotation of Estimate!!Total:!!Female:!!Under 18 years:!!Foreign born:"
+ },
+ "B05003H_016M": {
+  "label": "Margin of Error!!Total:!!Female:!!Under 18 years:!!Foreign born:"
+ },
+ "B05003H_016MA": {
+  "label": "Annotation of Margin of Error!!Total:!!Female:!!Under 18 years:!!Foreign born:"
+ },
+ "B05003H_017E": {
+  "label": "Estimate!!Total:!!Female:!!Under 18 years:!!Foreign born:!!Naturalized U.S. citizen"
+ },
+ "B05003H_017EA": {
+  "label": "Annotation of Estimate!!Total:!!Female:!!Under 18 years:!!Foreign born:!!Naturalized U.S. citizen"
+ },
+ "B05003H_017M": {
+  "label": "Margin of Error!!Total:!!Female:!!Under 18 years:!!Foreign born:!!Naturalized U.S. citizen"
+ },
+ "B05003H_017MA": {
+  "label": "Annotation of Margin of Error!!Total:!!Female:!!Under 18 years:!!Foreign born:!!Naturalized U.S. citizen"
+ },
+ "B05003H_018E": {
+  "label": "Estimate!!Total:!!Female:!!Under 18 years:!!Foreign born:!!Not a U.S. citizen"
+ },
+ "B05003H_018EA": {
+  "label": "Annotation of Estimate!!Total:!!Female:!!Under 18 years:!!Foreign born:!!Not a U.S. citizen"
+ },
+ "B05003H_018M": {
+  "label": "Margin of Error!!Total:!!Female:!!Under 18 years:!!Foreign born:!!Not a U.S. citizen"
+ },
+ "B05003H_018MA": {
+  "label": "Annotation of Margin of Error!!Total:!!Female:!!Under 18 years:!!Foreign born:!!Not a U.S. citizen"
+ },
+ "B05003H_019E": {
+  "label": "Estimate!!Total:!!Female:!!18 years and over:"
+ },
+ "B05003H_019EA": {
+  "label": "Annotation of Estimate!!Total:!!Female:!!18 years and over:"
+ },
+ "B05003H_019M": {
+  "label": "Margin of Error!!Total:!!Female:!!18 years and over:"
+ },
+ "B05003H_019MA": {
+  "label": "Annotation of Margin of Error!!Total:!!Female:!!18 years and over:"
+ },
+ "B05003H_020E": {
+  "label": "Estimate!!Total:!!Female:!!18 years and over:!!Native"
+ },
+ "B05003H_020EA": {
+  "label": "Annotation of Estimate!!Total:!!Female:!!18 years and over:!!Native"
+ },
+ "B05003H_020M": {
+  "label": "Margin of Error!!Total:!!Female:!!18 years and over:!!Native"
+ },
+ "B05003H_020MA": {
+  "label": "Annotation of Margin of Error!!Total:!!Female:!!18 years and over:!!Native"
+ },
+ "B05003H_021E": {
+  "label": "Estimate!!Total:!!Female:!!18 years and over:!!Foreign born:"
+ },
+ "B05003H_021EA": {
+  "label": "Annotation of Estimate!!Total:!!Female:!!18 years and over:!!Foreign born:"
+ },
+ "B05003H_021M": {
+  "label": "Margin of Error!!Total:!!Female:!!18 years and over:!!Foreign born:"
+ },
+ "B05003H_021MA": {
+  "label": "Annotation of Margin of Error!!Total:!!Female:!!18 years and over:!!Foreign born:"
+ },
+ "B05003H_022E": {
+  "label": "Estimate!!Total:!!Female:!!18 years and over:!!Foreign born:!!Naturalized U.S. citizen"
+ },
+ "B05003H_022EA": {
+  "label": "Annotation of Estimate!!Total:!!Female:!!18 years and over:!!Foreign born:!!Naturalized U.S. citizen"
+ },
+ "B05003H_022M": {
+  "label": "Margin of Error!!Total:!!Female:!!18 years and over:!!Foreign born:!!Naturalized U.S. citizen"
+ },
+ "B05003H_022MA": {
+  "label": "Annotation of Margin of Error!!Total:!!Female:!!18 years and over:!!Foreign born:!!Naturalized U.S. citizen"
+ },
+ "B05003H_023E": {
+  "label": "Estimate!!Total:!!Female:!!18 years and over:!!Foreign born:!!Not a U.S. citizen"
+ },
+ "B05003H_023EA": {
+  "label": "Annotation of Estimate!!Total:!!Female:!!18 years and over:!!Foreign born:!!Not a U.S. citizen"
+ },
+ "B05003H_023M": {
+  "label": "Margin of Error!!Total:!!Female:!!18 years and over:!!Foreign born:!!Not a U.S. citizen"
+ },
+ "B05003H_023MA": {
+  "label": "Annotation of Margin of Error!!Total:!!Female:!!18 years and over:!!Foreign born:!!Not a U.S. citizen"
+ },
+ "GEO_ID": {
+  "label": "Geography"
+ },
+ "NAME": {
+  "label": "Geographic Area Name"
+ }
+}
