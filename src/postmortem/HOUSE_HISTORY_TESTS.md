@@ -3,6 +3,39 @@
 *Rules approved by the owner on December 23, 2026, after two drafts and a design review by a Neon agent, and committed before the script read any
 result. The script is `house_history_tests.py`. Each test runs once.*
 
+## Results
+
+Run once on December 23, 2026, after the rules and the script were committed. The figures are in `data/postmortem/house_history_tests.json`. The rules below were not
+changed afterwards.
+
+**The House's leftover error is a standing feature of House elections.** Its typical size, less the noise, is 3.2 points from 1984 to 2004 and 4.3 from 1962 to 1982, against
+3.4 from 2006 to 2024 by the same measure. The mark for a standing feature was 1.5. The recent miss is therefore not larger than the earlier ones, and the simulation
+needs a shared House error. These figures are above the 2.4 quoted elsewhere, since they use no polls and a wider set of districts, and since each one
+includes the error of a constant fitted on four cycles.
+
+| Test | Weighted t | Cycles won, 1984 to 2004 | 2006 to 2024 | Result |
+|---|---|---|---|---|
+| T5 Last result against par | 7.6 | 8 of 8 | Better | **Pass** |
+| T6 Tail shape: normal over a t with 4 degrees of freedom | 4.6 | 8 of 10 | Better | **Pass** |
+| T3 District spread from three cycles, not five | 1.9 | 7 of 10 | Better | **Pass** |
+| T4 Carried state miss | 1.9 | 6 of 9, where 7 were needed | Better | Fail, by one cycle |
+| T7 Unopposed seats | -1.4, where -1.5 was needed | Right sign | Wrong sign | Fail, narrowly |
+| T2 Premium from two cycles | 0.9 | 5 of 10 | Better | Fail |
+| T1 Higher loading in near-even seats | -2.1 | Wrong sign | Not used | Fail |
+| Break contest | 0.5 | 6 of 10 | Much worse | Fail |
+
+**The break map** finds two breaks, in 1966 and 1978, both well beyond chance. The premium rose from about 15 points before 1966 to 26 after and stayed near 25 to 2004. The
+lean slope fell from 0.62 to 0.35 in 1966 and returned to 0.63 in 1978. Three periods explain 56% of the variation in the lean slope, against 21% for a quadratic, so
+that change looks sudden. For the premium the two are close, at 73% and 69%, so sudden and gradual cannot be told apart. We would note that the lean from 1966 to 1976 rests on the presidential votes of
+1964, 1968 and 1972, which were two landslides and a three-way race. The dip in the lean slope may therefore lie in the measure and not in the voters.
+
+There are three points to keep in mind.
+
+- T1's slope is negative from 1962 to 2004 and positive from 2006 to 2024. The pattern that suggested a higher loading did not hold in the earlier years. The test is weak, but the
+  sign is against the idea.
+- T3's gain is small before 2006, and larger since. Its margin over the pass mark is thin.
+- T6 passes on every period but 2026, in which three districts missed by 25 to 29 points.
+
 ## Why these years
 
 The ideas from findings 1 to 5 were all found by reading 2006 to 2026, so those years cannot decide them. Gary Jacobson's file has
