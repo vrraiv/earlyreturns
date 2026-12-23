@@ -23,3 +23,6 @@ ci_out/
 planning/*.local.json
 # claude.md
 /.claude/claude.md
+# Census block files and small-area tables for districts on new lines (~200 MB); the manifest beside them is committed
+data/raw/census_small/*
+!data/raw/census_small/manifest.json
