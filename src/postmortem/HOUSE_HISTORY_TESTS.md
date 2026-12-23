@@ -62,8 +62,13 @@ does not meet the mark from 2006 to 2024 alone, for the same reason.
 
 Before 1984 the splits by state still show a shared error, while those by region and by district lean do not.
 
-These results suggest the form $e_i = f(\text{lean}_i) \times H_y + r_{g(i),y} + s_{\text{state}(i),y} + \varepsilon_i$, with a House-wide error $H$ that fades with lean, a wider region layer $r$, a state
-layer $s$ and a district error. The sizes above are descriptions. CM-6 would estimate them as of each cycle.
+These results suggest the form
+
+```math
+e_i = f(\text{lean}_i) \times H_y + r_{g(i),y} + s_{j(i),y} + \varepsilon_i,
+```
+
+in which a House-wide error $H$ fades with lean, $r$ is a wider layer for the district's region $g(i)$, $s$ is a layer for its state $j(i)$, and $\varepsilon_i$ is the district's own error. The sizes above are descriptions. CM-6 would estimate them as of each cycle.
 
 ## Why these years
 
