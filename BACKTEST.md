@@ -1450,6 +1450,22 @@ Read once, after the correction was committed. **C1 passes and goes in.** The ga
 Two points follow.
 
 - **Coverage is near its floor.** 76.0% of competitive districts fall inside the 80% range, where 75% is the least allowed. The simulation still gives districts a t, whose 80% range is narrow for its SD. That is the question of the tails, C2.
-- **The region and state layers were tested on the five-cycle spread,** since C1 had failed when they ran. The rules ask for them on the model after C1. That test has not been run.
+- **The region and state layers were tested on the five-cycle spread,** since C1 had failed when they ran. The rules ask for them on the model after C1. That test follows.
 
-`backtest_asof_c1_spread*` is the reference from here.
+`backtest_asof_c1_spread*` is the reference for the layers.
+
+### Results: the region and state layers on the model after C1, 2026-12-24
+
+The rules ask for the layers on the model after C1. They had run on the five-cycle spread, so they were run once more on the three-cycle one, with nothing else changed. The owner agreed to this before the runs. **The region layer passes and goes in. The state layer fails, narrowly, on a limit on harm.**
+
+| Change | Compared with | Gain in its score (SD) | In SDs | Log loss | CRPS gain, House total (SD) | In 80% range | Result |
+|---|---|---|---|---|---|---|---|
+| B2, region layer | C1 | +1.00 (0.89) | 1.1, more than 1 needed | Up by 0.0008 | +0.013 (0.039) | 76.0% to 76.7% | **Pass** |
+| B3, state layer | C1 and B2 | +0.35 (0.98) | 0.4, no worse than -1 needed | Up by 0.0015 | -0.029 (0.027), or -1.1 SDs | 76.7% to 77.6% | Fail |
+
+- **The region layer rests on one cycle.** 2016 gains 9.5, and the other ten together gain 1.5. Without 2016 the gain is 0.4 standard deviations. The layer is better in 6 of 11 cycles, and it may take credit for errors that belong to states. Its size is 2.7 to 3.4 points.
+- **The state layer improves its own score** and lets the seats by state be forecast slightly better, but the CRPS of the House total worsens by 1.07 standard deviations, where 1 is allowed. It loses in most cycles to 2014 and gains 7.7 in 2022 and 4.3 in 2024. Its size is 3.6 to 4.7 points.
+- **The order matters.** On C1 without the regions, the state layer would have met every limit, with the House total worse by 0.99 standard deviations. That run is not the test that the rules ask for and decides nothing. The two layers partly stand in for each other, and these results cannot say which of them is the real one.
+- **A narrower spread made the difference,** as the simulations suggested: on the five-cycle spread the same two layers scored 0.0 and -2.5 standard deviations.
+
+The House model now has the three-cycle spread, the House-wide error and the region layer. `backtest_asof_b2_on_c1*` is the reference from here.
