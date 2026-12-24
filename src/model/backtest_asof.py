@@ -50,6 +50,7 @@ Run:  python src/model/backtest_asof.py                  the baseline: writes da
                --house-wide plain|link|fade|link,fade (CM-12: a miss that all House districts share, sized by house_wide.py;
                correlated with the national error, or fading with lean). Centres and the race spread do not move
                --house-spread three (C1: the district SD from three cycles, net of each cycle's mean)
+               --house-tails fitted (C2: the shape of a district's own error, fitted on House districts)
                --house-layers region|state|region,state (B2 and B3: errors shared by a region or a state, carved out of the spread)
                --compare NAME --rule1 spread_normal|spread|region|state_harm (their scores, log densities of the margins; backtest_asof_NAME_density.json)
                --compare NAME --rule1 crps_harm|crps (the no-harm rule, or the bar, on the CRPS of the House total)
@@ -189,6 +190,7 @@ HOUSE_TERMS = ()                 # names of house_terms.py's terms, in order (A1
 SENATE_PREMIUM = "constant"      # "window4": A5
 HOUSE_WIDE = ()                  # CM-12: ("plain",), or "link" and "fade" in any combination
 HOUSE_SPREAD = "five"            # "three": C1
+HOUSE_TAILS = "statewide"        # "fitted": C2
 HOUSE_LAYERS = ()                # "region" (B2), "state" (B3)
 R_STREAM, S_STREAM = 10_050_000, 11_050_000
 C_STREAM = 9_050_000             # its own random stream, off the same grid as D_STREAM
@@ -732,6 +734,8 @@ def fit_params(r, sen, hh, fund, train, late_only=True, gov=None, terms=None):
             import house_wide as HW
             pts = add_terms(p["_h_terms"], d[["year", "state", "key", "lean2", "inc"]]) if "_h_terms" in p else np.zeros(len(d))
             p["h_sd_district_3"] = HW.spread(d, hc, pts, COMP)
+            if HOUSE_TAILS == "fitted":
+                p["h_df"] = HW.tails(d, hc, pts, COMP)
         if HOUSE_DESIGN == "repaired":
             p["h_sd_D"], p["h_rho_D"], p["h_D_cycles"] = house_poll_miss(hp, gen_miss, p["sd_nat_generic"])
     # governors
@@ -787,12 +791,13 @@ def simulate(rng, p, sen, hou, sd_nat, do_house, rng_d=None, sd_polls=None, rng_
     region = rng.standard_normal((NSIM, 4)) * p["sigma_region"]
     slope = rng.standard_normal(NSIM) * p["sigma_lean_slope"]
 
-    def draw(mu, sd, state, lean, nat, carved=0.0):
+    def draw(mu, sd, state, lean, nat, carved=0.0, own=None):
         ridx = np.array([REGIONS.index(STATE_REGION.get(s, "South")) for s in state])
         corr = region[:, ridx] + slope[:, None] * lean[None, :]
         var_corr = p["sigma_region"] ** 2 + (p["sigma_lean_slope"] * lean) ** 2
         idio = np.sqrt(np.maximum(sd ** 2 - var_corr - carved, (0.5 * sd) ** 2))
-        return mu[None, :] + nat + corr + rng.standard_t(df, (NSIM, len(mu))) * ts * idio[None, :]
+        v = df if own is None else own                          # C2: the own error's shape
+        return mu[None, :] + nat + corr + rng.standard_t(v, (NSIM, len(mu))) * np.sqrt((v - 2) / v) * idio[None, :]
     out = {"senate": draw(sen.mu.values, sen.sd_race.values, sen.state.values, sen.lean.values, (p["sd_nat_senate"] * z)[:, None])}
     if do_house:
         nat = (p["h_g_nat"] * sd_nat * z)[:, None]
@@ -816,7 +821,7 @@ def simulate(rng, p, sen, hou, sd_nat, do_house, rng_d=None, sd_polls=None, rng_
             r_, ri = np.array([REGIONS.index(STATE_REGION.get(s, "South")) for s in hou.state]), np.unique(hou.state.values, return_inverse=True)[1]
             R, S_ = p["h_sd_R"] * rng_l[0].standard_normal((NSIM, 4)), p["h_sd_S"] * rng_l[1].standard_normal((NSIM, ri.max() + 1))
             nat, carved = nat + (1 - w)[None, :] * (R[:, r_] + S_[:, ri]), HW.carve(hou.sd_race.values, w, p) - p["sigma_region"] ** 2
-        out["house"] = draw(hou.mu.values, hou.sd_race.values, hou.state.values, hou.lean2.values.astype(float), nat, carved)
+        out["house"] = draw(hou.mu.values, hou.sd_race.values, hou.state.values, hou.lean2.values.astype(float), nat, carved, p.get("h_df"))
     return out
 
 
@@ -1413,9 +1418,11 @@ DESIGNS = {"frozen": {"gov_lean": "ratings_unpolled", "gov_poll_fallback": "fore
 
 def main(tag=None, seed_shift=0, lean="cook", gov_lean="pres", gov_fb=None, gov_unpolled_sd="robust", gov_unpolled=None, gov_scales=(1.0, 1.0),
          fb_width=False, ratings_sd="robust", threeway_check=False, f2026=None, design=False,
-         house_design="committed", house_poll_weight="by_n", house_terms=(), senate_premium="constant", seeds=1, house_wide=(), house_spread="five", house_layers=()):
-    global HOUSE_DESIGN, HOUSE_POLL_WEIGHT, HOUSE_TERMS, SENATE_PREMIUM, HOUSE_WIDE, HOUSE_SPREAD, HOUSE_LAYERS
-    HOUSE_WIDE, HOUSE_SPREAD, HOUSE_LAYERS = tuple(house_wide), house_spread, tuple(house_layers)
+         house_design="committed", house_poll_weight="by_n", house_terms=(), senate_premium="constant", seeds=1, house_wide=(), house_spread="five", house_layers=(), house_tails="statewide"):
+    global HOUSE_DESIGN, HOUSE_POLL_WEIGHT, HOUSE_TERMS, SENATE_PREMIUM, HOUSE_WIDE, HOUSE_SPREAD, HOUSE_LAYERS, HOUSE_TAILS
+    HOUSE_WIDE, HOUSE_SPREAD, HOUSE_LAYERS, HOUSE_TAILS = tuple(house_wide), house_spread, tuple(house_layers), house_tails
+    if HOUSE_TAILS != "statewide" and HOUSE_SPREAD != "three":
+        raise SystemExit("--house-tails fitted needs --house-spread three")
     if (HOUSE_WIDE or HOUSE_LAYERS or HOUSE_SPREAD != "five") and house_design != "repaired":
         raise SystemExit("--house-wide, --house-spread and --house-layers need --house-design repaired")
     if not set(HOUSE_LAYERS) <= {"region", "state"}:
@@ -1503,7 +1510,8 @@ def main(tag=None, seed_shift=0, lean="cook", gov_lean="pres", gov_fb=None, gov_
            "coverage": cov, "wayback_check": wayback_check(r), "parity": parity(r, sen_u, hp, fund), "parity_governor": parity_governor(), "scores": summ}
     if step_a or seeds > 1:
         opts = {"house_design": HOUSE_DESIGN, "house_poll_weight": HOUSE_POLL_WEIGHT, "house_terms": list(HOUSE_TERMS), "senate_premium": SENATE_PREMIUM, "seeds": seeds, **({"house_wide": list(HOUSE_WIDE)} if HOUSE_WIDE else {}),
-                **({"house_spread": HOUSE_SPREAD} if HOUSE_SPREAD != "five" else {}), **({"house_layers": list(HOUSE_LAYERS)} if HOUSE_LAYERS else {})}
+                **({"house_spread": HOUSE_SPREAD} if HOUSE_SPREAD != "five" else {}), **({"house_layers": list(HOUSE_LAYERS)} if HOUSE_LAYERS else {}),
+                **({"house_tails": HOUSE_TAILS} if HOUSE_TAILS != "statewide" else {})}
         dens = {v: {c["cycle"]: c["res"][v]["house"]["density"] for c in cyc if "density" in c["res"][v].get("house", {})} for v in VARIANTS}
         if any(dens.values()):
             (OUT / f"backtest_asof{sfx}_density.json").write_text(json.dumps({"about": "House, by version and cycle: log density of the margins under the model, summed over competitive "
@@ -1542,6 +1550,7 @@ if __name__ == "__main__":
     ap.add_argument("--house-design", choices=("committed", "repaired"), default="committed"); ap.add_argument("--house-poll-weight", choices=("by_n", "fitted"), default="by_n")
     ap.add_argument("--house-terms", default="", help="house_terms.py's terms, by name, comma-separated and in order")
     ap.add_argument("--senate-premium", choices=("constant", "window4"), default="constant"); ap.add_argument("--seeds", type=int, default=1)
+    ap.add_argument("--house-tails", choices=("statewide", "fitted"), default="statewide")
     ap.add_argument("--house-spread", choices=("five", "three"), default="five"); ap.add_argument("--house-layers", default="", help="region, state or both (CM-6, CM-2)")
     ap.add_argument("--house-wide", default="", help="plain, link, fade or link,fade (CM-12)")
     ap.add_argument("--bar", type=float, choices=(1.0, 1.5), default=1.0, help="with --compare: rule 1's bar, in SDs over redrawn cycles")
@@ -1558,4 +1567,4 @@ if __name__ == "__main__":
             warnings.simplefilter("ignore", RuntimeWarning)     # empty region cells in the first cycles
             main(a.tag, a.seed_shift, a.house_lean, a.gov_lean, a.gov_poll_fallback, a.gov_unpolled_sd, a.gov_unpolled, (a.gov_prior_sd_scale, a.gov_sd_scale),
                  a.gov_fb_width, a.gov_ratings_sd, a.threeway_check, a.forecast_2026, bool(a.gov_design),
-                 a.house_design, a.house_poll_weight, tuple(x for x in a.house_terms.split(",") if x), a.senate_premium, a.seeds, tuple(x for x in a.house_wide.split(",") if x), a.house_spread, tuple(x for x in a.house_layers.split(",") if x))
+                 a.house_design, a.house_poll_weight, tuple(x for x in a.house_terms.split(",") if x), a.senate_premium, a.seeds, tuple(x for x in a.house_wide.split(",") if x), a.house_spread, tuple(x for x in a.house_layers.split(",") if x), a.house_tails)

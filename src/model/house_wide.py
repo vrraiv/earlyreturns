@@ -10,6 +10,7 @@ CM-6 and CM-2, "The district spread, then the region and state layers":
 
     layers(hist, y, names)        (sigma_R, sigma_S) by restricted maximum likelihood on the errors behind sigma_C; a layer not in `names` is held at zero
     spread(d, cycles, points)     the district SD from the last three cycles, net of each cycle's own mean and of the points that A1 adds
+    tails(d, cycles, points)      C2: the degrees of freedom of the district's own error, on the residuals behind spread()
     race_density, group_density   the log density of districts' misses under their spread, and of groups' misses relative to one another
 
 `hist` is house_terms.History. c_t is the mean error over districts within 20 points of even against the prior fitted on the four usable cycles before, with the
@@ -127,11 +128,31 @@ def layers(hist, y, names):
     return float(np.sqrt(V_GRID[i])), float(np.sqrt(V_GRID[j])) if "state" in names else 0.0
 
 
-def spread(d, cycles, points, band=15.0):
-    """`d`: the district model's fit sample; `points`: what A1 adds to each row's prior."""
+NU_GRID = np.append(1 / np.linspace(1 / 3, 0.0025, 133), 1e6)          # degrees of freedom tried for the tails; the last is the normal curve
+
+
+def residuals(d, cycles, points, band=15.0):
+    """What the district model leaves of the last three cycles' margins, near-even districts. `d`: its fit sample; `points`: what A1 adds to each row's prior."""
     r = d.assign(m=d.margin - points)[d.year.isin(sorted(cycles)[-WINDOW:]).values]
     f = smf.ols("m ~ lean2 + inc + C(year)", r).fit()
-    return float(f.resid[(f.fittedvalues + r.margin - r.m).abs() <= band].std())
+    return f.resid[(f.fittedvalues + r.margin - r.m).abs() <= band]
+
+
+def spread(d, cycles, points, band=15.0):
+    return float(residuals(d, cycles, points, band).std())
+
+
+def tails(d, cycles, points, band=15.0):
+    """C2: degrees of freedom of the district's own error, by maximum likelihood at the SD that the same residuals show."""
+    u = residuals(d, cycles, points, band)
+    z = (u / u.std()).values
+    return float(NU_GRID[int(np.argmax([log_t(z, v).sum() for v in NU_GRID]))])
+
+
+def log_t(z, df):
+    """Log density of a t scaled to an SD of 1."""
+    ts = np.sqrt((df - 2) / df)
+    return stats.t.logpdf(z / ts, df) - np.log(ts)
 
 
 def carve(sd, w, p):
@@ -141,8 +162,7 @@ def carve(sd, w, p):
 
 def race_density(e, sd, df):
     """Sum of log densities of the misses less their mean, each under its race's spread in the simulation's t shape."""
-    ts = np.sqrt((df - 2) / df)
-    return float((stats.t.logpdf((e - e.mean()) / sd / ts, df) - np.log(ts) - np.log(sd)).sum())
+    return float((log_t((e - e.mean()) / sd, df) - np.log(sd)).sum())
 
 
 def covariance(h, p, sd_nat, sd_polls, region):
@@ -181,4 +201,4 @@ def densities(h, p, sd_nat, sd_polls, regions):
     k = h[h.lean2.abs() <= NEAR]
     reg = np.array([regions.get(s, "South") for s in k.state])
     V, e = covariance(k, p, sd_nat, sd_polls, reg), (k.actual - k.mu).values
-    return {"spread": race_density((c.actual - c.mu).values, c.sd_race.values, p["df_t"]), "races": int(len(c)), "region": group_density(e, reg, V), "state": group_density(e, k.state.values, V, 2)}
+    return {"spread": race_density((c.actual - c.mu).values, c.sd_race.values, p.get("h_df", p["df_t"])), "races": int(len(c)), "region": group_density(e, reg, V), "state": group_density(e, k.state.values, V, 2)}

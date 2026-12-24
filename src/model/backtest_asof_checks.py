@@ -24,8 +24,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import backtest_asof as B  # noqa: E402
 
 FAILED = []
-OFF = dict(HOUSE_DESIGN="committed", HOUSE_POLL_WEIGHT="by_n", HOUSE_TERMS=(), SENATE_PREMIUM="constant", HOUSE_WIDE=(), HOUSE_SPREAD="five", HOUSE_LAYERS=())
-ON = dict(HOUSE_DESIGN="repaired", HOUSE_POLL_WEIGHT="fitted", HOUSE_TERMS=("a", "b"), SENATE_PREMIUM="window4", HOUSE_WIDE=(), HOUSE_SPREAD="five", HOUSE_LAYERS=())
+OFF = dict(HOUSE_DESIGN="committed", HOUSE_POLL_WEIGHT="by_n", HOUSE_TERMS=(), SENATE_PREMIUM="constant", HOUSE_WIDE=(), HOUSE_SPREAD="five", HOUSE_LAYERS=(), HOUSE_TAILS="statewide")
+ON = dict(HOUSE_DESIGN="repaired", HOUSE_POLL_WEIGHT="fitted", HOUSE_TERMS=("a", "b"), SENATE_PREMIUM="window4", HOUSE_WIDE=(), HOUSE_SPREAD="five", HOUSE_LAYERS=(), HOUSE_TAILS="statewide")
 READ_CSV = pd.read_csv
 
 
@@ -635,6 +635,55 @@ def check_k(f, terms):
         sys.modules["house_terms"] = stubbed
 
 
+
+def check_l(f, terms):
+    """C2, the tails of House districts: the fitted shape, the draws, the score, and no reading ahead."""
+    import importlib
+    from scipy import stats
+    stubbed = sys.modules.pop("house_terms", None)
+    HT, HW = importlib.import_module("house_terms"), importlib.import_module("house_wide")
+    rng = np.random.default_rng(6)
+    def made(v, n=200, last=None):  # noqa: E306
+        y = np.repeat([2010, 2012, 2014, 2016], n)
+        d = pd.DataFrame({"year": y, "lean2": rng.uniform(-12, 12, 4 * n), "inc": rng.integers(-1, 2, 4 * n)})
+        z = rng.standard_t(v, 4 * n) * np.sqrt((v - 2) / v) if v else rng.standard_normal(4 * n)
+        z[:n] = rng.standard_t(3, n) * 20                                       # the fourth cycle back must not count
+        return d.assign(margin=d.lean2 + d.inc + 6 * z)
+    fit1 = lambda v: np.median([1 / HW.tails((d := made(v)), [2010, 2012, 2014, 2016], np.zeros(len(d))) for _ in range(80)])  # noqa: E731
+    a, b, c = fit1(5), fit1(10), fit1(None)
+    say(abs(a - 0.2) < 0.04 and abs(b - 0.1) < 0.035 and c < 0.03, f"planted shapes of 5, 10 and normal come back as {1 / a:.1f}, {1 / b:.1f} and {1 / max(c, 1e-6):.0f} degrees of freedom")
+    z = rng.normal(0, 1, 7)
+    say(np.allclose(HW.log_t(z, 5), stats.t.logpdf(z, 5, scale=np.sqrt(3 / 5))) and np.allclose(HW.log_t(z, 1e6), stats.norm.logpdf(z), atol=1e-4), "the density is a t with an SD of 1, normal in the limit")
+    f = repaired(f)
+    w = world(f, 1)
+    base = {**ON, "HOUSE_TERMS": ("par",), "HOUSE_WIDE": ("plain",), "HOUSE_SPREAD": "three", "HOUSE_LAYERS": ("region",)}
+    new = {**base, "HOUSE_TAILS": "fitted"}
+    fit_ = lambda w, y, o: patched_fit(w, y, o, HT)  # noqa: E731
+    P, Q = fit_(w, 2018, base), fit_(w, 2018, new)
+    say(all(P[k] == Q[k] for k in P if np.isscalar(P[k])) and set(Q) - set(P) == {"h_df"}, "no other parameter changes")
+    Q["h_df"] = 12.0
+    (r1, s), (r2, t) = forecast(w, 2018, P, base), forecast(w, 2018, Q, new)
+    h = s.chamber == "house"
+    say(s[~h].equals(t[~h]) and s.mu.equals(t.mu) and s.sd_race.equals(t.sd_race) and not s.equals(t), "Senate, governors, House centres and spreads stay")
+    x = t[h & t.competitive & t.actual.notna()]
+    e = x.actual - x.mu
+    say(abs(r2["house"]["density"]["spread"] - stats.t.logpdf(e - e.mean(), 12, scale=x.sd_race * np.sqrt(10 / 12)).sum()) < 1e-9 and r2["house"]["density"]["region"] == r1["house"]["density"]["region"], "the score takes the new shape, at the same spread; the region score does not move")
+    hou = pd.DataFrame({"mu": 0.0, "sd_race": 6.0, "state": ["OH", "CA"], "lean2": 0.0, "w_spread": 0.0})
+    sen = pd.DataFrame({"mu": [1.0], "sd_race": 6.0, "state": ["OH"], "lean": [-8.0]})
+    p = dict(df_t=4.0, sigma_region=0.0, sigma_lean_slope=0.0, sd_nat_senate=3.0, h_g_nat=0.0)
+    with patched(NSIM=400_000):
+        o = [B.simulate(np.random.default_rng(5), {**p, **q}, sen, hou, 2.9, True)["house"][:, 0] for q in ({}, {"h_df": 10.0}, {"h_df": 1e6})]
+    q80 = lambda v: 6 * stats.t.ppf(0.9, v) * np.sqrt((v - 2) / v)  # noqa: E731
+    say(all(abs(np.percentile(m, 90) - q80(v)) < 0.06 for m, v in zip(o, (4, 10, 1e6))) and all(abs(m.std() - 6) < 0.05 for m in o[1:]), f"draws: the same SD, and an 80% range that widens from {np.percentile(o[0], 90):.2f} to {np.percentile(o[1], 90):.2f} and {np.percentile(o[2], 90):.2f} points")
+    for y in (2004, 2012, 2024):
+        W, E = world(f, 1, y, 2), world(f, 1, y - 2, 3)
+        E["hh"].loc[E["hh"].year == y - 2, "margin"] += np.where(rng.random((E["hh"].year == y - 2).sum()) < 0.03, 40, 0)
+        A, Z, X = (fit_(v, y, new)["h_df"] for v in (w, W, E))
+        say(A == Z and A != X, f"{y}: the shape reads nothing from {y} or later; it does read {y - 2}")
+    if stubbed is not None:
+        sys.modules["house_terms"] = stubbed
+
+
 def patched_fit(w, y, opts, HT):
     with patched(**opts):
         return B.fit_params(w["r"], w["sen"], w["hh"], w["fund"], [c for c in range(1998, y, 2)], gov=w["gov"], terms=(HT.History(w["hh"], w["jac"], w["nat"]), y))
@@ -642,7 +691,7 @@ def patched_fit(w, y, opts, HT):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", default="a,b,c,d,e,f,g,h,i,j,k"); ap.add_argument("--terms", default="", help="house_terms.py's own terms, in b, e and i")
+    ap.add_argument("--only", default="a,b,c,d,e,f,g,h,i,j,k,l"); ap.add_argument("--terms", default="", help="house_terms.py's own terms, in b, e and i")
     a = ap.parse_args()
     if a.terms:
         import house_terms  # noqa: F401
@@ -655,6 +704,6 @@ if __name__ == "__main__":
         for k in a.only.split(","):
             fn = globals()[f"check_{k}"]
             print(f"({k}) {(fn.__doc__ or '').splitlines()[0] if fn.__doc__ else ''}")
-            fn(F, terms) if k in "beijk" else fn(F)
+            fn(F, terms) if k in "beijkl" else fn(F)
     print(f"\n{'all passed' if not FAILED else str(len(FAILED)) + ' FAILED: ' + '; '.join(FAILED)}")
     sys.exit(bool(FAILED))
