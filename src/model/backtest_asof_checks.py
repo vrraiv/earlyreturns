@@ -24,8 +24,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import backtest_asof as B  # noqa: E402
 
 FAILED = []
-OFF = dict(HOUSE_DESIGN="committed", HOUSE_POLL_WEIGHT="by_n", HOUSE_TERMS=(), SENATE_PREMIUM="constant", HOUSE_WIDE=())
-ON = dict(HOUSE_DESIGN="repaired", HOUSE_POLL_WEIGHT="fitted", HOUSE_TERMS=("a", "b"), SENATE_PREMIUM="window4", HOUSE_WIDE=())
+OFF = dict(HOUSE_DESIGN="committed", HOUSE_POLL_WEIGHT="by_n", HOUSE_TERMS=(), SENATE_PREMIUM="constant", HOUSE_WIDE=(), HOUSE_SPREAD="five", HOUSE_LAYERS=())
+ON = dict(HOUSE_DESIGN="repaired", HOUSE_POLL_WEIGHT="fitted", HOUSE_TERMS=("a", "b"), SENATE_PREMIUM="window4", HOUSE_WIDE=(), HOUSE_SPREAD="five", HOUSE_LAYERS=())
 READ_CSV = pd.read_csv
 
 
@@ -367,6 +367,19 @@ def check_h(f):
             o2 = json.loads((Path(d) / "backtest_asof_new_vs_ref.json").read_text())
             B.compare("new", "ref", 1.5, "crps_harm")
             o3 = json.loads((Path(d) / "backtest_asof_new_vs_ref.json").read_text())["verdict"]["house"]
+            for name, s in (("ref", 1.0), ("new", 2.0)):
+                (Path(d) / f"backtest_asof_{name}_density.json").write_text(json.dumps({"scores": {x: {c: {"spread": 30 * s, "races": 30, "region": s + 0.01 * (c % 8), "state": -s} for c in cyc} for x in B.VARIANTS}}))
+            try:
+                B.compare("new", "ref", 1.0, "spread")
+                refused = False
+            except SystemExit:
+                refused = True
+            u.assign(mu=t.mu).to_csv(Path(d) / "backtest_asof_new_races.csv", index=False)         # the same centres
+            o5 = []
+            for form in ("spread", "region", "state_harm"):
+                B.compare("new", "ref", 1.0, form)
+                o5.append(json.loads((Path(d) / "backtest_asof_new_vs_ref.json").read_text())["verdict"]["house"])
+            u.to_csv(Path(d) / "backtest_asof_new_races.csv", index=False)
             B.compare("ref", "new", 1.5, "crps")
             o4 = json.loads((Path(d) / "backtest_asof_ref_vs_new.json").read_text())["verdict"]["house"]
     h = (t.variant == "polls_fundamentals") & house
@@ -382,6 +395,10 @@ def check_h(f):
     say(o2["verdict"]["house"]["rule_1"]["form"] == "margin" and abs(o2["verdict"]["house"]["rule_1"]["gain"] - e[h].mean()) < 1e-9 and w["rule_1"]["form"] == "logloss", "compare: --rule1 margin reads the squared margin error")
     say([(abs(x["rule_1"]["gain"] - g) < 1e-9, x["rule_1"]["form"], x["rule_1"]["pass"], x["rule_2"]["pass"]) for x, g in ((o3, 0.5), (o4, -0.5))]
         == [(True, "seat CRPS, no harm", True, None), (True, "seat CRPS, bar", False, None)], "compare: --rule1 crps_harm and crps read the House total's CRPS, with its sign")
+    say(not B.verdict_density(per([0.0] * 11), (0.09, 0.1, None, 11), (0.0, 0.1), (0.8, 0.8), (0.25, 0.25), {}, 1.0, False)["all"], "a gain of 0.9 SD fails a bar of 1")
+    say(refused, "compare: these scores are refused between runs whose House centres differ")
+    say([(round(x["rule_1"]["gain"], 9), x["rule_1"]["pass"], x["rule_2"]["pass"], x["rule_1"]["house_total_crps"][0]) for x in o5] == [(1.0, True, True, 0.5), (1.0, True, None, 0.5), (-1.0, False, None, 0.5)],
+        "compare: --rule1 spread, region and state_harm read the density files, per district and per cycle, with their sign")
     say(w["rule_2"]["cycles_counted"] == [2004, 2006, 2010, 2012, 2014] and w["rule_2"]["needed"] == 4, "compare: rule 2 counts the cycles with 20 districts moved by 0.1, not the one with 19")
     say(np.allclose(w["rule_3"]["seat_spread"], 0.15) and w["rule_1"]["bar_in_sd"] == 1.5, "compare: the seat spread comes from both seeds; the bar is the one asked for")
     say(abs(o["seat_crps"]["house_total"]["gain"] - 0.5) < 1e-9 and o["seat_crps"]["house_total"]["sd"] == 0 and o["seat_crps"]["senate_total"]["gain"] == 0 and "adoption rule" in txt.getvalue(),
@@ -484,10 +501,10 @@ def check_j(f, terms):
     # through the forecast itself: C has a stream of its own
     seen = {}
     real_sim = B.simulate
-    def spy(rng, p, sen, hou, sd_nat, do, rng_d=None, sd_polls=None, rng_c=None):  # noqa: E306
+    def spy(rng, p, sen, hou, sd_nat, do, rng_d=None, sd_polls=None, rng_c=None, rng_l=None):  # noqa: E306
         seen["u"], seen["c"] = (np.random.default_rng(g.bit_generator.seed_seq.entropy).standard_normal(5) for g in (rng_d, rng_c))
         seen["r"] = np.random.default_rng(rng.bit_generator.seed_seq.entropy).standard_normal(5)
-        return real_sim(rng, p, sen, hou, sd_nat, do, rng_d, sd_polls, rng_c)
+        return real_sim(rng, p, sen, hou, sd_nat, do, rng_d, sd_polls, rng_c, rng_l)
     with patched(simulate=spy):
         forecast(w, 2018, fit_(w, 2018, {**wide, "HOUSE_WIDE": ("link", "fade")}), wide)
     say(not np.allclose(seen["u"], seen["c"]) and not np.allclose(seen["r"], seen["c"]), "C, D and the national draw have separate random streams in the forecast, link and fade together")
@@ -501,6 +518,123 @@ def check_j(f, terms):
         sys.modules["house_terms"] = stubbed
 
 
+
+def check_k(f, terms):
+    """CM-6 and CM-2, the spread and the region and state layers: estimates, draws, scores, verdicts, and no reading ahead."""
+    import importlib
+    from scipy import stats
+    stubbed = sys.modules.pop("house_terms", None)
+    HT, HW = importlib.import_module("house_terms"), importlib.import_module("house_wide")
+    f = repaired(f)
+    w = world(f, 1)
+    h, rng = HT.History(w["hh"], w["jac"], w["nat"]), np.random.default_rng(4)
+    years, err = [t for t in h.years if t >= 1984], {}
+    h.error = lambda t: err.get(t)
+    reg = {t: np.array([B.REGIONS.index(B.STATE_REGION.get(k[:2], "South")) for k in h.D[t].key]) for t in years}
+    got = {}
+    for sr, ss in ((2.0, 3.0), (0.0, 3.0), (0.0, 0.0), (2.0, 0.0)):
+        a = []
+        for _ in range(60):
+            h.kept.clear()
+            for t in years:
+                d = h.D[t]
+                err[t] = rng.normal(0, 5) + rng.normal(0, 1, 4)[reg[t]] * sr + rng.normal(0, 1, d.g.max() + 1)[d.g] * ss + rng.normal(0, 8, d.n)
+            a.append((*HW.layers(h, 2026, ("region", "state")), *HW.layers(h, 2026, ("region",)), *HW.layers(h, 2026, ("state",))))
+        got[sr, ss] = np.sqrt((np.array(a) ** 2).mean(0))
+    x = got[2.0, 3.0]
+    say(abs(x[0] - 2) < 0.2 and abs(x[1] - 3) < 0.2 and got[0.0, 3.0][0] < 0.7 and abs(got[0.0, 3.0][1] - 3) < 0.2 and got[0.0, 0.0][:2].max() < 0.8 and abs(got[2.0, 0.0][0] - 2) < 0.2,
+        f"planted regions 2 and states 3 come back as {x[0]:.2f} and {x[1]:.2f}; regions of 0 beside states of 3 as {got[0.0, 3.0][0]:.2f}")
+    say(x[2] == x[0] and x[3] == 0 and x[4] == 0 and x[5] > x[1], f"regions alone are fitted net of states; states alone take in the regions ({x[5]:.2f})")
+    # the restricted likelihood against the full matrices, one small cycle
+    st, r0, e = np.array(list("aaabbccccd")), np.array(list("xxxxxyyyyy")), rng.normal(0, 5, 10)
+    m_ = pd.Series(e).groupby(st).transform("mean").values
+    s2, ll = ((e - m_) ** 2).sum() / 6, HW.layer_likelihood(e, st, r0)
+    def full(i, j):  # noqa: E306
+        V = HW.V_GRID[i] * (r0[:, None] == r0) + HW.V_GRID[j] * (st[:, None] == st) + s2 * np.eye(10)
+        P, one = np.linalg.inv(V), np.ones(10)
+        return -0.5 * (np.linalg.slogdet(V)[1] + np.log(one @ P @ one) + e @ P @ e - (one @ P @ e) ** 2 / (one @ P @ one))
+    say(abs((ll[20, 30] - ll[0, 0]) - (full(20, 30) - full(0, 0))) < 1e-8 and abs((ll[5, 60] - ll[0, 0]) - (full(5, 60) - full(0, 0))) < 1e-8, "the restricted likelihood equals the one from full matrices")
+    # the spread: cycle means and A1's points taken out, three cycles only
+    n = 4000
+    d = pd.concat([pd.DataFrame({"year": y, "lean2": rng.uniform(-30, 30, n), "inc": rng.integers(-1, 2, n), "c": c, "s": s, "o": rng.normal(0, 4, n)}) for y, c, s in ((2010, 0, 20), (2012, 6, 6), (2014, -6, 6), (2016, 1, 6))], ignore_index=True)
+    d["margin"] = d.lean2 + 5 * d.inc + d.c + d.o + rng.normal(0, 1, len(d)) * d.s
+    say(abs(HW.spread(d, [2010, 2012, 2014, 2016], d.o.values) - 6) < 0.15 and HW.spread(d, [2010, 2012, 2014, 2016], 0 * d.o.values) > 6.8, "the spread leaves out the fourth cycle back, each cycle's mean and A1's points")
+    # through the forecast
+    one = {**ON, "HOUSE_TERMS": ("par",), "HOUSE_WIDE": ("plain",)}
+    three, lay = {**one, "HOUSE_SPREAD": "three"}, {**one, "HOUSE_SPREAD": "three", "HOUSE_LAYERS": ("region", "state")}
+    fit_ = lambda w, y, o: patched_fit(w, y, o, HT)  # noqa: E731
+    P, Q, R = (fit_(w, 2018, o) for o in (one, three, lay))
+    R.update(h_sd_R=2.0, h_sd_S=3.0)
+    keep = {}
+    real_sim = B.simulate
+    def spy(rng, p, sen, hou, *a):  # noqa: E306
+        keep["h"], keep["a"] = hou.copy(), a
+        keep["m"] = real_sim(rng, p, sen, hou, *a)
+        return keep["m"]
+    out = []
+    with patched(simulate=spy):
+        for p, o in ((P, one), (Q, three), (R, lay)):
+            rs, t = forecast(w, 2018, p, o)
+            out.append((rs, t, dict(keep)))
+    (r1, a, _), (r2, b, _), (r3, c, k3) = out
+    hs = a.chamber == "house"
+    say(np.allclose(b.sd_race[hs] / a.sd_race[hs], Q["h_sd_district_3"] / Q["h_sd_district"]) and a.mu.equals(b.mu) and a[~hs].equals(b[~hs]), "C1 scales every district's spread alike; centres, Senate and governors stay")
+    say(c.sd_race.equals(b.sd_race) and c.mu.equals(b.mu) and c[~hs].equals(b[~hs]) and not c.equals(b), "the layers move no centre, spread, Senate race or governor")
+    # the draws of the whole model against covariance(), which the scores use
+    H = k3["h"]
+    H = H[H.modeled.values].reset_index(drop=True)
+    pick = [int(i) for i in np.r_[np.where((H.n > 0).values)[0][:12], np.where((H.n == 0).values)[0][:28]]]
+    q = H.iloc[pick]
+    with patched(NSIM=300_000):
+        seeds = [np.random.default_rng(s) for s in range(20, 25)]
+        m = real_sim(seeds[0], R, w["sen"].query("cycle == 2018").assign(mu=0.0, sd_race=5.0), q, k3["a"][0], True, seeds[1], k3["a"][3], seeds[2], seeds[3:])["house"]
+    V = HW.covariance(q, R, k3["a"][0], k3["a"][3], np.array([B.STATE_REGION.get(s, "South") for s in q.state]))
+    got_, off = np.cov(m.T), ~np.eye(len(q), dtype=bool)
+    say(np.abs(got_ - V)[off].max() < 0.6 and np.abs(np.diag(got_) / np.diag(V) - 1).max() < 0.05, f"the simulation's covariances are the ones the scores use (largest gap {np.abs(got_ - V)[off].max():.2f}, polled and unpolled districts, all layers on)")
+    old = {k: v for k, v in R.items() if k not in ("h_sd_R", "h_sd_S")} | {"sigma_region": 2.0}
+    rg = np.array([B.STATE_REGION.get(s, "South") for s in q.state])
+    with patched(NSIM=300_000):
+        m = real_sim(np.random.default_rng(30), old, w["sen"].query("cycle == 2018").assign(mu=0.0, sd_race=5.0), q, k3["a"][0], True, np.random.default_rng(31), k3["a"][3], np.random.default_rng(32))["house"]
+    say(np.abs(np.cov(m.T) - HW.covariance(q, old, k3["a"][0], k3["a"][3], rg))[off].max() < 0.6, "the same without the House layers and with a statewide region term")
+    say(len({tuple(np.random.default_rng(g.bit_generator.seed_seq.entropy).standard_normal(3)) for g in (k3["a"][2], k3["a"][4], *k3["a"][5])}) == 4, "D, C, regions and states each have a random stream of their own")
+    G = H[H.actual.notna()].assign(e=lambda x: x.actual - x.mu)
+    nr, cp = G[G.lean2.abs() <= 20], G[G.mu.abs() <= 15]
+    vv = HW.covariance(nr, R, k3["a"][0], k3["a"][3], np.array([B.STATE_REGION.get(s, "South") for s in nr.state]))
+    dn = r3["house"]["density"]
+    say(len(set(nr.index) - set(cp.index)) > 0 and abs(dn["state"] - HW.group_density(nr.e.values, nr.state.values, vv, 2)) < 1e-9 and abs(dn["region"] - HW.group_density(nr.e.values, nr.state.map(lambda s: B.STATE_REGION.get(s, "South")).values, vv)) < 1e-9
+        and abs(dn["spread"] - stats.t.logpdf(cp.e - cp.e.mean(), R["df_t"], scale=cp.sd_race * np.sqrt((R["df_t"] - 2) / R["df_t"])).sum()) < 1e-9 and dn["races"] == len(cp), "the forecast's three scores equal a direct calculation, each on its own districts")
+    say(np.allclose(np.diag(V), np.diag(HW.covariance(q, {**R, "h_sd_R": 0.0, "h_sd_S": 0.0}, k3["a"][0], k3["a"][3], np.zeros(len(q), int)))), "carved out: every race keeps its total variance")
+    # the scores
+    e, grp = rng.normal(0, 6, 9), np.array(list("aaabbbccd"))
+    M = 25 * np.eye(9) + 9
+    A = np.array([(grp == g) / (grp == g).sum() for g in "abc"])
+    U = np.array([[1, -1, 0], [1, 1, -2]]) / np.sqrt([[2], [6]])
+    want = stats.multivariate_normal.logpdf(U @ A @ e, np.zeros(2), U @ A @ M @ A.T @ U.T) + np.log(2 * np.pi)
+    say(abs(HW.group_density(e, grp, M, 2) - want) < 1e-9 and abs(HW.group_density(e + 7, grp, M, 2) - want) < 1e-9, "the group score is the density of the differences between groups; a miss they all share does not move it")
+    s = rng.uniform(4, 8, 9)
+    say(abs(HW.race_density(e, s, 200000.0) - stats.norm.logpdf(e - e.mean(), 0, s).sum()) < 1e-3, "the spread's score is the t density, normal in the limit")
+    # the last cycle before the target counts: a large shock by state in 2022 has to move 2024's layers
+    hh2 = w["hh"].copy()
+    k_ = hh2.year == 2022
+    hh2.loc[k_, "actual"] += hh2.state[k_].map(dict(zip(sorted(set(hh2.state)), rng.normal(0, 25, hh2.state.nunique()))))
+    hA, hB = HT.History(w["hh"], w["jac"], w["nat"]), HT.History(hh2, w["jac"], w["nat"])
+    both = ("region", "state")
+    say(HW.layers(hB, 2024, both)[1] > HW.layers(hA, 2024, both)[1] + 0.5 and HW.layers(hB, 2022, both) == HW.layers(hA, 2022, both), "the layers as of 2024 read 2022, and those as of 2022 do not")
+    # no reading ahead
+    for y in (2004, 2012, 2024):
+        W, E = world(f, 1, y, 2), world(f, 1, y - 2, 3)
+        A_, Z, X = (fit_(v, y, lay) for v in (w, W, E))
+        ks = ("h_sd_R", "h_sd_S", "h_sd_district_3")
+        say(all(A_[k] == Z[k] for k in ks) and A_["h_sd_district_3"] != X["h_sd_district_3"], f"{y}: the spread and the layers read nothing from {y} or later; the spread does read {y - 2}")
+    # the verdict
+    per = lambda v: pd.DataFrame({"sum": np.full(11, v * 50), "size": 50}, index=range(2004, 2025, 2))  # noqa: E731
+    v = lambda dens, harm=False, ll=0.0, cr=(0.0, 0.1), cover=(0.83, 0.82): B.verdict_density(per(ll), dens, cr, cover, (0.27, 0.27), {"senate": 0.0}, 1.0, harm)["all"]  # noqa: E731
+    say([v((0.11, 0.1, 8, 11)), v((0.11, 0.1, 7, 11)), v((0.09, 0.1, 11, 11)), v((0.11, 0.1, None, 11)), v((-0.09, 0.1, None, 11), True), v((-0.11, 0.1, None, 11), True), v((1, 0.1, 11, 11), ll=0.006), v((1, 0.1, 11, 11), cr=(-0.11, 0.1)),
+         v((1, 0.1, 11, 11), cover=(0.83, 0.86))] == [True, False, False, True, True, False, False, False, False], "the verdict: the bar, 8 of 11, no harm, and each limit on harm")
+    if stubbed is not None:
+        sys.modules["house_terms"] = stubbed
+
+
 def patched_fit(w, y, opts, HT):
     with patched(**opts):
         return B.fit_params(w["r"], w["sen"], w["hh"], w["fund"], [c for c in range(1998, y, 2)], gov=w["gov"], terms=(HT.History(w["hh"], w["jac"], w["nat"]), y))
@@ -508,7 +642,7 @@ def patched_fit(w, y, opts, HT):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", default="a,b,c,d,e,f,g,h,i,j"); ap.add_argument("--terms", default="", help="house_terms.py's own terms, in b, e and i")
+    ap.add_argument("--only", default="a,b,c,d,e,f,g,h,i,j,k"); ap.add_argument("--terms", default="", help="house_terms.py's own terms, in b, e and i")
     a = ap.parse_args()
     if a.terms:
         import house_terms  # noqa: F401
@@ -521,6 +655,6 @@ if __name__ == "__main__":
         for k in a.only.split(","):
             fn = globals()[f"check_{k}"]
             print(f"({k}) {(fn.__doc__ or '').splitlines()[0] if fn.__doc__ else ''}")
-            fn(F, terms) if k in "beij" else fn(F)
+            fn(F, terms) if k in "beijk" else fn(F)
     print(f"\n{'all passed' if not FAILED else str(len(FAILED)) + ' FAILED: ' + '; '.join(FAILED)}")
     sys.exit(bool(FAILED))

@@ -1295,3 +1295,177 @@ already holds about half of it. Step C, which refits the district spread, should
 - **The fade** hardly exists in these data. The distance $L$ is fitted at its upper bound of 200 points in 10 of the 11 cycles, which is almost the same as no fade. The pattern seen in SC-5 was in the elections from 2006 to 2024, and the fit from 1984 does not show it.
 
 CM-12 ends with $C$ in its plain form. `backtest_asof_b1_plain*` is the reference for the region and state layers.
+
+### The district spread, then the region and state layers (C1 and B2, CM-6; B3, CM-2), written 2026-12-24 before any run
+
+*Approved by the owner on December 24, 2026, after seeing the simulated power below, before any size was fitted on real results and before anything was scored. It changes three rules agreed earlier: the order, the scores and the bar for regions.*
+
+**Why the order changes.** The spread was to come last, since a narrower one alone makes the House range too narrow. The House-wide error is now in the model and widens it. Meanwhile the spread is too wide: the districts' true spread within a cycle, as published in `data/postmortem/house_history_tests.json`, is 0.60 to 0.98 of
+the assumed one from 2004 to 2024, and about two thirds of it since 2022. A spread that is too wide puts real group misses down to chance, so it hides the two layers.
+
+**Why the scores change.** All three changes alter how errors spread or move together, and log loss on calls barely sees that. In simulated elections, a three-cycle spread that is right never clears the floor of 0.005 in log loss, and a region layer passes on seats about 10% of the time whatever its true size. The two scores below
+read the margins themselves. Log loss stays as a limit on harm.
+
+#### C1. The district spread
+
+```math
+\sigma_{d,y} = \text{SD of } u_{i,t} \text{ over the three cycles before } y, \qquad u_{i,t} = m_{i,t} - o_{i,t} - (a_t + b\, \text{lean}_i + p\, \text{inc}_i),
+```
+
+over districts with a fitted margin within 15 points, as now. Here $m$ is the result and $o$ the points that last result against par (A1) adds. There are two differences from the present rule. The window is three cycles and not five, and each cycle has its own constant $a_t$, so the House-wide error is no longer counted in the
+spread as well. Each race's spread $s_i$ moves in the proportion $\sigma_{d}^{\text{new}} / \sigma_{d}^{\text{old}}$. Expected margins, the weights on polls and the shared errors do not move. From 8.2 to 7.4 points, for example, an unpolled seat forecast at +5 goes from 71% to 73% with 3.9 points of shared error.
+
+The score is the log density of each competitive district's miss, less the cycle's mean miss, under its spread, with the t shape that the simulation uses:
+
+```math
+\ell_y = \sum_i \log f\big( (e_i - \bar{e}_y) / s_i \big) - \log s_i .
+```
+
+**Rule.** The gain over the model after CM-12 (`backtest_asof_b1_plain*`), pooled over districts, has to exceed one standard deviation over redrawn cycles, since the shorter window passed on 1954 to 2004, and to be positive in 8 of 11 cycles. In simulated elections a three-cycle spread passes 95% of the time, and one a quarter narrower than the truth never does.
+The limits on harm below apply. If C1 fails, the five-cycle spread stays and the layers are tested on it.
+
+#### B2 and B3. The region and state layers
+
+Districts in the same region, and in the same state, miss together by more than the House-wide error explains. The harness has a region term, but it is fitted on statewide races and comes out at zero in all 11 cycles. The House gets two layers of its own, in place of that term:
+
+```math
+e_i = (1 - w_i)\,(g H + C + R_{r(i)} + S_{j(i)}) + w_i D + \varepsilon_i , \qquad R_r \sim N(0, \sigma_R^2), \quad S_j \sim N(0, \sigma_S^2) .
+```
+
+$R$ is one draw for each of the four Census regions and $S$ one for each state, all independent and each layer from a random stream of its own. The other terms are those of CM-12, and a polled district again carries the prior's errors at $1 - w_i$. The Senate and the governors do not carry these layers.
+
+**Carved out, not added.** The district spread already holds both, so each race keeps its total, and the spread needs no second fit after the layers:
+
+```math
+\text{Var}(\varepsilon_i) = \max\big(s_i^2 - (1 - w_i)^2 (\sigma_R^2 + \sigma_S^2),\ (0.5\, s_i)^2\big),
+```
+
+where $s_i$ is the race's spread after C1. For an unpolled district with $s_i = 8.2$, $\sigma_R = 1.8$ and $\sigma_S = 3$, the district's own part goes from 8.2 to 7.4 points. Expected margins do not move, and single-race odds hardly do.
+
+**Their sizes.** Both are fitted together, as of each cycle, by restricted maximum likelihood, which allows for the cycle means being estimated, on the errors behind the House-wide size: districts within 20 points of even, every usable cycle from 1984 to two years before. Each cycle has its own mean and its own district spread, and $\sigma_R$ and $\sigma_S$ are the same in all of them.
+A region's lasting tilt counts as part of its error, since A3 failed and the forecast does not correct for it. If the region layer fails, $\sigma_S$ is fitted again without it.
+
+**The score** reads how groups miss relative to one another. Let $d_k$ be the mean of result less expected margin over group $k$'s districts within 20 points of even in lean, and $q$ the vector of these means with their common part taken out. The score of a cycle is the log density of $q$ under the model,
+
+```math
+\ell_y = -\tfrac{1}{2} \left( q^\top V^{-1} q + \log |V| \right),
+```
+
+with $V$ the covariance of $q$ that the model's error terms imply. It is higher for a better forecast, and a layer that is not there lowers it. For two regions, $q$ is their gap over $\sqrt{2}$. If the model without the layer gives $q$ an SD of 1.5 and the one with it an SD of 2.3, a gap of 5.7 points ($q = 4$) scores -3.96 without it and -2.35 with it, and
+a gap of zero scores -0.41 and -0.83.
+
+The table shows how often the layers would go in, with the three-cycle spread in place and the published true spreads.
+
+| True region error | Region layer, bar of 1, true state error 3 | The same, no state error | State layer of 3 points, true state error 3 |
+|---|---|---|---|
+| 0 | 16% | 2% | 75% |
+| 1.2 | 36% | 5% | 77% |
+| 1.8 | 55% | 23% | 77% |
+| 2.3 | 70% | 46% | 79% |
+| 3.0 | 86% | 73% | 85% |
+
+*Shares of 2,500 simulated histories. The limits on harm were not simulated. Districts were taken by expected margin and not by lean.*
+
+A state layer of 3 points goes in none of the time if there is no state error. A region layer can take credit for state error, which is where most of its 16% of false passes come from. A false pass should do little harm, since the size is fitted and carved out of the spread.
+
+**Rules.** The region layer comes first, against the model after C1, and the state layer is then compared with whatever stands.
+
+- **Region layer:** the score over regions has to gain more than one standard deviation over redrawn cycles. The bar was 1.5 for ideas first seen in the elections that score them. It is lowered because at 1.5 a real error of 1.8 to 2.3 points would pass 27 to 38% of the time.
+- **State layer:** established by the owner's judgement in SC-5, so it goes in unless the score over states with two or more scored districts falls by more than one standard deviation.
+
+#### Limits on harm, for all three
+
+Log loss on competitive districts up by no more than 0.005, the CRPS of the House total no worse by more than one standard deviation, and rules 3 and 4. Each comparison uses the same five seeds. The CRPS of region and state seats, the 80% seat range by cycle and the upset counts are reported and decide nothing.
+
+A region layer that fails is "not shown", and the House then has none. Normal tails (C2) follow under rules of their own. 2026 is scored once, after step C.
+
+### Results: the spread, the regions and the states (C1, B2, B3), 2026-12-24
+
+Each was run once, after the rules and the code were committed and reviewed. **None passed when run.** C1's score had a fault, and with the corrected one it passes (next sections). C1 failed here, so by the rules the two layers were tested on the five-cycle spread. 2026 has not been scored.
+
+| Change | Gain in its score (SD) | In SDs | Cycles better | Log loss | CRPS gain, House total (SD) | In 80% range | Result |
+|---|---|---|---|---|---|---|---|
+| C1, three-cycle spread | +0.008 (0.012) for each district | 0.7, where 1 was needed | 8 of 11, 8 needed | Down by 0.0017 | +0.03 (0.26) | 83.1% to 76.0% | Fail |
+| B2, region layer | +0.01 (0.39) for each cycle | 0.0, where 1 was needed | 4 of 11 | Up by 0.0012 | +0.01 (0.04) | 83.1% to 83.6% | Fail |
+| B3, state layer | -1.57 (0.62) for each cycle | -2.5, where -1 was allowed | 2 of 11 | Up by 0.0028 | -0.05 (0.04) | 83.1% to 84.5% | Fail |
+
+**C1 is the closest.** The two spreads and the gain by cycle are:
+
+| | 2004 | 2006 | 2008 | 2010 | 2012 | 2014 | 2016 | 2018 | 2020 | 2022 | 2024 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Five cycles | 15.5 | 15.5 | 15.3 | 15.4 | 15.5 | 14.2 | 13.1 | 11.9 | 9.4 | 9.0 | 8.2 |
+| Three cycles | 14.0 | 13.7 | 13.8 | 12.6 | 11.6 | 11.0 | 9.2 | 9.1 | 8.7 | 7.6 | 6.1 |
+| Gain for each district | +0.01 | +0.02 | -0.02 | -0.03 | -0.08 | +0.07 | +0.01 | +0.06 | +0.02 | +0.01 | +0.03 |
+
+It loses in 2008, 2010 and 2012 and gains in each cycle since. The loss in 2012 is the largest, and it is what makes the gain uncertain. Expected upsets fall from 256 to 205, where 182 occurred, and the House count falls inside its 80% range in 8 cycles and not 9.
+
+**B2** is fitted at 2.7 to 3.4 points, more than the 1.8 to 2.3 expected, since it includes lasting tilts and the larger errors of the 1980s and 1990s. One cycle, 2016, gains 3.4, and seven lose. With the five-cycle spread this test would have found a region error of 1.8 to 2.3 points 41 to 55% of the time in simulation, so the failure says little about
+whether such an error exists.
+
+**B3 does harm at the size it was given,** 4.2 to 5.6 points. The published figures suggest why: the RMS of the state error is 5.7 points from 1984 to 2002, 4.0 from 2004 to 2024 and 3.4 since 2014. A fit that starts in 1984 overstates it. The clusters by state are still there, but a layer of this size is worse than none. In simulation, a
+true layer of 3 points would have gone in only about 45% of the time on the five-cycle spread.
+
+These two readings were made after the results. A shorter window for the layers would be a new idea, found on the elections that would score it, and it is not tested here.
+
+### C1 scored again with a corrected score, written 2026-12-24 before the new score was read
+
+*The owner asked for this on December 24, 2026, once the fault below was found. Only the score changes. The forecasts, the bar, the count of cycles and the limits on harm are those of C1.*
+
+**The fault.** C1 asks whether the three-cycle spread is closer to the truth than the five-cycle one. Its score used the t shape of the simulation, with $\nu$ of 3.6 to 5.4 degrees of freedom. For misses that are normal with an SD of $\sigma$, that score is not best at a spread of $\sigma$ but at $1.24\,\sigma$ for $\nu = 3.5$ and
+$1.18\,\sigma$ for $\nu = 4$, since a curve with a narrow middle has to be stretched to fit them. It therefore favours a spread that is too wide when the tails are thinner than assumed, and mixes the question of the spread with that of the tails. The rules gave C1 a 95% chance of passing if the three-cycle spread is right. That figure
+came from a simulation that scored with a normal density, and with the t it is 0% for normal misses.
+
+**The correction.** Both spreads are scored with the normal density, as in that simulation:
+
+```math
+\ell_y = \sum_i \left[ -\log s_i - \frac{(e_i - \bar{e}_y)^2}{2 s_i^2} \right] .
+```
+
+Its expected value is highest at $s_i = \sigma_i$ whatever the shape of the misses, because it depends on them only through their variance. For a true SD of 6, it gives -2.29 at a spread of 6, -2.36 at 8 and -2.33 at 5.
+
+| Simulated districts | Score as run | Corrected score |
+|---|---|---|
+| Three-cycle spread, normal | 0% | 98% |
+| Three-cycle spread, t with 8 degrees of freedom | 10% | 93% |
+| Three-cycle spread, t with 4 | 90% | 80% |
+| Three-cycle spread, 1% of districts missing by 3.6 SDs | 0% | 54% |
+| Five-cycle spread, normal or t with 4 | 0% | 0% |
+| Three-cycle spread, tested a quarter too narrow | 0% | 0% |
+
+*Share of 1,500 simulated histories in which the three-cycle spread gains more than one standard deviation and is better in 8 of 11 cycles.*
+
+**What is known already.** C1's forecasts have been compared on everything but this score. All its limits on harm were met: log loss fell by 0.0017, the CRPS of the House total improved by 0.03 seats, 76.0% of competitive districts fall inside the 80% range, and the seat spread is 0.262. The verdict therefore rests on the new score alone. If it
+passes, C1 goes in, and the tails (C2) are tested after it under rules of their own. If it fails, C1 stays out, and no other score is tried.
+
+### Results: C1 with the corrected score, 2026-12-24
+
+Read once, after the correction was committed. **C1 passes and goes in.** The gain is 0.054 for each district (SD 0.018), or 3.0 standard deviations where 1 was needed, and the three-cycle spread is better in 9 of 11 cycles, where 8 were needed.
+
+| 2004 | 2006 | 2008 | 2010 | 2012 | 2014 | 2016 | 2018 | 2020 | 2022 | 2024 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| +0.01 | +0.04 | 0.00 | +0.01 | -0.05 | +0.13 | +0.10 | +0.13 | +0.04 | +0.07 | +0.11 |
+
+2012 is still worse. The gain is largest from 2014, as it was on the first score. The other figures are those reported above: log loss falls by 0.0017, which takes back about two fifths of what the House-wide error cost, and expected upsets fall from 256 to 205, where 182 occurred.
+
+Two points follow.
+
+- **Coverage is near its floor.** 76.0% of competitive districts fall inside the 80% range, where 75% is the least allowed. The simulation still gives districts a t, whose 80% range is narrow for its SD. That is the question of the tails, C2.
+- **The region and state layers were tested on the five-cycle spread,** since C1 had failed when they ran. The rules ask for them on the model after C1. That test follows.
+
+`backtest_asof_c1_spread*` is the reference for the layers.
+
+### Results: the region and state layers on the model after C1, 2026-12-24
+
+The rules ask for the layers on the model after C1. They had run on the five-cycle spread, so they were run once more on the three-cycle one, with nothing else changed. The owner agreed to this before the runs. **The region layer passes and goes in. The state layer fails, narrowly, on a limit on harm.**
+
+| Change | Compared with | Gain in its score (SD) | In SDs | Log loss | CRPS gain, House total (SD) | In 80% range | Result |
+|---|---|---|---|---|---|---|---|
+| B2, region layer | C1 | +1.00 (0.89) | 1.1, more than 1 needed | Up by 0.0008 | +0.013 (0.039) | 76.0% to 76.7% | **Pass** |
+| B3, state layer | C1 and B2 | +0.35 (0.98) | 0.4, no worse than -1 needed | Up by 0.0015 | -0.029 (0.027), or -1.1 SDs | 76.7% to 77.6% | Fail |
+
+- **The region layer rests on one cycle.** 2016 gains 9.5, and the other ten together gain 1.5. Without 2016 the gain is 0.4 standard deviations. The layer is better in 6 of 11 cycles, and it may take credit for errors that belong to states. Its size is 2.7 to 3.4 points.
+- **The state layer improves its own score** and lets the seats by state be forecast slightly better, but the CRPS of the House total worsens by 1.07 standard deviations, where 1 is allowed. It loses in most cycles to 2014 and gains 7.7 in 2022 and 4.3 in 2024. Its size is 3.6 to 4.7 points.
+- **The order matters.** On C1 without the regions, the state layer would have met every limit, with the House total worse by 0.99 standard deviations. That run is not the test that the rules ask for and decides nothing. The two layers partly stand in for each other, and these results cannot say which of them is the real one.
+- **A narrower spread made the difference,** as the simulations suggested: on the five-cycle spread the same two layers scored 0.0 and -2.5 standard deviations.
+
+The House model now has the three-cycle spread, the House-wide error and the region layer. `backtest_asof_b2_on_c1*` is the reference from here.
