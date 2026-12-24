@@ -1,0 +1,110 @@
+{
+ "about": "2026, once: the original design and the model after steps A to C, scored on the original's competitive races (SC-6)",
+ "dropped": {
+  "senate, not one Democrat against one Republican": [],
+  "senate, not settled": [],
+  "house, other candidates at 15% or more": [],
+  "house, ranked-choice rounds": [
+   "ME-2"
+  ],
+  "house, not settled": []
+ },
+ "scores": {
+  "original": {
+   "house": {
+    "races": 131.0,
+    "brier": 0.16242652582824427,
+    "log_loss": 0.5120580654321076,
+    "winner_acc": 0.7709923664122137,
+    "margin_bias": 6.580463198002585,
+    "margin_mae": 6.8612560469787525,
+    "margin_rmse": 8.587394388709296,
+    "cover80": 0.6549618320610687,
+    "cover50": 0.366412213740458,
+    "winners_called": 101,
+    "margin_mse": 73.7433423872359,
+    "upsets_expected": 20.358569999999997,
+    "upsets_seen": 31,
+    "seats": {
+     "seats_actual": 258.0,
+     "seats_mean": 233.21260999999998,
+     "seats_p10": 222.0,
+     "seats_p90": 245.0,
+     "seats_pit": 0.98336
+    },
+    "crps": 19.7428324035
+   },
+   "senate": {
+    "races": 16.0,
+    "brier": 0.10721146015625001,
+    "log_loss": 0.3470085282894252,
+    "winner_acc": 0.875,
+    "margin_bias": 4.692771084245036,
+    "margin_mae": 4.71730637471948,
+    "margin_rmse": 5.641632271736811,
+    "cover80": 0.8125,
+    "cover50": 0.375,
+    "winners_called": 14,
+    "margin_mse": 31.828014689502254,
+    "upsets_expected": 3.2848500000000005,
+    "upsets_seen": 2,
+    "seats": {
+     "seats_actual": 22.0,
+     "seats_mean": 18.64559,
+     "seats_p10": 15.0,
+     "seats_p90": 22.0,
+     "seats_pit": 0.9229050000000001
+    },
+    "crps": 2.0683877605
+   }
+  },
+  "final": {
+   "house": {
+    "races": 131.0,
+    "brier": 0.1520748611870229,
+    "log_loss": 0.4942500632486566,
+    "winner_acc": 0.801526717557252,
+    "margin_bias": 6.249200690020692,
+    "margin_mae": 6.540155512871573,
+    "margin_rmse": 8.238804263232446,
+    "cover80": 0.6702290076335878,
+    "cover50": 0.366412213740458,
+    "winners_called": 105,
+    "margin_mse": 67.87789568785713,
+    "upsets_expected": 19.283469999999998,
+    "upsets_seen": 27,
+    "seats": {
+     "seats_actual": 258.0,
+     "seats_mean": 235.69843,
+     "seats_p10": 218.0,
+     "seats_p90": 255.4,
+     "seats_pit": 0.918675
+    },
+    "crps": 15.835985612500002
+   },
+   "senate": {
+    "races": 16.0,
+    "brier": 0.10847855359375,
+    "log_loss": 0.3506304500430381,
+    "winner_acc": 0.875,
+    "margin_bias": 4.724623268483802,
+    "margin_mae": 4.740138924984361,
+    "margin_rmse": 5.657408700062346,
+    "cover80": 0.8125,
+    "cover50": 0.375,
+    "winners_called": 14,
+    "margin_mse": 32.00627319954112,
+    "upsets_expected": 3.2670799999999995,
+    "upsets_seen": 2,
+    "seats": {
+     "seats_actual": 22.0,
+     "seats_mean": 18.63886,
+     "seats_p10": 15.0,
+     "seats_p90": 22.0,
+     "seats_pit": 0.92425
+    },
+    "crps": 2.0785123050000003
+   }
+  }
+ }
+}
