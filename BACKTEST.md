@@ -1251,7 +1251,7 @@ Eleven seat totals are few, so a real refinement will often fail. A failure mean
 
 ### Results: the plain House-wide error (CM-12), 2026-12-24
 
-Run once, after the rules and the code were committed and reviewed. **It goes in:** none of the three signs of harm appears. The refinements have not been run, and 2026 has not been scored.
+Run once, after the rules and the code were committed and reviewed. **It goes in:** none of the three signs of harm appears. The two refinements, run afterwards, do not (below). 2026 has not been scored.
 
 | Sign of harm | Result | Limit | |
 |---|---|---|---|
@@ -1282,3 +1282,16 @@ The seat count now falls inside its 80% range in 9 of 11 cycles, on every seed, 
 
 **The cost is in single races.** Log loss is worse in 10 of 11 cycles, and the rise of 0.0041 is most of what the rule allows. The districts' own spread was already too wide: after step A the model expects 243 upsets over the 11 cycles and 182 occurred, and with $C$ it expects 256. $C$ makes each race less certain on top of a spread that
 already holds about half of it. Step C, which refits the district spread, should take this back. If it does not, the comparison of the whole set with the original model at the end of step C will show it.
+
+**The two refinements,** run once each on December 24, 2026, against the plain version. Neither passes, so the plain version stays.
+
+| Refinement | CRPS gain, House total (SD) | In SDs (bar) | Log loss | Seat spread | House count in its 80% range | Result |
+|---|---|---|---|---|---|---|
+| Link to the national error | -0.10 (0.09) | -1.1 (1.5) | Down by 0.0013 | 0.270 to 0.285 | 8 of 11, from 9 | Fail |
+| Fade in safe seats | +0.01 (0.03) | +0.4 (1.5) | Down by 0.0003 | 0.270 to 0.270 | 9 of 11 on four seeds, 8 on one | Fail |
+
+- **The link** has the opposite sign to the one that would widen the range. The correlation is fitted at -0.86 as of 2010, on six cycles, and shrinks to -0.23 as of 2024, on 13. A negative link makes the House range narrower, and it cost the most in 2010 and 2012. The early values are likely noise, and the later ones are not
+  far from zero.
+- **The fade** hardly exists in these data. The distance $L$ is fitted at its upper bound of 200 points in 10 of the 11 cycles, which is almost the same as no fade. The pattern seen in SC-5 was in the elections from 2006 to 2024, and the fit from 1984 does not show it.
+
+CM-12 ends with $C$ in its plain form. `backtest_asof_b1_plain*` is the reference for the region and state layers.
