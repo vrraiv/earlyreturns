@@ -1587,6 +1587,6 @@ The original and the final design each make the 2026 forecast through `backtest_
 | Seat count in its 80% range | 7 of 11 | 8 of 11 | 8 of 11 | 9 of 11 |
 
 - **The House gains on single districts.** Log loss falls by 0.015 (SD 0.009), better in 8 of 11 cycles, and the expected margins gain 2.7 standard deviations, in 9 of 11. From 2014 to 2024 alone the margins gain 1.4 standard deviations, and 411 winners are called, up from 400, of 481.
-- **The seat total does not gain.** Its CRPS is worse by 0.07 seats (SD 0.16), which is within chance. The repair to polled districts (R2) had cost it 0.4 seats, and the House-wide error and the narrower spread earned most of that back. The range is better placed by the seat spread, but 2010 and 2020 stay outside it.
+- **The seat total does not gain.** Its CRPS is worse by 0.07 seats (SD 0.16), which is within chance. The two repairs had cost it 0.4 seats, and the House-wide error and the narrower spread earned most of that back. The range is better placed by the seat spread, but 2010 and 2020 stay outside it.
 - **Upsets** are closer to what the model expects: 207 expected and 182 seen, against 239 and 193 before.
 - **2012 and 2020** are the cycles where log loss is clearly worse, by 0.043 and 0.024.

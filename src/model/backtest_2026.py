@@ -16,6 +16,8 @@ on November 3, 2026. BACKTEST.md, "2026 in the harness", gives the rules.
 
 Run:  python src/model/backtest_2026.py            the forecast only: reads no result, prints it beside the published one
       python src/model/backtest_2026.py --score    attaches the settled margins and writes data/processed/backtest_asof_2026*
+      python src/model/backtest_2026.py --design final [--score]    the model after steps A to C beside the original one, at five seeds, on the original's
+                                                   competitive races (BACKTEST.md, "2026, once") -> data/processed/backtest_asof_2026_final*
 """
 import argparse
 import json
@@ -38,6 +40,7 @@ NO_DEMOCRAT_OR_THREE_WAY = {"ID", "NE", "SD", "MT"}
 LEFT_OUT = {"AK"}
 POP_RANK = {"lv": 0, "v": 0, "rv": 1, "a": 2}
 SEED = Y * 10
+FINAL = dict(HOUSE_DESIGN="repaired", HOUSE_POLL_WEIGHT="fitted", HOUSE_TERMS=("par",), SENATE_PREMIUM="window4", HOUSE_WIDE=("plain",), HOUSE_SPREAD="three", HOUSE_LAYERS=("region",))
 
 
 def snapshot():
@@ -132,6 +135,67 @@ def forecast(sen, hou):
     return p, {v: o[0] for v, o in out.items()}, pd.concat([o[1] for o in out.values()], ignore_index=True)
 
 
+def fitted(sen_u, r, fund, vote, design):
+    """The as-of 2026 parameters of a design (backtest_asof's options)."""
+    keep = {k: getattr(B, k) for k in FINAL}
+    for k, v in design.items():
+        setattr(B, k, v)
+    try:
+        jac = B.jacobson_raw()
+        hh = B.house_universe(jac)
+        hh["nat"] = hh.year.map(vote)
+        hist = None
+        if design:
+            import house_terms as HT
+            hist = HT.History(hh, jac, vote)
+        p = B.fit_params(r, sen_u, hh, fund, sorted(int(c) for c in r.cycle.unique()), terms=(hist, Y))
+        assert Y not in p["train_cycles"] and Y not in set(hh.year)
+        return p, {k: getattr(B, k) for k in FINAL}
+    finally:
+        for k, v in keep.items():
+            setattr(B, k, v)
+
+
+def both(sen, hou, seeds=5, scored=False):
+    """The original design and the final one on the same races, polls and seeds: polls and fundamentals."""
+    r = B.load_polls()
+    sen_u, fund = B.senate_universe(r), B.fundamentals_table()
+    r, vote = B.link_senate(r, sen_u), pd.read_csv(ROOT / "data/interim/house_national_vote.csv").set_index("year").two_party_margin_D
+    vote, now, out = vote[vote.index < Y], polls(sen, hou), {}
+    v = "polls_fundamentals"
+    for name, design in (("original", {}), ("final", FINAL)):
+        p, opts = fitted(sen_u, r, fund, vote, design)
+        keep = {k: getattr(B, k) for k in FINAL}
+        for k, x in opts.items():
+            setattr(B, k, x)
+        try:
+            runs = [B.forecast_cycle(Y, v, p, now, sen, hou, fund, seed=SEED + B.VARIANTS.index(v) + 1000 * k, seat_crps=scored) for k in range(seeds)]
+        finally:
+            for k, x in keep.items():
+                setattr(B, k, x)
+        t = runs[0][1].assign(**{f"{c}_s{k}": x[1][c].values for k, x in enumerate(runs[1:], 2) for c in ("p_dem", "q10", "q90")})
+        out[name] = p, [x[0] for x in runs], t
+    return out
+
+
+def score_both(out):
+    """Every score of "2026, once", averaged over the seeds, on the original's competitive races."""
+    base, res = out["original"][2], {}
+    for name, (p, runs, t) in out.items():
+        assert (t.race.values == base.race.values).all()
+        for ch in ("house", "senate"):
+            k = (t.chamber == ch).values
+            x = t[k & base.competitive.astype(bool).values]
+            s = pd.DataFrame([B.score(x.assign(**{c: x[c + z] for c in ("p_dem", "q10", "q90")})) for z in ["", *(f"_s{i}" for i in range(2, len(runs) + 1))]]).mean()
+            a = t[k]
+            q = a[[c for c in a if c.startswith("p_dem")]].mean(axis=1)
+            fav = a.mu > 0
+            res.setdefault(name, {})[ch] = {**s.to_dict(), "winners_called": int(((x.mu > 0) == (x.actual > 0)).sum()), "margin_mse": float(((x.actual - x.mu) ** 2).mean()),
+                                            "upsets_expected": float(q.where(~fav, 1 - q).sum()), "upsets_seen": int((fav != (a.actual > 0)).sum()),
+                                            "seats": {q: float(np.mean([r[ch][q] for r in runs])) for q in ("seats_actual", "seats_mean", "seats_p10", "seats_p90", "seats_pit")}, "crps": float(np.mean([r[ch]["crps"]["total"] for r in runs]))}
+    return res
+
+
 def beside_published(p, res, races, sen, hou):
     """The harness's 2026 against the published forecast: expected margins and spreads only, no result."""
     keys = {("senate", k): r for k, r in zip(sen.key, sen.race_key)} | {("house", k): r for k, r in zip(hou.key, hou.race_key)}
@@ -149,12 +213,26 @@ def beside_published(p, res, races, sen, hou):
     return out
 
 
-def main(score):
+def main(score, design="original"):
     if B.jacobson_path() is None:          # before any result is read
         raise SystemExit(f"data/raw/jacobson/*/{B.JACOBSON} is needed: without it the fit differs from the committed earlier cycles")
     sen, hou, dropped = senate_races(), house_races(), None
     if score:
         sen, hou, dropped = results(sen, hou)
+    if design == "final":
+        out = both(sen, hou, scored=score)
+        o, n = out["original"][2], out["final"][2]
+        k = (o.chamber == "house").values
+        print("House, final less original, expected margin: mean %.2f, RMS %.2f; mean spread %.2f -> %.2f" % ((n.mu - o.mu)[k].mean(), B.rms((n.mu - o.mu)[k]), o.sd_race[k].mean(), n.sd_race[k].mean()))
+        for name, (p, runs, t) in out.items():
+            print(name, {ch: [round(float(np.mean([r[ch][q] for r in runs])), 1) for q in ("seats_p10", "seats_mean", "seats_p90")] for ch in ("house", "senate")},
+                  {q: round(p[q], 2) for q in ("h_sd_district", "h_sd_district_3", "h_sd_C", "h_sd_R", "h_sd_D", "s_premium", "h_poll_w") if q in p})
+        if score:
+            res = {"about": "2026, once: the original design and the model after steps A to C, scored on the original's competitive races (SC-6)", "dropped": dropped, "scores": score_both(out)}
+            (B.OUT / "backtest_asof_2026_final.json").write_text(json.dumps(res, indent=1, default=float))
+            n.round(4).to_csv(B.OUT / "backtest_asof_2026_final_races.csv", index=False)
+            print(json.dumps(res["scores"], indent=1, default=float))
+        return
     p, res, races = forecast(sen, hou)
     cmp_ = beside_published(p, res, races, sen, hou)
     print(json.dumps({"parameters": {k: v for k, v in p.items() if isinstance(v, float)}, "harness_then_published": cmp_}, indent=1, default=float))
@@ -172,6 +250,8 @@ def main(score):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--score", action="store_true", help="attach the 2026 results and write the files (once the rules are agreed)")
+    ap.add_argument("--design", choices=("original", "final"), default="original")
+    a = ap.parse_args()
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", RuntimeWarning)
-        main(ap.parse_args().score)
+        main(a.score, a.design)
