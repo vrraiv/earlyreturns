@@ -1512,3 +1512,22 @@ error is smaller: with a true t of 4 degrees of freedom, C2 passes about 5% of t
 - The limits on harm are those of C1: log loss on competitive districts up by no more than 0.005, the CRPS of the House total no worse by more than one standard deviation, and the general rules 3 and 4.
 
 **What has been seen.** SC-7's finding on 2006 to 2024 and the coverage above point toward thinner tails. T6 also reported that fat tails did better in 2026, a year with three misses of 25 to 29 points. If C2 fails, the statewide shape stays. This is the last change to the House in step C. The whole set is then compared with the original model, and 2026 is scored once.
+
+### Results: the tails of House districts (C2), 2026-12-24
+
+Run once, after the rules and the code were committed and reviewed. **C2 fails, and the statewide shape stays.** The gain is 0.000 for each district (SD 0.012) where more than one standard deviation was needed, and the fitted shape is better in 7 of 11 cycles, where 8 were needed. The limits on harm are all met.
+
+| | 2004 | 2006 | 2008 | 2010 | 2012 | 2014 | 2016 | 2018 | 2020 | 2022 | 2024 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Statewide, degrees of freedom | 5.3 | 5.4 | 4.4 | 4.6 | 3.8 | 3.6 | 3.8 | 3.6 | 3.9 | 4.0 | 4.1 |
+| Fitted on districts | 7.0 | 7.7 | 10.0 | Normal | Normal | Normal | Normal | Normal | 12.5 | 8.1 | Normal |
+| Gain for each district | 0.00 | 0.00 | +0.03 | +0.04 | +0.02 | -0.08 | +0.04 | -0.04 | -0.05 | +0.03 | +0.02 |
+
+- **What the districts showed before each election was thinner tails, often normal ones.** What the forecasts then met was not as thin: 2014, 2018 and 2020 each lose more than any cycle gains. The fit uses what the district model leaves over once the result is known, while a forecast also misses through its polls, its environment and seats that change in ways lean cannot see. That
+  is a reading made after the result.
+- **Coverage would have improved,** from 76.7% to 81.1% of competitive districts inside the 80% range. Coverage is a limit on harm and not the test, so it does not count for the change. The range stays somewhat narrow, inside the band that rule 3 allows.
+- **The House total** would have been slightly worse, with the CRPS up by 0.07 seats (SD 0.12), and expected upsets would have gone from 207 to 222, where 182 occurred.
+
+By the review's warning, a failure could also mean a spread that is still too wide. The coverage points the other way, since a spread that is too wide would hold too many districts and not too few.
+
+This ends the changes to the House. The model keeps the last result against par, the corrected poll weight, the House-wide error, the three-cycle spread and the region layer, in `backtest_asof_b2_on_c1*`.
