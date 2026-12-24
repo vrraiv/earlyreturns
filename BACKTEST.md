@@ -1185,3 +1185,113 @@ Each row is the first seed's, scored on its own competitive races, so the rows a
 
 **Files.** The comparisons are in `backtest_asof_<change>_vs_<reference>.json`. With A1 in the prior, a 2006 forecast holds the district's 2004 error, from which the lean in Jacobson's file could be worked back out. The 2006 district rows are therefore kept beside his file,
 with those of 2004, and the race files of the single changes are not committed.
+
+### Step B, first change: a House-wide error (B1, CM-12), written 2026-12-24 before any run
+
+*Approved by the owner on December 24, 2026, before the size was fitted on real results and before anything was scored.*
+
+House districts miss together by about 3 points even when the national margin is known (`src/postmortem/HOUSE_HISTORY_TESTS.md`, T0), and the simulation has no term for it. With the terms of step A, a district's error becomes
+
+```math
+e_i = (1 - w_i)\,(g H + C) + w_i D + \varepsilon_i , \qquad C \sim N(0, \sigma_C^2) .
+```
+
+Here $H$ is the error on the national environment, $g$ the loading, $D$ the miss that district polls share, $w_i$ the weight on polls and $\varepsilon_i$ everything else. $C$ is one draw for the whole House in each simulated election, from a random stream of its own and independent of
+$H$ and $D$. It belongs to the prior, so a polled district carries it at $1 - w_i$, with the same baseline weight that $H$ and $D$ use. With $g = 0.78$, an SD of 2.9 for $H$ and 3.2 for $C$, the error that unpolled districts share goes from 2.3 to 3.9 points, and that of a
+district with $w_i = 0.6$ from about 2.0 to 2.4. Expected margins do not move. The Senate and the governors do not carry $C$.
+The independence of $C$ and $D$ is a simplification. Step A's rules say that $D$ already holds part of the House-wide miss, so the two are likely correlated, and the range of a heavily polled cycle may still be somewhat narrow.
+
+**Its size.** As of each cycle $y$,
+
+```math
+\sigma_{C,y}^2 = \max\Big(0,\ \text{mean over } t \text{ from 1984 to } y - 2 \text{ of } (c_t^2 - \nu_t^2)\Big) .
+```
+
+$c_t$ is the mean error in cycle $t$ over districts within 20 points of even, against the prior fitted on the four usable cycles before, with the real national margin known. $\nu_t^2$ is the noise that state and district errors leave in that mean. Both are T0's. For example, misses of 4, -3 and 2 points with a noise
+of 0.9 give $\sqrt{(16 + 9 + 4)/3 - 0.81} = 3.0$. There are three choices in this.
+
+- **It includes the error of the constant.** The constant is fitted on four cycles, and the forecast carries that error too.
+- **It starts in 1984.** The harness has three cycles before 2004, which is too few for a variance. Jacobson's file supplies the earlier ones, and 1984 is where the more recent of T0's two periods begins.
+- **It is measured before the last result against par (A1).** That term is net of the state's mean, so it hardly moves a national mean.
+
+**Added, and what that counts twice.** $C$ is added to each district's spread, as agreed in SC-5. The district spread is fitted on five cycles pooled, and in simulated data it already holds about half of $\sigma_C^2$. At 3.2 points that makes a spread of 8.0 read as 8.3. In the check below, taking it out changes
+little, so the spread stays as it is here, and step C fits it net of each cycle's mean.
+
+**The rule.** The plain version is compared with the model after step A (`backtest_asof_step_a*`), over the same five seeds. It goes in unless one of these shows harm:
+
+1. The CRPS of the House total is worse by more than one standard deviation over redrawn cycles.
+2. Log loss on competitive districts rises by more than 0.005.
+3. Rule 3 is broken: the share inside the 80% range leaves 75% to 85% without moving toward 80%, or the seat spread moves more than 0.02 further from 0.25.
+
+The CRPS by state and by region, the 80% seat range by cycle and the upset counts are reported and decide nothing.
+
+**A check on simulated results.** Simulated elections were drawn from the forecasts after step A, with the size of $C$ estimated anew in each from as many earlier cycles as the real run will have.
+
+| True size of $C$ | Size fitted, on average | Goes in | 80% coverage, before and after |
+|---|---|---|---|
+| 0 | 0.2 | 72 to 75% | 80.0%, 80.1% |
+| 1.5 | 1.4 | 85 to 87% | 79.9%, 80.3% |
+| 2.4 | 2.3 | 74 to 80% | 79.9%, 80.9% |
+| 3.2 | 3.1 | 83 to 87% | 79.6%, 81.3% |
+| 4.3 | 4.2 | 81 to 91% | 79.6%, 82.4% |
+
+*500 histories for each row, at two sizes of the districts' own errors; coverage is for the smaller one.*
+
+If there is no such error, the change usually goes in, but at a size near zero, where it does nothing. The narrow ranges of the early cycles do not make the test easier: with a fixed size of 3.2 and no true error, it lets the change in 43% of the time against this reference and 42% against
+one in which polled districts carry the national error in full.
+
+**Two refinements,** run only if the plain version goes in. Each is compared with it alone, and needs a gain in the CRPS of the House total above 1.5 standard deviations, log loss up by no more than 0.005, and rules 3 and 4. If both pass, they are run together, and the pair has to beat the better of the
+two by the same bar; if not, that one stays.
+
+- **A link to the national error.** $C$ is correlated with $H$. The correlation is that of $c_t$ with the generic ballot's miss over earlier cycles from 1998, with the noise taken out and scaled to $H$ as for $D$. With fewer than five such cycles, as in 2004 and 2006, it is zero.
+- **A fade in safe seats.** District $i$ carries $C \exp(-(\text{lean}_i / L)^2)$. The size and $L$ are fitted together by maximum likelihood, on the mean errors of four groups of districts by lean (within 10 points of even, 10 to 20, 20 to 35 and beyond) over the same cycles, with $L$ between 10 and 200 points. At $L = 40$, a
+  district at 10 points carries 94% of $C$ and one at 40 carries 37%.
+
+Eleven seat totals are few, so a real refinement will often fail. A failure means "not shown", and the plain version stays. 2026 is scored once, after step C.
+
+### Results: the plain House-wide error (CM-12), 2026-12-24
+
+Run once, after the rules and the code were committed and reviewed. **It goes in:** none of the three signs of harm appears. The two refinements, run afterwards, do not (below). 2026 has not been scored.
+
+| Sign of harm | Result | Limit | |
+|---|---|---|---|
+| CRPS of the House total | 7.11 to 6.89 seats, a gain of 0.22 (SD 0.26) | A loss above 1 SD | Pass |
+| Log loss, competitive districts | Up by 0.0041 (SD 0.0013) | 0.005 | Pass |
+| Inside the 80% range | 81.5% to 83.1% | 75% to 85% | Pass |
+| Seat spread | 0.333 to 0.270 | 0.02 further from 0.25 | Pass, and closer |
+
+The size is fitted at 3.0 to 3.8 points, on 9 to 19 cycles.
+
+| Cycle | Seats won | 80% range before | 80% range after | CRPS gain |
+|---|---|---|---|---|
+| 2004 | 193 | 190 to 201 | 188 to 204 | -0.27 |
+| 2006 | 207 | 205 to 223 | 202 to 227 | -0.14 |
+| 2008 | 244 | 244 to 262 | 241 to 266 | +0.20 |
+| 2010 | 191 | 213 to 229 | 210 to 233 | +1.29 |
+| 2012 | 195 | 174 to 190 | 169 to 196 | +1.39 |
+| 2014 | 182 | 179 to 194 | 175 to 198 | -0.21 |
+| 2016 | 194 | 190 to 206 | 185 to 213 | -0.63 |
+| 2018 | 222 | 201 to 221 | 198 to 226 | +0.76 |
+| 2020 | 221 | 231 to 249 | 226 to 256 | +1.66 |
+| 2022 | 211 | 198 to 216 | 192 to 222 | -0.77 |
+| 2024 | 213 | 204 to 219 | 198 to 224 | -0.85 |
+
+*The ranges are the first seed's.*
+
+The seat count now falls inside its 80% range in 9 of 11 cycles, on every seed, against 6 or 7 before. 2010 and 2020 are still outside. The CRPS pays for the four cycles that had been missed with small losses in most of the others, which is what a wider range does.
+
+**The cost is in single races.** Log loss is worse in 10 of 11 cycles, and the rise of 0.0041 is most of what the rule allows. The districts' own spread was already too wide: after step A the model expects 243 upsets over the 11 cycles and 182 occurred, and with $C$ it expects 256. $C$ makes each race less certain on top of a spread that
+already holds about half of it. Step C, which refits the district spread, should take this back. If it does not, the comparison of the whole set with the original model at the end of step C will show it.
+
+**The two refinements,** run once each on December 24, 2026, against the plain version. Neither passes, so the plain version stays.
+
+| Refinement | CRPS gain, House total (SD) | In SDs (bar) | Log loss | Seat spread | House count in its 80% range | Result |
+|---|---|---|---|---|---|---|
+| Link to the national error | -0.10 (0.09) | -1.1 (1.5) | Down by 0.0013 | 0.270 to 0.285 | 8 of 11, from 9 | Fail |
+| Fade in safe seats | +0.01 (0.03) | +0.4 (1.5) | Down by 0.0003 | 0.270 to 0.270 | 9 of 11 on four seeds, 8 on one | Fail |
+
+- **The link** has the opposite sign to the one that would widen the range. The correlation is fitted at -0.86 as of 2010, on six cycles, and shrinks to -0.23 as of 2024, on 13. A negative link makes the House range narrower, and it cost the most in 2010 and 2012. The early values are likely noise, and the later ones are not
+  far from zero.
+- **The fade** hardly exists in these data. The distance $L$ is fitted at its upper bound of 200 points in 10 of the 11 cycles, which is almost the same as no fade. The pattern seen in SC-5 was in the elections from 2006 to 2024, and the fit from 1984 does not show it.
+
+CM-12 ends with $C$ in its plain form. `backtest_asof_b1_plain*` is the reference for the region and state layers.
