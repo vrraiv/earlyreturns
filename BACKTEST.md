@@ -1248,3 +1248,37 @@ two by the same bar; if not, that one stays.
   district at 10 points carries 94% of $C$ and one at 40 carries 37%.
 
 Eleven seat totals are few, so a real refinement will often fail. A failure means "not shown", and the plain version stays. 2026 is scored once, after step C.
+
+### Results: the plain House-wide error (CM-12), 2026-12-24
+
+Run once, after the rules and the code were committed and reviewed. **It goes in:** none of the three signs of harm appears. The refinements have not been run, and 2026 has not been scored.
+
+| Sign of harm | Result | Limit | |
+|---|---|---|---|
+| CRPS of the House total | 7.11 to 6.89 seats, a gain of 0.22 (SD 0.26) | A loss above 1 SD | Pass |
+| Log loss, competitive districts | Up by 0.0041 (SD 0.0013) | 0.005 | Pass |
+| Inside the 80% range | 81.5% to 83.1% | 75% to 85% | Pass |
+| Seat spread | 0.333 to 0.270 | 0.02 further from 0.25 | Pass, and closer |
+
+The size is fitted at 3.0 to 3.8 points, on 9 to 19 cycles.
+
+| Cycle | Seats won | 80% range before | 80% range after | CRPS gain |
+|---|---|---|---|---|
+| 2004 | 193 | 190 to 201 | 188 to 204 | -0.27 |
+| 2006 | 207 | 205 to 223 | 202 to 227 | -0.14 |
+| 2008 | 244 | 244 to 262 | 241 to 266 | +0.20 |
+| 2010 | 191 | 213 to 229 | 210 to 233 | +1.29 |
+| 2012 | 195 | 174 to 190 | 169 to 196 | +1.39 |
+| 2014 | 182 | 179 to 194 | 175 to 198 | -0.21 |
+| 2016 | 194 | 190 to 206 | 185 to 213 | -0.63 |
+| 2018 | 222 | 201 to 221 | 198 to 226 | +0.76 |
+| 2020 | 221 | 231 to 249 | 226 to 256 | +1.66 |
+| 2022 | 211 | 198 to 216 | 192 to 222 | -0.77 |
+| 2024 | 213 | 204 to 219 | 198 to 224 | -0.85 |
+
+*The ranges are the first seed's.*
+
+The seat count now falls inside its 80% range in 9 of 11 cycles, on every seed, against 6 or 7 before. 2010 and 2020 are still outside. The CRPS pays for the four cycles that had been missed with small losses in most of the others, which is what a wider range does.
+
+**The cost is in single races.** Log loss is worse in 10 of 11 cycles, and the rise of 0.0041 is most of what the rule allows. The districts' own spread was already too wide: after step A the model expects 243 upsets over the 11 cycles and 182 occurred, and with $C$ it expects 256. $C$ makes each race less certain on top of a spread that
+already holds about half of it. Step C, which refits the district spread, should take this back. If it does not, the comparison of the whole set with the original model at the end of step C will show it.
