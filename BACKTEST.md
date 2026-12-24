@@ -1147,7 +1147,7 @@ with one that is estimated: it goes in unless the backtest shows harm, which mea
 Run once, after the rules and the code were committed. A1 and A2 passed and are adopted. A3 and A4 failed. A5 broke rule 3 by a small amount, and the owner adopted it as an exception, explained below. 2026 has not been scored.
 
 **The repaired baseline.** On the committed baseline's competitive districts, the two repairs lower House log loss by 0.0097. The seat spread moves from 0.296 to 0.334, further from the 0.25 of a calibrated range, likely because polled districts now share less
-error. The shared errors of step B are aimed at this.
+error. The miss that district polls share is fitted at 1.0 to 1.5 points as of 2004 to 2012, with a correlation with the generic ballot's miss between -0.42 and 0.25, and at 2.1 to 2.9 points from 2014. The shared errors of step B are aimed at this.
 
 | Change | Compared with | Gain in squared margin error (SD) | Bar, in SDs | Cycles better | Log-loss gain | Winners called | Result |
 |---|---|---|---|---|---|---|---|
@@ -1159,7 +1159,7 @@ error. The shared errors of step B are aimed at this.
 
 There are three points to keep in mind about the passes.
 
-- **The gains are mostly old.** From 2014 to 2024 alone, A1 gains 0.93 (SD 0.95) and A2 gains 0.13 (SD 0.24). Without 2004, A1 still gains 1.8 standard deviations; without 2004 to 2008, it gains 0.8.
+- **The gains are mostly old.** From 2014 to 2024 alone, A1 gains 0.93 (SD 0.95) and A2 gains 0.13 (SD 0.24). A2 makes the margin error slightly worse in each of 2020, 2022 and 2024. Without 2004, A1 still gains 1.8 standard deviations; without 2004 to 2008, it gains 0.8.
 - **Both have exactly the number of cycles they needed.** A1 counts ten cycles, more than the seven in which it can act on 20 competitive districts directly, since the refitted poll weight also moves polled districts. On those seven it is better in 5, and 5 would be needed.
 - **Together they would miss rule 2.** Against the repaired baseline, A1 and A2 are better in 6 of 10 counted cycles, where 7 would be needed, with a gain of 7.27 (SD 3.51). The rules take the changes one at a time, so this comparison decides nothing.
 
@@ -1169,7 +1169,17 @@ A failure means "not shown". A3 and A4 stay out for 2028 unless new data arrives
 breach is small, and the limit is itself uncertain. The change in the seat spread has a standard deviation of 0.016 over redrawn cycles, and much of it comes from 2004. The other scores improved: margin error, log loss, and the seat total's CRPS, by 0.04 seats (SD 0.05).
 The text of A5 also defined harm without naming rule 3, while the shared rules kept it. The fitted premium falls from 19.5 points as of 2004 to 4.2 as of 2024, against the 2.0 assumed before. From 2014 to 2024 alone the gain is 0.76 (SD 0.75).
 
-**The model after step A.** `--house-design repaired --house-terms par --house-poll-weight fitted --senate-premium window4 --seeds 5`, in `backtest_asof_step_a*`. It is the reference for step B. The House count fell inside its 80% range in 7 of 11 cycles, as before.
+**The model after step A.** `--house-design repaired --house-terms par --house-poll-weight fitted --senate-premium window4 --seeds 5`, in `backtest_asof_step_a*`. It is the reference for step B.
+
+| Polls and fundamentals, competitive races | Races | Log loss | Margin RMSE | In 80% range | Seat spread |
+|---|---|---|---|---|---|
+| House, committed | 874 | 0.431 | 9.30 | 80% | 0.296 |
+| House, repaired | 870 | 0.423 | 8.98 | 80% | 0.334 |
+| House, after step A | 921 | 0.409 | 8.54 | 81% | 0.332 |
+| Senate, committed and repaired | 158 | 0.282 | 8.29 | 82% | 0.258 |
+| Senate, after step A | 147 | 0.295 | 6.27 | 82% | 0.281 |
+
+Each row is scored on its own competitive races, so the rows are not like for like. In the Senate, log loss looks worse here because easier races left the set; on the same 158 races it falls by 0.0167. The House count fell inside its 80% range in 7 of 11 cycles, as before.
 
 **Files.** The comparisons are in `backtest_asof_<change>_vs_<reference>.json`. With A1 in the prior, a 2006 forecast holds the district's 2004 error, from which the lean in Jacobson's file could be worked back out. The 2006 district rows are therefore kept beside his file,
 with those of 2004, and the race files of the single changes are not committed.
