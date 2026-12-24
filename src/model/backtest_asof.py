@@ -49,6 +49,9 @@ Run:  python src/model/backtest_asof.py                  the baseline: writes da
       step B (BACKTEST.md, "Step B, first change"):
                --house-wide plain|link|fade|link,fade (CM-12: a miss that all House districts share, sized by house_wide.py;
                correlated with the national error, or fading with lean). Centres and the race spread do not move
+               --house-spread three (C1: the district SD from three cycles, net of each cycle's mean)
+               --house-layers region|state|region,state (B2 and B3: errors shared by a region or a state, carved out of the spread)
+               --compare NAME --rule1 spread|region|state_harm (their scores, log densities of the margins; backtest_asof_NAME_density.json)
                --compare NAME --rule1 crps_harm|crps (the no-harm rule, or the bar, on the CRPS of the House total)
                --seeds N (each cycle fitted once, simulated with N seeds)
                With any of these also: backtest_asof_NAME_seats.json, the CRPS of the seat totals by cycle and seed; with
@@ -185,6 +188,9 @@ HOUSE_POLL_WEIGHT = "by_n"       # "fitted": A2, no sampling noise on top of the
 HOUSE_TERMS = ()                 # names of house_terms.py's terms, in order (A1, A3, A4)
 SENATE_PREMIUM = "constant"      # "window4": A5
 HOUSE_WIDE = ()                  # CM-12: ("plain",), or "link" and "fade" in any combination
+HOUSE_SPREAD = "five"            # "three": C1
+HOUSE_LAYERS = ()                # "region" (B2), "state" (B3)
+R_STREAM, S_STREAM = 10_050_000, 11_050_000
 C_STREAM = 9_050_000             # its own random stream, off the same grid as D_STREAM
 D_MIN_POLLED = 5                 # R2: polled districts a cycle needs to show the district polls' shared miss
 D_STREAM = 8_050_000             # R2's own random stream. Off the 100,000 grid of --seed-shift, as the seeds are (1,000 apart, 50 at most)
@@ -719,6 +725,13 @@ def fit_params(r, sen, hh, fund, train, late_only=True, gov=None, terms=None):
                 p["h_rho_C"] = HW.link(hist, target, gen_miss)
             if "fade" in HOUSE_WIDE:
                 p["h_sd_C"], p["h_L_C"] = HW.fade(hist, target)
+        if HOUSE_LAYERS and terms is not False:
+            import house_wide as HW
+            p["h_sd_R"], p["h_sd_S"] = HW.layers(*terms, HOUSE_LAYERS)
+        if HOUSE_SPREAD == "three" and terms is not False:
+            import house_wide as HW
+            pts = add_terms(p["_h_terms"], d[["year", "state", "key", "lean2", "inc"]]) if "_h_terms" in p else np.zeros(len(d))
+            p["h_sd_district_3"] = HW.spread(d, hc, pts, COMP)
         if HOUSE_DESIGN == "repaired":
             p["h_sd_D"], p["h_rho_D"], p["h_D_cycles"] = house_poll_miss(hp, gen_miss, p["sd_nat_generic"])
     # governors
@@ -767,18 +780,18 @@ def poll_table(r, cycle, ts, shift):
                                                    fb=("gov_fb", "all")).reset_index()
 
 
-def simulate(rng, p, sen, hou, sd_nat, do_house, rng_d=None, sd_polls=None, rng_c=None):
+def simulate(rng, p, sen, hou, sd_nat, do_house, rng_d=None, sd_polls=None, rng_c=None, rng_l=None):
     df = p["df_t"]
     ts = np.sqrt((df - 2) / df)
     z = rng.standard_t(df, NSIM) * ts
     region = rng.standard_normal((NSIM, 4)) * p["sigma_region"]
     slope = rng.standard_normal(NSIM) * p["sigma_lean_slope"]
 
-    def draw(mu, sd, state, lean, nat):
+    def draw(mu, sd, state, lean, nat, carved=0.0):
         ridx = np.array([REGIONS.index(STATE_REGION.get(s, "South")) for s in state])
         corr = region[:, ridx] + slope[:, None] * lean[None, :]
         var_corr = p["sigma_region"] ** 2 + (p["sigma_lean_slope"] * lean) ** 2
-        idio = np.sqrt(np.maximum(sd ** 2 - var_corr, (0.5 * sd) ** 2))
+        idio = np.sqrt(np.maximum(sd ** 2 - var_corr - carved, (0.5 * sd) ** 2))
         return mu[None, :] + nat + corr + rng.standard_t(df, (NSIM, len(mu))) * ts * idio[None, :]
     out = {"senate": draw(sen.mu.values, sen.sd_race.values, sen.state.values, sen.lean.values, (p["sd_nat_senate"] * z)[:, None])}
     if do_house:
@@ -795,7 +808,15 @@ def simulate(rng, p, sen, hou, sd_nat, do_house, rng_d=None, sd_polls=None, rng_
             rho = p.get("h_rho_C", 0.0) * sd_nat / sd_polls
             C = p["h_sd_C"] * (rho * z + np.sqrt(1 - rho ** 2) * rng_c.standard_normal(NSIM))
             nat = nat + ((1 - hou.w_spread.values) * (HW.shape(hou.lean2.values, p["h_L_C"]) if "h_L_C" in p else 1.0))[None, :] * C[:, None]
-        out["house"] = draw(hou.mu.values, hou.sd_race.values, hou.state.values, hou.lean2.values.astype(float), nat)
+        carved = 0.0
+        if "h_sd_R" in p:
+            # B2 and B3: they belong to the prior as C does, and come out of each race's own spread. They replace the statewide region term
+            import house_wide as HW
+            w, region = hou.w_spread.values, region * 0.0
+            r_, ri = np.array([REGIONS.index(STATE_REGION.get(s, "South")) for s in hou.state]), np.unique(hou.state.values, return_inverse=True)[1]
+            R, S_ = p["h_sd_R"] * rng_l[0].standard_normal((NSIM, 4)), p["h_sd_S"] * rng_l[1].standard_normal((NSIM, ri.max() + 1))
+            nat, carved = nat + (1 - w)[None, :] * (R[:, r_] + S_[:, ri]), HW.carve(hou.sd_race.values, w, p) - p["sigma_region"] ** 2
+        out["house"] = draw(hou.mu.values, hou.sd_race.values, hou.state.values, hou.lean2.values.astype(float), nat, carved)
     return out
 
 
@@ -910,8 +931,11 @@ def forecast_cycle(y, variant, p, r, sen_u, hh, fund, seed, gov_u=None, seat_crp
         sd_b = np.sqrt(p.get("h_sd_poll_spread", p["h_sd_poll"]) ** 2 + noise)
         h["w_spread"] = np.where(h.n > 0, (1 / sd_b ** 2) / (1 / sd_b ** 2 + 1 / p["h_sd_district"] ** 2), 0.0)
         h["sd_race"] = np.where(h.n > 0, 1 / np.sqrt(1 / sd_b ** 2 + 1 / p["h_sd_district"] ** 2), p["h_sd_district"])
+        if "h_sd_district_3" in p:
+            h["sd_race"] *= p["h_sd_district_3"] / p["h_sd_district"]        # C1: every spread in proportion; the weights stay
         h["lean2"] = h.lean2.fillna(0)
-    sims = simulate(np.random.default_rng(seed), p, s, h, sd_nat, do_house, np.random.default_rng(seed + D_STREAM), sd_polls, np.random.default_rng(seed + C_STREAM))
+    sims = simulate(np.random.default_rng(seed), p, s, h, sd_nat, do_house, np.random.default_rng(seed + D_STREAM), sd_polls, np.random.default_rng(seed + C_STREAM),
+                    [np.random.default_rng(seed + k) for k in (R_STREAM, S_STREAM)])
     gv = None
     if gov_u is not None and "g_const" in p and y in set(gov_u.cycle):
         # its own random stream, so the Senate and House draws are the same with or without governors
@@ -943,6 +967,9 @@ def forecast_cycle(y, variant, p, r, sen_u, hh, fund, seed, gov_u=None, seat_crp
                    "seats_p10": float(np.percentile(seats, 10)), "seats_p90": float(np.percentile(seats, 90)),
                    "seats_actual": actual_d, "seats_pit": float((seats < actual_d).mean() + 0.5 * (seats == actual_d).mean())}
         if seat_crps:
+            if ch == "house" and HOUSE_DESIGN == "repaired":
+                import house_wide as HW
+                res[ch]["density"] = HW.densities(t, p, sd_nat, sd_polls, STATE_REGION)
             res[ch]["crps"] = seat_scores(t, win, np.where(live, t.actual > 0, t.fixed == "D") if ch == "house" else (t.actual > 0).values, live)
     return res, pd.concat(tabs, ignore_index=True)
 
@@ -1089,6 +1116,20 @@ def verdict(office, per, counted, cover, spread, others, bar, per_margin=None, h
     return {**out, "all": all(v["pass"] is not False for v in out.values())}
 
 
+def verdict_density(per, density, crps_, cover, spread, others, bar, harm):
+    """CM-6 and CM-2: the rules of "The district spread, then the region and state layers". `density`: (gain, SD, cycles better, cycles), `crps_`: (gain, SD)
+    in the House total's CRPS. `harm`: in unless the score falls by more than one SD. The spread has to be better in 8 of 11 cycles as well."""
+    base = verdict("house", per, np.ones(len(per), bool), cover, spread, others, bar, None, harm, density[:2])
+    a, (g, s, better, n) = base["rule_1"], density
+    ok = (g >= -s if harm else g > bar * s) and a["log_loss_gain"] >= -0.005 and crps_[0] >= -crps_[1]
+    base["rule_1"] = {**a, "pass": bool(ok), "form": "log density, " + ("no harm" if harm else "bar"), "house_total_crps": [float(x) for x in crps_]}
+    if better is not None:
+        need = -(-8 * n // 11)
+        base["rule_2"] = {"pass": bool(better >= need), "better": int(better), "needed": need, "cycles_counted": [int(k) for k in per.index]}
+    base["all"] = all(v["pass"] is not False for k, v in base.items() if k != "all")
+    return base
+
+
 def compare(tag, against=None, bar=1.0, rule1="logloss"):
     """A candidate run against the baseline on the baseline's races: the competitive set is fixed by the baseline's
     forecast margins, so both are scored on the same contests. Differences are candidate minus baseline (negative
@@ -1156,12 +1197,23 @@ def compare(tag, against=None, bar=1.0, rule1="logloss"):
     V, files = "polls_fundamentals", [OUT / f"backtest_asof{x}_seats.json" for x in (ref, f"_{tag}")]
     ss = [json.loads(f.read_text())["scores"][V] for f in files] if all(f.exists() for f in files) else None
     out["seeds"], out["verdict"] = len(seeds), {}
-    print(f"\nadoption rule ({V}, {'no harm, on squared margin error' if rule1 == 'harm' else 'no harm, on the seat total' if rule1 == 'crps_harm' else f'bar of {bar} SD on the seat total' if rule1 == 'crps' else f'bar of {bar} SD, rule 1 on ' + ('squared margin error' if rule1 == 'margin' else 'log loss')}), for each office that moved")
+    dens_rule = rule1.split("_")[0] in ("spread", "region", "state")
+    print(f"\nadoption rule ({V}, {'no harm, on squared margin error' if rule1 == 'harm' else 'no harm, on the seat total' if rule1 == 'crps_harm' else f'bar of {bar} SD on the seat total' if rule1 == 'crps' else f'log density, {rule1}, bar of {bar} SD' if dens_rule else f'bar of {bar} SD, rule 1 on ' + ('squared margin error' if rule1 == 'margin' else 'log loss')}), for each office that moved")
     def seat_gain(ch, part):
         cs = [c for c in ss[0] if ch in ss[0][c] and ch in ss[1].get(c, {})]
         b, n = (np.array([np.mean(x[c][ch][part][:len(seeds)]) for c in cs]) for x in ss)
         return cs, b, n, float((b - n).mean()) if len(cs) else 0.0, float(redrawn(b - n, np.ones(len(cs))).std()) if len(cs) else 0.0
     crps_rule = rule1.startswith("crps")
+    dens = [OUT / f"backtest_asof{x}_density.json" for x in (ref, f"_{tag}")]
+    dens = [json.loads(f.read_text())["scores"][V] for f in dens] if all(f.exists() for f in dens) else None
+    if dens_rule and not (dens and ss):
+        raise SystemExit("--rule1 spread, region and state_harm need the density and seats files of both runs")
+
+    def density_gain(part):
+        cs = [c for c in dens[0] if c in dens[1]]
+        assert all(dens[0][c]["races"] == dens[1][c]["races"] for c in cs)
+        d, n = np.array([dens[1][c][part] - dens[0][c][part] for c in cs]), np.array([dens[0][c]["races"] if part == "spread" else 1 for c in cs], float)
+        return cs, d / n, float(d.sum() / n.sum()), float(redrawn(d, n).std())
     if crps_rule and not ss:
         raise SystemExit("--rule1 crps needs the seats file of both runs")
     for ch in CHAMBERS:
@@ -1174,15 +1226,27 @@ def compare(tag, against=None, bar=1.0, rule1="logloss"):
         spread = [np.abs(np.array([x[c][ch]["pit"][:len(seeds)] for c in x if ch in x[c]]) - 0.5).mean() for x in ss] if ss else out[f"{V}/{ch}"]["seats"]["pit_spread"]
         others = {o: out[f"{V}/{o}"]["pooled_d_log_loss"] for o in CHAMBERS if o != ch and (V, o) in pers}
         w = out["verdict"][ch] = verdict(ch, per, counted, cover[V, ch], spread, others, bar, perm[V, ch] if rule1 in ("margin", "harm") else None, rule1.endswith("harm"), seat_gain(ch, "total")[3:] if crps_rule else None)
+        if dens_rule and ch == "house":
+            part = rule1.split("_")[0]
+            cs, d, m, sd = density_gain(part)
+            w = out["verdict"][ch] = verdict_density(per, (m, sd, int((d > 0).sum()) if part == "spread" else None, len(cs)), seat_gain(ch, "total")[3:], cover[V, ch], spread, others, bar, rule1.endswith("harm"))
         a, b, c, e = (w[f"rule_{k}"] for k in (1, 2, 3, 4))
         say = lambda x: {True: "pass", False: "FAIL", None: "does not apply"}[x["pass"]]  # noqa: E731
         print(f"  {ch}: {'passes' if w['all'] else 'does not pass'}\n    1 {say(a)}: " + (
+            f"log density ({rule1.split('_')[0]}) rises by {a['gain']:+.4f}, SD {a['sd']:.4f}; log loss falls by {a['log_loss_gain']:+.4f}; House total's CRPS falls by {a['house_total_crps'][0]:+.4f}, SD {a['house_total_crps'][1]:.4f}" if "house_total_crps" in a else
             f"seat total's CRPS falls by {a['gain']:+.4f}, SD {a['sd']:.4f}; log loss falls by {a['log_loss_gain']:+.4f}" if crps_rule else
             f"squared margin error falls by {a['gain']:+.3f}, SD {a['sd']:.3f}; log loss falls by {a['log_loss_gain']:+.4f}" if rule1 != "logloss" else
             f"log loss falls by {a['gain']:+.4f}, SD {a['sd']:.4f}; without the first cycle {a['gain_without_first_cycle']:+.4f}"))
         print(f"    2 {say(b)}" + (f": better in {b['better']} of {len(b['cycles_counted'])} counted cycles, {b['needed']} needed" if "better" in b else ""))
         print(f"    3 {say(c)}: inside 80% {cover[V, ch][0]:.3f} -> {cover[V, ch][1]:.3f}, seat spread {spread[0]:.3f} -> {spread[1]:.3f}")
         print(f"    4 {say(e)}: " + ", ".join(f"{k} {x:+.4f}" for k, x in others.items()))
+    if dens:
+        out["density"] = {}
+        print("\nHouse, log density of the margins: gain (positive is better) and its SD with cycles redrawn")
+        for part in ("spread", "region", "state"):
+            cs, d, m, sd = density_gain(part)
+            out["density"][part] = {"gain": m, "sd": sd, "by_cycle": dict(zip(cs, d.tolist()))}
+            print(f"  {part:7} gain {m:+.4f}, SD {sd:.4f}" + (f" ({m / sd:+.1f} SD), better in {int((d > 0).sum())} of {len(cs)}" if sd > 0 else ""))
     if ss:
         out["seat_crps"] = {}
         print("\nseat totals, CRPS in seats: gain per cycle (positive is better) and its SD with cycles redrawn")
@@ -1339,15 +1403,17 @@ DESIGNS = {"frozen": {"gov_lean": "ratings_unpolled", "gov_poll_fallback": "fore
 
 def main(tag=None, seed_shift=0, lean="cook", gov_lean="pres", gov_fb=None, gov_unpolled_sd="robust", gov_unpolled=None, gov_scales=(1.0, 1.0),
          fb_width=False, ratings_sd="robust", threeway_check=False, f2026=None, design=False,
-         house_design="committed", house_poll_weight="by_n", house_terms=(), senate_premium="constant", seeds=1, house_wide=()):
-    global HOUSE_DESIGN, HOUSE_POLL_WEIGHT, HOUSE_TERMS, SENATE_PREMIUM, HOUSE_WIDE
-    HOUSE_WIDE = tuple(house_wide)
-    if HOUSE_WIDE and house_design != "repaired":
-        raise SystemExit("--house-wide needs --house-design repaired")
+         house_design="committed", house_poll_weight="by_n", house_terms=(), senate_premium="constant", seeds=1, house_wide=(), house_spread="five", house_layers=()):
+    global HOUSE_DESIGN, HOUSE_POLL_WEIGHT, HOUSE_TERMS, SENATE_PREMIUM, HOUSE_WIDE, HOUSE_SPREAD, HOUSE_LAYERS
+    HOUSE_WIDE, HOUSE_SPREAD, HOUSE_LAYERS = tuple(house_wide), house_spread, tuple(house_layers)
+    if (HOUSE_WIDE or HOUSE_LAYERS or HOUSE_SPREAD != "five") and house_design != "repaired":
+        raise SystemExit("--house-wide, --house-spread and --house-layers need --house-design repaired")
+    if not set(HOUSE_LAYERS) <= {"region", "state"}:
+        raise SystemExit("--house-layers takes region, state or both")
     if not set(HOUSE_WIDE) <= {"plain", "link", "fade"} or ("plain" in HOUSE_WIDE and len(HOUSE_WIDE) > 1):
         raise SystemExit("--house-wide takes plain, link, fade or link,fade")
     HOUSE_DESIGN, HOUSE_POLL_WEIGHT, HOUSE_TERMS, SENATE_PREMIUM = house_design, house_poll_weight, tuple(house_terms), senate_premium
-    step_a = (HOUSE_DESIGN, HOUSE_POLL_WEIGHT, HOUSE_TERMS, SENATE_PREMIUM) != ("committed", "by_n", (), "constant") or bool(HOUSE_WIDE)
+    step_a = (HOUSE_DESIGN, HOUSE_POLL_WEIGHT, HOUSE_TERMS, SENATE_PREMIUM) != ("committed", "by_n", (), "constant") or bool(HOUSE_WIDE) or bool(HOUSE_LAYERS) or HOUSE_SPREAD != "five"
     if not tag and not f2026 and (step_a or seeds != 1 or seed_shift or gov_fb or gov_unpolled or fb_width or tuple(gov_scales) != (1.0, 1.0)
                                   or (lean, gov_lean, gov_unpolled_sd, ratings_sd) != ("cook", "pres", "robust", "robust")):
         raise SystemExit("this is not the baseline design: give it a --tag, so that the committed baseline files stay as they are")
@@ -1377,7 +1443,7 @@ def main(tag=None, seed_shift=0, lean="cook", gov_lean="pres", gov_fb=None, gov_
     tw, tw_rows = (threeway_universe() if threeway_check else None), []
     cyc, tabs, prm, seats = [], [], [], {v: {} for v in VARIANTS}
     hist = None
-    if HOUSE_TERMS or HOUSE_WIDE:
+    if HOUSE_TERMS or HOUSE_WIDE or HOUSE_LAYERS:
         import house_terms as HT
         hist = HT.History(hh, jac, vote)
     for row in cov:
@@ -1426,7 +1492,12 @@ def main(tag=None, seed_shift=0, lean="cook", gov_lean="pres", gov_fb=None, gov_
            "governor_lean": gov_lean, "governor_unpolled_sd": gov_unpolled_sd, "governor_unpolled": gov_unpolled, "governor_prior_sd_scale": GOV_PRIOR_SD_SCALE, "governor_sd_scale": GOV_SD_SCALE, "governor_poll_fallback": {"days": list(FALLBACK_DAYS), "used_in": gov_fb} if gov_fb else None,
            "coverage": cov, "wayback_check": wayback_check(r), "parity": parity(r, sen_u, hp, fund), "parity_governor": parity_governor(), "scores": summ}
     if step_a or seeds > 1:
-        opts = {"house_design": HOUSE_DESIGN, "house_poll_weight": HOUSE_POLL_WEIGHT, "house_terms": list(HOUSE_TERMS), "senate_premium": SENATE_PREMIUM, "seeds": seeds, **({"house_wide": list(HOUSE_WIDE)} if HOUSE_WIDE else {})}
+        opts = {"house_design": HOUSE_DESIGN, "house_poll_weight": HOUSE_POLL_WEIGHT, "house_terms": list(HOUSE_TERMS), "senate_premium": SENATE_PREMIUM, "seeds": seeds, **({"house_wide": list(HOUSE_WIDE)} if HOUSE_WIDE else {}),
+                **({"house_spread": HOUSE_SPREAD} if HOUSE_SPREAD != "five" else {}), **({"house_layers": list(HOUSE_LAYERS)} if HOUSE_LAYERS else {})}
+        dens = {v: {c["cycle"]: c["res"][v]["house"]["density"] for c in cyc if "density" in c["res"][v].get("house", {})} for v in VARIANTS}
+        if any(dens.values()):
+            (OUT / f"backtest_asof{sfx}_density.json").write_text(json.dumps({"about": "House, by version and cycle: log density of the margins under the model, summed over competitive "
+                "districts (spread), and of groups' mean misses relative to one another (region, state). BACKTEST.md, CM-6 and CM-2", "options": opts, "scores": dens}, indent=1, default=float))
         out["step_a"] = opts
         (OUT / f"backtest_asof{sfx}_seats.json").write_text(json.dumps({"about": "by version, cycle and seed: CRPS of the seat total and, for the House, its mean over "
             "states with two or more modelled districts and over Census regions; the result's position in the simulated total (pit); the mean total",
@@ -1461,9 +1532,10 @@ if __name__ == "__main__":
     ap.add_argument("--house-design", choices=("committed", "repaired"), default="committed"); ap.add_argument("--house-poll-weight", choices=("by_n", "fitted"), default="by_n")
     ap.add_argument("--house-terms", default="", help="house_terms.py's terms, by name, comma-separated and in order")
     ap.add_argument("--senate-premium", choices=("constant", "window4"), default="constant"); ap.add_argument("--seeds", type=int, default=1)
+    ap.add_argument("--house-spread", choices=("five", "three"), default="five"); ap.add_argument("--house-layers", default="", help="region, state or both (CM-6, CM-2)")
     ap.add_argument("--house-wide", default="", help="plain, link, fade or link,fade (CM-12)")
     ap.add_argument("--bar", type=float, choices=(1.0, 1.5), default=1.0, help="with --compare: rule 1's bar, in SDs over redrawn cycles")
-    ap.add_argument("--rule1", choices=("logloss", "margin", "harm", "crps", "crps_harm"), default="logloss", help="with --compare: rule 1 (and rule 2's count) on log loss or on squared margin error, or the no-harm rule; crps and crps_harm read the seat total's CRPS")
+    ap.add_argument("--rule1", choices=("logloss", "margin", "harm", "crps", "crps_harm", "spread", "region", "state_harm"), default="logloss", help="with --compare: rule 1 (and rule 2's count) on log loss or on squared margin error, or the no-harm rule; crps and crps_harm read the seat total's CRPS")
     ap.add_argument("--forecast-2026", choices=("snapshot", "final"), help="write the 2026 governor forecast only; the generic-ballot source")
     a = ap.parse_args()
     if a.gov_design:
@@ -1476,4 +1548,4 @@ if __name__ == "__main__":
             warnings.simplefilter("ignore", RuntimeWarning)     # empty region cells in the first cycles
             main(a.tag, a.seed_shift, a.house_lean, a.gov_lean, a.gov_poll_fallback, a.gov_unpolled_sd, a.gov_unpolled, (a.gov_prior_sd_scale, a.gov_sd_scale),
                  a.gov_fb_width, a.gov_ratings_sd, a.threeway_check, a.forecast_2026, bool(a.gov_design),
-                 a.house_design, a.house_poll_weight, tuple(x for x in a.house_terms.split(",") if x), a.senate_premium, a.seeds, tuple(x for x in a.house_wide.split(",") if x))
+                 a.house_design, a.house_poll_weight, tuple(x for x in a.house_terms.split(",") if x), a.senate_premium, a.seeds, tuple(x for x in a.house_wide.split(",") if x), a.house_spread, tuple(x for x in a.house_layers.split(",") if x))
