@@ -1372,7 +1372,9 @@ def main(tag=None, seed_shift=0, lean="cook", gov_lean="pres", gov_fb=None, gov_
     races = pd.concat(tabs, ignore_index=True)
     # district rows of the cycles that come from Jacobson's file would let his lean be worked back out of the prior:
     # they are scored in the totals below but written beside his file, outside the repo
-    held = (races.chamber == "house") & (races.cycle.isin(JACOBSON_YEARS) | (lean == "jacobson"))
+    # (with the last result against par in the prior, 2006 carries each district's 2004 error, and so his 2004 lean, as well)
+    last = max(JACOBSON_YEARS) + 2
+    held = (races.chamber == "house") & (races.cycle.isin(JACOBSON_YEARS) | (lean == "jacobson") | (("par" in HOUSE_TERMS) & (races.cycle == last)))
     races[~held].round(4).to_csv(OUT / f"backtest_asof{sfx}_races.csv", index=False)
     if jp:
         races[held].round(4).to_csv(jp.parent / f"backtest_asof{sfx}_races_jacobson.csv", index=False)
