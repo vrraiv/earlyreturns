@@ -1157,6 +1157,8 @@ error. The miss that district polls share is fitted at 1.0 to 1.5 points as of 2
 | A4, demographics | A1 and A2 | +0.17 (1.40) | 1.5 | 3 of 7, 5 needed | -0.0030 | 757 to 752 of 921 | Fail |
 | A5, Senate premium | Repaired | +33.1 (21.6) | No harm | Does not apply | +0.0167 | 140 to 139 of 158 | Rule 3 broken, adopted by exception |
 
+The original rule 1 also asks for the gain to hold without the first cycle. The squared-margin form does not include that check, but both passes would meet it.
+
 There are three points to keep in mind about the passes.
 
 - **The gains are mostly old.** From 2014 to 2024 alone, A1 gains 0.93 (SD 0.95) and A2 gains 0.13 (SD 0.24). A2 makes the margin error slightly worse in each of 2020, 2022 and 2024. Without 2004, A1 still gains 1.8 standard deviations; without 2004 to 2008, it gains 0.8.
@@ -1165,8 +1167,8 @@ There are three points to keep in mind about the passes.
 
 A failure means "not shown". A3 and A4 stay out for 2028 unless new data arrives.
 
-**The exception for A5.** Rule 3 allows the seat spread to move 0.02 further from 0.25, and it moved 0.023, from 0.259 to 0.282. By the rules as the code applied them, set before the run, A5 therefore fails. The owner adopted it on December 23, 2026, after seeing the result, for two reasons: the
-breach is small, and the limit is itself uncertain. The change in the seat spread has a standard deviation of 0.016 over redrawn cycles, and much of it comes from 2004. The other scores improved: margin error, log loss, and the seat total's CRPS, by 0.04 seats (SD 0.05).
+**The exception for A5.** Rule 3 allows the seat spread to move 0.02 further from 0.25, and it moved 0.022, from 0.259 to 0.282 over the five seeds. By the rules as the code applied them, set before the run, A5 therefore fails. The owner adopted it on December 23, 2026, after seeing the result, for two reasons: the
+breach is small, and the limit is itself uncertain. The change in the seat spread has a standard deviation of 0.016 over redrawn cycles, and about half of it comes from 2004 and most of the rest from 2008. Without 2004 it is 0.012, inside the limit. The other scores improved: margin error, log loss, and the seat total's CRPS, by 0.04 seats (SD 0.05).
 The text of A5 also defined harm without naming rule 3, while the shared rules kept it. The fitted premium falls from 19.5 points as of 2004 to 4.2 as of 2024, against the 2.0 assumed before. From 2014 to 2024 alone the gain is 0.76 (SD 0.75).
 
 **The model after step A.** `--house-design repaired --house-terms par --house-poll-weight fitted --senate-premium window4 --seeds 5`, in `backtest_asof_step_a*`. It is the reference for step B.
@@ -1179,7 +1181,7 @@ The text of A5 also defined harm without naming rule 3, while the shared rules k
 | Senate, committed and repaired | 158 | 0.282 | 8.29 | 82% | 0.258 |
 | Senate, after step A | 147 | 0.295 | 6.27 | 82% | 0.281 |
 
-Each row is scored on its own competitive races, so the rows are not like for like. In the Senate, log loss looks worse here because easier races left the set; on the same 158 races it falls by 0.0167. The House count fell inside its 80% range in 7 of 11 cycles, as before.
+Each row is the first seed's, scored on its own competitive races, so the rows are not like for like. In the Senate, log loss looks worse here because easier races left the set; on the same 158 races it falls by 0.0167. The House count fell inside its 80% range in 7 of 11 cycles on two seeds and in 6 on three, with 2008 at the edge, against 7 on every seed for the repaired baseline.
 
 **Files.** The comparisons are in `backtest_asof_<change>_vs_<reference>.json`. With A1 in the prior, a 2006 forecast holds the district's 2004 error, from which the lean in Jacobson's file could be worked back out. The 2006 district rows are therefore kept beside his file,
 with those of 2004, and the race files of the single changes are not committed.
