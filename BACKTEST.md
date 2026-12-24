@@ -1443,7 +1443,7 @@ Read once, after the correction was committed. **C1 passes and goes in.** The ga
 
 | 2004 | 2006 | 2008 | 2010 | 2012 | 2014 | 2016 | 2018 | 2020 | 2022 | 2024 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| +0.01 | +0.04 | 0.00 | +0.01 | -0.05 | +0.13 | +0.10 | +0.13 | +0.04 | +0.07 | +0.11 |
+| +0.01 | +0.04 | 0.00 | +0.01 | -0.05 | +0.13 | +0.10 | +0.13 | +0.04 | +0.06 | +0.11 |
 
 2012 is still worse. The gain is largest from 2014, as it was on the first score. The other figures are those reported above: log loss falls by 0.0017, which takes back about two fifths of what the House-wide error cost, and expected upsets fall from 256 to 205, where 182 occurred.
 
@@ -1469,3 +1469,65 @@ The rules ask for the layers on the model after C1. They had run on the five-cyc
 - **A narrower spread made the difference,** as the simulations suggested: on the five-cycle spread the same two layers scored 0.0 and -2.5 standard deviations.
 
 The House model now has the three-cycle spread, the House-wide error and the region layer. `backtest_asof_b2_on_c1*` is the reference from here.
+
+### The tails of House districts (C2, CM-6), written 2026-12-24 before any run
+
+*Approved by the owner on December 24, 2026, before the shape was fitted on real results and before anything was scored.*
+
+The simulation gives each district's own error a t shape with $\nu$ of 3.6 to 5.4 degrees of freedom. That number is fitted on polls of statewide races and not on House districts, whose tails were thinner in all ten cycles from 2006 to 2024 (SC-7). At a given SD, a fat-tailed curve puts more misses near zero and a few very far out, so its
+80% range is narrow: 1.08 SDs either way at $\nu = 4$, against 1.28 for a normal curve. That is likely why 76.7% of competitive districts now fall inside their 80% range, close to the floor of 75%.
+
+**The change.** The shape is fitted on House districts, as of each cycle, on the same residuals $u_i$ from the last three cycles that give the spread in C1:
+
+```math
+\nu_y = \arg\max_{\nu \ge 3} \sum_i \log f_\nu\big(u_i / \text{SD}(u)\big),
+```
+
+with $f_\nu$ the t density scaled to an SD of 1, and a normal curve as its limit when $\nu$ is large. The spread does not move. Only the district's own error takes the new shape: the national, House-wide, regional and polling errors keep theirs, and so do the Senate and the governors. With a spread of 6.1 points, the own part of the 80% range goes from 6.7
+points either way at $\nu = 4.1$ to 7.5 at 10 and 7.9 for a normal curve.
+
+The shortlist had a normal shape for C2. A fitted one takes its place. It becomes normal if the districts are, and it does not break when they are not:
+
+| Simulated districts | Fitted shape passes | Normal shape passes | 80% coverage now, fitted, normal |
+|---|---|---|---|
+| Normal | 98% | 98% | 74%, 80%, 80% |
+| t with 15 degrees of freedom | 86% | 65% | 75%, 80%, 81% |
+| t with 8 | 65% | 10% | 76%, 80%, 82% |
+| t with 5 | 14% | 0% | 78%, 80%, 83% |
+| t with 4, where no change is needed | 4% | 0% | 80%, 80%, 85% |
+| Normal, with 1% of districts missing by 3.6 SDs | 90% | 49% | 75%, 80%, 81% |
+| Normal, with spreads that differ between districts | 74% | 20% | 76%, 80%, 82% |
+
+*Share of 800 simulated histories in which the shape gains more than one standard deviation and is better in 8 of 11 cycles. The shape was fitted on 650 districts in each, where the real fit has about 390. With 390, the pass rate at 5 and 8 degrees of freedom is 8 to 12% and 61 to 68%.*
+
+**The score** is the log density of each competitive district's miss less the cycle's mean miss, with each model scored under its own shape and the same spread. This is the score that C1 was first given. There it was wrong, because it held a shape that may not be right while the spread was being judged. Here the shape is what is judged, and the log
+density of a forecast is highest on average for the true distribution.
+
+*Two limits of this score, added after a review by a Neon agent and before the run.* First, it judges the shape well only if the spread is about right. With normal misses, a pass falls from 98% to 65% of the time when the spread is 10% too wide and to 3% at 20%, so a failure could also mean a spread that is still too wide. The reverse
+error is smaller: with a true t of 4 degrees of freedom, C2 passes about 5% of the time or less at any spread within 20%. Second, the score gives the shape to the whole spread, although the regional part of it, 3 to 16% of the variance, is normal in the simulation. That flatters C2 slightly, so a pass close to the bar should be read with care.
+
+**Rules.** The change is compared with the model after the region layer (`backtest_asof_b2_on_c1*`), over the same five seeds.
+
+- The gain, pooled over districts, exceeds one standard deviation over redrawn cycles and is positive in 8 of 11 cycles. The bar is 1 because thinner tails passed on 1954 to 2004 (T6).
+- The limits on harm are those of C1: log loss on competitive districts up by no more than 0.005, the CRPS of the House total no worse by more than one standard deviation, and the general rules 3 and 4.
+
+**What has been seen.** SC-7's finding on 2006 to 2024 and the coverage above point toward thinner tails. T6 also reported that fat tails did better in 2026, a year with three misses of 25 to 29 points. If C2 fails, the statewide shape stays. This is the last change to the House in step C. The whole set is then compared with the original model, and 2026 is scored once.
+
+### Results: the tails of House districts (C2), 2026-12-24
+
+Run once, after the rules and the code were committed and reviewed. **C2 fails, and the statewide shape stays.** The gain is 0.000 for each district (SD 0.012) where more than one standard deviation was needed, and the fitted shape is better in 7 of 11 cycles, where 8 were needed. The limits on harm are all met.
+
+| | 2004 | 2006 | 2008 | 2010 | 2012 | 2014 | 2016 | 2018 | 2020 | 2022 | 2024 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Statewide, degrees of freedom | 5.3 | 5.4 | 4.4 | 4.6 | 3.8 | 3.6 | 3.8 | 3.6 | 3.9 | 4.0 | 4.1 |
+| Fitted on districts | 7.0 | 7.7 | 10.0 | Normal | Normal | Normal | Normal | Normal | 12.5 | 8.1 | Normal |
+| Gain for each district | 0.00 | 0.00 | +0.03 | +0.04 | +0.02 | -0.08 | +0.04 | -0.04 | -0.05 | +0.03 | +0.02 |
+
+- **What the districts showed before each election was thinner tails, often normal ones.** What the forecasts then met was not as thin: 2014, 2018 and 2020 each lose more than any cycle gains. The fit uses what the district model leaves over once the result is known, while a forecast also misses through its polls, its environment and seats that change in ways lean cannot see. That
+  is a reading made after the result.
+- **Coverage would have improved,** from 76.7% to 81.1% of competitive districts inside the 80% range. Coverage is a limit on harm and not the test, so it does not count for the change. The range stays somewhat narrow, inside the band that rule 3 allows.
+- **The House total** would have been slightly worse, with the CRPS up by 0.07 seats (SD 0.12), and expected upsets would have gone from 207 to 222, where 182 occurred.
+
+By the review's warning, a failure could also mean a spread that is still too wide. The coverage points the other way, since a spread that is too wide would hold too many districts and not too few.
+
+This ends the changes to the House. The model keeps the last result against par, the corrected poll weight, the House-wide error, the three-cycle spread and the region layer, in `backtest_asof_b2_on_c1*`.

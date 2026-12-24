@@ -1,0 +1,1698 @@
+{
+ "polls_fundamentals/governor": {
+  "by_cycle": [
+   {
+    "cycle": 2004,
+    "races": 7,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2006,
+    "races": 16,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2008,
+    "races": 3,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2010,
+    "races": 23,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2012,
+    "races": 6,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2014,
+    "races": 17,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2016,
+    "races": 9,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2018,
+    "races": 24,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2020,
+    "races": 4,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2022,
+    "races": 19,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2024,
+    "races": 5,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": "all",
+    "races": 133,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": "all but first",
+    "races": 126,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   }
+  ],
+  "cycles_improved": 0,
+  "cycles": 11,
+  "pooled_d_log_loss": 0.0,
+  "pooled_d_log_loss_sd_over_cycles": 0.0,
+  "pooled_d_log_loss_80pct_range_over_cycles": [
+   0.0,
+   0.0
+  ],
+  "share_of_redraws_improved": 0.0,
+  "margin": {
+   "all": {
+    "races": 133,
+    "squared_error": {
+     "gain": -0.0,
+     "sd": 0.0,
+     "cycles_improved": 0,
+     "cycles": 11
+    },
+    "log_loss": {
+     "gain": -0.0,
+     "sd": 0.0,
+     "cycles_improved": 0,
+     "cycles": 11
+    },
+    "winners_called": [
+     114,
+     114
+    ]
+   },
+   "2014_on_reported_only": {
+    "races": 78,
+    "squared_error": {
+     "gain": -0.0,
+     "sd": 0.0,
+     "cycles_improved": 0,
+     "cycles": 6
+    },
+    "log_loss": {
+     "gain": -0.0,
+     "sd": 0.0,
+     "cycles_improved": 0,
+     "cycles": 6
+    },
+    "winners_called": [
+     66,
+     66
+    ]
+   }
+  },
+  "seats": {
+   "pit_spread": [
+    0.22838863636363635,
+    0.22838863636363635
+   ],
+   "rmse": [
+    1.3074312225957367,
+    1.3074312225957367
+   ]
+  }
+ },
+ "polls_fundamentals/house": {
+  "by_cycle": [
+   {
+    "cycle": 2004,
+    "races": 31,
+    "d_log_loss": 0.002479789265592114,
+    "d_brier": 0.0008874676129032311,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.006451612903225712
+   },
+   {
+    "cycle": 2006,
+    "races": 89,
+    "d_log_loss": -0.000827401246973114,
+    "d_brier": -0.00026172725842696365,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0022471910112359383
+   },
+   {
+    "cycle": 2008,
+    "races": 79,
+    "d_log_loss": -0.0011768694238322164,
+    "d_brier": -0.0011416336455696285,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.04556962025316458
+   },
+   {
+    "cycle": 2010,
+    "races": 114,
+    "d_log_loss": 0.0007884611919389828,
+    "d_brier": 0.0008725502280701736,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.04210526315789476
+   },
+   {
+    "cycle": 2012,
+    "races": 79,
+    "d_log_loss": -0.03201102671657008,
+    "d_brier": -0.00629833493670881,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.05316455696202527
+   },
+   {
+    "cycle": 2014,
+    "races": 59,
+    "d_log_loss": 0.010704909717543565,
+    "d_brier": 0.0018409953559322123,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.03050847457627126
+   },
+   {
+    "cycle": 2016,
+    "races": 66,
+    "d_log_loss": 0.013669859652680028,
+    "d_brier": 0.0037489308181817976,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.07575757575757569
+   },
+   {
+    "cycle": 2018,
+    "races": 110,
+    "d_log_loss": -0.003945962657210089,
+    "d_brier": -0.002513470636363646,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.08909090909090911
+   },
+   {
+    "cycle": 2020,
+    "races": 109,
+    "d_log_loss": 0.01045912343798061,
+    "d_brier": 0.0029508441467889918,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.06972477064220184
+   },
+   {
+    "cycle": 2022,
+    "races": 90,
+    "d_log_loss": 0.0005603347688201143,
+    "d_brier": -3.540642222224499e-05,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.03111111111111098
+   },
+   {
+    "cycle": 2024,
+    "races": 95,
+    "d_log_loss": 0.004927010698813461,
+    "d_brier": 0.00078243530526316,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.008421052631578774
+   },
+   {
+    "cycle": "all",
+    "races": 921,
+    "d_log_loss": 0.000249251526038885,
+    "d_brier": -1.2720786102066173e-05,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.04429967426710102
+   },
+   {
+    "cycle": "all but first",
+    "races": 890,
+    "d_log_loss": 0.00017155863848145048,
+    "d_brier": -4.4075662921361225e-05,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.045617977528089826
+   }
+  ],
+  "cycles_improved": 4,
+  "cycles": 11,
+  "pooled_d_log_loss": 0.00024925152603890864,
+  "pooled_d_log_loss_sd_over_cycles": 0.0034045381034524176,
+  "pooled_d_log_loss_80pct_range_over_cycles": [
+   -0.0042831384915775796,
+   0.004342673324783216
+  ],
+  "share_of_redraws_improved": 0.43825,
+  "margin": {
+   "all": {
+    "races": 921,
+    "squared_error": {
+     "gain": -0.0,
+     "sd": 0.0,
+     "cycles_improved": 0,
+     "cycles": 11
+    },
+    "log_loss": {
+     "gain": -0.00024925152603890864,
+     "sd": 0.0034045381034524176,
+     "cycles_improved": 4,
+     "cycles": 11
+    },
+    "winners_called": [
+     757,
+     757
+    ]
+   },
+   "2014_on_reported_only": {
+    "races": 529,
+    "squared_error": {
+     "gain": -0.0,
+     "sd": 0.0,
+     "cycles_improved": 0,
+     "cycles": 6
+    },
+    "log_loss": {
+     "gain": -0.005214149562268103,
+     "sd": 0.002636311907041147,
+     "cycles_improved": 1,
+     "cycles": 6
+    },
+    "winners_called": [
+     457,
+     457
+    ]
+   }
+  },
+  "seats": {
+   "pit_spread": [
+    0.2541295454545454,
+    0.2534681818181818
+   ],
+   "rmse": [
+    12.625306115181735,
+    12.814314306594083
+   ]
+  }
+ },
+ "polls_fundamentals/senate": {
+  "by_cycle": [
+   {
+    "cycle": 2004,
+    "races": 8,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2006,
+    "races": 13,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2008,
+    "races": 9,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2010,
+    "races": 13,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2012,
+    "races": 16,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2014,
+    "races": 13,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2016,
+    "races": 12,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2018,
+    "races": 18,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2020,
+    "races": 17,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2022,
+    "races": 13,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2024,
+    "races": 15,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": "all",
+    "races": 147,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": "all but first",
+    "races": 139,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   }
+  ],
+  "cycles_improved": 0,
+  "cycles": 11,
+  "pooled_d_log_loss": 0.0,
+  "pooled_d_log_loss_sd_over_cycles": 0.0,
+  "pooled_d_log_loss_80pct_range_over_cycles": [
+   0.0,
+   0.0
+  ],
+  "share_of_redraws_improved": 0.0,
+  "margin": {
+   "all": {
+    "races": 147,
+    "squared_error": {
+     "gain": -0.0,
+     "sd": 0.0,
+     "cycles_improved": 0,
+     "cycles": 11
+    },
+    "log_loss": {
+     "gain": -0.0,
+     "sd": 0.0,
+     "cycles_improved": 0,
+     "cycles": 11
+    },
+    "winners_called": [
+     127,
+     127
+    ]
+   },
+   "2014_on_reported_only": {
+    "races": 88,
+    "squared_error": {
+     "gain": -0.0,
+     "sd": 0.0,
+     "cycles_improved": 0,
+     "cycles": 6
+    },
+    "log_loss": {
+     "gain": -0.0,
+     "sd": 0.0,
+     "cycles_improved": 0,
+     "cycles": 6
+    },
+    "winners_called": [
+     77,
+     77
+    ]
+   }
+  },
+  "seats": {
+   "pit_spread": [
+    0.28074090909090904,
+    0.28074090909090904
+   ],
+   "rmse": [
+    1.8605367233311028,
+    1.8605367233311028
+   ]
+  }
+ },
+ "polls_fundamentals_biasadj/governor": {
+  "by_cycle": [
+   {
+    "cycle": 2004,
+    "races": 7,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2006,
+    "races": 16,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2008,
+    "races": 2,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2010,
+    "races": 20,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2012,
+    "races": 6,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2014,
+    "races": 17,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2016,
+    "races": 9,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2018,
+    "races": 24,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2020,
+    "races": 4,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2022,
+    "races": 19,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2024,
+    "races": 5,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": "all",
+    "races": 129,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": "all but first",
+    "races": 122,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   }
+  ],
+  "cycles_improved": 0,
+  "cycles": 11,
+  "pooled_d_log_loss": 0.0,
+  "pooled_d_log_loss_sd_over_cycles": 0.0,
+  "pooled_d_log_loss_80pct_range_over_cycles": [
+   0.0,
+   0.0
+  ],
+  "share_of_redraws_improved": 0.0,
+  "margin": {
+   "all": {
+    "races": 129,
+    "squared_error": {
+     "gain": -0.0,
+     "sd": 0.0,
+     "cycles_improved": 0,
+     "cycles": 11
+    },
+    "log_loss": {
+     "gain": -0.0,
+     "sd": 0.0,
+     "cycles_improved": 0,
+     "cycles": 11
+    },
+    "winners_called": [
+     112,
+     112
+    ]
+   },
+   "2014_on_reported_only": {
+    "races": 78,
+    "squared_error": {
+     "gain": -0.0,
+     "sd": 0.0,
+     "cycles_improved": 0,
+     "cycles": 6
+    },
+    "log_loss": {
+     "gain": -0.0,
+     "sd": 0.0,
+     "cycles_improved": 0,
+     "cycles": 6
+    },
+    "winners_called": [
+     67,
+     67
+    ]
+   }
+  },
+  "seats": {
+   "pit_spread": [
+    0.23039545454545454,
+    0.23039545454545454
+   ],
+   "rmse": [
+    1.2644880342904148,
+    1.2644880342904148
+   ]
+  }
+ },
+ "polls_fundamentals_biasadj/house": {
+  "by_cycle": [
+   {
+    "cycle": 2004,
+    "races": 32,
+    "d_log_loss": 0.001956028571221291,
+    "d_brier": 0.000547466187500012,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2006,
+    "races": 89,
+    "d_log_loss": -0.002808977323985773,
+    "d_brier": -0.0007500615505617869,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0022471910112359383
+   },
+   {
+    "cycle": 2008,
+    "races": 69,
+    "d_log_loss": -0.009163649303567611,
+    "d_brier": -0.0014071333913043826,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.06666666666666654
+   },
+   {
+    "cycle": 2010,
+    "races": 110,
+    "d_log_loss": 0.014841894186367666,
+    "d_brier": 0.004684417854545445,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.08000000000000007
+   },
+   {
+    "cycle": 2012,
+    "races": 75,
+    "d_log_loss": -0.03118911404461855,
+    "d_brier": -0.004099916933333336,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.053333333333333344
+   },
+   {
+    "cycle": 2014,
+    "races": 59,
+    "d_log_loss": 0.017915665252810298,
+    "d_brier": 0.005280673898305097,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.027118644067796516
+   },
+   {
+    "cycle": 2016,
+    "races": 71,
+    "d_log_loss": 0.010910081742861621,
+    "d_brier": 0.0026377746197183,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.05070422535211272
+   },
+   {
+    "cycle": 2018,
+    "races": 101,
+    "d_log_loss": -0.02508174148144665,
+    "d_brier": -0.006243370534653431,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.05940594059405946
+   },
+   {
+    "cycle": 2020,
+    "races": 107,
+    "d_log_loss": 0.012683270458894225,
+    "d_brier": 0.0032911147663551438,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.05794392523364478
+   },
+   {
+    "cycle": 2022,
+    "races": 83,
+    "d_log_loss": -0.0017907020919608052,
+    "d_brier": -0.0006730697590361656,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.028915662650602303
+   },
+   {
+    "cycle": 2024,
+    "races": 96,
+    "d_log_loss": 0.00572701550474633,
+    "d_brier": 0.0011505712500000029,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.018749999999999933
+   },
+   {
+    "cycle": "all",
+    "races": 892,
+    "d_log_loss": -0.0005264728076124214,
+    "d_brier": 0.0003772018991030912,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.04394618834080721
+   },
+   {
+    "cycle": "all but first",
+    "races": 860,
+    "d_log_loss": -0.0006188449519411443,
+    "d_brier": 0.00037086648372094966,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.045581395348837206
+   }
+  ],
+  "cycles_improved": 5,
+  "cycles": 11,
+  "pooled_d_log_loss": -0.0005264728076124582,
+  "pooled_d_log_loss_sd_over_cycles": 0.004883246457490117,
+  "pooled_d_log_loss_80pct_range_over_cycles": [
+   -0.007056173720620595,
+   0.0056268402909447285
+  ],
+  "share_of_redraws_improved": 0.5355,
+  "margin": {
+   "all": {
+    "races": 892,
+    "squared_error": {
+     "gain": -0.0,
+     "sd": 0.0,
+     "cycles_improved": 0,
+     "cycles": 11
+    },
+    "log_loss": {
+     "gain": 0.0005264728076124582,
+     "sd": 0.004883246457490117,
+     "cycles_improved": 5,
+     "cycles": 11
+    },
+    "winners_called": [
+     735,
+     735
+    ]
+   },
+   "2014_on_reported_only": {
+    "races": 517,
+    "squared_error": {
+     "gain": -0.0,
+     "sd": 0.0,
+     "cycles_improved": 0,
+     "cycles": 6
+    },
+    "log_loss": {
+     "gain": -0.002043828468002802,
+     "sd": 0.006181060005027073,
+     "cycles_improved": 2,
+     "cycles": 6
+    },
+    "winners_called": [
+     440,
+     440
+    ]
+   }
+  },
+  "seats": {
+   "pit_spread": [
+    0.26933181818181817,
+    0.25449318181818176
+   ],
+   "rmse": [
+    11.024102965362268,
+    10.923645014007253
+   ]
+  }
+ },
+ "polls_fundamentals_biasadj/senate": {
+  "by_cycle": [
+   {
+    "cycle": 2004,
+    "races": 8,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2006,
+    "races": 13,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2008,
+    "races": 9,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2010,
+    "races": 14,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2012,
+    "races": 16,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2014,
+    "races": 13,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2016,
+    "races": 12,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2018,
+    "races": 18,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2020,
+    "races": 17,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2022,
+    "races": 13,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2024,
+    "races": 14,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": "all",
+    "races": 147,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": "all but first",
+    "races": 139,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   }
+  ],
+  "cycles_improved": 0,
+  "cycles": 11,
+  "pooled_d_log_loss": 0.0,
+  "pooled_d_log_loss_sd_over_cycles": 0.0,
+  "pooled_d_log_loss_80pct_range_over_cycles": [
+   0.0,
+   0.0
+  ],
+  "share_of_redraws_improved": 0.0,
+  "margin": {
+   "all": {
+    "races": 147,
+    "squared_error": {
+     "gain": -0.0,
+     "sd": 0.0,
+     "cycles_improved": 0,
+     "cycles": 11
+    },
+    "log_loss": {
+     "gain": -0.0,
+     "sd": 0.0,
+     "cycles_improved": 0,
+     "cycles": 11
+    },
+    "winners_called": [
+     127,
+     127
+    ]
+   },
+   "2014_on_reported_only": {
+    "races": 87,
+    "squared_error": {
+     "gain": -0.0,
+     "sd": 0.0,
+     "cycles_improved": 0,
+     "cycles": 6
+    },
+    "log_loss": {
+     "gain": -0.0,
+     "sd": 0.0,
+     "cycles_improved": 0,
+     "cycles": 6
+    },
+    "winners_called": [
+     78,
+     78
+    ]
+   }
+  },
+  "seats": {
+   "pit_spread": [
+    0.26875454545454547,
+    0.26875454545454547
+   ],
+   "rmse": [
+    1.813620970098719,
+    1.813620970098719
+   ]
+  }
+ },
+ "polls_only/governor": {
+  "by_cycle": [
+   {
+    "cycle": 2004,
+    "races": 7,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2006,
+    "races": 17,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2008,
+    "races": 2,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2010,
+    "races": 20,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2012,
+    "races": 6,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2014,
+    "races": 17,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2016,
+    "races": 9,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2018,
+    "races": 24,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2020,
+    "races": 4,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2022,
+    "races": 19,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2024,
+    "races": 5,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": "all",
+    "races": 130,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": "all but first",
+    "races": 123,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   }
+  ],
+  "cycles_improved": 0,
+  "cycles": 11,
+  "pooled_d_log_loss": 0.0,
+  "pooled_d_log_loss_sd_over_cycles": 0.0,
+  "pooled_d_log_loss_80pct_range_over_cycles": [
+   0.0,
+   0.0
+  ],
+  "share_of_redraws_improved": 0.0,
+  "margin": {
+   "all": {
+    "races": 130,
+    "squared_error": {
+     "gain": -0.0,
+     "sd": 0.0,
+     "cycles_improved": 0,
+     "cycles": 11
+    },
+    "log_loss": {
+     "gain": -0.0,
+     "sd": 0.0,
+     "cycles_improved": 0,
+     "cycles": 11
+    },
+    "winners_called": [
+     111,
+     111
+    ]
+   },
+   "2014_on_reported_only": {
+    "races": 78,
+    "squared_error": {
+     "gain": -0.0,
+     "sd": 0.0,
+     "cycles_improved": 0,
+     "cycles": 6
+    },
+    "log_loss": {
+     "gain": -0.0,
+     "sd": 0.0,
+     "cycles_improved": 0,
+     "cycles": 6
+    },
+    "winners_called": [
+     65,
+     65
+    ]
+   }
+  },
+  "seats": {
+   "pit_spread": [
+    0.2421227272727273,
+    0.2421227272727273
+   ],
+   "rmse": [
+    1.3744158535207203,
+    1.3744158535207203
+   ]
+  }
+ },
+ "polls_only/house": {
+  "by_cycle": [
+   {
+    "cycle": 2004,
+    "races": 36,
+    "d_log_loss": 0.0003468811831705554,
+    "d_brier": 9.550361111110295e-05,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.005555555555555536
+   },
+   {
+    "cycle": 2006,
+    "races": 105,
+    "d_log_loss": 0.0013188139035683055,
+    "d_brier": 0.00045144824761905733,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.03619047619047622
+   },
+   {
+    "cycle": 2008,
+    "races": 76,
+    "d_log_loss": -6.959278456097895e-05,
+    "d_brier": -0.0004787809999999837,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.044736842105263186
+   },
+   {
+    "cycle": 2010,
+    "races": 111,
+    "d_log_loss": 0.0029354013802382894,
+    "d_brier": 0.0017929430630631016,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.06306306306306297
+   },
+   {
+    "cycle": 2012,
+    "races": 79,
+    "d_log_loss": -0.029064488740535355,
+    "d_brier": -0.006177411873417693,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.06835443037974687
+   },
+   {
+    "cycle": 2014,
+    "races": 60,
+    "d_log_loss": 0.00601819919737534,
+    "d_brier": 0.0003078067333333323,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.06333333333333346
+   },
+   {
+    "cycle": 2016,
+    "races": 70,
+    "d_log_loss": 0.014332357207921698,
+    "d_brier": 0.0039043935999999863,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.05999999999999994
+   },
+   {
+    "cycle": 2018,
+    "races": 110,
+    "d_log_loss": -0.0033015161924950798,
+    "d_brier": -0.0025682609272727475,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.09454545454545449
+   },
+   {
+    "cycle": 2020,
+    "races": 108,
+    "d_log_loss": 0.010451390961021712,
+    "d_brier": 0.003093061777777767,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.07037037037037042
+   },
+   {
+    "cycle": 2022,
+    "races": 86,
+    "d_log_loss": 0.0010306227871431095,
+    "d_brier": 0.0002696079534883211,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.013953488372093092
+   },
+   {
+    "cycle": 2024,
+    "races": 93,
+    "d_log_loss": 0.005734489943436533,
+    "d_brier": 0.0010691935053763202,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.004301075268817289
+   },
+   {
+    "cycle": "all",
+    "races": 934,
+    "d_log_loss": 0.0009928164850033783,
+    "d_brier": 0.00020491776017128593,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.05074946466809427
+   },
+   {
+    "cycle": "all but first",
+    "races": 898,
+    "d_log_loss": 0.001018711441424347,
+    "d_brier": 0.00020930407349667446,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.05256124721603572
+   }
+  ],
+  "cycles_improved": 3,
+  "cycles": 11,
+  "pooled_d_log_loss": 0.0009928164850033995,
+  "pooled_d_log_loss_sd_over_cycles": 0.0031262497680464257,
+  "pooled_d_log_loss_80pct_range_over_cycles": [
+   -0.0032489576224777232,
+   0.004721025899171539
+  ],
+  "share_of_redraws_improved": 0.35225,
+  "margin": {
+   "all": {
+    "races": 934,
+    "squared_error": {
+     "gain": -0.0,
+     "sd": 0.0,
+     "cycles_improved": 0,
+     "cycles": 11
+    },
+    "log_loss": {
+     "gain": -0.0009928164850033995,
+     "sd": 0.0031262497680464257,
+     "cycles_improved": 3,
+     "cycles": 11
+    },
+    "winners_called": [
+     774,
+     774
+    ]
+   },
+   "2014_on_reported_only": {
+    "races": 527,
+    "squared_error": {
+     "gain": -0.0,
+     "sd": 0.0,
+     "cycles_improved": 0,
+     "cycles": 6
+    },
+    "log_loss": {
+     "gain": -0.005221786572005343,
+     "sd": 0.0024963365467079866,
+     "cycles_improved": 1,
+     "cycles": 6
+    },
+    "winners_called": [
+     455,
+     455
+    ]
+   }
+  },
+  "seats": {
+   "pit_spread": [
+    0.2818545454545455,
+    0.2787090909090909
+   ],
+   "rmse": [
+    12.112134257495287,
+    12.294441817212288
+   ]
+  }
+ },
+ "polls_only/senate": {
+  "by_cycle": [
+   {
+    "cycle": 2004,
+    "races": 8,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2006,
+    "races": 13,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2008,
+    "races": 9,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2010,
+    "races": 13,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2012,
+    "races": 16,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2014,
+    "races": 13,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2016,
+    "races": 12,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2018,
+    "races": 18,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2020,
+    "races": 17,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2022,
+    "races": 13,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": 2024,
+    "races": 14,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": "all",
+    "races": 146,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   },
+   {
+    "cycle": "all but first",
+    "races": 138,
+    "d_log_loss": 0.0,
+    "d_brier": 0.0,
+    "d_margin_rmse": 0.0,
+    "d_cover80": 0.0
+   }
+  ],
+  "cycles_improved": 0,
+  "cycles": 11,
+  "pooled_d_log_loss": 0.0,
+  "pooled_d_log_loss_sd_over_cycles": 0.0,
+  "pooled_d_log_loss_80pct_range_over_cycles": [
+   0.0,
+   0.0
+  ],
+  "share_of_redraws_improved": 0.0,
+  "margin": {
+   "all": {
+    "races": 146,
+    "squared_error": {
+     "gain": -0.0,
+     "sd": 0.0,
+     "cycles_improved": 0,
+     "cycles": 11
+    },
+    "log_loss": {
+     "gain": -0.0,
+     "sd": 0.0,
+     "cycles_improved": 0,
+     "cycles": 11
+    },
+    "winners_called": [
+     128,
+     128
+    ]
+   },
+   "2014_on_reported_only": {
+    "races": 87,
+    "squared_error": {
+     "gain": -0.0,
+     "sd": 0.0,
+     "cycles_improved": 0,
+     "cycles": 6
+    },
+    "log_loss": {
+     "gain": -0.0,
+     "sd": 0.0,
+     "cycles_improved": 0,
+     "cycles": 6
+    },
+    "winners_called": [
+     77,
+     77
+    ]
+   }
+  },
+  "seats": {
+   "pit_spread": [
+    0.2866454545454546,
+    0.2866454545454546
+   ],
+   "rmse": [
+    1.8189665847298118,
+    1.8189665847298118
+   ]
+  }
+ },
+ "seeds": 5,
+ "verdict": {
+  "house": {
+   "rule_1": {
+    "pass": false,
+    "form": "log density, bar",
+    "gain": 0.00021055881728925603,
+    "sd": 0.011593128381686793,
+    "log_loss_gain": -0.00024925152603890864,
+    "bar_in_sd": 1.0,
+    "house_total_crps": [
+     -0.06939983690909067,
+     0.12221157764668415
+    ]
+   },
+   "rule_2": {
+    "pass": false,
+    "better": 7,
+    "needed": 8,
+    "cycles_counted": [
+     2004,
+     2006,
+     2008,
+     2010,
+     2012,
+     2014,
+     2016,
+     2018,
+     2020,
+     2022,
+     2024
+    ]
+   },
+   "rule_3": {
+    "pass": true,
+    "cover80": [
+     0.7669923995656894,
+     0.8112920738327905
+    ],
+    "seat_spread": [
+     0.2551168181818182,
+     0.25443499999999997
+    ]
+   },
+   "rule_4": {
+    "pass": true,
+    "others": {
+     "senate": 0.0,
+     "governor": 0.0
+    }
+   },
+   "all": false
+  }
+ },
+ "density": {
+  "spread": {
+   "gain": 0.00021055881728925603,
+   "sd": 0.011593128381686793,
+   "by_cycle": {
+    "2004": -0.002155929277760133,
+    "2006": 0.0008016947868945658,
+    "2008": 0.030599623816659125,
+    "2010": 0.03844228179128587,
+    "2012": 0.017843912796443366,
+    "2014": -0.0835061487655458,
+    "2016": 0.03511971612303498,
+    "2018": -0.0424710833480152,
+    "2020": -0.04455373946907947,
+    "2022": 0.026865190625588613,
+    "2024": 0.017886518450672826
+   }
+  },
+  "region": {
+   "gain": 0.0,
+   "sd": 0.0,
+   "by_cycle": {
+    "2004": 0.0,
+    "2006": 0.0,
+    "2008": 0.0,
+    "2010": 0.0,
+    "2012": 0.0,
+    "2014": 0.0,
+    "2016": 0.0,
+    "2018": 0.0,
+    "2020": 0.0,
+    "2022": 0.0,
+    "2024": 0.0
+   }
+  },
+  "state": {
+   "gain": 0.0,
+   "sd": 0.0,
+   "by_cycle": {
+    "2004": 0.0,
+    "2006": 0.0,
+    "2008": 0.0,
+    "2010": 0.0,
+    "2012": 0.0,
+    "2014": 0.0,
+    "2016": 0.0,
+    "2018": 0.0,
+    "2020": 0.0,
+    "2022": 0.0,
+    "2024": 0.0
+   }
+  }
+ },
+ "seat_crps": {
+  "house_total": {
+   "gain": -0.06939983690909067,
+   "sd": 0.12221157764668415,
+   "by_cycle": {
+    "2004": -0.04649231049999991,
+    "2006": -0.26373877199999995,
+    "2008": -0.7090410714999988,
+    "2010": -0.22583664599999764,
+    "2012": 0.4615550800000001,
+    "2014": 0.2249853664999999,
+    "2016": -0.2322364294999999,
+    "2018": 0.7605646049999999,
+    "2020": -0.5487181195000002,
+    "2022": -0.05959224949999964,
+    "2024": -0.12484765900000117
+   },
+   "mean_crps": [
+    6.845103919272727,
+    6.914503756181817
+   ]
+  },
+  "house_state": {
+   "gain": -0.0030152983341786236,
+   "sd": 0.001606514573073946,
+   "by_cycle": {
+    "2004": -0.0012774316666666896,
+    "2006": -0.0040732186547619564,
+    "2008": -0.006759030892857121,
+    "2010": -0.005804692918604526,
+    "2012": 0.008773756892857199,
+    "2014": -0.00797059975000003,
+    "2016": -0.006029377146341497,
+    "2018": 0.003215820714285722,
+    "2020": -0.011158099535714283,
+    "2022": -0.0009216488809523637,
+    "2024": -0.001163759837209316
+   },
+   "mean_crps": [
+    0.2663710662156577,
+    0.2693863645498364
+   ]
+  },
+  "house_region": {
+   "gain": -0.029609821068181916,
+   "sd": 0.019800899180326875,
+   "by_cycle": {
+    "2004": -0.014053876125000087,
+    "2006": -0.04394579525000042,
+    "2008": -0.12547414037500015,
+    "2010": -0.05300596850000083,
+    "2012": 0.03602272225000025,
+    "2014": -0.012187967124999921,
+    "2016": -0.05556982962500001,
+    "2018": 0.11466989525000004,
+    "2020": -0.13129513862500009,
+    "2022": -0.01272908637499981,
+    "2024": -0.028138847250000043
+   },
+   "mean_crps": [
+    1.8763684863636363,
+    1.9059783074318182
+   ]
+  },
+  "senate_total": {
+   "gain": 0.0,
+   "sd": 0.0,
+   "by_cycle": {
+    "2004": 0.0,
+    "2006": 0.0,
+    "2008": 0.0,
+    "2010": 0.0,
+    "2012": 0.0,
+    "2014": 0.0,
+    "2016": 0.0,
+    "2018": 0.0,
+    "2020": 0.0,
+    "2022": 0.0,
+    "2024": 0.0
+   },
+   "mean_crps": [
+    1.058502482818182,
+    1.058502482818182
+   ]
+  }
+ }
+}

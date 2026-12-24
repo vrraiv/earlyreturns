@@ -6,7 +6,7 @@
    A card that cannot go on for now carries `parked`: since when, why, what would unblock it, and when to look again
    (`revisit`, a month, every three months by default). The page's Parked list gathers them. */
 window.PLAN = {
-  version: "2026-12-24c",
+  version: "2026-12-24d",
 
   deadlines: [
     { id: "primaries", label: "Primaries model, first version", date: "2027-05-31", display: "May 2027", note: "Decided 2026-11-20 (PP-1): the track goes ahead, both parties." },
@@ -303,7 +303,7 @@ window.PLAN = {
             "From CM-12 (2026-12-24): the district spread is refitted net of each cycle's mean error, since the House-wide error now has a term of its own.",
             "Tested 2026-12-24: the three-cycle spread is adopted. It failed at first, at 0.7 standard deviations, on a score that favoured a spread that is too wide. With the score corrected before it was read again, it gains 3.0 where 1 was needed, in 9 of 11 cycles. The region layer, run on top of it, is adopted at 1.1 standard deviations. Its gain comes almost entirely from 2016.",
             "The rules changed before the run: these changes are scored on the log density of the margins, since log loss on calls and seats by region cannot see them (`BACKTEST.md`).",
-            "Still open: the shape of the tails. 76.7% of competitive districts fall inside the 80% range, close to the floor of 75%."
+            "The shape of the tails, tested 2026-12-24 and not adopted: a shape fitted on House districts gains nothing over the statewide one, and is better in 7 of 11 cycles where 8 were needed. This ends the changes to the House in this round. 76.7% of competitive districts fall inside the 80% range, where 75% is the floor."
           ],
           checklist: [
             { id: "a", text: "Layer estimates updated" },
