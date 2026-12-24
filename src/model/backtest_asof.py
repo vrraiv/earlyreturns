@@ -38,6 +38,20 @@ Run:  python src/model/backtest_asof.py                  the baseline: writes da
                --compare NAME --against REF (NAME against another run in place of the baseline)
                --gov-fb-width, --gov-ratings-sd rms (GV-4's candidates 16 and 17; both failed)
                --threeway-check (the past three-way governor races -> data/processed/governor_threeway_check.json)
+      step A of the 2026 brainstorm (SC-6; BACKTEST.md, "Step A ..."). Off by default; any option needs --tag:
+               --house-design repaired (R1: Minnesota's DFL seats in the fit and its Democratic incumbents flagged; R2: a
+               polled district carries the environment's error by its weight on the prior and the district polls' shared
+               miss by its weight on polls)
+               the candidates below move only a race's centre and its weight on polls; every race keeps the baseline's spread:
+               --house-poll-weight fitted (A2: every polled district gets the fitted weight)
+               --house-terms a,b,c (A1, A3, A4: points added to the House prior by house_terms.py)
+               --senate-premium window4 (A5: the Senate incumbency premium from the last four training cycles)
+               --seeds N (each cycle fitted once, simulated with N seeds)
+               With any of these also: backtest_asof_NAME_seats.json, the CRPS of the seat totals by cycle and seed; with
+               seeds, the races file has p_dem, q10 and q90 for each. The scores printed and in the .json are the first seed's.
+               --compare NAME --bar 1.0|1.5 (the bar in SDs over redrawn cycles). It averages gaps over the seeds both
+               runs have and gives a verdict on each rule of the adoption rule for each office that moved
+               --rule1 logloss|margin (rule 1 on log loss, or on squared margin error with log loss not worse)
 
 The frozen governor design (GV-4, tag governor-design-2026; BACKTEST.md, "The governor design freeze"):
       python src/model/backtest_asof.py --gov-design frozen --forecast-2026 final
@@ -161,6 +175,14 @@ FALLBACK_DAYS = (22, 60)         # --gov-poll-fallback: the earlier window (raw_
 GOV_UNPOLLED_SD = "robust"       # --gov-unpolled-sd: "rms" uses the prior's root-mean-square error instead
 GOV_UNPOLLED = None              # --gov-unpolled
 GOV_FB_FIT = True                # whether the governor fit reads the marked polls too ("all") or only the forecast does
+# SC-6 (BACKTEST.md, "Step A of the 2026 brainstorm"): main() sets these from the options of the same names
+HOUSE_DESIGN = "committed"       # "repaired": R1 (Minnesota) and R2 (the national error in polled districts)
+HOUSE_POLL_WEIGHT = "by_n"       # "fitted": A2, no sampling noise on top of the fitted poll error
+HOUSE_TERMS = ()                 # names of house_terms.py's terms, in order (A1, A3, A4)
+SENATE_PREMIUM = "constant"      # "window4": A5
+D_MIN_POLLED = 5                 # R2: polled districts a cycle needs to show the district polls' shared miss
+D_STREAM = 8_050_000             # R2's own random stream. Off the 100,000 grid of --seed-shift, as the seeds are (1,000 apart, 50 at most)
+MOVED_PTS, MOVED_N = 0.1, 20     # rule 2 counts a House cycle if this many competitive districts move by this much
 # GV-4 (BACKTEST.md, "The governor design freeze"): candidates 16 and 17, and the three-way rule
 GOV_FB_WIDTH = False             # --gov-fb-width: a race on earlier polls takes their error, k times the late polls'
 GOV_RATINGS_SD = "robust"        # --gov-ratings-sd rms: the spread of a ratings-only race is the ratings prior's RMS error
@@ -344,7 +366,7 @@ def house_universe(jac=None, lean="cook"):
     """Districts by cycle: house_history.csv for 2006 on, Jacobson's file for JACOBSON_YEARS when it is on this machine
     (`jac` is its table). lean="jacobson" also puts his one-election lean on the later cycles where he has one, to
     measure what mixing the two kinds of lean costs."""
-    h = house_history_universe()
+    h = house_history_universe(HOUSE_DESIGN == "repaired")
     h["source"] = "house_history"
     if jac is None:
         return h
@@ -356,10 +378,11 @@ def house_universe(jac=None, lean="cook"):
     return pd.concat([jacobson_house(jac, JACOBSON_YEARS), h], ignore_index=True)
 
 
-def house_history_universe():
+def house_history_universe(repaired=False):
     """house_history.csv with the harness's own flags. `fit` is the district model's estimation sample (the file's
     `contested`, as house_structure.py uses it). `modeled` adds the Minnesota seats that flag leaves out (their
-    Democrats are listed as DFL). `fixed` seats have one major party on the ballot."""
+    Democrats are listed as DFL). `fixed` seats have one major party on the ballot. `repaired` (R1) puts those seats in
+    the fit, with their margin, and flags their Democratic incumbents: the file leaves `inc_party` blank for a DFL seat."""
     h = pd.read_csv(ROOT / "data/interim/house_history.csv")
     both = (h.d_top > 0) & (h.r_top > 0)
     h["fit"] = h.contested.astype(bool)
@@ -368,6 +391,11 @@ def house_history_universe():
     h["actual"] = np.where(both, 100 * (h.d_top - h.r_top) / (h.d_top + h.r_top).replace(0, np.nan), np.nan)
     h["at_large"] = h.district == 0
     h["key"] = h.state + "-" + h.district.astype(str)
+    if repaired:
+        dfl = (h.state == "MN") & (h.n_d == 0) & (h.d_top > 0)
+        new = dfl & h.modeled & (h.n_r == 1)                          # house_structure's `contested`, the DFL candidate counted
+        h["fit"], h["margin"] = h.fit | new, h.margin.where(~new, h.actual)
+        h["inc"] = h.inc.where(~(dfl & h.inc_party.isna() & h.inc_ran.astype(bool)), 1)
     return h
 
 
@@ -558,8 +586,46 @@ def house_fit(d, cycles, rec_n=4, sd_n=5):
             "sd_district": float(e[m5.fittedvalues.abs() <= COMP].std()), "house_cycles": cycles}
 
 
-def fit_params(r, sen, hh, fund, train, late_only=True, gov=None):
-    """Every estimated quantity the forecast uses, from the cycles in `train` only."""
+def house_poll_weight(hp, sd_district):
+    """The weight on district polls against the prior, cycle means removed, and the poll error it implies."""
+    d = pd.DataFrame({"y": hp.act - hp.prior, "x": hp.poll - hp.prior})
+    d = d - d.groupby(hp.cycle).transform("mean")
+    w = float(smf.ols("y ~ x - 1", d).fit().params["x"])
+    wc = min(max(w, 0.02), 0.98)
+    return w, float(sd_district * np.sqrt((1 - wc) / wc))
+
+
+def house_poll_miss(hp, gen_miss, default):
+    """R2: the miss district polls share in a cycle, over cycles with D_MIN_POLLED polled districts: its SD net of the
+    sampling noise in a cycle's mean, its correlation with the generic ballot's miss (net of the same noise), and the cycles used. With fewer
+    than three cycles, the generic ballot's SD and no correlation."""
+    D = (hp.act - hp.poll).groupby(hp.cycle).agg(["mean", "var", "size"])
+    D = D[D["size"] >= D_MIN_POLLED].join(gen_miss.rename("H"), how="inner").dropna()
+    if len(D) < 3:
+        return default, 0.0, int(len(D))
+    noise, var = float((D["var"] / D["size"]).mean()), float(D["mean"].var(ddof=1))
+    # the noise in the cycle means also pulls their correlation toward zero, so it is taken out there as well
+    rho = float(np.corrcoef(D["mean"], D.H)[0, 1] * np.sqrt(var / (var - noise))) if var > noise else 0.0
+    return float(np.sqrt(max(0.0, (D["mean"] ** 2).mean() - noise))), float(np.clip(rho, -1, 1)) if np.isfinite(rho) else 0.0, int(len(D))
+
+
+def senate_premium(sen, cycles):
+    """A5: the incumbency premium pi in margin - lean = a_t + pi * inc, over every race of the given cycles."""
+    d = sen[sen.cycle.isin(cycles)].dropna(subset=["actual"])
+    return float(smf.ols("gap ~ inc + C(cycle)", d.assign(gap=d.actual - d.lean)).fit().params["inc"])
+
+
+def add_terms(terms, rows):
+    """The points house_terms.py adds to each row's prior (year, state, key, lean2, inc); `terms` is fit_params()'s."""
+    import house_terms as HT
+    pts = np.asarray(HT.add(*terms, rows.reset_index(drop=True)), float)
+    assert pts.shape == (len(rows),) and np.isfinite(pts[rows.lean2.notna().values]).all()
+    return pts
+
+
+def fit_params(r, sen, hh, fund, train, late_only=True, gov=None, terms=None):
+    """Every estimated quantity the forecast uses, from the cycles in `train` only. `terms`: (house_terms.History,
+    target year), needed with HOUSE_TERMS; False leaves the terms out."""
     train = sorted(c for c in train if c not in HELD_OUT)
     rt = r[r.cycle.isin(train) & r.act2.notna() & (r.late | (not late_only))]
     rt = rt.assign(poll_m=rt.poll2, act_m=rt.act2)
@@ -606,6 +672,8 @@ def fit_params(r, sen, hh, fund, train, late_only=True, gov=None):
     p["prior_w"] = wq
     p["sd_senate_prior"] = float(p["sd_race_midterms"] * np.sqrt(wc / (1 - wc)))
     p["sd_senate_prior_unpolled"] = float(1.4826 * np.median(np.abs(e_prior - np.median(e_prior))))
+    if SENATE_PREMIUM == "window4":
+        p["s_premium"] = senate_premium(sen, train[-4:])
     # fundamentals: the same search as fundamentals.py, on elections before the target
     fd = fund[fund.year.isin(range(1962, max(train) + 1)) & ~fund.year.isin(HELD_OUT)].dropna(subset=FU.PREDICTORS + ["outcome"])
     specs = FU.select(fd, extra=("midterm",))[:5]
@@ -623,18 +691,22 @@ def fit_params(r, sen, hh, fund, train, late_only=True, gov=None):
         p.update({"h_" + k: v for k, v in hf.items() if k != "house_cycles"})
         hp = BA.race_level(rt, ["House-G"])
         hp["key"] = hp.location
-        dd = hh.assign(cycle=hh.year)
+        dd = hh.assign(cycle=hh.year, year=hh.year, hkey=hh.key)
         al = dd[dd.at_large].assign(key=lambda x: x.state + "-1")
         dd = pd.concat([dd[~dd.at_large], al])
-        hp = hp.merge(dd[["cycle", "key", "lean2", "inc", "pvi"]], on=["cycle", "key"], how="inner").dropna(subset=["pvi"])
+        hp = hp.merge(dd[["cycle", "key", "lean2", "inc", "pvi", "year", "state", "hkey"]], on=["cycle", "key"], how="inner").dropna(subset=["pvi"])
         hp["prior"] = hf["const"] + hf["b_lean2"] * hp.lean2 + hf["g_nat"] * hp.cycle.map(gen_poll) + hf["inc"] * hp.inc
-        hp["y"], hp["x"] = hp.act - hp.prior, hp.poll - hp.prior
-        for c in ("y", "x"):
-            hp[c + "_d"] = hp[c] - hp.groupby("cycle")[c].transform("mean")
-        wh = float(smf.ols("y_d ~ x_d - 1", hp).fit().params["x_d"])
-        whc = min(max(wh, 0.02), 0.98)
-        p["h_poll_w"], p["h_poll_races"] = wh, int(len(hp))
-        p["h_sd_poll"] = float(hf["sd_district"] * np.sqrt((1 - whc) / whc))
+        p["h_poll_w"], p["h_poll_races"], p["h_sd_poll"] = (x := house_poll_weight(hp, hf["sd_district"]))[0], int(len(hp)), x[1]
+        if HOUSE_TERMS and terms is not False:
+            # the weight is refitted on the prior with the terms; the spread keeps the poll error fitted without them
+            import house_terms as HT
+            hist, target = terms
+            p["_h_terms"] = (HT.fit(list(HOUSE_TERMS), hist, target), hist)
+            hp["prior"] += add_terms(p["_h_terms"], hp[["year", "state", "hkey", "lean2", "inc"]].rename(columns={"hkey": "key"}))
+            p["h_sd_poll_spread"] = p["h_sd_poll"]
+            p["h_poll_w"], p["h_sd_poll"] = house_poll_weight(hp, hf["sd_district"])
+        if HOUSE_DESIGN == "repaired":
+            p["h_sd_D"], p["h_rho_D"], p["h_D_cycles"] = house_poll_miss(hp, gen_miss, p["sd_nat_generic"])
     # governors
     if gov is not None and gov[gov.cycle.isin(train)].cycle.nunique() >= MIN_PRIOR:
         gt = gov[gov.cycle.isin(train)].merge(gov_polls(r[r.cycle.isin(train) & r.act2.notna() & (r.late | (r.gov_fb & GOV_FB_FIT))]), on=["cycle", "state"], how="left")
@@ -681,22 +753,29 @@ def poll_table(r, cycle, ts, shift):
                                                    fb=("gov_fb", "all")).reset_index()
 
 
-def simulate(rng, p, sen, hou, sd_nat, do_house):
+def simulate(rng, p, sen, hou, sd_nat, do_house, rng_d=None, sd_polls=None):
     df = p["df_t"]
     ts = np.sqrt((df - 2) / df)
     z = rng.standard_t(df, NSIM) * ts
     region = rng.standard_normal((NSIM, 4)) * p["sigma_region"]
     slope = rng.standard_normal(NSIM) * p["sigma_lean_slope"]
 
-    def draw(mu, sd, state, lean, nat_scale):
+    def draw(mu, sd, state, lean, nat):
         ridx = np.array([REGIONS.index(STATE_REGION.get(s, "South")) for s in state])
         corr = region[:, ridx] + slope[:, None] * lean[None, :]
         var_corr = p["sigma_region"] ** 2 + (p["sigma_lean_slope"] * lean) ** 2
         idio = np.sqrt(np.maximum(sd ** 2 - var_corr, (0.5 * sd) ** 2))
-        return mu[None, :] + (nat_scale * z)[:, None] + corr + rng.standard_t(df, (NSIM, len(mu))) * ts * idio[None, :]
-    out = {"senate": draw(sen.mu.values, sen.sd_race.values, sen.state.values, sen.lean.values, p["sd_nat_senate"])}
+        return mu[None, :] + nat + corr + rng.standard_t(df, (NSIM, len(mu))) * ts * idio[None, :]
+    out = {"senate": draw(sen.mu.values, sen.sd_race.values, sen.state.values, sen.lean.values, (p["sd_nat_senate"] * z)[:, None])}
     if do_house:
-        out["house"] = draw(hou.mu.values, hou.sd_race.values, hou.state.values, hou.lean2.values.astype(float), p["h_g_nat"] * sd_nat)
+        nat = (p["h_g_nat"] * sd_nat * z)[:, None]
+        if "h_sd_D" in p:
+            # R2: (1 - w) g H + w D, with H the shared draw above and D's own part from its own stream. The correlation is
+            # with the generic ballot's miss, which is only part of H: the fundamentals' error is independent of polls
+            w, rho = hou.w_spread.values[None, :], p["h_rho_D"] * sd_nat / sd_polls
+            D = p["h_sd_D"] * (rho * z + np.sqrt(1 - rho ** 2) * rng_d.standard_t(df, NSIM) * ts)
+            nat = (1 - w) * nat + w * D[:, None]
+        out["house"] = draw(hou.mu.values, hou.sd_race.values, hou.state.values, hou.lean2.values.astype(float), nat)
     return out
 
 
@@ -745,7 +824,26 @@ def gov_forecast(rng, y, G, sd_nat, p, gov_u, pt):
     return g, g.mu.values[None, :] + nat + rng.standard_t(df, (NSIM, len(g))) * ts * g.sd_race.values[None, :]
 
 
-def forecast_cycle(y, variant, p, r, sen_u, hh, fund, seed, gov_u=None):
+def crps(x, s):
+    """E|S - s| - E|S - S'| / 2 over the draws x of a seat total: S and S' are independent picks from them."""
+    x, n = np.sort(np.asarray(x, float)), len(x)
+    return float(np.abs(x - s).mean() - ((2 * np.arange(1, n + 1) - n - 1) * x).sum() / n ** 2)
+
+
+def seat_scores(t, win, won, live):
+    """CRPS of a chamber's total and, for the House, the mean over the states with two or more modelled districts and
+    over the Census regions. `win` is draws by races, `won` the result; a fixed seat is the same in both."""
+    out = {"total": crps(win.sum(1), won.sum())}
+    if "district" in t:
+        st = t.state.values
+        reg = np.array([STATE_REGION.get(s, "South") for s in st])
+        n = pd.Series(st[live]).value_counts()
+        out["state"] = float(np.mean([crps(win[:, st == s].sum(1), won[st == s].sum()) for s in sorted(n[n >= 2].index)]))
+        out["region"] = float(np.mean([crps(win[:, reg == g].sum(1), won[reg == g].sum()) for g in REGIONS if live[reg == g].any()]))
+    return out
+
+
+def forecast_cycle(y, variant, p, r, sen_u, hh, fund, seed, gov_u=None, seat_crps=False):
     gen = r[(r.cycle == y) & (r.type_simple == "House-G-US") & r.late]
     g_polls = float(gen.poll2.mean())
     adj = variant.endswith("biasadj")
@@ -764,7 +862,7 @@ def forecast_cycle(y, variant, p, r, sen_u, hh, fund, seed, gov_u=None):
     # Senate
     s = sen_u[sen_u.cycle == y].merge(poll_table(r, y, "Sen-G", p["sponsor_statewide"]), left_on="key", right_on="k", how="left")
     s["n"] = s.n.fillna(0).astype(int)
-    s["prior"] = s.lean + G + INC_SENATE * s.inc
+    s["prior"] = s.lean + G + p.get("s_premium", INC_SENATE) * s.inc
     pav = s.avg + (p["lean_slope"] * s.lean if adj else 0.0)
     sd_p = np.sqrt(p["sdn_a"] ** 2 + p["sdn_b"] ** 2 / s.n.clip(lower=1))
     wp = np.where(s.n > 0, (1 / sd_p ** 2) / (1 / sd_p ** 2 + 1 / p["sd_senate_prior"] ** 2), 0.0)
@@ -781,13 +879,19 @@ def forecast_cycle(y, variant, p, r, sen_u, hh, fund, seed, gov_u=None):
         h = h.merge(pt.rename(columns={"k": "pkey"}), on="pkey", how="left")
         h["n"] = h.n.fillna(0).astype(int)
         h["prior"] = p["h_const"] + p["h_b_lean2"] * h.lean2 + p["h_g_nat"] * G + p["h_inc"] * h.inc
-        sd_p = np.sqrt(p["h_sd_poll"] ** 2 + np.maximum(h.spread.fillna(0), 4.0) ** 2 / h.n.clip(lower=1))
+        if "_h_terms" in p:
+            h["prior"] += add_terms(p["_h_terms"], h[["year", "state", "key", "lean2", "inc", "modeled"]])
+        noise = np.maximum(h.spread.fillna(0), 4.0) ** 2 / h.n.clip(lower=1)
+        sd_p = np.sqrt(p["h_sd_poll"] ** 2 + (0.0 if HOUSE_POLL_WEIGHT == "fitted" else noise))
         wp = np.where(h.n > 0, (1 / sd_p ** 2) / (1 / sd_p ** 2 + 1 / p["h_sd_district"] ** 2), 0.0)
         h["poll_weight"] = wp
         h["mu"] = np.where(h.n > 0, wp * h.avg.fillna(0) + (1 - wp) * h.prior, h.prior) + shift * wp
-        h["sd_race"] = np.where(h.n > 0, 1 / np.sqrt(1 / sd_p ** 2 + 1 / p["h_sd_district"] ** 2), p["h_sd_district"])
+        # the spread, and R2's weight, stay the baseline's whatever step A does to the centre
+        sd_b = np.sqrt(p.get("h_sd_poll_spread", p["h_sd_poll"]) ** 2 + noise)
+        h["w_spread"] = np.where(h.n > 0, (1 / sd_b ** 2) / (1 / sd_b ** 2 + 1 / p["h_sd_district"] ** 2), 0.0)
+        h["sd_race"] = np.where(h.n > 0, 1 / np.sqrt(1 / sd_b ** 2 + 1 / p["h_sd_district"] ** 2), p["h_sd_district"])
         h["lean2"] = h.lean2.fillna(0)
-    sims = simulate(np.random.default_rng(seed), p, s, h, sd_nat, do_house)
+    sims = simulate(np.random.default_rng(seed), p, s, h, sd_nat, do_house, np.random.default_rng(seed + D_STREAM), sd_polls)
     gv = None
     if gov_u is not None and "g_const" in p and y in set(gov_u.cycle):
         # its own random stream, so the Senate and House draws are the same with or without governors
@@ -818,6 +922,8 @@ def forecast_cycle(y, variant, p, r, sen_u, hh, fund, seed, gov_u=None):
         res[ch] = {"races": int(live.sum()), "fixed": int((~live).sum()), "seats_mean": float(seats.mean()),
                    "seats_p10": float(np.percentile(seats, 10)), "seats_p90": float(np.percentile(seats, 90)),
                    "seats_actual": actual_d, "seats_pit": float((seats < actual_d).mean() + 0.5 * (seats == actual_d).mean())}
+        if seat_crps:
+            res[ch]["crps"] = seat_scores(t, win, np.where(live, t.actual > 0, t.fixed == "D") if ch == "house" else (t.actual > 0).values, live)
     return res, pd.concat(tabs, ignore_index=True)
 
 
@@ -886,7 +992,7 @@ def parity(r, sen_u, hh, fund):
     to 2024), beside the frozen values: a check that the as-of fits are the same estimators. The rows that differ
     are the ones BACKTEST.md lists: state lean is now complete, the tail weight is not rounded, and the district-poll
     weight is fitted on every earlier cycle (the frozen model used 2018 and 2022)."""
-    p = fit_params(r, sen_u, hh, fund, [c for c in range(1998, 2023, 2)], late_only=False)
+    p = fit_params(r, sen_u, hh, fund, [c for c in range(1998, 2023, 2)], late_only=False, terms=False)
     p.update({"h_" + k: v for k, v in house_fit(hh[hh.fit], sorted(hh.year.unique())).items() if k != "house_cycles"})
     F = ROOT / "data" / "final"
     cal, hs, pw = json.loads((F / "calibration.json").read_text()), json.loads((F / "house_structure.json").read_text()), json.loads((F / "prior_weight.json").read_text())
@@ -920,10 +1026,51 @@ def parity_governor():
     return [{"parameter": k, "harness_estimator": float(e[k]), "governor_model": float(v)} for k, v in ref.items()]
 
 
-def compare(tag, against=None):
+def redrawn(num, den):
+    """A pooled mean, sum(num) / sum(den), over 4,000 redraws of whole cycles with replacement."""
+    pick = np.random.default_rng(0).integers(0, len(num), (4000, len(num)))
+    return num[pick].sum(1) / den[pick].sum(1)
+
+
+def pooled(per):
+    """The gain (a gap with its sign turned) pooled over races, its SD over redrawn cycles, and the cycles improved."""
+    return {"gain": float(-per["sum"].sum() / per["size"].sum()), "sd": float(redrawn(per["sum"].values, per["size"].values).std()),
+            "cycles_improved": int((per["sum"] < 0).sum()), "cycles": int(len(per))}
+
+
+def verdict(office, per, counted, cover, spread, others, bar, per_margin=None, harm=False):
+    """The adoption rule, rules 1 to 4, for a change aimed at `office`. `per`: by cycle in order, the log-loss gap on
+    competitive races (`sum`, negative is better) and the number of races (`size`); `counted`: the cycles rule 2
+    counts; `cover` and `spread`: the share inside the 80% range and the seat spread, before and after; `others`: the
+    pooled log-loss gap of each other office. With `per_margin`, the same table for the squared margin error, rule 1 takes
+    its second form (that gain above the bar, log loss up by no more than 0.005) and rule 2 counts cycles by it. `harm`: the change goes in
+    unless it does harm, which is a mean loss above one SD or log loss up by more than 0.005; rule 2 does not apply."""
+    ll, late = pooled(per), per.iloc[1:]
+    late = -late["sum"].sum() / late["size"].sum()
+    if per_margin is None:
+        r1 = {"pass": bool(ll["gain"] > 0.005 and ll["gain"] > bar * ll["sd"] and late > 0.005), "form": "logloss", "gain": ll["gain"], "sd": ll["sd"], "gain_without_first_cycle": float(late)}
+    else:
+        m = pooled(per_margin)
+        ok = m["gain"] >= -m["sd"] and ll["gain"] >= -0.005 if harm else m["gain"] > bar * m["sd"] and ll["gain"] >= -0.005
+        r1 = {"pass": bool(ok), "form": "no harm" if harm else "margin", "gain": m["gain"], "sd": m["sd"], "log_loss_gain": ll["gain"]}
+    c = (per if per_margin is None else per_margin)[np.asarray(counted, bool)]
+    better, need = int((c["sum"] < 0).sum()), -(-2 * len(c) // 3)
+    (cb, cn), (sb, sn) = cover, spread
+    r3 = (0.75 <= cn <= 0.85 or abs(cn - 0.8) <= abs(cb - 0.8)) and abs(sn - 0.25) - abs(sb - 0.25) <= 0.02 + 1e-9
+    out = {"rule_1": {**r1, "bar_in_sd": -1.0 if harm else bar},
+           "rule_2": {"pass": None} if office == "governor" or harm else {"pass": bool(len(c) and better >= need), "better": better, "needed": need, "cycles_counted": [int(k) for k in c.index]},
+           "rule_3": {"pass": bool(r3), "cover80": [float(cb), float(cn)], "seat_spread": [float(sb), float(sn)]},
+           "rule_4": {"pass": bool(all(v <= 0.005 for v in others.values())), "others": {k: float(v) for k, v in others.items()}}}
+    return {**out, "all": all(v["pass"] is not False for v in out.values())}
+
+
+def compare(tag, against=None, bar=1.0, rule1="logloss"):
     """A candidate run against the baseline on the baseline's races: the competitive set is fixed by the baseline's
     forecast margins, so both are scored on the same contests. Differences are candidate minus baseline (negative
-    log loss and Brier differences are improvements). `against` names another run to stand in for the baseline."""
+    log loss and Brier differences are improvements). `against` names another run to stand in for the baseline. Gaps
+    are averaged over the seeds both runs have. Beside log loss: the squared margin error, whose gain is positive when the
+    candidate is better, and both over 2014 to 2024 alone, which is reported and decides nothing. The verdict is read on
+    the polls-and-fundamentals version."""
     def races(sfx):
         t, jp = pd.read_csv(OUT / f"backtest_asof{sfx}_races.csv"), jacobson_path()
         extra = jp.parent / f"backtest_asof{sfx}_races_jacobson.csv" if jp else None
@@ -932,23 +1079,27 @@ def compare(tag, against=None):
     base, new = races(ref), races(f"_{tag}")
     keys = ["cycle", "variant", "chamber", "race"]
     j = base.merge(new, on=keys, suffixes=("_b", "_n"))
-    print(f"{len(j)} of {len(base)} baseline race forecasts matched in '{tag}'")
-    out = {}
+    seeds = [""] + [f"_s{k}" for k in range(2, 51) if f"p_dem_s{k}" in base and f"p_dem_s{k}" in new]
+    print(f"{len(j)} of {len(base)} baseline race forecasts matched in '{tag}', {len(seeds)} seed(s)")
+    side = lambda x, k, s: pd.DataFrame({"actual": x.actual_b, **{c: x[f"{c}_{k}"] for c in ("mu", "q25", "q75")}, **{c: x[f"{c}{s}_{k}"] for c in ("p_dem", "q10", "q90")}})  # noqa: E731
+    over_seeds = lambda x, k: pd.DataFrame([score(side(x, k, s)) for s in seeds]).mean()  # noqa: E731
+    out, pers, perm, cover, moved = {}, {}, {}, {}, {}
     for (v, ch), g in j[j.competitive_b.astype(bool)].groupby(["variant", "chamber"]):
         rows = []
         for c, x in list(g.groupby("cycle")) + [("all", g), ("all but first", g[g.cycle > g.cycle.min()])]:
-            b = score(x.rename(columns=lambda k: k[:-2] if k.endswith("_b") else k).assign(actual=x.actual_b))
-            n = score(x.rename(columns=lambda k: k[:-2] if k.endswith("_n") else k).assign(actual=x.actual_b))
-            rows.append({"cycle": c, "races": b["races"], **{f"d_{k}": n[k] - b[k] for k in ("log_loss", "brier", "margin_rmse", "cover80")}})
+            b, n = over_seeds(x, "b"), over_seeds(x, "n")
+            rows.append({"cycle": c, "races": int(b["races"]), **{f"d_{k}": n[k] - b[k] for k in ("log_loss", "brier", "margin_rmse", "cover80")}})
+            if c == "all":
+                cover[v, ch] = b["cover80"], n["cover80"]
         d = pd.DataFrame(rows)
         cyc = d[~d.cycle.astype(str).str.startswith("all")]
         # how far the pooled gap could move if history had dealt other cycles: whole cycles redrawn with replacement
         won = (g.actual_b > 0).astype(float)
         ll = lambda q: -(won * np.log(q.clip(CLIP, 1 - CLIP)) + (1 - won) * np.log(1 - q.clip(CLIP, 1 - CLIP)))  # noqa: E731
-        per = pd.DataFrame({"cycle": g.cycle.values, "d": (ll(g.p_dem_n) - ll(g.p_dem_b)).values}).groupby("cycle").d.agg(["sum", "size"])
-        rng = np.random.default_rng(0)
-        pick = rng.integers(0, len(per), (4000, len(per)))
-        boot = per["sum"].values[pick].sum(1) / per["size"].values[pick].sum(1)
+        gap = sum(ll(g[f"p_dem{s}_n"]) - ll(g[f"p_dem{s}_b"]) for s in seeds) / len(seeds)
+        per = pers[v, ch] = pd.DataFrame({"cycle": g.cycle.values, "d": gap.values}).groupby("cycle").d.agg(["sum", "size"])
+        moved[v, ch] = ((g.mu_n - g.mu_b).abs() >= MOVED_PTS - 1e-9).groupby(g.cycle).sum()
+        boot = redrawn(per["sum"].values, per["size"].values)
         lo, hi = np.percentile(boot, [10, 90])
         out[f"{v}/{ch}"] = {"by_cycle": rows, "cycles_improved": int((cyc.d_log_loss < 0).sum()), "cycles": int(len(cyc)),
                             "pooled_d_log_loss": float(per["sum"].sum() / per["size"].sum()), "pooled_d_log_loss_sd_over_cycles": float(boot.std()),
@@ -957,6 +1108,17 @@ def compare(tag, against=None):
               f"pooled gap {per['sum'].sum() / per['size'].sum():+.4f}, SD with cycles redrawn {boot.std():.4f} "
               f"(80% between {lo:+.4f} and {hi:+.4f}, better in {(boot < 0).mean():.0%} of redraws)")
         print(d.round(4).to_string(index=False))
+        sq = pd.DataFrame({"cycle": g.cycle.values, "d": ((g.actual_b - g.mu_n) ** 2 - (g.actual_b - g.mu_b) ** 2).values})
+        perm[v, ch] = sq.groupby("cycle").d.agg(["sum", "size"])
+        for name, lo_ in (("all", g.cycle.min()), ("2014_on_reported_only", 2014)):
+            x = g[g.cycle >= lo_]
+            if x.empty:
+                continue
+            m, l_ = pooled(perm[v, ch].loc[lo_:]), pooled(per.loc[lo_:])
+            called = [int(((x[k] > 0) == (x.actual_b > 0)).sum()) for k in ("mu_b", "mu_n")]
+            out[f"{v}/{ch}"].setdefault("margin", {})[name] = {"races": int(len(x)), "squared_error": m, "log_loss": l_, "winners_called": called}
+            print(f"  {'2014 to 2024, reported only' if lo_ == 2014 and name != 'all' else 'all cycles'}: squared margin error, gain {m['gain']:+.3f}, SD {m['sd']:.3f}, better in {m['cycles_improved']} of {m['cycles']}; "
+                  f"log loss, gain {l_['gain']:+.4f}, SD {l_['sd']:.4f}, better in {l_['cycles_improved']}; winners called {called[0]} -> {called[1]} of {len(x)}")
     sb, sn = (json.loads((OUT / f"backtest_asof{x}.json").read_text())["scores"] for x in (ref, f"_{tag}"))
     print("\nseat counts (baseline -> candidate): spread of the result's position in the simulated distribution (0.25 is calibrated), RMSE")
     for v in VARIANTS:
@@ -965,6 +1127,39 @@ def compare(tag, against=None):
                 b, n = sb[v][ch]["seats"], sn[v][ch]["seats"]
                 out[f"{v}/{ch}"]["seats"] = {"pit_spread": [b["pit_spread"], n["pit_spread"]], "rmse": [b["rmse"], n["rmse"]]}
                 print(f"  {v:28} {ch:6} spread {b['pit_spread']:.3f} -> {n['pit_spread']:.3f}   RMSE {b['rmse']:.2f} -> {n['rmse']:.2f}")
+    # the adoption rule, and the seat totals' CRPS where both runs have it
+    V, files = "polls_fundamentals", [OUT / f"backtest_asof{x}_seats.json" for x in (ref, f"_{tag}")]
+    ss = [json.loads(f.read_text())["scores"][V] for f in files] if all(f.exists() for f in files) else None
+    out["seeds"], out["verdict"] = len(seeds), {}
+    print(f"\nadoption rule ({V}, {'no harm, on squared margin error' if rule1 == 'harm' else f'bar of {bar} SD, rule 1 on ' + ('squared margin error' if rule1 == 'margin' else 'log loss')}), for each office that moved")
+    for ch in CHAMBERS:
+        g = j[(j.variant == V) & (j.chamber == ch)]
+        if (V, ch) not in pers or not ((g.mu_n != g.mu_b).any() or any((g[f"p_dem{s}_n"] != g[f"p_dem{s}_b"]).any() for s in seeds)):
+            continue
+        per = pers[V, ch]
+        counted = moved[V, ch].reindex(per.index) >= MOVED_N if ch == "house" else np.ones(len(per), bool)
+        # the seat spread over the same seeds; from the scores file when a run has no seats file
+        spread = [np.abs(np.array([x[c][ch]["pit"][:len(seeds)] for c in x if ch in x[c]]) - 0.5).mean() for x in ss] if ss else out[f"{V}/{ch}"]["seats"]["pit_spread"]
+        others = {o: out[f"{V}/{o}"]["pooled_d_log_loss"] for o in CHAMBERS if o != ch and (V, o) in pers}
+        w = out["verdict"][ch] = verdict(ch, per, counted, cover[V, ch], spread, others, bar, perm[V, ch] if rule1 != "logloss" else None, rule1 == "harm")
+        a, b, c, e = (w[f"rule_{k}"] for k in (1, 2, 3, 4))
+        say = lambda x: {True: "pass", False: "FAIL", None: "does not apply"}[x["pass"]]  # noqa: E731
+        print(f"  {ch}: {'passes' if w['all'] else 'does not pass'}\n    1 {say(a)}: " + (
+            f"squared margin error falls by {a['gain']:+.3f}, SD {a['sd']:.3f}; log loss falls by {a['log_loss_gain']:+.4f}" if rule1 != "logloss" else
+            f"log loss falls by {a['gain']:+.4f}, SD {a['sd']:.4f}; without the first cycle {a['gain_without_first_cycle']:+.4f}"))
+        print(f"    2 {say(b)}" + (f": better in {b['better']} of {len(b['cycles_counted'])} counted cycles, {b['needed']} needed" if "better" in b else ""))
+        print(f"    3 {say(c)}: inside 80% {cover[V, ch][0]:.3f} -> {cover[V, ch][1]:.3f}, seat spread {spread[0]:.3f} -> {spread[1]:.3f}")
+        print(f"    4 {say(e)}: " + ", ".join(f"{k} {x:+.4f}" for k, x in others.items()))
+    if ss:
+        out["seat_crps"] = {}
+        print("\nseat totals, CRPS in seats: gain per cycle (positive is better) and its SD with cycles redrawn")
+        for ch, part in (("house", "total"), ("house", "state"), ("house", "region"), ("senate", "total")):
+            cs = [c for c in ss[0] if ch in ss[0][c] and ch in ss[1].get(c, {})]
+            b, n = (np.array([np.mean(x[c][ch][part][:len(seeds)]) for c in cs]) for x in ss)
+            if len(cs):
+                m, sd = float((b - n).mean()), float(redrawn(b - n, np.ones(len(cs))).std())
+                out["seat_crps"][f"{ch}_{part}"] = {"gain": m, "sd": sd, "by_cycle": dict(zip(cs, (b - n).tolist())), "mean_crps": [float(b.mean()), float(n.mean())]}
+                print(f"  {ch} {part:7} {b.mean():.3f} -> {n.mean():.3f}   gain {m:+.4f}, SD {sd:.4f}" + (f" ({m / sd:+.1f} SD)" if sd > 0 else ""))
     (OUT / f"backtest_asof_{tag}_vs_{against or 'baseline'}.json").write_text(json.dumps(out, indent=1, default=float))
 
 
@@ -1112,7 +1307,16 @@ DESIGNS = {"frozen": {"gov_lean": "ratings_unpolled", "gov_poll_fallback": "fore
 
 
 def main(tag=None, seed_shift=0, lean="cook", gov_lean="pres", gov_fb=None, gov_unpolled_sd="robust", gov_unpolled=None, gov_scales=(1.0, 1.0),
-         fb_width=False, ratings_sd="robust", threeway_check=False, f2026=None, design=False):
+         fb_width=False, ratings_sd="robust", threeway_check=False, f2026=None, design=False,
+         house_design="committed", house_poll_weight="by_n", house_terms=(), senate_premium="constant", seeds=1):
+    global HOUSE_DESIGN, HOUSE_POLL_WEIGHT, HOUSE_TERMS, SENATE_PREMIUM
+    HOUSE_DESIGN, HOUSE_POLL_WEIGHT, HOUSE_TERMS, SENATE_PREMIUM = house_design, house_poll_weight, tuple(house_terms), senate_premium
+    step_a = (HOUSE_DESIGN, HOUSE_POLL_WEIGHT, HOUSE_TERMS, SENATE_PREMIUM) != ("committed", "by_n", (), "constant")
+    if not tag and not f2026 and (step_a or seeds != 1 or seed_shift or gov_fb or gov_unpolled or fb_width or tuple(gov_scales) != (1.0, 1.0)
+                                  or (lean, gov_lean, gov_unpolled_sd, ratings_sd) != ("cook", "pres", "robust", "robust")):
+        raise SystemExit("this is not the baseline design: give it a --tag, so that the committed baseline files stay as they are")
+    if not 1 <= seeds <= 50:
+        raise SystemExit("--seeds takes 1 to 50")
     global GOV_LEAN, GOV_FB_FIT, GOV_UNPOLLED_SD, GOV_UNPOLLED, GOV_PRIOR_SD_SCALE, GOV_SD_SCALE, GOV_FB_WIDTH, GOV_RATINGS_SD
     GOV_PRIOR_SD_SCALE, GOV_SD_SCALE = gov_scales
     GOV_LEAN, GOV_FB_FIT, GOV_UNPOLLED_SD, GOV_UNPOLLED = gov_lean, gov_fb != "forecast", gov_unpolled_sd, gov_unpolled
@@ -1124,7 +1328,8 @@ def main(tag=None, seed_shift=0, lean="cook", gov_lean="pres", gov_fb=None, gov_
     if jp is None:
         print(f"data/raw/jacobson/*/{JACOBSON} is not on this machine (it is not in the repo): the House starts in 2006 and is "
               f"scored from 2012, so the House scores will not match BACKTEST.md.")
-    sen_u, hh, fund = senate_universe(r), house_universe(jacobson_raw() if jp else None, lean), fundamentals_table()
+    jac = jacobson_raw() if jp else None
+    sen_u, hh, fund = senate_universe(r), house_universe(jac, lean), fundamentals_table()
     gov_u = governor_universe()
     r = link_senate(r, sen_u)
     vote = pd.read_csv(ROOT / "data/interim/house_national_vote.csv").set_index("year").two_party_margin_D
@@ -1134,17 +1339,28 @@ def main(tag=None, seed_shift=0, lean="cook", gov_lean="pres", gov_fb=None, gov_
     if f2026:
         return forecast_2026(r, sen_u, hh, fund, gov_u, poll_cycles, design, f2026, sfx)
     tw, tw_rows = (threeway_universe() if threeway_check else None), []
-    cyc, tabs, prm = [], [], []
+    cyc, tabs, prm, seats = [], [], [], {v: {} for v in VARIANTS}
+    hist = None
+    if HOUSE_TERMS:
+        import house_terms as HT
+        hist = HT.History(hh, jac, vote)
     for row in cov:
         y = row["cycle"]
         if not row["senate_scored"] or y in HELD_OUT:
             continue
-        p = fit_params(r, sen_u, hh, fund, [c for c in poll_cycles if c < y], gov=gov_u)
+        p = fit_params(r, sen_u, hh, fund, [c for c in poll_cycles if c < y], gov=gov_u, terms=(hist, y))
         if not row["house_scored"]:
             p = {k: v for k, v in p.items() if not k.startswith("h_")}
         res = {}
         for i, v in enumerate(VARIANTS):
-            res[v], t = forecast_cycle(y, v, p, r, sen_u, hh, fund, seed=y * 10 + i + 100000 * seed_shift, gov_u=gov_u)
+            runs = [forecast_cycle(y, v, p, r, sen_u, hh, fund, seed=y * 10 + i + 100000 * seed_shift + 1000 * k, gov_u=gov_u, seat_crps=step_a or seeds > 1)
+                    for k in range(seeds)]
+            res[v], t = runs[0]
+            for k, (_, tk) in enumerate(runs[1:], 2):
+                t = t.assign(**{f"{c}_s{k}": tk[c].values for c in ("p_dem", "q10", "q90")})
+            if step_a or seeds > 1:
+                seats[v][y] = {ch: {"pit": [a[ch]["seats_pit"] for a, _ in runs], "mean": [a[ch]["seats_mean"] for a, _ in runs],
+                                    **{q: [a[ch]["crps"][q] for a, _ in runs] for q in res[v][ch]["crps"]}} for ch in CHAMBERS if ch in res[v]}
             tabs.append(t)
             if tw is not None and v == "polls_fundamentals":
                 tw_rows += threeway_check_cycle(y, p, r, res[v]["national"], tw, seed=y * 10 + i + 7_000_000)
@@ -1162,13 +1378,21 @@ def main(tag=None, seed_shift=0, lean="cook", gov_lean="pres", gov_fb=None, gov_
         races[held].round(4).to_csv(jp.parent / f"backtest_asof{sfx}_races_jacobson.csv", index=False)
     pd.DataFrame(prm).round(4).to_csv(OUT / f"backtest_asof{sfx}_params.csv", index=False)
     summ = summarize(races, cyc)
+    # the frozen forecast's sample, whatever the design
+    hp = hh[hh.source == "house_history"] if HOUSE_DESIGN == "committed" else house_history_universe().assign(nat=lambda x: x.year.map(vote))
     out = {"min_prior_cycles": MIN_PRIOR, "nsim": NSIM, "clip": CLIP, "competitive_band": COMP, "held_out": list(HELD_OUT),
            "house_districts": {"2006 on": "data/interim/house_history.csv (Cook PVI)",
                                "1998-2004": None if jp is None else {"source": "Gary Jacobson, House elections file (not in the repo)", "file": JACOBSON,
                                                                      "received": jp.parent.name, "sha256": hashlib.sha256(jp.read_bytes()).hexdigest()},
                                "lean_2006_on": lean},
            "governor_lean": gov_lean, "governor_unpolled_sd": gov_unpolled_sd, "governor_unpolled": gov_unpolled, "governor_prior_sd_scale": GOV_PRIOR_SD_SCALE, "governor_sd_scale": GOV_SD_SCALE, "governor_poll_fallback": {"days": list(FALLBACK_DAYS), "used_in": gov_fb} if gov_fb else None,
-           "coverage": cov, "wayback_check": wayback_check(r), "parity": parity(r, sen_u, hh[hh.source == "house_history"], fund), "parity_governor": parity_governor(), "scores": summ}
+           "coverage": cov, "wayback_check": wayback_check(r), "parity": parity(r, sen_u, hp, fund), "parity_governor": parity_governor(), "scores": summ}
+    if step_a or seeds > 1:
+        opts = {"house_design": HOUSE_DESIGN, "house_poll_weight": HOUSE_POLL_WEIGHT, "house_terms": list(HOUSE_TERMS), "senate_premium": SENATE_PREMIUM, "seeds": seeds}
+        out["step_a"] = opts
+        (OUT / f"backtest_asof{sfx}_seats.json").write_text(json.dumps({"about": "by version, cycle and seed: CRPS of the seat total and, for the House, its mean over "
+            "states with two or more modelled districts and over Census regions; the result's position in the simulated total (pit); the mean total",
+            "options": opts, "nsim": NSIM, "scores": seats}, indent=1, default=float))
     (OUT / f"backtest_asof{sfx}.json").write_text(json.dumps(out, indent=1, default=float))
     for v in VARIANTS:
         for ch in CHAMBERS:
@@ -1196,15 +1420,21 @@ if __name__ == "__main__":
     ap.add_argument("--gov-fb-width", action="store_true"); ap.add_argument("--gov-ratings-sd", choices=("robust", "rms"), default="robust")
     ap.add_argument("--threeway-check", action="store_true")
     ap.add_argument("--gov-design", choices=tuple(DESIGNS), help="the frozen governor design (GV-4); sets the governor options above")
+    ap.add_argument("--house-design", choices=("committed", "repaired"), default="committed"); ap.add_argument("--house-poll-weight", choices=("by_n", "fitted"), default="by_n")
+    ap.add_argument("--house-terms", default="", help="house_terms.py's terms, by name, comma-separated and in order")
+    ap.add_argument("--senate-premium", choices=("constant", "window4"), default="constant"); ap.add_argument("--seeds", type=int, default=1)
+    ap.add_argument("--bar", type=float, choices=(1.0, 1.5), default=1.0, help="with --compare: rule 1's bar, in SDs over redrawn cycles")
+    ap.add_argument("--rule1", choices=("logloss", "margin", "harm"), default="logloss", help="with --compare: rule 1 (and rule 2's count) on log loss or on squared margin error, or the no-harm rule")
     ap.add_argument("--forecast-2026", choices=("snapshot", "final"), help="write the 2026 governor forecast only; the generic-ballot source")
     a = ap.parse_args()
     if a.gov_design:
         for k, v in DESIGNS[a.gov_design].items():
             setattr(a, k, v)
     if a.compare:
-        compare(a.compare, a.against)
+        compare(a.compare, a.against, a.bar, a.rule1)
     else:
         with warnings.catch_warnings():
             warnings.simplefilter("ignore", RuntimeWarning)     # empty region cells in the first cycles
             main(a.tag, a.seed_shift, a.house_lean, a.gov_lean, a.gov_poll_fallback, a.gov_unpolled_sd, a.gov_unpolled, (a.gov_prior_sd_scale, a.gov_sd_scale),
-                 a.gov_fb_width, a.gov_ratings_sd, a.threeway_check, a.forecast_2026, bool(a.gov_design))
+                 a.gov_fb_width, a.gov_ratings_sd, a.threeway_check, a.forecast_2026, bool(a.gov_design),
+                 a.house_design, a.house_poll_weight, tuple(x for x in a.house_terms.split(",") if x), a.senate_premium, a.seeds)
