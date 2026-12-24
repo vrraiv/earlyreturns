@@ -1443,7 +1443,7 @@ Read once, after the correction was committed. **C1 passes and goes in.** The ga
 
 | 2004 | 2006 | 2008 | 2010 | 2012 | 2014 | 2016 | 2018 | 2020 | 2022 | 2024 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| +0.01 | +0.04 | 0.00 | +0.01 | -0.05 | +0.13 | +0.10 | +0.13 | +0.04 | +0.07 | +0.11 |
+| +0.01 | +0.04 | 0.00 | +0.01 | -0.05 | +0.13 | +0.10 | +0.13 | +0.04 | +0.06 | +0.11 |
 
 2012 is still worse. The gain is largest from 2014, as it was on the first score. The other figures are those reported above: log loss falls by 0.0017, which takes back about two fifths of what the House-wide error cost, and expected upsets fall from 256 to 205, where 182 occurred.
 
@@ -1498,10 +1498,13 @@ The shortlist had a normal shape for C2. A fitted one takes its place. It become
 | Normal, with 1% of districts missing by 3.6 SDs | 90% | 49% | 75%, 80%, 81% |
 | Normal, with spreads that differ between districts | 74% | 20% | 76%, 80%, 82% |
 
-*Share of 800 simulated histories in which the shape gains more than one standard deviation and is better in 8 of 11 cycles. The shape was fitted on 650 districts in each.*
+*Share of 800 simulated histories in which the shape gains more than one standard deviation and is better in 8 of 11 cycles. The shape was fitted on 650 districts in each, where the real fit has about 390. With 390, the pass rate at 5 and 8 degrees of freedom is 8 to 12% and 61 to 68%.*
 
 **The score** is the log density of each competitive district's miss less the cycle's mean miss, with each model scored under its own shape and the same spread. This is the score that C1 was first given. There it was wrong, because it held a shape that may not be right while the spread was being judged. Here the shape is what is judged, and the log
 density of a forecast is highest on average for the true distribution.
+
+*Two limits of this score, added after a review by a Neon agent and before the run.* First, it judges the shape well only if the spread is about right. With normal misses, a pass falls from 98% to 65% of the time when the spread is 10% too wide and to 3% at 20%, so a failure could also mean a spread that is still too wide. The reverse
+error is smaller: with a true t of 4 degrees of freedom, C2 passes about 5% of the time or less at any spread within 20%. Second, the score gives the shape to the whole spread, although the regional part of it, 3 to 16% of the variance, is normal in the simulation. That flatters C2 slightly, so a pass close to the bar should be read with care.
 
 **Rules.** The change is compared with the model after the region layer (`backtest_asof_b2_on_c1*`), over the same five seeds.
 

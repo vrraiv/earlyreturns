@@ -652,6 +652,13 @@ def check_l(f, terms):
     fit1 = lambda v: np.median([1 / HW.tails((d := made(v)), [2010, 2012, 2014, 2016], np.zeros(len(d))) for _ in range(80)])  # noqa: E731
     a, b, c = fit1(5), fit1(10), fit1(None)
     say(abs(a - 0.2) < 0.04 and abs(b - 0.1) < 0.035 and c < 0.03, f"planted shapes of 5, 10 and normal come back as {1 / a:.1f}, {1 / b:.1f} and {1 / max(c, 1e-6):.0f} degrees of freedom")
+    d = made(None)
+    o = rng.standard_t(2.5, len(d)) * 8                                         # A1's points, wild, and wild districts outside the band
+    far = pd.DataFrame({"year": np.repeat([2012, 2014, 2016], 40), "lean2": np.tile([-60.0, 60.0], 60), "inc": 0})
+    far["margin"] = far.lean2 + rng.standard_t(2.5, 120) * 15
+    d2, o2 = pd.concat([d.assign(margin=d.margin + o), far], ignore_index=True), np.r_[o, np.zeros(120)]
+    yrs = [2010, 2012, 2014, 2016]
+    say(HW.tails(d2, yrs, o2) > 25 and HW.tails(d2, yrs, 0 * o2) < 6 and HW.tails(d2, yrs, o2, 1000.0) < 25, "the shape leaves out A1's points and the districts outside the band")
     z = rng.normal(0, 1, 7)
     say(np.allclose(HW.log_t(z, 5), stats.t.logpdf(z, 5, scale=np.sqrt(3 / 5))) and np.allclose(HW.log_t(z, 1e6), stats.norm.logpdf(z), atol=1e-4), "the density is a t with an SD of 1, normal in the limit")
     f = repaired(f)
@@ -673,6 +680,10 @@ def check_l(f, terms):
     p = dict(df_t=4.0, sigma_region=0.0, sigma_lean_slope=0.0, sd_nat_senate=3.0, h_g_nat=0.0)
     with patched(NSIM=400_000):
         o = [B.simulate(np.random.default_rng(5), {**p, **q}, sen, hou, 2.9, True)["house"][:, 0] for q in ({}, {"h_df": 10.0}, {"h_df": 1e6})]
+    pol, q = hou.assign(w_spread=1.0, sd_race=0.01), {**p, "h_sd_D": 5.0, "h_rho_D": 0.0}
+    with patched(NSIM=200_000):
+        m = [B.simulate(np.random.default_rng(5), {**q, **k}, sen, pol, 2.9, True, np.random.default_rng(6), 4.0)["house"][:, 0] for k in ({}, {"h_df": 1e6})]
+    say(np.abs(m[0] - m[1]).max() < 1, "the error that district polls share keeps its shape")
     q80 = lambda v: 6 * stats.t.ppf(0.9, v) * np.sqrt((v - 2) / v)  # noqa: E731
     say(all(abs(np.percentile(m, 90) - q80(v)) < 0.06 for m, v in zip(o, (4, 10, 1e6))) and all(abs(m.std() - 6) < 0.05 for m in o[1:]), f"draws: the same SD, and an 80% range that widens from {np.percentile(o[0], 90):.2f} to {np.percentile(o[1], 90):.2f} and {np.percentile(o[2], 90):.2f} points")
     for y in (2004, 2012, 2024):
