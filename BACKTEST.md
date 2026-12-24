@@ -1381,7 +1381,7 @@ A region layer that fails is "not shown", and the House then has none. Normal ta
 
 ### Results: the spread, the regions and the states (C1, B2, B3), 2026-12-24
 
-Each was run once, after the rules and the code were committed and reviewed. **None passes.** C1 failed, so by the rules the two layers were tested on the five-cycle spread. The model stays as it was after CM-12, and 2026 has not been scored.
+Each was run once, after the rules and the code were committed and reviewed. **None passed when run.** C1's score had a fault, and with the corrected one it passes (next sections). C1 failed here, so by the rules the two layers were tested on the five-cycle spread. 2026 has not been scored.
 
 | Change | Gain in its score (SD) | In SDs | Cycles better | Log loss | CRPS gain, House total (SD) | In 80% range | Result |
 |---|---|---|---|---|---|---|---|
@@ -1436,3 +1436,20 @@ Its expected value is highest at $s_i = \sigma_i$ whatever the shape of the miss
 
 **What is known already.** C1's forecasts have been compared on everything but this score. All its limits on harm were met: log loss fell by 0.0017, the CRPS of the House total improved by 0.03 seats, 76.0% of competitive districts fall inside the 80% range, and the seat spread is 0.262. The verdict therefore rests on the new score alone. If it
 passes, C1 goes in, and the tails (C2) are tested after it under rules of their own. If it fails, C1 stays out, and no other score is tried.
+
+### Results: C1 with the corrected score, 2026-12-24
+
+Read once, after the correction was committed. **C1 passes and goes in.** The gain is 0.054 for each district (SD 0.018), or 3.0 standard deviations where 1 was needed, and the three-cycle spread is better in 9 of 11 cycles, where 8 were needed.
+
+| 2004 | 2006 | 2008 | 2010 | 2012 | 2014 | 2016 | 2018 | 2020 | 2022 | 2024 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| +0.01 | +0.04 | 0.00 | +0.01 | -0.05 | +0.13 | +0.10 | +0.13 | +0.04 | +0.07 | +0.11 |
+
+2012 is still worse. The gain is largest from 2014, as it was on the first score. The other figures are those reported above: log loss falls by 0.0017, which takes back about two fifths of what the House-wide error cost, and expected upsets fall from 256 to 205, where 182 occurred.
+
+Two points follow.
+
+- **Coverage is near its floor.** 76.0% of competitive districts fall inside the 80% range, where 75% is the least allowed. The simulation still gives districts a t, whose 80% range is narrow for its SD. That is the question of the tails, C2.
+- **The region and state layers were tested on the five-cycle spread,** since C1 had failed when they ran. The rules ask for them on the model after C1. That test has not been run.
+
+`backtest_asof_c1_spread*` is the reference from here.
