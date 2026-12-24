@@ -1531,3 +1531,43 @@ Run once, after the rules and the code were committed and reviewed. **C2 fails, 
 By the review's warning, a failure could also mean a spread that is still too wide. The coverage points the other way, since a spread that is too wide would hold too many districts and not too few.
 
 This ends the changes to the House. The model keeps the last result against par, the corrected poll weight, the House-wide error, the three-cycle spread and the region layer, in `backtest_asof_b2_on_c1*`.
+
+### The Senate's own shared error, the whole set, and 2026 (B4, CM-3; the end of steps A to C), written 2026-12-24
+
+*Agreed by the owner on December 24, 2026, before the comparisons below were run.*
+
+#### B4: closed without a run
+
+The shortlist had a small error, about 1.5 points, that Senate races share with one another and not with the House. The Senate's whole shared error is already in the model: its SD, $\sigma_S$, is fitted on the mean miss of statewide polls, at 2.3 to 3.3 points. B4 would only say how much of it the House does not share:
+
+```math
+\sigma_S\, z \;\longrightarrow\; \sqrt{\sigma_S^2 - 1.5^2}\; z + 1.5\, u ,
+```
+
+with $z$ the national draw that both chambers share and $u$ one that is the Senate's alone. At $\sigma_S = 3.2$, the shared part goes from 3.2 to 2.8 points. No race and no seat total changes, only how the two chambers move together. There are two reasons not to test it.
+
+- **Eleven cycles cannot show it.** The score that could see it is the joint density of the two chambers' mean misses. In simulated elections it passes a bar of one standard deviation 17% of the time if the error exists and 10% if it does not. At a bar of 1.5 the figures are 6% and 3%.
+- **It would hardly matter.** The House's own errors (C, the regions and the polling miss) have already brought the implied correlation of the chambers' mean misses to 0.42. History gives 0.48 over 13 cycles, with a 95% interval from -0.10 to 0.81. B4 would make it 0.35. With the parameters of 2024, the chance that both chambers land
+  above their medians goes from 22.8% to 22.0%.
+
+It is closed as "cannot be tested", not as wrong. CM-8, which draws all offices together for 2028, sets the correlation between chambers and can return to it.
+
+#### The whole set against the original model
+
+SC-5's rule asks for this at the end: the whole set must show no harm. The set is the model of `backtest_asof_b2_on_c1*`. The original is the harness's default design, run again at five seeds so that both sides have the same scores. The limits are:
+
+1. **House:** log loss on competitive districts up by no more than 0.005, the CRPS of the seat total no worse by more than one standard deviation over redrawn cycles, the share inside the 80% range within 75% to 85%, and the seat spread no more than 0.02 further from 0.25.
+2. **Senate:** the same limits. One is already known to be broken: the seat spread moved by 0.022 with the fitted premium (A5), which the owner adopted as an exception. That exception stands and is not judged again.
+3. **Governors:** no change, since nothing in the set touches them.
+
+The gain in squared margin error, the winners called, the 80% seat ranges and the upset counts are reported beside them. Most parts of this comparison are known from the single steps, so it is a check on their sum and not a new test. If the House shows harm, nothing is adopted until the owner has decided.
+
+#### 2026, once
+
+The original and the final design each make the 2026 forecast through `backtest_2026.py`, with every parameter fitted on earlier cycles, and both are scored on the settled margins. The original's 2026 scores are already published: a log loss of 0.513 on 131 competitive districts and 0.347 on 16 Senate races.
+
+- **Reported:** log loss, Brier score, squared margin error, winners called, coverage and the seat total's CRPS and 80% range, for both chambers, on the original's competitive races.
+- **Nothing is retuned after it.** One cycle cannot confirm or reject a set of changes. A worse result in 2026 is a decision for the plan, as the adoption rule says.
+- **2026 is not blind.** Several ideas came from it, and three districts that missed by 25 to 29 points are known to weigh on its spread. Two parts were found to do worse or better there beforehand: a House-wide error would have helped, since the House missed by 3 points beyond the national error, and the narrower spread will suffer from those
+  three districts.
+- **The code** is checked first on the forecast alone, which reads no result: the original design has to give the committed 2026 forecast to the last digit.
