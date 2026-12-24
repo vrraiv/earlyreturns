@@ -1035,3 +1035,153 @@ Each script has a `selftest`, and neither self-test reads a 2026 governor result
     stops the run.
 
 In order: fill in the table as states certify, then run `collect`, then the score, once.
+
+### Step A of the 2026 brainstorm: two repairs and five changes to expected margins (SC-6), written 2026-12-23 before any run
+
+*Approved by the owner on December 23, 2026, after a design review by a Neon agent, and before any of these changes was scored. The decisions behind it are in `src/postmortem/SC6_DECISIONS.md`.*
+
+**Repairs to the harness.** These two are made first, and the baseline is rerun and recorded with them. They are options of the script (`--house-design repaired`), and the
+committed baseline files stay as they are, since SC-7, the 1954 to 2004 tests and the site's fit charts read them. The repaired baseline has files of its own, and every candidate is compared with it.
+
+- **R1, Minnesota:** `house_history.csv` does not read "DFL" as Democratic. The state's seats are therefore missing from the district fit, and in 41 past elections a Democratic incumbent there was forecast
+  as an open seat. The repair counts both. The published 2026 forecast took its incumbents from another file and had them right.
+- **R2, the national error in polled districts:** With $w_i$ the weight on polls, $g$ the loading, $H$ the error on the national environment and $D$ the miss that district polls share in a cycle, the shared part of a
+  district's error becomes
+
+```math
+g H \;\longrightarrow\; (1 - w_i)\, g H + w_i D .
+```
+
+  The environment enters a polled district only through its prior, so its error should as well. An unpolled district keeps $gH$ in full. With $g = 0.78$, an SD of 2.9 for $H$ and $w_i = 0.6$, the first term's SD falls from 2.3 to
+  0.9 points. The second term is there because district polls can also miss together, and it follows the governor model: the SD of $D$ is the root mean square of the polled districts' mean miss by cycle, less its sampling noise,
+  over earlier cycles with five or more polled districts. Its correlation with the generic ballot's miss comes from the same means, with the same noise taken out. It is scaled by the ratio of the SD of $H$ to that of the generic ballot's miss, since the fundamentals' error is
+  taken as independent of the polls. With fewer than three such cycles, $D$ takes the generic ballot's SD and no correlation. Since $D$ already holds the House-wide miss that polls do not see, a House-wide error added in step B enters a polled district at
+  $(1 - w_i)$.
+
+**What the five changes have in common.** Each is scored on the polls-and-fundamentals version by the rule above ("Changes from the 2026 brainstorm"), with 20,000 draws at five seeds. The House changes are taken in the order A1 to
+A4, each on top of those already adopted. A5 concerns the Senate alone and does not wait for them. Three points hold for all five.
+
+- **Only expected margins move.** Every race keeps the spread that the repaired baseline gives it, polled races included, since the spread is step C's. The weight on district polls is refitted after each change, because it depends on the prior.
+- **Which cycles count.** Some changes cannot act in every cycle. For the House, rule 2 counts only cycles in which a change moves the expected margin of at least 20 competitive districts by 0.1 points or more, and asks for a gain in two thirds of them,
+  rounded up. For the Senate it counts all 11. Rule 1 pools all 11 cycles in both.
+- **2026** is scored once, after step C, and not after each change.
+
+**The score for these five changes.** Rule 1 asks for a gain in log loss, which sees only who won. In simulated histories a change with a real effect would seldom pass it, as the table below shows. For changes to expected margins, rule 1 therefore uses
+the squared margin error on the same competitive races:
+
+```math
+\text{gain}_y = \sum_i \left[ (m_i - \mu_i^{\text{base}})^2 - (m_i - \mu_i^{\text{new}})^2 \right]
+```
+
+Here $m_i$ is the result and $\mu_i$ the expected margin. If a race forecast at +4 ends at +9, moving the forecast to +6 gains $25 - 9 = 16$, although the call is the same. The pooled gain has to exceed the change's bar in standard deviations over redrawn cycles, log loss
+may not rise by more than 0.005, the same limit that rule 4 sets for other offices, and rule 2 counts cycles by the same score. Rules 3 and 4 stand. The number of winners called is reported beside it.
+
+| Simulated effect | Passes on log loss | Passes on margin error |
+|---|---|---|
+| A1, prior moves by 2.5 points (SD) | 16% | 51% |
+| A1, by 3.5 | 45% | 72% |
+| A3, tilts of 1.5 points (SD) | 13% | 22% |
+| A3, tilts of 2 | 24% | 34% |
+| A4, signal of 1.3 points (SD) | 3% | 25% |
+| A4, signal of 2 | 23% | 50% |
+| A5, premium 2.4 points higher | 1% | 6% |
+| A5, premium 9 points higher | 13% | 15% |
+| No effect, any of the four | 0% | 1 to 7% |
+
+*2,000 simulated histories each, built on the committed baseline's forecasts and poll counts, with a House-wide error of 2.4 points. No result was read. A2 was not simulated.*
+
+Even so, a real effect would often fail. A failure is therefore recorded as "not shown", and the change stays out for 2028 unless new data arrives.
+
+**A1. Last result against par.** Bar: 1 standard deviation.
+
+```math
+\text{prior}_{i,y} \mathrel{+}= \rho_y \, o_{i,y-2}
+```
+
+Here $o_{i,y-2}$ is the district's own error two years before, net of its state's mean error. The coefficient $\rho_y$ is the least-squares slope through zero of $e_{i,t}$ on $o_{i,t-2}$, over
+districts within 20 points of even in cycles $t$ from 1998 to $y - 2$. The error $e_{i,t}$ is net of the mean over those districts, so that the national miss does not enter. Both errors are measured against the prior fitted on the four usable cycles before their own, with the real national margin known, as in test T5; Jacobson's file supplies the cycles before 1998. It applies to returning incumbents who also ran as incumbents and won the last time, on unchanged lines. With $\rho = 0.35$, a member who ran 10 points ahead of
+par is expected to run 3.5 points ahead, and one who ran 4 behind is expected to run 1.4 behind.
+
+**A2. Weight on district polls.** Bar: 1.5 standard deviations. The published weight averaged 0.41 in 2026 for three reasons.
+
+- **Cycles:** The frozen fit used 2018 and 2022 alone and gave 0.46. The same polls give 0.63 over 2006 to 2022.
+- **Window:** It used 60 days of polls. On the final 21 days, 2018 and 2022 give 0.58.
+- **Double counting:** The fitted weight comes from poll averages as they are, so the poll error it implies, $\sigma_p = \sigma_d \sqrt{(1 - w)/w}$, already holds their sampling noise. The forecast then adds that noise again:
+
+```math
+w_i = \frac{\sigma_d^2}{\sigma_d^2 + \sigma_p^2 + s_i^2 / n_i}, \qquad s_i \ge 4 .
+```
+
+The harness never had the first two. The candidate removes the third, $s_i^2 / n_i$, so that every polled district gets the fitted weight. As of 2024, with $\sigma_d = 8.2$ and $\sigma_p = 5.8$, a district with one poll goes from 0.58 to 0.67 and one
+with four from 0.64 to 0.67. This is not a weight that rises with the number of polls, which was closed in November 2026. It removes the small rise that is there now. Only polled districts move, so 2004 and 2016, with 15 polled competitive districts each,
+will not count under rule 2.
+
+**A3. Lasting regional tilts.** Bar: 1.5. For each earlier cycle $t$ from 1998, the margin, with the terms already adopted taken out, is regressed on lean, incumbency and region:
+
+```math
+m_{i,t} = a_t + b_t \, \text{lean}_i + p_t \, \text{inc}_i + \delta_{r(i),t} + u_{i,t}, \qquad \delta_{r,y} = \text{mean over } t < y \text{ of } \delta_{r,t} .
+```
+
+The regional terms average zero over districts, and each cycle counts once. What is added to the prior is the part of $\delta_{r,y}$ that lean and incumbency do not already account for in the target cycle, so the model's own slopes stay valid. All four Census regions have one, not only the two whose tilt was seen. A region that ran 3, 1 and 2 points ahead in three cycles gets +2.
+
+**A4. District demographics.** Bar: 1.5. The regions in that regression are replaced by five traits, with one slope each over all earlier cycles together and with lean and incumbency still free in each cycle: the Latino and white shares of citizens, the share with a degree, the share aged 65 and over, and the rural share.
+As in A3, only the part of the traits that lean and incumbency do not account for is added. Each trait is standardized within its cycle, so the average over all modelled districts does not move and the 2026 figures, which come from another survey, stay comparable. Where the survey withheld a citizen share, the share of the whole population stands in. The traits
+begin in 2006, and three cycles are needed for a fit, so this change can act from 2012 only. One reason for doubt is known: the slope on the Latino share has changed sign from cycle to cycle.
+If A3 is adopted first, it takes over part of the traits' effect, so a failure of A4 then says that the traits show nothing beyond region.
+
+**A5. The Senate incumbency premium.** Bar: in unless harm. The constant of 2.0 in the Senate prior becomes $\pi_y$, from
+
+```math
+\text{margin}_{i,t} - \text{lean}_{i,t} = \alpha_t + \pi_y \, \text{inc}_{i,t}
+```
+
+over every race of the last four cycles, the window that the House model uses for its own premium. The slope on lean stays at 1. The weight on Senate polls is fitted on a prior with no incumbency term, now as in the baseline, and is left alone. For a race with a poll weight of 0.85, a premium of 4.4 in place of 2.0 moves the forecast by 0.4 points; without polls it moves it by 2.4.
+
+The premium was far larger before 2014, at about 13 points for 2006 to 2012, so the early cycles would decide a test that is meant for 2028. The simulated chance of passing is also low at any size. A5 is therefore treated as replacing a number that was assumed
+with one that is estimated: it goes in unless the backtest shows harm, which means a mean loss above one standard deviation or log loss up by more than 0.005. The gain from 2014 to 2024 alone is reported and decides nothing.
+
+**A check before the run.** The script is first run on simulated results, to confirm that no forecast reads its own or a later result, that planted effects are recovered and that every race's spread is unchanged.
+
+### Results: step A (SC-6), 2026-12-23
+
+Run once, after the rules and the code were committed. A1 and A2 passed and are adopted. A3 and A4 failed. A5 broke rule 3 by a small amount, and the owner adopted it as an exception, explained below. 2026 has not been scored.
+
+**The repaired baseline.** On the committed baseline's competitive districts, the two repairs lower House log loss by 0.0097. The seat spread moves from 0.296 to 0.334, further from the 0.25 of a calibrated range, likely because polled districts now share less
+error. The miss that district polls share is fitted at 1.0 to 1.5 points as of 2004 to 2012, with a correlation with the generic ballot's miss between -0.42 and 0.25, and at 2.1 to 2.9 points from 2014. The shared errors of step B are aimed at this.
+
+| Change | Compared with | Gain in squared margin error (SD) | Bar, in SDs | Cycles better | Log-loss gain | Winners called | Result |
+|---|---|---|---|---|---|---|---|
+| A1, last result against par | Repaired | +6.61 (3.50) | 1 | 7 of 10, 7 needed | +0.0034 | 708 to 705 of 870 | **Pass** |
+| A2, weight on district polls | A1 | +0.63 (0.30) | 1.5 | 6 of 9, 6 needed | +0.0042 | 744 to 749 of 912 | **Pass** |
+| A3, regional tilts | A1 and A2 | +1.18 (1.22) | 1.5 | 6 of 11, 8 needed | +0.0010 | 757 to 754 of 921 | Fail |
+| A4, demographics | A1 and A2 | +0.17 (1.40) | 1.5 | 3 of 7, 5 needed | -0.0030 | 757 to 752 of 921 | Fail |
+| A5, Senate premium | Repaired | +33.1 (21.6) | No harm | Does not apply | +0.0167 | 140 to 139 of 158 | Rule 3 broken, adopted by exception |
+
+The original rule 1 also asks for the gain to hold without the first cycle. The squared-margin form does not include that check, but both passes would meet it.
+
+There are three points to keep in mind about the passes.
+
+- **The gains are mostly old.** From 2014 to 2024 alone, A1 gains 0.93 (SD 0.95) and A2 gains 0.13 (SD 0.24). A2 makes the margin error slightly worse in each of 2020, 2022 and 2024. Without 2004, A1 still gains 1.8 standard deviations; without 2004 to 2008, it gains 0.8.
+- **Both have exactly the number of cycles they needed.** A1 counts ten cycles, more than the seven in which it can act on 20 competitive districts directly, since the refitted poll weight also moves polled districts. On those seven it is better in 5, and 5 would be needed.
+- **Together they would miss rule 2.** Against the repaired baseline, A1 and A2 are better in 6 of 10 counted cycles, where 7 would be needed, with a gain of 7.27 (SD 3.51). The rules take the changes one at a time, so this comparison decides nothing.
+
+A failure means "not shown". A3 and A4 stay out for 2028 unless new data arrives.
+
+**The exception for A5.** Rule 3 allows the seat spread to move 0.02 further from 0.25, and it moved 0.022, from 0.259 to 0.282 over the five seeds. By the rules as the code applied them, set before the run, A5 therefore fails. The owner adopted it on December 23, 2026, after seeing the result, for two reasons: the
+breach is small, and the limit is itself uncertain. The change in the seat spread has a standard deviation of 0.016 over redrawn cycles, and about half of it comes from 2004 and most of the rest from 2008. Without 2004 it is 0.012, inside the limit. The other scores improved: margin error, log loss, and the seat total's CRPS, by 0.04 seats (SD 0.05).
+The text of A5 also defined harm without naming rule 3, while the shared rules kept it. The fitted premium falls from 19.5 points as of 2004 to 4.2 as of 2024, against the 2.0 assumed before. From 2014 to 2024 alone the gain is 0.76 (SD 0.75).
+
+**The model after step A.** `--house-design repaired --house-terms par --house-poll-weight fitted --senate-premium window4 --seeds 5`, in `backtest_asof_step_a*`. It is the reference for step B.
+
+| Polls and fundamentals, competitive races | Races | Log loss | Margin RMSE | In 80% range | Seat spread |
+|---|---|---|---|---|---|
+| House, committed | 874 | 0.431 | 9.30 | 80% | 0.296 |
+| House, repaired | 870 | 0.423 | 8.98 | 80% | 0.334 |
+| House, after step A | 921 | 0.409 | 8.54 | 81% | 0.332 |
+| Senate, committed and repaired | 158 | 0.282 | 8.29 | 82% | 0.258 |
+| Senate, after step A | 147 | 0.295 | 6.27 | 82% | 0.281 |
+
+Each row is the first seed's, scored on its own competitive races, so the rows are not like for like. In the Senate, log loss looks worse here because easier races left the set; on the same 158 races it falls by 0.0167. The House count fell inside its 80% range in 7 of 11 cycles on two seeds and in 6 on three, with 2008 at the edge, against 7 on every seed for the repaired baseline.
+
+**Files.** The comparisons are in `backtest_asof_<change>_vs_<reference>.json`. With A1 in the prior, a 2006 forecast holds the district's 2004 error, from which the lean in Jacobson's file could be worked back out. The 2006 district rows are therefore kept beside his file,
+with those of 2004, and the race files of the single changes are not committed.
