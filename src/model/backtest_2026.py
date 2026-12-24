@@ -228,7 +228,8 @@ def main(score, design="original"):
             print(name, {ch: [round(float(np.mean([r[ch][q] for r in runs])), 1) for q in ("seats_p10", "seats_mean", "seats_p90")] for ch in ("house", "senate")},
                   {q: round(p[q], 2) for q in ("h_sd_district", "h_sd_district_3", "h_sd_C", "h_sd_R", "h_sd_D", "s_premium", "h_poll_w") if q in p})
         if score:
-            res = {"about": "2026, once: the original design and the model after steps A to C, scored on the original's competitive races (SC-6)", "dropped": dropped, "scores": score_both(out)}
+            res = {"about": "2026, once: the original design and the model after steps A to C, scored on the original's competitive races (SC-6)", "dropped": dropped, "scores": score_both(out),
+                   "params": {name: {k: v for k, v in p.items() if not k.startswith("_")} for name, (p, _, _) in out.items()}}
             (B.OUT / "backtest_asof_2026_final.json").write_text(json.dumps(res, indent=1, default=float))
             n.round(4).to_csv(B.OUT / "backtest_asof_2026_final_races.csv", index=False)
             print(json.dumps(res["scores"], indent=1, default=float))

@@ -1578,16 +1578,16 @@ The original and the final design each make the 2026 forecast through `backtest_
 
 | Competitive races, on the original's set | House, original | House, final | Senate, original | Senate, final |
 |---|---|---|---|---|
-| Log loss | 0.431 | 0.416 | 0.282 | 0.265 |
+| Log loss | 0.430 | 0.416 | 0.282 | 0.266 |
 | Gain in squared margin error (SD) | | +13.5 (5.0) | | +33.1 (21.6) |
 | Winners called | 703 of 874 | 714 of 874 | 140 of 158 | 139 of 158 |
 | Inside the 80% range | 80.3% | 76.8% | 81.5% | 83.5% |
 | Seat spread | 0.298 | 0.255 | 0.259 | 0.282 |
 | CRPS of the seat total | 6.77 | 6.85 | 1.10 | 1.06 |
-| Seat count in its 80% range | 7 of 11 | 8 of 11 | 8 of 11 | 9 of 11 |
+| Seat count in its 80% range, by its position in the simulated total | 7 of 11 | 8 of 11 | 8 of 11 | 9 of 11 |
 
 - **The House gains on single districts.** Log loss falls by 0.015 (SD 0.009), better in 8 of 11 cycles, and the expected margins gain 2.7 standard deviations, in 9 of 11. From 2014 to 2024 alone the margins gain 1.4 standard deviations, and 411 winners are called, up from 400, of 481.
-- **The seat total does not gain.** Its CRPS is worse by 0.07 seats (SD 0.16), which is within chance. The two repairs had cost it 0.4 seats, and the House-wide error and the narrower spread earned most of that back. The range is better placed by the seat spread, but 2010 and 2020 stay outside it.
+- **The seat total does not gain.** Its CRPS is worse by 0.07 seats (SD 0.16), which is within chance. The two repairs had cost it 0.4 seats, and the House-wide error and the narrower spread earned most of that back. The range is better placed by the seat spread, but 2010, 2012 and 2020 stay outside it.
 - **Upsets** are closer to what the model expects: 207 expected and 182 seen, against 239 and 193 before.
 - **2012 and 2020** are the cycles where log loss is clearly worse, by 0.043 and 0.024.
 
@@ -1612,5 +1612,5 @@ Scored once, after the code had reproduced the committed 2026 forecast of the or
 
 - **The House improves on every main score.** Log loss falls by 0.018 and four more winners are called. The seat total's CRPS falls by a fifth, since the range reaches further, but the result is still outside it, by about 3 seats.
 - **The Senate hardly moves.** The fitted premium is 2.9 points as of 2026, against the 2.0 assumed, and most of these races have polls.
-- **The miss itself remains.** Democrats did 6.2 points better than forecast in competitive districts, against 6.6. The polls and the environment produced most of that, and nothing in this set was meant to correct it.
+- **The miss itself remains.** Democrats did 6.2 points better than forecast in competitive districts, against 6.6. In the published forecast, the national error accounted for 3.8 of the 6.4 points by which contested districts were missed (`src/postmortem/LESSONS.md`, lesson 3), and nothing in this set was meant to correct the direction of a miss.
 - **This is one election and it was not blind.** The House-wide error was adopted partly because of what 2026 had shown. The gain agrees with the backtest and does not confirm it.
