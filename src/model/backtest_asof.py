@@ -46,6 +46,10 @@ Run:  python src/model/backtest_asof.py                  the baseline: writes da
                --house-poll-weight fitted (A2: every polled district gets the fitted weight)
                --house-terms a,b,c (A1, A3, A4: points added to the House prior by house_terms.py)
                --senate-premium window4 (A5: the Senate incumbency premium from the last four training cycles)
+      step B (BACKTEST.md, "Step B, first change"):
+               --house-wide plain|link|fade|link,fade (CM-12: a miss that all House districts share, sized by house_wide.py;
+               correlated with the national error, or fading with lean). Centres and the race spread do not move
+               --compare NAME --rule1 crps_harm|crps (the no-harm rule, or the bar, on the CRPS of the House total)
                --seeds N (each cycle fitted once, simulated with N seeds)
                With any of these also: backtest_asof_NAME_seats.json, the CRPS of the seat totals by cycle and seed; with
                seeds, the races file has p_dem, q10 and q90 for each. The scores printed and in the .json are the first seed's.
@@ -180,6 +184,8 @@ HOUSE_DESIGN = "committed"       # "repaired": R1 (Minnesota) and R2 (the nation
 HOUSE_POLL_WEIGHT = "by_n"       # "fitted": A2, no sampling noise on top of the fitted poll error
 HOUSE_TERMS = ()                 # names of house_terms.py's terms, in order (A1, A3, A4)
 SENATE_PREMIUM = "constant"      # "window4": A5
+HOUSE_WIDE = ()                  # CM-12: ("plain",), or "link" and "fade" in any combination
+C_STREAM = 9_050_000             # its own random stream, off the same grid as D_STREAM
 D_MIN_POLLED = 5                 # R2: polled districts a cycle needs to show the district polls' shared miss
 D_STREAM = 8_050_000             # R2's own random stream. Off the 100,000 grid of --seed-shift, as the seeds are (1,000 apart, 50 at most)
 MOVED_PTS, MOVED_N = 0.1, 20     # rule 2 counts a House cycle if this many competitive districts move by this much
@@ -705,6 +711,14 @@ def fit_params(r, sen, hh, fund, train, late_only=True, gov=None, terms=None):
             hp["prior"] += add_terms(p["_h_terms"], hp[["year", "state", "hkey", "lean2", "inc"]].rename(columns={"hkey": "key"}))
             p["h_sd_poll_spread"] = p["h_sd_poll"]
             p["h_poll_w"], p["h_sd_poll"] = house_poll_weight(hp, hf["sd_district"])
+        if HOUSE_WIDE and terms is not False:
+            import house_wide as HW
+            hist, target = terms
+            p["h_sd_C"], p["h_C_cycles"] = HW.size(hist, target)
+            if "link" in HOUSE_WIDE:
+                p["h_rho_C"] = HW.link(hist, target, gen_miss)
+            if "fade" in HOUSE_WIDE:
+                p["h_sd_C"], p["h_L_C"] = HW.fade(hist, target)
         if HOUSE_DESIGN == "repaired":
             p["h_sd_D"], p["h_rho_D"], p["h_D_cycles"] = house_poll_miss(hp, gen_miss, p["sd_nat_generic"])
     # governors
@@ -753,7 +767,7 @@ def poll_table(r, cycle, ts, shift):
                                                    fb=("gov_fb", "all")).reset_index()
 
 
-def simulate(rng, p, sen, hou, sd_nat, do_house, rng_d=None, sd_polls=None):
+def simulate(rng, p, sen, hou, sd_nat, do_house, rng_d=None, sd_polls=None, rng_c=None):
     df = p["df_t"]
     ts = np.sqrt((df - 2) / df)
     z = rng.standard_t(df, NSIM) * ts
@@ -775,6 +789,12 @@ def simulate(rng, p, sen, hou, sd_nat, do_house, rng_d=None, sd_polls=None):
             w, rho = hou.w_spread.values[None, :], p["h_rho_D"] * sd_nat / sd_polls
             D = p["h_sd_D"] * (rho * z + np.sqrt(1 - rho ** 2) * rng_d.standard_t(df, NSIM) * ts)
             nat = (1 - w) * nat + w * D[:, None]
+        if "h_sd_C" in p:
+            # CM-12: C belongs to the prior, so a polled district carries it by 1 - w, as it does H. It moves no other draw
+            import house_wide as HW
+            rho = p.get("h_rho_C", 0.0) * sd_nat / sd_polls
+            C = p["h_sd_C"] * (rho * z + np.sqrt(1 - rho ** 2) * rng_c.standard_normal(NSIM))
+            nat = nat + ((1 - hou.w_spread.values) * (HW.shape(hou.lean2.values, p["h_L_C"]) if "h_L_C" in p else 1.0))[None, :] * C[:, None]
         out["house"] = draw(hou.mu.values, hou.sd_race.values, hou.state.values, hou.lean2.values.astype(float), nat)
     return out
 
@@ -891,7 +911,7 @@ def forecast_cycle(y, variant, p, r, sen_u, hh, fund, seed, gov_u=None, seat_crp
         h["w_spread"] = np.where(h.n > 0, (1 / sd_b ** 2) / (1 / sd_b ** 2 + 1 / p["h_sd_district"] ** 2), 0.0)
         h["sd_race"] = np.where(h.n > 0, 1 / np.sqrt(1 / sd_b ** 2 + 1 / p["h_sd_district"] ** 2), p["h_sd_district"])
         h["lean2"] = h.lean2.fillna(0)
-    sims = simulate(np.random.default_rng(seed), p, s, h, sd_nat, do_house, np.random.default_rng(seed + D_STREAM), sd_polls)
+    sims = simulate(np.random.default_rng(seed), p, s, h, sd_nat, do_house, np.random.default_rng(seed + D_STREAM), sd_polls, np.random.default_rng(seed + C_STREAM))
     gv = None
     if gov_u is not None and "g_const" in p and y in set(gov_u.cycle):
         # its own random stream, so the Senate and House draws are the same with or without governors
@@ -1038,13 +1058,14 @@ def pooled(per):
             "cycles_improved": int((per["sum"] < 0).sum()), "cycles": int(len(per))}
 
 
-def verdict(office, per, counted, cover, spread, others, bar, per_margin=None, harm=False):
+def verdict(office, per, counted, cover, spread, others, bar, per_margin=None, harm=False, seat=None):
     """The adoption rule, rules 1 to 4, for a change aimed at `office`. `per`: by cycle in order, the log-loss gap on
     competitive races (`sum`, negative is better) and the number of races (`size`); `counted`: the cycles rule 2
     counts; `cover` and `spread`: the share inside the 80% range and the seat spread, before and after; `others`: the
     pooled log-loss gap of each other office. With `per_margin`, the same table for the squared margin error, rule 1 takes
     its second form (that gain above the bar, log loss up by no more than 0.005) and rule 2 counts cycles by it. `harm`: the change goes in
-    unless it does harm, which is a mean loss above one SD or log loss up by more than 0.005; rule 2 does not apply."""
+    unless it does harm, which is a mean loss above one SD or log loss up by more than 0.005; rule 2 does not apply.
+    `seat`: (gain, SD) in the CRPS of the seat total, for an error that races share; it takes the place of the squared margin error."""
     ll, late = pooled(per), per.iloc[1:]
     late = -late["sum"].sum() / late["size"].sum()
     if per_margin is None:
@@ -1053,12 +1074,16 @@ def verdict(office, per, counted, cover, spread, others, bar, per_margin=None, h
         m = pooled(per_margin)
         ok = m["gain"] >= -m["sd"] and ll["gain"] >= -0.005 if harm else m["gain"] > bar * m["sd"] and ll["gain"] >= -0.005
         r1 = {"pass": bool(ok), "form": "no harm" if harm else "margin", "gain": m["gain"], "sd": m["sd"], "log_loss_gain": ll["gain"]}
+    if seat is not None:
+        m = {"gain": float(seat[0]), "sd": float(seat[1])}
+        ok = (m["gain"] >= -m["sd"] if harm else m["gain"] > bar * m["sd"]) and ll["gain"] >= -0.005
+        r1 = {"pass": bool(ok), "form": "seat CRPS, " + ("no harm" if harm else "bar"), **m, "log_loss_gain": ll["gain"]}
     c = (per if per_margin is None else per_margin)[np.asarray(counted, bool)]
     better, need = int((c["sum"] < 0).sum()), -(-2 * len(c) // 3)
     (cb, cn), (sb, sn) = cover, spread
     r3 = (0.75 <= cn <= 0.85 or abs(cn - 0.8) <= abs(cb - 0.8)) and abs(sn - 0.25) - abs(sb - 0.25) <= 0.02 + 1e-9
     out = {"rule_1": {**r1, "bar_in_sd": -1.0 if harm else bar},
-           "rule_2": {"pass": None} if office == "governor" or harm else {"pass": bool(len(c) and better >= need), "better": better, "needed": need, "cycles_counted": [int(k) for k in c.index]},
+           "rule_2": {"pass": None} if office == "governor" or harm or seat is not None else {"pass": bool(len(c) and better >= need), "better": better, "needed": need, "cycles_counted": [int(k) for k in c.index]},
            "rule_3": {"pass": bool(r3), "cover80": [float(cb), float(cn)], "seat_spread": [float(sb), float(sn)]},
            "rule_4": {"pass": bool(all(v <= 0.005 for v in others.values())), "others": {k: float(v) for k, v in others.items()}}}
     return {**out, "all": all(v["pass"] is not False for v in out.values())}
@@ -1131,7 +1156,14 @@ def compare(tag, against=None, bar=1.0, rule1="logloss"):
     V, files = "polls_fundamentals", [OUT / f"backtest_asof{x}_seats.json" for x in (ref, f"_{tag}")]
     ss = [json.loads(f.read_text())["scores"][V] for f in files] if all(f.exists() for f in files) else None
     out["seeds"], out["verdict"] = len(seeds), {}
-    print(f"\nadoption rule ({V}, {'no harm, on squared margin error' if rule1 == 'harm' else f'bar of {bar} SD, rule 1 on ' + ('squared margin error' if rule1 == 'margin' else 'log loss')}), for each office that moved")
+    print(f"\nadoption rule ({V}, {'no harm, on squared margin error' if rule1 == 'harm' else 'no harm, on the seat total' if rule1 == 'crps_harm' else f'bar of {bar} SD on the seat total' if rule1 == 'crps' else f'bar of {bar} SD, rule 1 on ' + ('squared margin error' if rule1 == 'margin' else 'log loss')}), for each office that moved")
+    def seat_gain(ch, part):
+        cs = [c for c in ss[0] if ch in ss[0][c] and ch in ss[1].get(c, {})]
+        b, n = (np.array([np.mean(x[c][ch][part][:len(seeds)]) for c in cs]) for x in ss)
+        return cs, b, n, float((b - n).mean()) if len(cs) else 0.0, float(redrawn(b - n, np.ones(len(cs))).std()) if len(cs) else 0.0
+    crps_rule = rule1.startswith("crps")
+    if crps_rule and not ss:
+        raise SystemExit("--rule1 crps needs the seats file of both runs")
     for ch in CHAMBERS:
         g = j[(j.variant == V) & (j.chamber == ch)]
         if (V, ch) not in pers or not ((g.mu_n != g.mu_b).any() or any((g[f"p_dem{s}_n"] != g[f"p_dem{s}_b"]).any() for s in seeds)):
@@ -1141,10 +1173,11 @@ def compare(tag, against=None, bar=1.0, rule1="logloss"):
         # the seat spread over the same seeds; from the scores file when a run has no seats file
         spread = [np.abs(np.array([x[c][ch]["pit"][:len(seeds)] for c in x if ch in x[c]]) - 0.5).mean() for x in ss] if ss else out[f"{V}/{ch}"]["seats"]["pit_spread"]
         others = {o: out[f"{V}/{o}"]["pooled_d_log_loss"] for o in CHAMBERS if o != ch and (V, o) in pers}
-        w = out["verdict"][ch] = verdict(ch, per, counted, cover[V, ch], spread, others, bar, perm[V, ch] if rule1 != "logloss" else None, rule1 == "harm")
+        w = out["verdict"][ch] = verdict(ch, per, counted, cover[V, ch], spread, others, bar, perm[V, ch] if rule1 in ("margin", "harm") else None, rule1.endswith("harm"), seat_gain(ch, "total")[3:] if crps_rule else None)
         a, b, c, e = (w[f"rule_{k}"] for k in (1, 2, 3, 4))
         say = lambda x: {True: "pass", False: "FAIL", None: "does not apply"}[x["pass"]]  # noqa: E731
         print(f"  {ch}: {'passes' if w['all'] else 'does not pass'}\n    1 {say(a)}: " + (
+            f"seat total's CRPS falls by {a['gain']:+.4f}, SD {a['sd']:.4f}; log loss falls by {a['log_loss_gain']:+.4f}" if crps_rule else
             f"squared margin error falls by {a['gain']:+.3f}, SD {a['sd']:.3f}; log loss falls by {a['log_loss_gain']:+.4f}" if rule1 != "logloss" else
             f"log loss falls by {a['gain']:+.4f}, SD {a['sd']:.4f}; without the first cycle {a['gain_without_first_cycle']:+.4f}"))
         print(f"    2 {say(b)}" + (f": better in {b['better']} of {len(b['cycles_counted'])} counted cycles, {b['needed']} needed" if "better" in b else ""))
@@ -1154,10 +1187,8 @@ def compare(tag, against=None, bar=1.0, rule1="logloss"):
         out["seat_crps"] = {}
         print("\nseat totals, CRPS in seats: gain per cycle (positive is better) and its SD with cycles redrawn")
         for ch, part in (("house", "total"), ("house", "state"), ("house", "region"), ("senate", "total")):
-            cs = [c for c in ss[0] if ch in ss[0][c] and ch in ss[1].get(c, {})]
-            b, n = (np.array([np.mean(x[c][ch][part][:len(seeds)]) for c in cs]) for x in ss)
+            cs, b, n, m, sd = seat_gain(ch, part)
             if len(cs):
-                m, sd = float((b - n).mean()), float(redrawn(b - n, np.ones(len(cs))).std())
                 out["seat_crps"][f"{ch}_{part}"] = {"gain": m, "sd": sd, "by_cycle": dict(zip(cs, (b - n).tolist())), "mean_crps": [float(b.mean()), float(n.mean())]}
                 print(f"  {ch} {part:7} {b.mean():.3f} -> {n.mean():.3f}   gain {m:+.4f}, SD {sd:.4f}" + (f" ({m / sd:+.1f} SD)" if sd > 0 else ""))
     (OUT / f"backtest_asof_{tag}_vs_{against or 'baseline'}.json").write_text(json.dumps(out, indent=1, default=float))
@@ -1308,10 +1339,15 @@ DESIGNS = {"frozen": {"gov_lean": "ratings_unpolled", "gov_poll_fallback": "fore
 
 def main(tag=None, seed_shift=0, lean="cook", gov_lean="pres", gov_fb=None, gov_unpolled_sd="robust", gov_unpolled=None, gov_scales=(1.0, 1.0),
          fb_width=False, ratings_sd="robust", threeway_check=False, f2026=None, design=False,
-         house_design="committed", house_poll_weight="by_n", house_terms=(), senate_premium="constant", seeds=1):
-    global HOUSE_DESIGN, HOUSE_POLL_WEIGHT, HOUSE_TERMS, SENATE_PREMIUM
+         house_design="committed", house_poll_weight="by_n", house_terms=(), senate_premium="constant", seeds=1, house_wide=()):
+    global HOUSE_DESIGN, HOUSE_POLL_WEIGHT, HOUSE_TERMS, SENATE_PREMIUM, HOUSE_WIDE
+    HOUSE_WIDE = tuple(house_wide)
+    if HOUSE_WIDE and house_design != "repaired":
+        raise SystemExit("--house-wide needs --house-design repaired")
+    if not set(HOUSE_WIDE) <= {"plain", "link", "fade"} or ("plain" in HOUSE_WIDE and len(HOUSE_WIDE) > 1):
+        raise SystemExit("--house-wide takes plain, link, fade or link,fade")
     HOUSE_DESIGN, HOUSE_POLL_WEIGHT, HOUSE_TERMS, SENATE_PREMIUM = house_design, house_poll_weight, tuple(house_terms), senate_premium
-    step_a = (HOUSE_DESIGN, HOUSE_POLL_WEIGHT, HOUSE_TERMS, SENATE_PREMIUM) != ("committed", "by_n", (), "constant")
+    step_a = (HOUSE_DESIGN, HOUSE_POLL_WEIGHT, HOUSE_TERMS, SENATE_PREMIUM) != ("committed", "by_n", (), "constant") or bool(HOUSE_WIDE)
     if not tag and not f2026 and (step_a or seeds != 1 or seed_shift or gov_fb or gov_unpolled or fb_width or tuple(gov_scales) != (1.0, 1.0)
                                   or (lean, gov_lean, gov_unpolled_sd, ratings_sd) != ("cook", "pres", "robust", "robust")):
         raise SystemExit("this is not the baseline design: give it a --tag, so that the committed baseline files stay as they are")
@@ -1341,7 +1377,7 @@ def main(tag=None, seed_shift=0, lean="cook", gov_lean="pres", gov_fb=None, gov_
     tw, tw_rows = (threeway_universe() if threeway_check else None), []
     cyc, tabs, prm, seats = [], [], [], {v: {} for v in VARIANTS}
     hist = None
-    if HOUSE_TERMS:
+    if HOUSE_TERMS or HOUSE_WIDE:
         import house_terms as HT
         hist = HT.History(hh, jac, vote)
     for row in cov:
@@ -1390,7 +1426,7 @@ def main(tag=None, seed_shift=0, lean="cook", gov_lean="pres", gov_fb=None, gov_
            "governor_lean": gov_lean, "governor_unpolled_sd": gov_unpolled_sd, "governor_unpolled": gov_unpolled, "governor_prior_sd_scale": GOV_PRIOR_SD_SCALE, "governor_sd_scale": GOV_SD_SCALE, "governor_poll_fallback": {"days": list(FALLBACK_DAYS), "used_in": gov_fb} if gov_fb else None,
            "coverage": cov, "wayback_check": wayback_check(r), "parity": parity(r, sen_u, hp, fund), "parity_governor": parity_governor(), "scores": summ}
     if step_a or seeds > 1:
-        opts = {"house_design": HOUSE_DESIGN, "house_poll_weight": HOUSE_POLL_WEIGHT, "house_terms": list(HOUSE_TERMS), "senate_premium": SENATE_PREMIUM, "seeds": seeds}
+        opts = {"house_design": HOUSE_DESIGN, "house_poll_weight": HOUSE_POLL_WEIGHT, "house_terms": list(HOUSE_TERMS), "senate_premium": SENATE_PREMIUM, "seeds": seeds, **({"house_wide": list(HOUSE_WIDE)} if HOUSE_WIDE else {})}
         out["step_a"] = opts
         (OUT / f"backtest_asof{sfx}_seats.json").write_text(json.dumps({"about": "by version, cycle and seed: CRPS of the seat total and, for the House, its mean over "
             "states with two or more modelled districts and over Census regions; the result's position in the simulated total (pit); the mean total",
@@ -1425,8 +1461,9 @@ if __name__ == "__main__":
     ap.add_argument("--house-design", choices=("committed", "repaired"), default="committed"); ap.add_argument("--house-poll-weight", choices=("by_n", "fitted"), default="by_n")
     ap.add_argument("--house-terms", default="", help="house_terms.py's terms, by name, comma-separated and in order")
     ap.add_argument("--senate-premium", choices=("constant", "window4"), default="constant"); ap.add_argument("--seeds", type=int, default=1)
+    ap.add_argument("--house-wide", default="", help="plain, link, fade or link,fade (CM-12)")
     ap.add_argument("--bar", type=float, choices=(1.0, 1.5), default=1.0, help="with --compare: rule 1's bar, in SDs over redrawn cycles")
-    ap.add_argument("--rule1", choices=("logloss", "margin", "harm"), default="logloss", help="with --compare: rule 1 (and rule 2's count) on log loss or on squared margin error, or the no-harm rule")
+    ap.add_argument("--rule1", choices=("logloss", "margin", "harm", "crps", "crps_harm"), default="logloss", help="with --compare: rule 1 (and rule 2's count) on log loss or on squared margin error, or the no-harm rule; crps and crps_harm read the seat total's CRPS")
     ap.add_argument("--forecast-2026", choices=("snapshot", "final"), help="write the 2026 governor forecast only; the generic-ballot source")
     a = ap.parse_args()
     if a.gov_design:
@@ -1439,4 +1476,4 @@ if __name__ == "__main__":
             warnings.simplefilter("ignore", RuntimeWarning)     # empty region cells in the first cycles
             main(a.tag, a.seed_shift, a.house_lean, a.gov_lean, a.gov_poll_fallback, a.gov_unpolled_sd, a.gov_unpolled, (a.gov_prior_sd_scale, a.gov_sd_scale),
                  a.gov_fb_width, a.gov_ratings_sd, a.threeway_check, a.forecast_2026, bool(a.gov_design),
-                 a.house_design, a.house_poll_weight, tuple(x for x in a.house_terms.split(",") if x), a.senate_premium, a.seeds)
+                 a.house_design, a.house_poll_weight, tuple(x for x in a.house_terms.split(",") if x), a.senate_premium, a.seeds, tuple(x for x in a.house_wide.split(",") if x))

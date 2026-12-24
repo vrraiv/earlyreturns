@@ -24,8 +24,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import backtest_asof as B  # noqa: E402
 
 FAILED = []
-OFF = dict(HOUSE_DESIGN="committed", HOUSE_POLL_WEIGHT="by_n", HOUSE_TERMS=(), SENATE_PREMIUM="constant")
-ON = dict(HOUSE_DESIGN="repaired", HOUSE_POLL_WEIGHT="fitted", HOUSE_TERMS=("a", "b"), SENATE_PREMIUM="window4")
+OFF = dict(HOUSE_DESIGN="committed", HOUSE_POLL_WEIGHT="by_n", HOUSE_TERMS=(), SENATE_PREMIUM="constant", HOUSE_WIDE=())
+ON = dict(HOUSE_DESIGN="repaired", HOUSE_POLL_WEIGHT="fitted", HOUSE_TERMS=("a", "b"), SENATE_PREMIUM="window4", HOUSE_WIDE=())
 READ_CSV = pd.read_csv
 
 
@@ -413,9 +413,85 @@ def check_i(f, terms):
     say(set(o["verdict"]) == {"house", "senate"} and set(o["seat_crps"]) == {"house_total", "house_state", "house_region", "senate_total"}, "compare gives a verdict on the House and the Senate, and four CRPS gains")
 
 
+
+def check_j(f, terms):
+    """CM-12, the House-wide error: its estimates on simulated errors, its draws, its verdict, and no reading ahead."""
+    import importlib
+    stubbed = sys.modules.pop("house_terms", None)
+    HT, HW = importlib.import_module("house_terms"), importlib.import_module("house_wide")
+    # estimates: errors made up on the real districts, with known sizes
+    f = repaired(f)
+    w = world(f, 1)
+    h, rng = HT.History(w["hh"], w["jac"], w["nat"]), np.random.default_rng(3)
+    years = [t for t in h.years if t >= 1984]
+    H = pd.Series({t: 0.0 for t in years})
+    err, got = {}, {k: [] for k in ("size", "zero", "link", "fade", "L", "flat")}
+    h.error = lambda t: err.get(t)
+    def play(C, L=None, rho=0.0):  # noqa: E306
+        h.kept.clear()
+        for t in years:
+            d = h.D[t]
+            H[t] = rng.normal()
+            c = C * (rho * H[t] + np.sqrt(1 - rho ** 2) * rng.normal())
+            err[t] = c * (HW.shape(d.lean, L) if L else 1) + rng.normal(0, 3, d.g.max() + 1)[d.g] + rng.normal(0, 8, d.n)
+    for _ in range(60):
+        play(3.2, rho=0.6); got["size"].append(HW.size(h, 2026)[0]); got["link"].append(HW.link(h, 2026, H)); got["flat"].append(HW.fade(h, 2026)[1])
+        play(0.0); got["zero"].append(HW.size(h, 2026)[0])
+        play(3.2, L=30); a = HW.fade(h, 2026); got["fade"].append(a[0]); got["L"].append(a[1])
+    ms = lambda k: float(np.sqrt(np.mean(np.square(got[k]))))  # noqa: E731
+    say(abs(ms("size") - 3.2) < 0.25 and ms("zero") < 0.7, f"a planted size of 3.2 comes back as {ms('size'):.2f}, and one of 0 as {ms('zero'):.2f} (RMS)")
+    say(abs(np.mean(got["link"]) - 0.6) < 0.1 and HW.link(h, 2006, H) == 0.0, f"a planted link of 0.60 comes back as {np.mean(got['link']):.2f}, and it is zero with four cycles")
+    say(abs(ms("fade") - 3.2) < 0.4 and 24 < np.median(got["L"]) < 37 and np.median(got["flat"]) > 100, f"a planted fade (3.2, L 30) comes back as {ms('fade'):.2f}, L {np.median(got['L']):.0f}; without one L is {np.median(got['flat']):.0f}")
+    # T0's figures by cycle are already published: the same estimator on them, compared and not printed
+    pub = json.loads((B.ROOT / "data/postmortem/house_history_tests.json").read_text())["cycles"]
+    real = HT.History(f["hh"], f["jac"], READ_CSV(B.ROOT / "data/interim/house_national_vote.csv").set_index("year").two_party_margin_D)
+    gap = max(abs(HW.misses(real, 2006)[t][0] - pub[str(t)]["c"]) for t in HW.misses(real, 2006))
+    say(gap < 0.35, f"the misses to 2004 are T0's (largest gap {gap:.2f} points; Minnesota's repair and rounding)")
+    # draws
+    base, wide = {**ON, "HOUSE_TERMS": ("par",)}, {**ON, "HOUSE_TERMS": ("par",), "HOUSE_WIDE": ("plain",)}
+    fit_ = lambda w, y, o: patched_fit(w, y, o, HT)  # noqa: E731
+    P, Q = fit_(w, 2018, base), fit_(w, 2018, wide)
+    (ra, a), (rb, b) = forecast(w, 2018, P, base), forecast(w, 2018, Q, wide)
+    say(a[a.chamber != "house"].equals(b[b.chamber != "house"]) and a[["mu", "sd_race"]].equals(b[["mu", "sd_race"]]) and not a.equals(b), "Senate and governors identical; House centres and race spreads do not move")
+    say(all(P[k] == Q[k] for k in P if np.isscalar(P[k])), "no other parameter changes")
+    p = dict(df_t=8.0, sigma_region=0.5, sigma_lean_slope=0.0, sd_nat_senate=3.0, h_g_nat=0.8, h_sd_D=2.5, h_rho_D=0.4)
+    wt = np.array([0, 0, 0.6, 0.9])
+    hou = pd.DataFrame({"mu": 0.0, "sd_race": 7.0, "state": ["OH", "TX", "CA", "NY"], "lean2": [0.0, 30, 0, 30], "w_spread": wt})
+    sen = pd.DataFrame({"mu": [1.0], "sd_race": 6.0, "state": ["OH"], "lean": [-8.0]})
+    run = lambda q: B.simulate(np.random.default_rng(5), q, sen, hou, 2.9, True, np.random.default_rng(6), 4.0, np.random.default_rng(7))["house"]  # noqa: E731
+    with patched(NSIM=400_000):
+        o = run(p)
+        for q, r_, L in (({"h_sd_C": 3.2}, 0, None), ({"h_sd_C": 3.2, "h_rho_C": 0.5}, 0.5 * 2.9 / 4.0, None), ({"h_sd_C": 3.2, "h_L_C": 30.0}, 0, 30.0)):
+            d = run({**p, **q}) - o
+            v = (1 - wt) * (np.exp(-(hou.lean2.values / L) ** 2) if L else 1) * 3.2
+            ok = np.abs(np.cov(d.T) - np.outer(v, v)).max() < 0.15 and abs(np.cov(d[:, 0], o[:, 0])[0, 1] - 3.2 * r_ * 0.8 * 2.9) < 0.15
+            say(ok, f"draws with {q}: one shared draw at (1 - w){' x fade' if L else ''}, covariance with the national error as planned")
+    # no reading ahead
+    for y in (2004, 2012, 2024):
+        W, E = world(f, 1, y, 2), world(f, 1, y - 2, 3)
+        o = {**wide, "HOUSE_WIDE": ("link", "fade")}
+        A, Z, R = (fit_(x, y, o) for x in (w, W, E))
+        k = ("h_sd_C", "h_rho_C", "h_L_C")
+        g = fit_(w, y, wide)["h_sd_C"], fit_(W, y, wide)["h_sd_C"], fit_(E, y, wide)["h_sd_C"]
+        say(all(A[x] == Z[x] for x in k) and g[0] == g[1] and g[0] != g[2] and R["h_sd_C"] is not None, f"{y}: the size, link and fade read nothing from {y} or later; the size does read {y - 2}")
+    # the verdict
+    cyc = list(range(2004, 2025, 2))
+    per = lambda v: pd.DataFrame({"sum": np.full(11, v * 50), "size": 50}, index=cyc)  # noqa: E731
+    v = lambda ll, seat, harm, cover=(0.81, 0.83), spread=(0.33, 0.27): B.verdict("house", per(ll), np.zeros(11, bool), cover, spread, {}, 1.5, None, harm, seat)["all"]  # noqa: E731
+    say([v(0, (-0.09, 0.1), True), v(0, (-0.11, 0.1), True), v(0.006, (0.5, 0.1), True), v(0.004, (0.5, 0.1), True), v(0, (0.5, 0.1), True, (0.81, 0.86)), v(0, (0.5, 0.1), True, spread=(0.26, 0.20)),
+         v(0, (0.16, 0.1), False), v(0, (0.14, 0.1), False)] == [True, False, False, True, False, False, True, False], "the verdict on the seat total: each leg of no harm, and the 1.5 SD bar")
+    if stubbed is not None:
+        sys.modules["house_terms"] = stubbed
+
+
+def patched_fit(w, y, opts, HT):
+    with patched(**opts):
+        return B.fit_params(w["r"], w["sen"], w["hh"], w["fund"], [c for c in range(1998, y, 2)], gov=w["gov"], terms=(HT.History(w["hh"], w["jac"], w["nat"]), y))
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", default="a,b,c,d,e,f,g,h,i"); ap.add_argument("--terms", default="", help="house_terms.py's own terms, in b, e and i")
+    ap.add_argument("--only", default="a,b,c,d,e,f,g,h,i,j"); ap.add_argument("--terms", default="", help="house_terms.py's own terms, in b, e and i")
     a = ap.parse_args()
     if a.terms:
         import house_terms  # noqa: F401
@@ -428,6 +504,6 @@ if __name__ == "__main__":
         for k in a.only.split(","):
             fn = globals()[f"check_{k}"]
             print(f"({k}) {(fn.__doc__ or '').splitlines()[0] if fn.__doc__ else ''}")
-            fn(F, terms) if k in "bei" else fn(F)
+            fn(F, terms) if k in "beij" else fn(F)
     print(f"\n{'all passed' if not FAILED else str(len(FAILED)) + ' FAILED: ' + '; '.join(FAILED)}")
     sys.exit(bool(FAILED))
