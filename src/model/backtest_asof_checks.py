@@ -395,6 +395,7 @@ def check_h(f):
     say(o2["verdict"]["house"]["rule_1"]["form"] == "margin" and abs(o2["verdict"]["house"]["rule_1"]["gain"] - e[h].mean()) < 1e-9 and w["rule_1"]["form"] == "logloss", "compare: --rule1 margin reads the squared margin error")
     say([(abs(x["rule_1"]["gain"] - g) < 1e-9, x["rule_1"]["form"], x["rule_1"]["pass"], x["rule_2"]["pass"]) for x, g in ((o3, 0.5), (o4, -0.5))]
         == [(True, "seat CRPS, no harm", True, None), (True, "seat CRPS, bar", False, None)], "compare: --rule1 crps_harm and crps read the House total's CRPS, with its sign")
+    say(not B.verdict_density(per([0.0] * 11), (0.09, 0.1, None, 11), (0.0, 0.1), (0.8, 0.8), (0.25, 0.25), {}, 1.0, False)["all"], "a gain of 0.9 SD fails a bar of 1")
     say(refused, "compare: these scores are refused between runs whose House centres differ")
     say([(round(x["rule_1"]["gain"], 9), x["rule_1"]["pass"], x["rule_2"]["pass"], x["rule_1"]["house_total_crps"][0]) for x in o5] == [(1.0, True, True, 0.5), (1.0, True, None, 0.5), (-1.0, False, None, 0.5)],
         "compare: --rule1 spread, region and state_harm read the density files, per district and per cycle, with their sign")
@@ -590,6 +591,18 @@ def check_k(f, terms):
     V = HW.covariance(q, R, k3["a"][0], k3["a"][3], np.array([B.STATE_REGION.get(s, "South") for s in q.state]))
     got_, off = np.cov(m.T), ~np.eye(len(q), dtype=bool)
     say(np.abs(got_ - V)[off].max() < 0.6 and np.abs(np.diag(got_) / np.diag(V) - 1).max() < 0.05, f"the simulation's covariances are the ones the scores use (largest gap {np.abs(got_ - V)[off].max():.2f}, polled and unpolled districts, all layers on)")
+    old = {k: v for k, v in R.items() if k not in ("h_sd_R", "h_sd_S")} | {"sigma_region": 2.0}
+    rg = np.array([B.STATE_REGION.get(s, "South") for s in q.state])
+    with patched(NSIM=300_000):
+        m = real_sim(np.random.default_rng(30), old, w["sen"].query("cycle == 2018").assign(mu=0.0, sd_race=5.0), q, k3["a"][0], True, np.random.default_rng(31), k3["a"][3], np.random.default_rng(32))["house"]
+    say(np.abs(np.cov(m.T) - HW.covariance(q, old, k3["a"][0], k3["a"][3], rg))[off].max() < 0.6, "the same without the House layers and with a statewide region term")
+    say(len({tuple(np.random.default_rng(g.bit_generator.seed_seq.entropy).standard_normal(3)) for g in (k3["a"][2], k3["a"][4], *k3["a"][5])}) == 4, "D, C, regions and states each have a random stream of their own")
+    G = H[H.actual.notna()].assign(e=lambda x: x.actual - x.mu)
+    nr, cp = G[G.lean2.abs() <= 20], G[G.mu.abs() <= 15]
+    vv = HW.covariance(nr, R, k3["a"][0], k3["a"][3], np.array([B.STATE_REGION.get(s, "South") for s in nr.state]))
+    dn = r3["house"]["density"]
+    say(len(set(nr.index) - set(cp.index)) > 0 and abs(dn["state"] - HW.group_density(nr.e.values, nr.state.values, vv, 2)) < 1e-9 and abs(dn["region"] - HW.group_density(nr.e.values, nr.state.map(lambda s: B.STATE_REGION.get(s, "South")).values, vv)) < 1e-9
+        and abs(dn["spread"] - stats.t.logpdf(cp.e - cp.e.mean(), R["df_t"], scale=cp.sd_race * np.sqrt((R["df_t"] - 2) / R["df_t"])).sum()) < 1e-9 and dn["races"] == len(cp), "the forecast's three scores equal a direct calculation, each on its own districts")
     say(np.allclose(np.diag(V), np.diag(HW.covariance(q, {**R, "h_sd_R": 0.0, "h_sd_S": 0.0}, k3["a"][0], k3["a"][3], np.zeros(len(q), int)))), "carved out: every race keeps its total variance")
     # the scores
     e, grp = rng.normal(0, 6, 9), np.array(list("aaabbbccd"))
@@ -600,6 +613,13 @@ def check_k(f, terms):
     say(abs(HW.group_density(e, grp, M, 2) - want) < 1e-9 and abs(HW.group_density(e + 7, grp, M, 2) - want) < 1e-9, "the group score is the density of the differences between groups; a miss they all share does not move it")
     s = rng.uniform(4, 8, 9)
     say(abs(HW.race_density(e, s, 200000.0) - stats.norm.logpdf(e - e.mean(), 0, s).sum()) < 1e-3, "the spread's score is the t density, normal in the limit")
+    # the last cycle before the target counts: a large shock by state in 2022 has to move 2024's layers
+    hh2 = w["hh"].copy()
+    k_ = hh2.year == 2022
+    hh2.loc[k_, "actual"] += hh2.state[k_].map(dict(zip(sorted(set(hh2.state)), rng.normal(0, 25, hh2.state.nunique()))))
+    hA, hB = HT.History(w["hh"], w["jac"], w["nat"]), HT.History(hh2, w["jac"], w["nat"])
+    both = ("region", "state")
+    say(HW.layers(hB, 2024, both)[1] > HW.layers(hA, 2024, both)[1] + 0.5 and HW.layers(hB, 2022, both) == HW.layers(hA, 2022, both), "the layers as of 2024 read 2022, and those as of 2022 do not")
     # no reading ahead
     for y in (2004, 2012, 2024):
         W, E = world(f, 1, y, 2), world(f, 1, y - 2, 3)

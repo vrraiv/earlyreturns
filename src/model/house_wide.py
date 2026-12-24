@@ -157,7 +157,9 @@ def covariance(h, p, sd_nat, sd_polls, region):
         rc = p["h_rho_C"] * sd_nat / sd_polls
         V = V + rc * p["h_sd_C"] * (H * (np.outer(a, f) + np.outer(f, a)) + rho * D * (np.outer(w, f) + np.outer(f, w)))
     V = V + p["sigma_lean_slope"] ** 2 * np.outer(lean, lean) + np.outer(a, a) * (p.get("h_sd_R", 0.0) ** 2 * (region[:, None] == region[None]) + p.get("h_sd_S", 0.0) ** 2 * (st[:, None] == st[None]))
-    own = np.maximum(sd ** 2 - (p["sigma_lean_slope"] * lean) ** 2 - carve(sd, w, p), (0.5 * sd) ** 2)
+    old = 0.0 if "h_sd_R" in p else p["sigma_region"] ** 2                                           # the statewide region term, which the House layers replace
+    V = V + old * (region[:, None] == region[None])
+    own = np.maximum(sd ** 2 - (p["sigma_lean_slope"] * lean) ** 2 - old - carve(sd, w, p), (0.5 * sd) ** 2)
     return V + np.diag(own)
 
 
