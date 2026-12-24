@@ -6,7 +6,7 @@
    A card that cannot go on for now carries `parked`: since when, why, what would unblock it, and when to look again
    (`revisit`, a month, every three months by default). The page's Parked list gathers them. */
 window.PLAN = {
-  version: "2026-12-24a",
+  version: "2026-12-24b",
 
   deadlines: [
     { id: "primaries", label: "Primaries model, first version", date: "2027-05-31", display: "May 2027", note: "Decided 2026-11-20 (PP-1): the track goes ahead, both parties." },
@@ -230,7 +230,8 @@ window.PLAN = {
             "It widens seat ranges and changes joint outcomes more than single-race odds.",
             "Only weakly shared with the same state's Senate and governor races.",
             "From SC-5 (2026-12-23): the carried miss is dropped. It failed on 1954 to 2004 by one cycle (6 of 9, where 7 were needed), so step b closes without a run. The state layer itself counts as established and goes in unless the backtest shows harm, scored on state delegations with the House-wide error already in.",
-            "The layer is carved out of the race spread, so single-race odds stay almost the same."
+            "The layer is carved out of the race spread, so single-race odds stay almost the same.",
+            "Tested 2026-12-24 and not adopted. The state layer does harm at the size it was given, 4.2 to 5.6 points: -2.5 standard deviations on its score, where -1 was allowed. The size was fitted from 1984, and state errors have shrunk since, from 5.7 points in 1984 to 2002 to 3.4 since 2014. The clusters by state are still there. A shorter window would be a new idea and has not been tested."
           ],
           checklist: [
             { id: "a", text: "State shock estimated without the test cycle" },
@@ -299,7 +300,10 @@ window.PLAN = {
             "The House district spread comes from the last three cycles, not five, with normal tails. Both passed on 1954 to 2004. They are tested only after the shared errors are in, since a narrower spread alone makes the seat range worse.",
             "The premium is not an alarm for the spread. That link came from how the districts were chosen.",
             "Checks on the finished set: the number of House upsets and how one-sided they are.",
-            "From CM-12 (2026-12-24): the district spread is refitted net of each cycle's mean error, since the House-wide error now has a term of its own."
+            "From CM-12 (2026-12-24): the district spread is refitted net of each cycle's mean error, since the House-wide error now has a term of its own.",
+            "Tested 2026-12-24 and not adopted. The three-cycle spread gains 0.7 standard deviations where 1 was needed. It loses in 2008 to 2012 and gains in every cycle since 2014. The region layer gains nothing, on a test that would have found a real error about half the time.",
+            "The rules changed before the run: these changes are scored on the log density of the margins, since log loss on calls and seats by region cannot see them (`BACKTEST.md`).",
+            "Still open: normal tails. The spread is probably too wide for 2028, and that comes back when the House-wide error is looked at again (CM-12)."
           ],
           checklist: [
             { id: "a", text: "Layer estimates updated" },
@@ -383,7 +387,8 @@ window.PLAN = {
             "It is added to each race's spread, and its size is fitted as of each cycle. The House range gets wider, by about half in exploratory runs. Changes to expected margins come first (CM-5, CM-11), so that it covers only what they leave.",
             "From SC-6 (2026-12-23): the reference is the model after step A (`backtest_asof_step_a*`). The error enters a polled district by its weight on the prior, since the miss that district polls share already holds the rest. That miss is fitted small in the early cycles, which narrows the reference's ranges and makes the no-harm test easier to pass, so the rules should deal with it before the run.",
             "Run 2026-12-24. The plain version goes in: no sign of harm, and the House count falls inside its 80% range in 9 of 11 cycles, against 6 or 7 before. The size is 3.0 to 3.8 points. Log loss on single districts rises by 0.0041, where 0.005 is allowed, since the district spread already holds about half of this error. CM-6 has to take that back when it refits the spread.",
-            "Both refinements fail. The link to the national error makes the seat total worse, and the fade in safe seats is not there in the elections since 1984."
+            "Both refinements fail. The link to the national error makes the seat total worse, and the fade in safe seats is not there in the elections since 1984.",
+            "To look at again, by the project owner's decision of 2026-12-24: the House-wide error beside a district spread that is too wide and already holds about half of it. The three-cycle spread was meant to fix that and did not pass (CM-6)."
           ],
           checklist: [
             { id: "a", text: "Plain version scored, with the harm check" },
