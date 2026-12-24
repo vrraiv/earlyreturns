@@ -51,7 +51,7 @@ Run:  python src/model/backtest_asof.py                  the baseline: writes da
                correlated with the national error, or fading with lean). Centres and the race spread do not move
                --house-spread three (C1: the district SD from three cycles, net of each cycle's mean)
                --house-layers region|state|region,state (B2 and B3: errors shared by a region or a state, carved out of the spread)
-               --compare NAME --rule1 spread|region|state_harm (their scores, log densities of the margins; backtest_asof_NAME_density.json)
+               --compare NAME --rule1 spread_normal|spread|region|state_harm (their scores, log densities of the margins; backtest_asof_NAME_density.json)
                --compare NAME --rule1 crps_harm|crps (the no-harm rule, or the bar, on the CRPS of the House total)
                --seeds N (each cycle fitted once, simulated with N seeds)
                With any of these also: backtest_asof_NAME_seats.json, the CRPS of the seat totals by cycle and seed; with
@@ -1232,6 +1232,13 @@ def compare(tag, against=None, bar=1.0, rule1="logloss"):
         if dens_rule and ch == "house":
             part = rule1.split("_")[0]
             cs, d, m, sd = density_gain(part)
+            if rule1 == "spread_normal":
+                # C1's corrected score: the normal density on both sides, which is best at the true SD whatever the tails
+                x = g[g.competitive_b.astype(bool)]
+                nd = lambda k: x.groupby("cycle", group_keys=False).apply(lambda v: -np.log(v[f"sd_race_{k}"]) - ((v.actual_b - v[f"mu_{k}"]) - (v.actual_b - v[f"mu_{k}"]).mean()) ** 2 / (2 * v[f"sd_race_{k}"] ** 2))  # noqa: E731,B023
+                q = (nd("n") - nd("b")).groupby(x.cycle).agg(["sum", "size"])
+                cs, d, m, sd = [int(c) for c in q.index], (q["sum"] / q["size"]).values, float(q["sum"].sum() / q["size"].sum()), float(redrawn(q["sum"].values, q["size"].values).std())
+                out["spread_normal"] = {"gain": m, "sd": sd, "by_cycle": dict(zip(cs, d.tolist()))}
             w = out["verdict"][ch] = verdict_density(per, (m, sd, int((d > 0).sum()) if part == "spread" else None, len(cs)), seat_gain(ch, "total")[3:], cover[V, ch], spread, others, bar, rule1.endswith("harm"))
         a, b, c, e = (w[f"rule_{k}"] for k in (1, 2, 3, 4))
         say = lambda x: {True: "pass", False: "FAIL", None: "does not apply"}[x["pass"]]  # noqa: E731
@@ -1538,7 +1545,7 @@ if __name__ == "__main__":
     ap.add_argument("--house-spread", choices=("five", "three"), default="five"); ap.add_argument("--house-layers", default="", help="region, state or both (CM-6, CM-2)")
     ap.add_argument("--house-wide", default="", help="plain, link, fade or link,fade (CM-12)")
     ap.add_argument("--bar", type=float, choices=(1.0, 1.5), default=1.0, help="with --compare: rule 1's bar, in SDs over redrawn cycles")
-    ap.add_argument("--rule1", choices=("logloss", "margin", "harm", "crps", "crps_harm", "spread", "region", "state_harm"), default="logloss", help="with --compare: rule 1 (and rule 2's count) on log loss or on squared margin error, or the no-harm rule; crps and crps_harm read the seat total's CRPS")
+    ap.add_argument("--rule1", choices=("logloss", "margin", "harm", "crps", "crps_harm", "spread", "spread_normal", "region", "state_harm"), default="logloss", help="with --compare: rule 1 (and rule 2's count) on log loss or on squared margin error, or the no-harm rule; crps and crps_harm read the seat total's CRPS")
     ap.add_argument("--forecast-2026", choices=("snapshot", "final"), help="write the 2026 governor forecast only; the generic-ballot source")
     a = ap.parse_args()
     if a.gov_design:

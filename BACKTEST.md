@@ -1406,3 +1406,33 @@ whether such an error exists.
 true layer of 3 points would have gone in only about 45% of the time on the five-cycle spread.
 
 These two readings were made after the results. A shorter window for the layers would be a new idea, found on the elections that would score it, and it is not tested here.
+
+### C1 scored again with a corrected score, written 2026-12-24 before the new score was read
+
+*The owner asked for this on December 24, 2026, once the fault below was found. Only the score changes. The forecasts, the bar, the count of cycles and the limits on harm are those of C1.*
+
+**The fault.** C1 asks whether the three-cycle spread is closer to the truth than the five-cycle one. Its score used the t shape of the simulation, with $\nu$ of 3.6 to 5.4 degrees of freedom. For misses that are normal with an SD of $\sigma$, that score is not best at a spread of $\sigma$ but at $1.24\,\sigma$ for $\nu = 3.5$ and
+$1.18\,\sigma$ for $\nu = 4$, since a curve with a narrow middle has to be stretched to fit them. It therefore favours a spread that is too wide when the tails are thinner than assumed, and mixes the question of the spread with that of the tails. The rules gave C1 a 95% chance of passing if the three-cycle spread is right. That figure
+came from a simulation that scored with a normal density, and with the t it is 0% for normal misses.
+
+**The correction.** Both spreads are scored with the normal density, as in that simulation:
+
+```math
+\ell_y = \sum_i \left[ -\log s_i - \frac{(e_i - \bar{e}_y)^2}{2 s_i^2} \right] .
+```
+
+Its expected value is highest at $s_i = \sigma_i$ whatever the shape of the misses, because it depends on them only through their variance. For a true SD of 6, it gives -2.29 at a spread of 6, -2.36 at 8 and -2.33 at 5.
+
+| Simulated districts | Score as run | Corrected score |
+|---|---|---|
+| Three-cycle spread, normal | 0% | 98% |
+| Three-cycle spread, t with 8 degrees of freedom | 10% | 93% |
+| Three-cycle spread, t with 4 | 90% | 80% |
+| Three-cycle spread, 1% of districts missing by 3.6 SDs | 0% | 54% |
+| Five-cycle spread, normal or t with 4 | 0% | 0% |
+| Three-cycle spread, tested a quarter too narrow | 0% | 0% |
+
+*Share of 1,500 simulated histories in which the three-cycle spread gains more than one standard deviation and is better in 8 of 11 cycles.*
+
+**What is known already.** C1's forecasts have been compared on everything but this score. All its limits on harm were met: log loss fell by 0.0017, the CRPS of the House total improved by 0.03 seats, 76.0% of competitive districts fall inside the 80% range, and the seat spread is 0.262. The verdict therefore rests on the new score alone. If it
+passes, C1 goes in, and the tails (C2) are tested after it under rules of their own. If it fails, C1 stays out, and no other score is tried.
