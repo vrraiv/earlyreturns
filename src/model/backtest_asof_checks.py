@@ -369,10 +369,17 @@ def check_h(f):
             o3 = json.loads((Path(d) / "backtest_asof_new_vs_ref.json").read_text())["verdict"]["house"]
             for name, s in (("ref", 1.0), ("new", 2.0)):
                 (Path(d) / f"backtest_asof_{name}_density.json").write_text(json.dumps({"scores": {x: {c: {"spread": 30 * s, "races": 30, "region": s + 0.01 * (c % 8), "state": -s} for c in cyc} for x in B.VARIANTS}}))
+            try:
+                B.compare("new", "ref", 1.0, "spread")
+                refused = False
+            except SystemExit:
+                refused = True
+            u.assign(mu=t.mu).to_csv(Path(d) / "backtest_asof_new_races.csv", index=False)         # the same centres
             o5 = []
             for form in ("spread", "region", "state_harm"):
                 B.compare("new", "ref", 1.0, form)
                 o5.append(json.loads((Path(d) / "backtest_asof_new_vs_ref.json").read_text())["verdict"]["house"])
+            u.to_csv(Path(d) / "backtest_asof_new_races.csv", index=False)
             B.compare("ref", "new", 1.5, "crps")
             o4 = json.loads((Path(d) / "backtest_asof_ref_vs_new.json").read_text())["verdict"]["house"]
     h = (t.variant == "polls_fundamentals") & house
@@ -388,6 +395,7 @@ def check_h(f):
     say(o2["verdict"]["house"]["rule_1"]["form"] == "margin" and abs(o2["verdict"]["house"]["rule_1"]["gain"] - e[h].mean()) < 1e-9 and w["rule_1"]["form"] == "logloss", "compare: --rule1 margin reads the squared margin error")
     say([(abs(x["rule_1"]["gain"] - g) < 1e-9, x["rule_1"]["form"], x["rule_1"]["pass"], x["rule_2"]["pass"]) for x, g in ((o3, 0.5), (o4, -0.5))]
         == [(True, "seat CRPS, no harm", True, None), (True, "seat CRPS, bar", False, None)], "compare: --rule1 crps_harm and crps read the House total's CRPS, with its sign")
+    say(refused, "compare: these scores are refused between runs whose House centres differ")
     say([(round(x["rule_1"]["gain"], 9), x["rule_1"]["pass"], x["rule_2"]["pass"], x["rule_1"]["house_total_crps"][0]) for x in o5] == [(1.0, True, True, 0.5), (1.0, True, None, 0.5), (-1.0, False, None, 0.5)],
         "compare: --rule1 spread, region and state_harm read the density files, per district and per cycle, with their sign")
     say(w["rule_2"]["cycles_counted"] == [2004, 2006, 2010, 2012, 2014] and w["rule_2"]["needed"] == 4, "compare: rule 2 counts the cycles with 20 districts moved by 0.1, not the one with 19")

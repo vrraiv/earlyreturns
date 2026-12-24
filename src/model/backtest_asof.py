@@ -1206,8 +1206,11 @@ def compare(tag, against=None, bar=1.0, rule1="logloss"):
     crps_rule = rule1.startswith("crps")
     dens = [OUT / f"backtest_asof{x}_density.json" for x in (ref, f"_{tag}")]
     dens = [json.loads(f.read_text())["scores"][V] for f in dens] if all(f.exists() for f in dens) else None
+    hs = j[(j.variant == V) & (j.chamber == "house")]
+    if (hs.mu_n != hs.mu_b).any():
+        dens = None                          # scored on each run's own competitive districts, so they compare only runs with the same centres
     if dens_rule and not (dens and ss):
-        raise SystemExit("--rule1 spread, region and state_harm need the density and seats files of both runs")
+        raise SystemExit("--rule1 spread, region and state_harm need the density and seats files of both runs, and the same expected margins")
 
     def density_gain(part):
         cs = [c for c in dens[0] if c in dens[1]]
