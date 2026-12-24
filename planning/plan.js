@@ -6,7 +6,7 @@
    A card that cannot go on for now carries `parked`: since when, why, what would unblock it, and when to look again
    (`revisit`, a month, every three months by default). The page's Parked list gathers them. */
 window.PLAN = {
-  version: "2026-12-23a",
+  version: "2026-12-23b",
 
   deadlines: [
     { id: "primaries", label: "Primaries model, first version", date: "2027-05-31", display: "May 2027", note: "Decided 2026-11-20 (PP-1): the track goes ahead, both parties." },
@@ -179,7 +179,8 @@ window.PLAN = {
             "Rule: a change is adopted only if it beats the current model out of sample on history, with 2026 as a held-out check.",
             "Record a yes, a no or a test-first for each candidate, with one line of reasoning.",
             "From SC-4 (2026-12-20): the lessons reach the other tracks through this card. For each lesson, record the card that takes it, or that none does. The post-mortem page (SI-4) is written from the lessons list and these decisions.",
-            "From SC-5 (2026-12-23): the candidates are in `src/postmortem/SC5_SHORTLIST.md`, with the route each one takes. Record a yes, a no or a test-first for each."
+            "From SC-5 (2026-12-23): the candidates are in `src/postmortem/SC5_SHORTLIST.md`, with the route each one takes. Record a yes, a no or a test-first for each.",
+            "Decided 2026-12-23: `src/postmortem/SC6_DECISIONS.md` gives an answer for each candidate and a card for each lesson. The rules and results of step A, the changes to expected margins, are at the end of `BACKTEST.md`."
           ],
           checklist: [
             { id: "a", text: "Each lesson handed to a card, or closed" }
@@ -209,7 +210,9 @@ window.PLAN = {
             "Governors are in the harness: the first governor model re-estimated as of each cycle, even years 2004 to 2024, 239 races. Odd years and 2025 stay in `governor_model.py`'s own backtest. GV-3 built their environment as of each date and tested it on the prior alone; putting the odd-year races themselves through the harness is not done.",
             "2026 was put in the harness's shape and scored on 2026-12-21, under SC-7: `src/model/backtest_2026.py`, written up in BACKTEST.md. These are the baseline scores that a change passing the adoption rule is compared with.",
             "From SC-5 (2026-12-23), two repairs to make before any candidate, with the baseline rerun and recorded: Minnesota is missing from the House fit, and polled House districts take the national error at full weight, where the governor model scales it by the weight on the prior.",
-            "The seat-total score (CRPS) for shared errors, by chamber, region and state, is added to the harness with them."
+            "The seat-total score (CRPS) for shared errors, by chamber, region and state, is added to the harness with them.",
+            "Done 2026-12-23: both repairs, as options of the harness, with the committed baseline left as it is. Minnesota's Democratic incumbents had also been forecast as open seats in 41 past elections. A polled district now also carries a miss that district polls share. House log loss on competitive districts falls by 0.0097, and the seat spread moves from 0.296 to 0.334.",
+            "The seat-total score (CRPS) is in the harness, by chamber, region and state."
           ],
           checklist: [
             { id: "a", text: "House districts in the backtest" },
@@ -275,7 +278,8 @@ window.PLAN = {
             "Compare against the state shock. Covariates move the expected margin. A shock only widens the joint spread.",
             "Also test a lower weight on the lean prior where the lean is stale, as on newly drawn lines.",
             "From SC-5 (2026-12-23): DA-4 has the traits by district for every election from 2006 to 2026. In sample, five together remove 13% of the state error's variance (Latino share of citizens, white share of citizens, degree, 65 and over, rural), and most of Texas's 2026 miss. The bar is 1.5 standard deviations.",
-            "Also tested here, as region constants: lasting tilts against the model, about 1.9 points Democratic in the South and 2.2 Republican in the Northeast from 1984 to 2024. Exploratory."
+            "Also tested here, as region constants: lasting tilts against the model, about 1.9 points Democratic in the South and 2.2 Republican in the Northeast from 1984 to 2024. Exploratory.",
+            "Tested 2026-12-23 and not adopted. Regional tilts gain 1.0 standard deviations where 1.5 were needed, in 6 of 11 cycles. The five traits gain 0.1, in 3 of 7. Both stay out for 2028 unless new data arrives. The lower weight on a stale lean has not been tested."
           ],
           checklist: [
             { id: "a", text: "Covariates joined to the district history" },
@@ -356,7 +360,9 @@ window.PLAN = {
             "It passed on 1954 to 2004 by the widest margin of the ideas tested: better in all 8 cycles from 1984 that could be scored. It covers returning incumbents on the same lines. Members in their first term are left out, since beating an incumbent flatters their last result.",
             "Much of it may be a stale lean and not the member's own strength, since open seats carry part of it too.",
             "In the harness: one coefficient, fitted as of each cycle, at a bar of 1 standard deviation.",
-            "Second, the weight on district polls. The published forecast averaged about 0.41 where the harness has 0.56 to 0.75. Find the cause first, then test one corrected estimate at a bar of 1.5. This is the level of the weight, not a weight that rises with the number of polls."
+            "Second, the weight on district polls. The published forecast averaged about 0.41 where the harness has 0.56 to 0.75. Find the cause first, then test one corrected estimate at a bar of 1.5. This is the level of the weight, not a weight that rises with the number of polls.",
+            "Tested 2026-12-23, both adopted. Last result against par gains 1.9 standard deviations in squared margin error and is better in 7 of 10 counted cycles. Most of the gain is from before 2010.",
+            "The published poll weight was low for three reasons: a fit on 2018 and 2022 alone, a 60-day window, and sampling noise counted twice. The harness had only the third. Removing it gains 2.1 standard deviations, in 6 of 9 cycles, though 2020, 2022 and 2024 are slightly worse."
           ],
           checklist: [
             { id: "a", text: "Last result against par tested in the harness" },
@@ -373,7 +379,8 @@ window.PLAN = {
             "It is why House seat ranges are too narrow: with the national error known, the count fell outside its 80% range in 5 of 11 cycles.",
             "The plain version goes in unless the backtest shows harm. Eleven seat totals are too few to prove it, and the older elections already show that it exists.",
             "Then two refinements, each of which has to beat the plain version by 1.5 standard deviations on the seat total: a link to the national error, and a fade in safe seats.",
-            "It is added to each race's spread, and its size is fitted as of each cycle. The House range gets wider, by about half in exploratory runs. Changes to expected margins come first (CM-5, CM-11), so that it covers only what they leave."
+            "It is added to each race's spread, and its size is fitted as of each cycle. The House range gets wider, by about half in exploratory runs. Changes to expected margins come first (CM-5, CM-11), so that it covers only what they leave.",
+            "From SC-6 (2026-12-23): the reference is the model after step A (`backtest_asof_step_a*`). The error enters a polled district by its weight on the prior, since the miss that district polls share already holds the rest. That miss is fitted small in the early cycles, which narrows the reference's ranges and makes the no-harm test easier to pass, so the rules should deal with it before the run."
           ],
           checklist: [
             { id: "a", text: "Plain version scored, with the harm check" },
@@ -388,7 +395,8 @@ window.PLAN = {
             "From SC-5 (2026-12-23). The constant is in `src/model/forecast.py:98` and the harness copies it.",
             "On the model's own terms, with a lean slope of 1, results show 4.4 points for 2014 to 2024 and 2.9 for 2018 to 2024, down from about 13 for 2006 to 2012.",
             "Polls already hold most of it, so it matters in races without polls and in early forecasts.",
-            "Test one premium fitted on a recent window, as of each cycle, at a bar of 1.5 standard deviations. A free lean slope is a different change and would need its own test."
+            "Test one premium fitted on a recent window, as of each cycle, at a bar of 1.5 standard deviations. A free lean slope is a different change and would need its own test.",
+            "Tested 2026-12-23 and adopted as an exception. The premium comes from the last four cycles, 4.2 points as of 2024. Margin error, log loss and the seat total improve, but the seat spread moved 0.022 further from 0.25, where rule 3 allows 0.02. The project owner adopted it after seeing the result; `BACKTEST.md` gives the reasons."
           ],
           checklist: [
             { id: "a", text: "Window fixed before the run" },
