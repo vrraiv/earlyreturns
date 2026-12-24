@@ -1531,3 +1531,86 @@ Run once, after the rules and the code were committed and reviewed. **C2 fails, 
 By the review's warning, a failure could also mean a spread that is still too wide. The coverage points the other way, since a spread that is too wide would hold too many districts and not too few.
 
 This ends the changes to the House. The model keeps the last result against par, the corrected poll weight, the House-wide error, the three-cycle spread and the region layer, in `backtest_asof_b2_on_c1*`.
+
+### The Senate's own shared error, the whole set, and 2026 (B4, CM-3; the end of steps A to C), written 2026-12-24
+
+*Agreed by the owner on December 24, 2026, before the comparisons below were run.*
+
+#### B4: closed without a run
+
+The shortlist had a small error, about 1.5 points, that Senate races share with one another and not with the House. The Senate's whole shared error is already in the model: its SD, $\sigma_S$, is fitted on the mean miss of statewide polls, at 2.3 to 3.3 points. B4 would only say how much of it the House does not share:
+
+```math
+\sigma_S\, z \;\longrightarrow\; \sqrt{\sigma_S^2 - 1.5^2}\; z + 1.5\, u ,
+```
+
+with $z$ the national draw that both chambers share and $u$ one that is the Senate's alone. At $\sigma_S = 3.2$, the shared part goes from 3.2 to 2.8 points. No race and no seat total changes, only how the two chambers move together. There are two reasons not to test it.
+
+- **Eleven cycles cannot show it.** The score that could see it is the joint density of the two chambers' mean misses. In simulated elections it passes a bar of one standard deviation 17% of the time if the error exists and 10% if it does not. At a bar of 1.5 the figures are 6% and 3%.
+- **It would hardly matter.** The House's own errors (C, the regions and the polling miss) have already brought the implied correlation of the chambers' mean misses to 0.42. History gives 0.48 over 13 cycles, with a 95% interval from -0.10 to 0.81. B4 would make it 0.35. With the parameters of 2024, the chance that both chambers land
+  above their medians goes from 22.8% to 22.0%.
+
+It is closed as "cannot be tested", not as wrong. CM-8, which draws all offices together for 2028, sets the correlation between chambers and can return to it.
+
+#### The whole set against the original model
+
+SC-5's rule asks for this at the end: the whole set must show no harm. The set is the model of `backtest_asof_b2_on_c1*`. The original is the harness's default design, run again at five seeds so that both sides have the same scores. The limits are:
+
+1. **House:** log loss on competitive districts up by no more than 0.005, the CRPS of the seat total no worse by more than one standard deviation over redrawn cycles, the share inside the 80% range within 75% to 85%, and the seat spread no more than 0.02 further from 0.25.
+2. **Senate:** the same limits. One is already known to be broken: the seat spread moved by 0.022 with the fitted premium (A5), which the owner adopted as an exception. That exception stands and is not judged again.
+3. **Governors:** no change, since nothing in the set touches them.
+
+The gain in squared margin error, the winners called, the 80% seat ranges and the upset counts are reported beside them. Most parts of this comparison are known from the single steps, so it is a check on their sum and not a new test. If the House shows harm, nothing is adopted until the owner has decided.
+
+#### 2026, once
+
+The original and the final design each make the 2026 forecast through `backtest_2026.py`, with every parameter fitted on earlier cycles, and both are scored on the settled margins. The original's 2026 scores are already published: a log loss of 0.513 on 131 competitive districts and 0.347 on 16 Senate races.
+
+- **Reported:** log loss, Brier score, squared margin error, winners called, coverage and the seat total's CRPS and 80% range, for both chambers, on the original's competitive races.
+- **Nothing is retuned after it.** One cycle cannot confirm or reject a set of changes. A worse result in 2026 is a decision for the plan, as the adoption rule says.
+- **2026 is not blind.** Several ideas came from it, and three districts that missed by 25 to 29 points are known to weigh on its spread. Two parts were found to do worse or better there beforehand: a House-wide error would have helped, since the House missed by 3 points beyond the national error, and the narrower spread will suffer from those
+  three districts.
+- **The code** is checked first on the forecast alone, which reads no result: the original design has to give the committed 2026 forecast to the last digit.
+
+### Results: the whole set against the original model, 2026-12-24
+
+**The House shows no harm. The Senate breaks only the limit already accepted with A5.** 2026 has not been scored.
+
+| Competitive races, on the original's set | House, original | House, final | Senate, original | Senate, final |
+|---|---|---|---|---|
+| Log loss | 0.430 | 0.416 | 0.282 | 0.266 |
+| Gain in squared margin error (SD) | | +13.5 (5.0) | | +33.1 (21.6) |
+| Winners called | 703 of 874 | 714 of 874 | 140 of 158 | 139 of 158 |
+| Inside the 80% range | 80.3% | 76.8% | 81.5% | 83.5% |
+| Seat spread | 0.298 | 0.255 | 0.259 | 0.282 |
+| CRPS of the seat total | 6.77 | 6.85 | 1.10 | 1.06 |
+| Seat count in its 80% range, by its position in the simulated total | 7 of 11 | 8 of 11 | 8 of 11 | 9 of 11 |
+
+- **The House gains on single districts.** Log loss falls by 0.015 (SD 0.009), better in 8 of 11 cycles, and the expected margins gain 2.7 standard deviations, in 9 of 11. From 2014 to 2024 alone the margins gain 1.4 standard deviations, and 411 winners are called, up from 400, of 481.
+- **The seat total does not gain.** Its CRPS is worse by 0.07 seats (SD 0.16), which is within chance. The two repairs had cost it 0.4 seats, and the House-wide error and the narrower spread earned most of that back. The range is better placed by the seat spread, but 2010, 2012 and 2020 stay outside it.
+- **Upsets** are closer to what the model expects: 207 expected and 182 seen, against 239 and 193 before.
+- **2012 and 2020** are the cycles where log loss is clearly worse, by 0.043 and 0.024.
+
+### Results: 2026, once, 2026-12-24
+
+Scored once, after the code had reproduced the committed 2026 forecast of the original design. Nothing is retuned after it.
+
+| Competitive races, on the original's set | House, original | House, final | Senate, original | Senate, final |
+|---|---|---|---|---|
+| Races | 131 | 131 | 16 | 16 |
+| Log loss | 0.512 | 0.494 | 0.347 | 0.351 |
+| Brier | 0.162 | 0.152 | 0.107 | 0.108 |
+| Margin RMSE | 8.59 | 8.24 | 5.64 | 5.66 |
+| Mean error | +6.6 | +6.2 | +4.7 | +4.7 |
+| Winners called | 101 | 105 | 14 | 14 |
+| Inside the 80% range | 65% | 67% | 81% | 81% |
+| Democratic seats, 80% range | 222 to 245 | 218 to 255 | 15 to 22 | 15 to 22 |
+| Democratic seats won | 258 | 258 | 22 | 22 |
+| CRPS of the seat total | 19.7 | 15.8 | 2.07 | 2.08 |
+
+*Averages over five seeds. The House total covers the 426 seats in the harness, and the Senate total its 31 races.*
+
+- **The House improves on every main score.** Log loss falls by 0.018 and four more winners are called. The seat total's CRPS falls by a fifth, since the range reaches further, but the result is still outside it, by about 3 seats.
+- **The Senate hardly moves.** The fitted premium is 2.9 points as of 2026, against the 2.0 assumed, and most of these races have polls.
+- **The miss itself remains.** Democrats did 6.2 points better than forecast in competitive districts, against 6.6. In the published forecast, the national error accounted for 3.8 of the 6.4 points by which contested districts were missed (`src/postmortem/LESSONS.md`, lesson 3), and nothing in this set was meant to correct the direction of a miss.
+- **This is one election and it was not blind.** The House-wide error was adopted partly because of what 2026 had shown. The gain agrees with the backtest and does not confirm it.

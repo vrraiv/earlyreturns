@@ -6,7 +6,7 @@
    A card that cannot go on for now carries `parked`: since when, why, what would unblock it, and when to look again
    (`revisit`, a month, every three months by default). The page's Parked list gathers them. */
 window.PLAN = {
-  version: "2026-12-24d",
+  version: "2026-12-24e",
 
   deadlines: [
     { id: "primaries", label: "Primaries model, first version", date: "2027-05-31", display: "May 2027", note: "Decided 2026-11-20 (PP-1): the track goes ahead, both parties." },
@@ -180,7 +180,9 @@ window.PLAN = {
             "Record a yes, a no or a test-first for each candidate, with one line of reasoning.",
             "From SC-4 (2026-12-20): the lessons reach the other tracks through this card. For each lesson, record the card that takes it, or that none does. The post-mortem page (SI-4) is written from the lessons list and these decisions.",
             "From SC-5 (2026-12-23): the candidates are in `src/postmortem/SC5_SHORTLIST.md`, with the route each one takes. Record a yes, a no or a test-first for each.",
-            "Decided 2026-12-23: `src/postmortem/SC6_DECISIONS.md` gives an answer for each candidate and a card for each lesson. The rules and results of step A, the changes to expected margins, are at the end of `BACKTEST.md`."
+            "Decided 2026-12-23: `src/postmortem/SC6_DECISIONS.md` gives an answer for each candidate and a card for each lesson. The rules and results of step A, the changes to expected margins, are at the end of `BACKTEST.md`.",
+            "Finished 2026-12-24, as far as the tests go. In: last result against par, the corrected weight on district polls, a House-wide error, a three-cycle district spread, a region layer and a fitted Senate premium. Out: regional tilts, demographics, the state layer, a link or a fade in the House-wide error, and tails fitted on House districts. Closed without a run: an error the Senate alone shares.",
+            "The whole set shows no harm in the House against the original model on 2004 to 2024. Log loss on competitive districts falls by 0.015, and 714 of 874 winners are called where it was 703. On 2026, scored once, House log loss goes from 0.512 to 0.494 and winners called from 101 to 105 of 131. The result, 258 seats in the harness, is still just outside the 80% range of 218 to 255."
           ],
           checklist: [
             { id: "a", text: "Each lesson handed to a card, or closed" }
@@ -248,7 +250,8 @@ window.PLAN = {
             "The governors model already uses this structure.",
             "The mean gap between the generic ballot and district results, and the spread around it, are CM-7's; this card takes the correlation between the two national factors.",
             "From SC-5 (2026-12-23): the House's leftover error is the House's alone (it correlates at -0.10 with the Senate's over 11 cycles), so it is not applied to the Senate. With it in the model, the two chambers' implied correlation falls to about 0.6 with nothing tuned.",
-            "A small error shared by Senate races only (about 1.5 since 2014, a split chosen after seeing it) is tested here on joint House and Senate outcomes. Its rule is written on this card first, since no single chamber's seats can see it."
+            "A small error shared by Senate races only (about 1.5 since 2014, a split chosen after seeing it) is tested here on joint House and Senate outcomes. Its rule is written on this card first, since no single chamber's seats can see it.",
+            "The small error shared by Senate races alone is closed without a run (2026-12-24). Eleven cycles cannot show it, since the best score passes 17% of the time if it exists and 10% if it does not. It would hardly change a joint outcome. The two chambers' mean misses now have an implied correlation of 0.42, where history gives 0.48 (95% interval -0.10 to 0.81). CM-8 can return to it."
           ],
           checklist: [
             { id: "a", text: "Correlation estimated with 2026 added" },
