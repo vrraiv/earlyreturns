@@ -1378,3 +1378,31 @@ A state layer of 3 points goes in none of the time if there is no state error. A
 Log loss on competitive districts up by no more than 0.005, the CRPS of the House total no worse by more than one standard deviation, and rules 3 and 4. Each comparison uses the same five seeds. The CRPS of region and state seats, the 80% seat range by cycle and the upset counts are reported and decide nothing.
 
 A region layer that fails is "not shown", and the House then has none. Normal tails (C2) follow under rules of their own. 2026 is scored once, after step C.
+
+### Results: the spread, the regions and the states (C1, B2, B3), 2026-12-24
+
+Each was run once, after the rules and the code were committed and reviewed. **None passes.** C1 failed, so by the rules the two layers were tested on the five-cycle spread. The model stays as it was after CM-12, and 2026 has not been scored.
+
+| Change | Gain in its score (SD) | In SDs | Cycles better | Log loss | CRPS gain, House total (SD) | In 80% range | Result |
+|---|---|---|---|---|---|---|---|
+| C1, three-cycle spread | +0.008 (0.012) for each district | 0.7, where 1 was needed | 8 of 11, 8 needed | Down by 0.0017 | +0.03 (0.26) | 83.1% to 76.0% | Fail |
+| B2, region layer | +0.01 (0.39) for each cycle | 0.0, where 1 was needed | 4 of 11 | Up by 0.0012 | +0.01 (0.04) | 83.1% to 83.6% | Fail |
+| B3, state layer | -1.57 (0.62) for each cycle | -2.5, where -1 was allowed | 2 of 11 | Up by 0.0028 | -0.05 (0.04) | 83.1% to 84.5% | Fail |
+
+**C1 is the closest.** The two spreads and the gain by cycle are:
+
+| | 2004 | 2006 | 2008 | 2010 | 2012 | 2014 | 2016 | 2018 | 2020 | 2022 | 2024 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Five cycles | 15.5 | 15.5 | 15.3 | 15.4 | 15.5 | 14.2 | 13.1 | 11.9 | 9.4 | 9.0 | 8.2 |
+| Three cycles | 14.0 | 13.7 | 13.8 | 12.6 | 11.6 | 11.0 | 9.2 | 9.1 | 8.7 | 7.6 | 6.1 |
+| Gain for each district | +0.01 | +0.02 | -0.02 | -0.03 | -0.08 | +0.07 | +0.01 | +0.06 | +0.02 | +0.01 | +0.03 |
+
+It loses in 2008, 2010 and 2012 and gains in each cycle since. The loss in 2012 is the largest, and it is what makes the gain uncertain. Expected upsets fall from 256 to 205, where 182 occurred, and the House count falls inside its 80% range in 8 cycles and not 9.
+
+**B2** is fitted at 2.7 to 3.4 points, more than the 1.8 to 2.3 expected, since it includes lasting tilts and the larger errors of the 1980s and 1990s. One cycle, 2016, gains 3.4, and seven lose. With the five-cycle spread this test would have found a region error of 1.8 to 2.3 points 41 to 55% of the time in simulation, so the failure says little about
+whether such an error exists.
+
+**B3 does harm at the size it was given,** 4.2 to 5.6 points. The published figures suggest why: the RMS of the state error is 5.7 points from 1984 to 2002, 4.0 from 2004 to 2024 and 3.4 since 2014. A fit that starts in 1984 overstates it. The clusters by state are still there, but a layer of this size is worse than none. In simulation, a
+true layer of 3 points would have gone in only about 45% of the time on the five-cycle spread.
+
+These two readings were made after the results. A shorter window for the layers would be a new idea, found on the elections that would score it, and it is not tested here.
