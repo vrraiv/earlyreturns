@@ -365,6 +365,10 @@ def check_h(f):
             o = json.loads((Path(d) / "backtest_asof_new_vs_ref.json").read_text())
             B.compare("new", "ref", 1.5, "margin")
             o2 = json.loads((Path(d) / "backtest_asof_new_vs_ref.json").read_text())
+            B.compare("new", "ref", 1.5, "crps_harm")
+            o3 = json.loads((Path(d) / "backtest_asof_new_vs_ref.json").read_text())["verdict"]["house"]
+            B.compare("ref", "new", 1.5, "crps")
+            o4 = json.loads((Path(d) / "backtest_asof_ref_vs_new.json").read_text())["verdict"]["house"]
     h = (t.variant == "polls_fundamentals") & house
     won = t.actual > 0
     ll = lambda q: -np.log(np.where(won, q, 1 - q))  # noqa: E731
@@ -376,6 +380,8 @@ def check_h(f):
     say(abs(M["all"]["squared_error"]["gain"] - e[h].mean()) < 1e-9 and abs(M["2014_on_reported_only"]["squared_error"]["gain"] - e[late].mean()) < 1e-9 and M["2014_on_reported_only"]["squared_error"]["cycles"] == 6
         and M["all"]["winners_called"] == [int(((x.mu > 0) == won)[h].sum()) for x in (t, u)], "compare: the gain in squared margin error and the winners called, on all cycles and on 2014 to 2024")
     say(o2["verdict"]["house"]["rule_1"]["form"] == "margin" and abs(o2["verdict"]["house"]["rule_1"]["gain"] - e[h].mean()) < 1e-9 and w["rule_1"]["form"] == "logloss", "compare: --rule1 margin reads the squared margin error")
+    say([(abs(x["rule_1"]["gain"] - g) < 1e-9, x["rule_1"]["form"], x["rule_1"]["pass"], x["rule_2"]["pass"]) for x, g in ((o3, 0.5), (o4, -0.5))]
+        == [(True, "seat CRPS, no harm", True, None), (True, "seat CRPS, bar", False, None)], "compare: --rule1 crps_harm and crps read the House total's CRPS, with its sign")
     say(w["rule_2"]["cycles_counted"] == [2004, 2006, 2010, 2012, 2014] and w["rule_2"]["needed"] == 4, "compare: rule 2 counts the cycles with 20 districts moved by 0.1, not the one with 19")
     say(np.allclose(w["rule_3"]["seat_spread"], 0.15) and w["rule_1"]["bar_in_sd"] == 1.5, "compare: the seat spread comes from both seeds; the bar is the one asked for")
     say(abs(o["seat_crps"]["house_total"]["gain"] - 0.5) < 1e-9 and o["seat_crps"]["house_total"]["sd"] == 0 and o["seat_crps"]["senate_total"]["gain"] == 0 and "adoption rule" in txt.getvalue(),
@@ -473,7 +479,18 @@ def check_j(f, terms):
         A, Z, R = (fit_(x, y, o) for x in (w, W, E))
         k = ("h_sd_C", "h_rho_C", "h_L_C")
         g = fit_(w, y, wide)["h_sd_C"], fit_(W, y, wide)["h_sd_C"], fit_(E, y, wide)["h_sd_C"]
-        say(all(A[x] == Z[x] for x in k) and g[0] == g[1] and g[0] != g[2] and R["h_sd_C"] is not None, f"{y}: the size, link and fade read nothing from {y} or later; the size does read {y - 2}")
+        say(all(A[x] == Z[x] for x in k) and g[0] == g[1] and g[0] != g[2] and (y == 2004 or all(A[x] != R[x] for x in ("h_sd_C", "h_rho_C"))), f"{y}: the size, link and fade read nothing from {y} or later; they do read {y - 2}")
+    say(fit_(w, 2006, {**wide, "HOUSE_WIDE": ("link",)})["h_rho_C"] == 0 and fit_(w, 2008, {**wide, "HOUSE_WIDE": ("link",)})["h_rho_C"] != 0, "the link starts with five cycles, in 2008")
+    # through the forecast itself: C has a stream of its own
+    seen = {}
+    real_sim = B.simulate
+    def spy(rng, p, sen, hou, sd_nat, do, rng_d=None, sd_polls=None, rng_c=None):  # noqa: E306
+        seen["u"], seen["c"] = (np.random.default_rng(g.bit_generator.seed_seq.entropy).standard_normal(5) for g in (rng_d, rng_c))
+        seen["r"] = np.random.default_rng(rng.bit_generator.seed_seq.entropy).standard_normal(5)
+        return real_sim(rng, p, sen, hou, sd_nat, do, rng_d, sd_polls, rng_c)
+    with patched(simulate=spy):
+        forecast(w, 2018, fit_(w, 2018, {**wide, "HOUSE_WIDE": ("link", "fade")}), wide)
+    say(not np.allclose(seen["u"], seen["c"]) and not np.allclose(seen["r"], seen["c"]), "C, D and the national draw have separate random streams in the forecast, link and fade together")
     # the verdict
     cyc = list(range(2004, 2025, 2))
     per = lambda v: pd.DataFrame({"sum": np.full(11, v * 50), "size": 50}, index=cyc)  # noqa: E731

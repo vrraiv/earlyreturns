@@ -1199,6 +1199,7 @@ e_i = (1 - w_i)\,(g H + C) + w_i D + \varepsilon_i , \qquad C \sim N(0, \sigma_C
 Here $H$ is the error on the national environment, $g$ the loading, $D$ the miss that district polls share, $w_i$ the weight on polls and $\varepsilon_i$ everything else. $C$ is one draw for the whole House in each simulated election, from a random stream of its own and independent of
 $H$ and $D$. It belongs to the prior, so a polled district carries it at $1 - w_i$, with the same baseline weight that $H$ and $D$ use. With $g = 0.78$, an SD of 2.9 for $H$ and 3.2 for $C$, the error that unpolled districts share goes from 2.3 to 3.9 points, and that of a
 district with $w_i = 0.6$ from about 2.0 to 2.4. Expected margins do not move. The Senate and the governors do not carry $C$.
+The independence of $C$ and $D$ is a simplification. Step A's rules say that $D$ already holds part of the House-wide miss, so the two are likely correlated, and the range of a heavily polled cycle may still be somewhat narrow.
 
 **Its size.** As of each cycle $y$,
 
